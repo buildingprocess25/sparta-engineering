@@ -6,6 +6,8 @@ import { useRouter } from "next/navigation"
 import { CheckCircle2, ClipboardList, Wrench, RotateCcw, ChevronRight, CalendarDays, Search } from "lucide-react"
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card"
 import { Input } from "@/components/ui/input"
+import { SpartaDatePicker } from "@/components/ui/sparta-date-picker"
+import { SpartaMonthPicker } from "@/components/ui/sparta-month-picker"
 import { Button } from "@/components/ui/button"
 import { Label } from "@/components/ui/label"
 import { EsNavigationShell } from "./es-navigation-shell"
@@ -41,12 +43,12 @@ export function EsActivityTimeline({events,email,range,now}:{events:EsActivityEv
     <Card><CardHeader><CardTitle className="flex items-center gap-2"><CalendarDays className="size-4"/> Periode aktivitas</CardTitle></CardHeader><CardContent className="space-y-4">
       <div className="flex flex-wrap gap-2">{presets.map(p=><Button key={p.label} variant={range.from===p.from&&range.to===p.to?"default":"outline"} onClick={()=>navigate({from:p.from,to:p.to})}>{p.label}</Button>)}</div>
       <form className="grid grid-cols-2 gap-2 sm:grid-cols-[1fr_1fr_auto] sm:items-end" onSubmit={e=>{e.preventDefault();if(valid)navigate({from,to})}}>
-        <div className="min-w-0 space-y-1"><Label htmlFor="activity-from">Dari tanggal</Label><Input id="activity-from" type="date" value={from} onChange={e=>setFrom(e.target.value)}/></div>
-        <div className="min-w-0 space-y-1"><Label htmlFor="activity-to">Sampai tanggal</Label><Input id="activity-to" type="date" value={to} onChange={e=>setTo(e.target.value)}/></div>
+        <div className="min-w-0 space-y-1"><Label htmlFor="activity-from">Dari tanggal</Label><SpartaDatePicker id="activity-from" value={from} onChange={setFrom}/></div>
+        <div className="min-w-0 space-y-1"><Label htmlFor="activity-to">Sampai tanggal</Label><SpartaDatePicker id="activity-to" value={to} onChange={setTo}/></div>
         <Button className="col-span-2 sm:col-span-1" type="submit" disabled={!valid}>Terapkan</Button>
       </form>
       {!valid&&<p role="alert" className="text-xs text-red-700">Pilih tanggal yang valid, berurutan, dengan rentang maksimal 366 hari.</p>}
-      <form className="flex items-end gap-2" onSubmit={e=>{e.preventDefault();const next=monthRange(month);if(next)navigate(next)}}><div className="min-w-0 flex-1 space-y-1"><Label htmlFor="activity-month">Atau pilih bulan</Label><Input id="activity-month" type="month" value={month} onChange={e=>setMonth(e.target.value)}/></div><Button variant="outline" type="submit" disabled={!monthRange(month)}>Lihat bulan</Button></form>
+      <form className="flex items-end gap-2" onSubmit={e=>{e.preventDefault();const next=monthRange(month);if(next)navigate(next)}}><div className="min-w-0 flex-1 space-y-1"><Label htmlFor="activity-month">Atau pilih bulan</Label><SpartaMonthPicker id="activity-month" value={month} onChange={setMonth}/></div><Button variant="outline" type="submit" disabled={!monthRange(month)}>Lihat bulan</Button></form>
       <div className="relative"><Search className="pointer-events-none absolute left-3 top-1/2 size-4 -translate-y-1/2 text-muted-foreground"/><Input className="h-11 pl-9" aria-label="Cari aktivitas" placeholder="Cari nomor laporan, aktivitas, atau pelaksana..." value={query} onChange={e=>{setQuery(e.target.value);setLimit(20)}}/></div>
       <div className="flex flex-wrap gap-2">{filters.map(f=><Button key={f.value} variant={filter===f.value?"default":"outline"} aria-pressed={filter===f.value} onClick={()=>{setFilter(f.value);setLimit(20)}}>{f.label}</Button>)}</div>
     </CardContent></Card>

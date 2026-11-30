@@ -1,23 +1,49 @@
-import { Check } from "lucide-react"
+import {
+  SpartaStatusBadge,
+  type SpartaStatusTone,
+} from "@/components/shared/sparta-status-badge"
 
-import { Badge } from "@/components/ui/badge"
 import { CHECKLIST_STATUS_LABELS } from "@/lib/reports/checklist-status-labels"
-import { cn } from "@/lib/utils"
 
-export function ChecklistStatusBadge({ status }: { status: string }) {
-  const completed = status === "COMPLETED"
-  const unsuccessful = status === "REJECTED" || status === "OVERDUE"
+const statusTones: Record<string, SpartaStatusTone> = {
+  DRAFT: "neutral",
+  NEEDS_REVISION: "revision",
+  PENDING_COORD: "coordinator",
+  PENDING_MANAGER: "manager",
+  PENDING_REQUESTER: "requester",
+  WAITING_PJU: "warning",
+  WAITING_PB: "warning",
+  WAITING_PARTS: "warning",
+  IN_PROGRESS: "info",
+  COMPLETED: "success",
+  REJECTED: "danger",
+  OVERDUE: "danger",
+}
+
+export function ChecklistStatusBadge({
+  status,
+}: {
+  status: string
+}) {
+  const label = status === "OVERDUE"
+    ? "Terlewat"
+    : Object.prototype.hasOwnProperty.call(
+        CHECKLIST_STATUS_LABELS, status
+      )
+      ? CHECKLIST_STATUS_LABELS[status]
+      : status
+
+  const tone = Object.prototype.hasOwnProperty.call(
+    statusTones, status
+  )
+    ? statusTones[status]
+    : "neutral"
 
   return (
-    <Badge
-      variant={unsuccessful ? "destructive" : "outline"}
-      className={cn(
-        completed && "border-emerald-200 bg-emerald-100 text-emerald-900",
-        status === "NEEDS_REVISION" && "border-orange-200 bg-orange-50 text-orange-900",
-      )}
-    >
-      {completed && <Check data-icon="inline-start" aria-hidden="true" />}
-      {status === "OVERDUE" ? "Terlewat" : CHECKLIST_STATUS_LABELS[status] ?? status}
-    </Badge>
+    <SpartaStatusBadge
+      label={label}
+      tone={tone}
+      showCheck={status === "COMPLETED"}
+    />
   )
 }

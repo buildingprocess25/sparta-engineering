@@ -5,8 +5,13 @@ import { LockKeyhole, Mail, ShieldCheck } from "lucide-react"
 
 import { loginAction, type LoginFormState } from "@/app/login/actions"
 import { Button } from "@/components/ui/button"
-import { Label } from "@/components/ui/label"
-import { Input } from "@/components/ui/input"
+import { Field, FieldLabel } from "@/components/ui/field"
+import {
+  InputGroup,
+  InputGroupAddon,
+  InputGroupInput,
+} from "@/components/ui/input-group"
+import { Alert, AlertDescription } from "@/components/ui/alert"
 
 const initialLoginFormState: LoginFormState = {
   message: "",
@@ -33,59 +38,67 @@ export function LocalLoginForm() {
       }}
       className="flex flex-col gap-5"
     >
-      <div className="flex flex-col gap-2">
-        <Label
+      <Field className="gap-2">
+        <FieldLabel
           htmlFor="email"
-          className="inline-block leading-normal gap-0 select-text text-sm font-medium text-zinc-950"
+          className="leading-normal text-foreground"
         >
           Email
-        </Label>
-        <div className="relative">
-          <Mail className="pointer-events-none absolute top-1/2 left-3 size-4 -translate-y-1/2 text-zinc-500" />
-          <Input
+        </FieldLabel>
+        <InputGroup className="h-12 bg-card">
+          <InputGroupAddon>
+            <Mail aria-hidden="true" />
+          </InputGroupAddon>
+          <InputGroupInput
             id="email"
             name="email"
             type="email"
             autoComplete="email"
             defaultValue={state.email}
-            className="h-12 w-full rounded-lg border border-zinc-300 bg-white pr-3 pl-10 text-sm text-zinc-950 outline-none transition focus:border-orange-500 focus:ring-3 focus:ring-orange-500/20"
+            className="h-full"
             placeholder="nama@alfamart.co.id"
           />
-        </div>
-      </div>
+        </InputGroup>
+      </Field>
 
-      <div className="flex flex-col gap-2">
-        <Label
+      <Field className="gap-2">
+        <FieldLabel
           htmlFor="password"
-          className="inline-block leading-normal gap-0 select-text text-sm font-medium text-zinc-950"
+          className="leading-normal text-foreground"
         >
           Password
-        </Label>
-        <div className="relative">
-          <LockKeyhole className="pointer-events-none absolute top-1/2 left-3 size-4 -translate-y-1/2 text-zinc-500" />
-          <Input
+        </FieldLabel>
+        <InputGroup className="h-12 bg-card">
+          <InputGroupAddon>
+            <LockKeyhole aria-hidden="true" />
+          </InputGroupAddon>
+          <InputGroupInput
             id="password"
             name="password"
             type="password"
             autoComplete="current-password"
-            className="h-12 w-full rounded-lg border border-zinc-300 bg-white pr-3 pl-10 text-sm text-zinc-950 outline-none transition focus:border-orange-500 focus:ring-3 focus:ring-orange-500/20"
+            className="h-full"
             placeholder="Masukkan password"
           />
-        </div>
-      </div>
+        </InputGroup>
+      </Field>
 
       {state.message ? (
-        <p className="rounded-lg border border-orange-200 bg-orange-50 px-3 py-2 text-sm text-zinc-900">
-          {state.message}
-        </p>
+        <Alert className="border-primary/30 bg-accent">
+          <AlertDescription className="text-accent-foreground">
+            {state.message}
+          </AlertDescription>
+        </Alert>
       ) : null}
 
       <Button
         type="submit"
         disabled={isPending}
-        className="h-12 bg-orange-500 text-sm font-semibold text-zinc-950 shadow-sm shadow-orange-950/20 hover:bg-orange-400"
+        variant="default"
+        size="lg"
+        className="h-12 w-full"
       >
-        <ShieldCheck className="size-4" />
+        <ShieldCheck data-icon="inline-start" aria-hidden="true" />
         {isPending ? "Memeriksa akses..." : "Masuk ke Dashboard"}
       </Button>
     </form>

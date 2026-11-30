@@ -6,7 +6,7 @@ import { ArrowUpRight, CheckCircle2, FileText } from "lucide-react"
 
 import type { RealReportItem } from "@/lib/manager-dashboard-types"
 import { ReportReviewModal } from "./report-review-modal"
-import { cn } from "@/lib/utils"
+import { ChecklistStatusBadge } from "@/components/es-dashboard/checklist-status-badge"
 import { Table, TableHeader, TableRow, TableHead, TableBody, TableCell } from "@/components/ui/table"
 
 interface ManagerPendingReviewCardProps {
@@ -113,9 +113,6 @@ export function ManagerPendingReviewCard({
                 <TableBody className="divide-y divide-slate-100">
                   {pendingReports.map((report) => {
                     const ageDays = calculateAgeInDays(report.createdAt, now)
-                    const isCoord = report.status === "PENDING_COORD"
-                    const isManager = report.status === "PENDING_MANAGER"
-                    const isCompleted = report.status === "COMPLETED"
 
                     return (
                       <TableRow
@@ -146,26 +143,7 @@ export function ManagerPendingReviewCard({
 
                         {/* Status Col */}
                         <TableCell className="whitespace-normal py-3.5 px-3 align-top text-center">
-                          {isCoord && (
-                            <span className="inline-flex items-center rounded-full bg-purple-50 px-2.5 py-0.5 text-[11px] font-semibold text-purple-700 border border-purple-200/80">
-                              Review Coord
-                            </span>
-                          )}
-                          {isManager && (
-                            <span className="inline-flex items-center rounded-full bg-blue-50 px-2.5 py-0.5 text-[11px] font-semibold text-blue-700 border border-blue-200/80">
-                              Review Manager
-                            </span>
-                          )}
-                          {isCompleted && (
-                            <span className="inline-flex items-center rounded-full bg-emerald-50 px-2.5 py-0.5 text-[11px] font-semibold text-emerald-700 border border-emerald-200/80">
-                              Selesai
-                            </span>
-                          )}
-                          {!isCoord && !isManager && !isCompleted && (
-                            <span className="inline-flex items-center rounded-full bg-slate-100 px-2.5 py-0.5 text-[11px] font-semibold text-slate-600 border border-slate-200">
-                              {report.status}
-                            </span>
-                          )}
+                          <ChecklistStatusBadge status={report.status} />
                         </TableCell>
 
                         {/* Umur Col */}

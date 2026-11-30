@@ -79,7 +79,7 @@ export default async function LoginPage({
           </div>
         </section>
 
-        <section className={`rounded-xl border border-white/15 bg-white p-5 text-zinc-950 shadow-2xl shadow-black/30 ${mode === "demo" ? "border-t-4 border-t-[#ff7826]" : ""}`}>
+        <section className={`sparta-light-panel rounded-xl border border-white/15 bg-white p-5 text-zinc-950 shadow-2xl shadow-black/30 ${mode === "demo" ? "border-t-4 border-t-[#ff7826]" : ""}`}>
           <div className="mb-6">
             <p className="text-sm font-semibold text-orange-600">
               AKSES MODUL

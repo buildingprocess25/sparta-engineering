@@ -345,3 +345,140 @@ type safety without changing the existing business workflow.
 - Retain 13 intentional native UI control exceptions.
 - No changes to database, API or business workflow.
 - Browser regression testing remains pending.
+
+## V14.5R.1: Shared Operational Design Tokens
+
+- Consolidate four operational light theme definitions.
+- Preserve existing root and dark theme definitions.
+- Scope dashboard theme at the body level to support portal content.
+- Preserve the existing dashboard provider and routing behavior.
+- Apply the shared workspace theme to public permit approval and demo outbox.
+- Apply light tokens to the login form panel without changing its dark page background.
+- Preserve SPARTA orange branding and dark sidebar colors.
+- Retain existing activity and notification tab styling.
+- No database, API, authentication or business workflow changes.
+- Browser verification remains required.
+
+## V14.5R.2A: Shared Component Semantic Refinement
+
+- Replace non-interactive statistics buttons with shadcn Card.
+- Use CardHeader, CardTitle, CardAction and CardContent.
+- Improve statistics layout on narrow mobile screens.
+- Standardize flow option buttons using outline variants.
+- Preserve selected, disabled and click behavior.
+- Expose flow option selection through aria-pressed.
+- Standardize back navigation using shared button variants.
+- Preserve existing router history and fallback navigation.
+- Remove redundant legacy button reset classes.
+- Use shared semantic design tokens.
+- No changes to data, API or business workflow.
+- Browser verification remains required.
+
+## V14.5R.2B.1: Shared Input and Select Refinement
+
+- Use semantic theme tokens in SpartaFilterSelect.
+- Preserve Select options, values, callbacks and disabled state.
+- Retain available-height handling and selected item indicators.
+- Replace manually positioned login input icons with InputGroup.
+- Preserve existing email and password field names and labels.
+- Preserve login server action and pending state.
+- Use shadcn Alert for authentication feedback.
+- Use the primary Button variant for login submission.
+- No authentication, database or business workflow changes.
+- Browser verification remains required.
+
+## V14.5R.2B.2: Reusable Date and Time Pickers
+
+- Introduce reusable SpartaDatePicker and SpartaTimePicker.
+- Compose date selection using shadcn Calendar and Popover.
+- Use Indonesian calendar localization.
+- Compose time selection using shadcn Popover and Select.
+- Support all hours and minutes using 24-hour format.
+- Preserve required, disabled and read-only behavior.
+- Preserve manual date and time entry.
+- Preserve YYYY-MM-DD and HH:mm payload formats.
+- Avoid UTC date conversion during calendar selection.
+- Integrate shared pickers into MED/003.
+- Inventory other native date and time controls before migration.
+- No changes to permit periods, approval stages or database schema.
+- Browser and form-validation regression testing remains required.
+
+## V14.5R.2B.3: Application-wide Date Time and Month Pickers
+
+- Introduce reusable SpartaMonthPicker using shadcn Popover.
+- Add optional picker-only mode to date and time controls.
+- Retain explicit clearing for optional date and time fields.
+- Preserve required validation on existing MED/003 inputs.
+- Migrate two activity date filters and one month filter.
+- Migrate seven checklist date fields and two engine time fields.
+- Preserve existing form states, callbacks and payload formats.
+- Associate migrated checklist fields with their labels.
+- Prevent arbitrary invalid manual text in click-driven forms.
+- Preserve activity date range validation.
+- No changes to database schema, approval or business workflow.
+- Browser regression and form submission testing remain required.
+
+## V14.5R.2B.4: Filter Select Display Labels
+
+- Display selected option labels in SpartaFilterSelect.
+- Preserve internal filter values and callbacks.
+- Add optional trigger ID for accessible field labels.
+- Add visible month and status filter labels.
+- Keep existing report filtering and date semantics.
+- Preserve existing report counts and status definitions.
+- No database, API or approval workflow changes.
+- Browser verification remains required.
+
+## V14.5R.2B.5A: Shared Field Structure
+
+- Introduce shadcn Field and FieldLabel.
+- Standardize email and password field containers.
+- Standardize report month and status filter containers.
+- Standardize MED/003 date and time field containers.
+- Preserve existing label associations and field IDs.
+- Preserve required, disabled and read-only states.
+- Preserve existing callbacks, validation and server actions.
+- No database, API or approval workflow changes.
+- Browser verification remains required.
+
+## V14.5R.2C.1: Shared Semantic Status Badges
+
+- Introduce reusable SpartaStatusBadge using shadcn Badge.
+- Centralize semantic status colors.
+- Preserve existing report and work permit status values.
+- Preserve separate report and work permit label dictionaries.
+- Standardize checklist status presentation.
+- Standardize manager report table status presentation.
+- Standardize BES and Manager work permit status presentation.
+- Display approved permits as fully approved instead of automatically active.
+- Preserve filtering, review routing and approval logic.
+- Preserve existing pending review report selection.
+- No database or API changes.
+- Browser verification remains required.
+
+## V14.5R.2C.2: Report Detail and Preventive Status Badges
+
+- Reuse ChecklistStatusBadge in report detail headers.
+- Replace raw internal status codes in manager review headers.
+- Use SpartaStatusBadge for preventive task presentation.
+- Distinguish checklist completion from report finalization.
+- Standardize pending follow-up presentation in BES report lists.
+- Preserve existing preventive calculations and calendar highlights.
+- Preserve report status values, filtering and approval permissions.
+- Preserve execution banners and work permit references.
+- No database, API or business workflow changes.
+- Browser verification remains required.
+
+## V14.5R.2D.1: Shared Checklist Choice Groups
+
+- Introduce SpartaChoiceGroup using Base UI shadcn ToggleGroup.
+- Support configurable condition and handler choices.
+- Preserve existing callback bodies and selected state.
+- Standardize TS/022 condition selection.
+- Standardize TS/022 handler selection.
+- Standardize selectable handler controls in shared checklist forms.
+- Preserve the fixed BES-only handler behavior.
+- Preserve existing photo, notes and follow-up requirements.
+- Preserve existing report payload values.
+- No changes to database, API or approval workflow.
+- Browser interaction testing remains required.

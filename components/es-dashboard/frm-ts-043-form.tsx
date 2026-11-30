@@ -26,6 +26,7 @@ import { useRouter } from "next/navigation"
 import { CameraCaptureButton } from "@/components/es-dashboard/camera-capture-button"
 import { Button } from "@/components/ui/button"
 import { Input } from "@/components/ui/input"
+import { SpartaDatePicker } from "@/components/ui/sparta-date-picker"
 import {
   Select,
   SelectContent,
@@ -432,15 +433,15 @@ export function FrmTs043Form({
 
           {/* Tanggal Pelaksanaan */}
           <div>
-            <Label className="inline-block leading-normal gap-0 select-text mb-1 flex items-center gap-1.5 text-xs font-semibold text-[#111111]">
+            <Label htmlFor="ts043-date" className="inline-block leading-normal gap-0 select-text mb-1 flex items-center gap-1.5 text-xs font-semibold text-[#111111]">
               <Calendar className="size-3.5 text-[#ff8a2a]" />
               Tanggal Pelaksanaan
             </Label>
-            <Input
-              type="date"
+            <SpartaDatePicker
+              id="ts043-date"
               value={inspectionDate}
-              onChange={(e) => setInspectionDate(e.target.value)}
-              className="h-11 rounded-xl border-[#dedede] bg-[#fbfbfb] text-sm focus:border-[#ff8a2a]"
+              onChange={setInspectionDate}
+              pickerOnly
             />
           </div>
 

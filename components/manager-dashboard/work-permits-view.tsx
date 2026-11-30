@@ -5,6 +5,7 @@ import { DashboardNotifications } from "@/components/dashboard-notifications"
 import * as React from "react"
 import { toast } from "sonner"
 import { Button } from "@/components/ui/button"
+import { WorkPermitStatusBadge } from "@/components/shared/sparta-status-badge"
 import { Input } from "@/components/ui/input"
 import { Textarea } from "@/components/ui/textarea"
 import { Label } from "@/components/ui/label"
@@ -571,34 +572,7 @@ export function WorkPermitsView({
                         </div>
                       </TableCell>
                       <TableCell className="whitespace-normal px-4 py-3.5">
-                        <span
-                          className={cn(
-                            "inline-flex items-center rounded-md px-2 py-0.5 text-[10px] font-bold",
-                            p.status === "APPROVED"
-                              ? "bg-emerald-100 text-emerald-800 border border-emerald-200"
-                              : p.status === "PENDING_MANAGER"
-                              ? "bg-amber-100 text-amber-900 border border-amber-200"
-                              : p.status === "PENDING_P2K3"
-                              ? "bg-orange-100 text-orange-900 border border-orange-200"
-                              : p.status === "PENDING_SECRETARY"
-                              ? "bg-purple-100 text-purple-900 border border-purple-200"
-                              : p.status === "REJECTED"
-                              ? "bg-rose-100 text-rose-900 border border-rose-200"
-                              : "bg-slate-100 text-slate-800 border border-slate-200"
-                          )}
-                        >
-                          {p.status === "APPROVED"
-                            ? "Disetujui"
-                            : p.status === "PENDING_MANAGER"
-                            ? "Menunggu Manager"
-                            : p.status === "PENDING_P2K3"
-                            ? "Menunggu P2K3"
-                            : p.status === "PENDING_SECRETARY"
-                            ? "Menunggu Sekretaris"
-                            : p.status === "REJECTED"
-                            ? "Ditolak"
-                            : "Selesai"}
-                        </span>
+                        <WorkPermitStatusBadge status={p.status} />
                       </TableCell>
                       <TableCell className="whitespace-normal px-4 py-3.5 text-right">
                         <Button variant="ghost" size="sm" type="button"
@@ -644,34 +618,7 @@ export function WorkPermitsView({
                   <span className="font-mono text-xs font-bold text-slate-500">
                     {selectedPermit.permitCode}
                   </span>
-                  <span
-                    className={cn(
-                      "inline-flex items-center rounded px-2 py-0.5 text-[10px] font-bold",
-                      selectedPermit.status === "APPROVED"
-                        ? "bg-emerald-100 text-emerald-800"
-                        : selectedPermit.status === "PENDING_MANAGER"
-                        ? "bg-amber-100 text-amber-900"
-                        : selectedPermit.status === "PENDING_P2K3"
-                        ? "bg-orange-100 text-orange-900"
-                        : selectedPermit.status === "PENDING_SECRETARY"
-                        ? "bg-purple-100 text-purple-900"
-                        : selectedPermit.status === "REJECTED"
-                        ? "bg-rose-100 text-rose-900"
-                        : "bg-slate-100 text-slate-800"
-                    )}
-                  >
-                    {selectedPermit.status === "APPROVED"
-                      ? "Izin Aktif"
-                      : selectedPermit.status === "PENDING_MANAGER"
-                      ? "Menunggu Approval Manager"
-                      : selectedPermit.status === "PENDING_P2K3"
-                      ? "Menunggu Approval P2K3 / Delegate"
-                      : selectedPermit.status === "PENDING_SECRETARY"
-                      ? "Menunggu Approval Sekretaris P2K3"
-                      : selectedPermit.status === "REJECTED"
-                      ? "Ditolak"
-                      : "Selesai"}
-                  </span>
+                  <WorkPermitStatusBadge status={selectedPermit.status} />
                 </div>
                 <DialogTitle className="mt-1 text-lg font-bold text-slate-900">
                   Form Izin Kerja (SAT/FRM/MED/003)

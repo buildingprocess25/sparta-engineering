@@ -24,6 +24,7 @@ import { CameraCaptureButton } from "@/components/es-dashboard/camera-capture-bu
 import { ChecklistConditionSelect } from "@/components/es-dashboard/checklist-condition-select"
 import { Button } from "@/components/ui/button"
 import { Input } from "@/components/ui/input"
+import { SpartaDatePicker } from "@/components/ui/sparta-date-picker"
 import {
   Select,
   SelectContent,
@@ -494,26 +495,26 @@ export function FrmTs041Form({
           {/* Baris 2: Tgl Pengecekan & Tgl Selesai */}
           <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
             <div>
-              <Label className="inline-block leading-normal gap-0 select-text mb-1.5 block text-xs font-bold text-[#111111]">
+              <Label htmlFor="ts041-start" className="inline-block leading-normal gap-0 select-text mb-1.5 block text-xs font-bold text-[#111111]">
                 Tgl Pengecekan
               </Label>
-              <Input
-                type="date"
+              <SpartaDatePicker
+                id="ts041-start"
                 value={inspectionStartDate}
-                onChange={(e) => setInspectionStartDate(e.target.value)}
-                className="h-10 border-[#e6e2de] bg-[#fbfbfa] text-sm focus-visible:border-[#ff8a2a] focus-visible:ring-[#ff8a2a]/20"
+                onChange={setInspectionStartDate}
+                pickerOnly
               />
             </div>
 
             <div>
-              <Label className="inline-block leading-normal gap-0 select-text mb-1.5 block text-xs font-bold text-[#111111]">
+              <Label htmlFor="ts041-end" className="inline-block leading-normal gap-0 select-text mb-1.5 block text-xs font-bold text-[#111111]">
                 Tgl Selesai
               </Label>
-              <Input
-                type="date"
+              <SpartaDatePicker
+                id="ts041-end"
                 value={inspectionEndDate}
-                onChange={(e) => setInspectionEndDate(e.target.value)}
-                className="h-10 border-[#e6e2de] bg-[#fbfbfa] text-sm focus-visible:border-[#ff8a2a] focus-visible:ring-[#ff8a2a]/20"
+                onChange={setInspectionEndDate}
+                pickerOnly
               />
             </div>
           </div>

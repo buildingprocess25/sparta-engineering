@@ -24,6 +24,7 @@ import type { RealReportItem } from "@/lib/manager-dashboard-types"
 import { reviewReportDecision } from "@/app/dashboard/reports/actions"
 import { cn } from "@/lib/utils"
 import { Button } from "@/components/ui/button"
+import { ChecklistStatusBadge } from "@/components/es-dashboard/checklist-status-badge"
 import { Textarea } from "@/components/ui/textarea"
 import { Label } from "@/components/ui/label"
 import {
@@ -215,18 +216,7 @@ function ReportReviewSession({
                 <span className="text-xs text-slate-300">
                   {report.area.name} ({report.area.type})
                 </span>
-                <span
-                  className={cn(
-                    "rounded px-2 py-0.5 text-[10px] font-bold uppercase tracking-wider",
-                    isPendingCoord && "bg-sky-500/20 text-sky-300 border border-sky-500/30",
-                    isPendingManager && "bg-amber-500/20 text-amber-300 border border-amber-500/30",
-                    isCompleted && "bg-emerald-500/20 text-emerald-300 border border-emerald-500/30",
-                    isDraft && "bg-slate-700 text-slate-300",
-                    isRejected && "bg-rose-500/20 text-rose-300 border border-rose-500/30"
-                  )}
-                >
-                  {report.status.replace("_", " ")}
-                </span>
+                <ChecklistStatusBadge status={report.status} />
               </div>
 
               <DialogTitle className="mt-2 text-base sm:text-lg font-bold text-white leading-tight">

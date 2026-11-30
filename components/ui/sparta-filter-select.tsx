@@ -16,6 +16,7 @@ type SpartaFilterSelectProps = {
   onValueChange: (value: string) => void
   options: readonly Option[]
   ariaLabel: string
+  id?: string
   className?: string
   disabled?: boolean
 }
@@ -26,9 +27,14 @@ export function SpartaFilterSelect({
   onValueChange,
   options,
   ariaLabel,
+  id,
   className,
   disabled,
 }: SpartaFilterSelectProps) {
+  const selectedLabel = options.find(
+    (option) => option.value === value
+  )?.label
+
   return (
     <Select
       value={value}
@@ -38,26 +44,28 @@ export function SpartaFilterSelect({
       }}
     >
       <SelectTrigger
+        id={id}
         aria-label={ariaLabel}
         className={cn(
-          "h-10! w-full min-w-0 rounded-xl border border-slate-200 bg-white px-3 text-[13px] font-medium text-slate-900 shadow-sm outline-none transition-colors",
-          "hover:border-orange-300 focus-visible:border-orange-500 focus-visible:ring-2 focus-visible:ring-orange-200",
-          "dark:border-slate-200 dark:bg-white dark:text-slate-900",
+          "data-[size=default]:h-10 w-full min-w-0 bg-card px-3 text-sm text-foreground",
+          "hover:border-ring/60",
           className,
         )}
       >
-        <SelectValue />
+        <SelectValue className="min-w-0 truncate">
+          {selectedLabel ?? "Pilihan tidak tersedia"}
+        </SelectValue>
       </SelectTrigger>
       <SelectContent
         alignItemWithTrigger={false}
         sideOffset={5}
-        className="z-50 max-h-72 rounded-xl border border-slate-200 bg-white p-1 text-slate-900 shadow-xl ring-0 dark:border-slate-200 dark:bg-white dark:text-slate-900"
+        className="p-1"
       >
         {options.map((option) => (
           <SelectItem
             key={option.value}
             value={option.value}
-            className="min-h-9 cursor-pointer rounded-lg px-3 py-2 text-[13px] font-medium text-slate-800 focus:bg-orange-50 focus:text-orange-900 data-[highlighted]:bg-orange-50 data-[highlighted]:text-orange-900 dark:text-slate-800 dark:focus:bg-orange-50 dark:focus:text-orange-900"
+            className="min-h-9 cursor-pointer py-2 pl-3 text-sm"
           >
             {option.label}
           </SelectItem>

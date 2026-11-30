@@ -20,6 +20,7 @@ import {
 import { CameraCaptureButton } from "@/components/es-dashboard/camera-capture-button"
 import { Button } from "@/components/ui/button"
 import { Input } from "@/components/ui/input"
+import { SpartaTimePicker } from "@/components/ui/sparta-time-picker"
 import {
   Select,
   SelectContent,
@@ -377,25 +378,21 @@ export function FrmTsm001Form({
             </span>
             <div className="mt-2.5 grid grid-cols-2 gap-3">
               <div>
-                <Label className="inline-block leading-normal gap-0 select-text mb-1 block text-[11px] font-medium text-[#707784]">Jam Start</Label>
-                <Input
-                  type="time"
+                <Label htmlFor="tsm001-start" className="inline-block leading-normal gap-0 select-text mb-1 block text-[11px] font-medium text-[#707784]">Jam Start</Label>
+                <SpartaTimePicker
+                  id="tsm001-start"
                   value={runningLog.timeStart}
-                  onChange={(e) =>
-                    setRunningLog((prev) => ({ ...prev, timeStart: e.target.value }))
-                  }
-                  className="h-9 border-[#e6e2de] bg-white text-xs"
+                  onChange={(next) => setRunningLog((prev) => ({ ...prev, timeStart: next }))}
+                  pickerOnly
                 />
               </div>
               <div>
-                <Label className="inline-block leading-normal gap-0 select-text mb-1 block text-[11px] font-medium text-[#707784]">Jam Off</Label>
-                <Input
-                  type="time"
+                <Label htmlFor="tsm001-off" className="inline-block leading-normal gap-0 select-text mb-1 block text-[11px] font-medium text-[#707784]">Jam Off</Label>
+                <SpartaTimePicker
+                  id="tsm001-off"
                   value={runningLog.timeOff}
-                  onChange={(e) =>
-                    setRunningLog((prev) => ({ ...prev, timeOff: e.target.value }))
-                  }
-                  className="h-9 border-[#e6e2de] bg-white text-xs"
+                  onChange={(next) => setRunningLog((prev) => ({ ...prev, timeOff: next }))}
+                  pickerOnly
                 />
               </div>
             </div>

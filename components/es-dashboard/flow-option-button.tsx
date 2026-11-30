@@ -17,17 +17,25 @@ export function FlowOptionButton({
   onClick,
 }: FlowOptionButtonProps) {
   return (
-    <Button variant="ghost"
+    <Button
+      variant="outline"
+      size="lg"
       type="button"
       disabled={disabled}
+      aria-pressed={active}
       onClick={onClick}
-      className={["inline-block h-auto shrink gap-0 whitespace-normal rounded-none border-0 bg-transparent p-0 font-normal text-inherit shadow-none hover:bg-transparent hover:text-inherit", (cn(
-        "min-h-20 rounded-xl border p-3 text-left transition-colors disabled:cursor-not-allowed disabled:opacity-45",
-        active ? "border-[#ff8a2a] bg-[#fff0e3]" : "border-[#dedede] bg-[#fbfbfb]",
-      ))].filter(Boolean).join(" ")}
+      className={cn(
+        "h-auto min-h-20 w-full min-w-0 flex-col items-start justify-center gap-1 whitespace-normal bg-card p-4 text-left",
+        active && "border-primary bg-accent text-accent-foreground hover:bg-accent hover:text-accent-foreground",
+      )}
     >
-      <span className="block font-semibold text-[#111111]">{title}</span>
-      <span className="mt-1 block text-sm text-[#686868]">{description}</span>
+      <span className="w-full break-words font-semibold">
+        {title}
+      </span>
+
+      <span className="w-full break-words text-xs font-normal leading-relaxed text-muted-foreground">
+        {description}
+      </span>
     </Button>
   )
 }

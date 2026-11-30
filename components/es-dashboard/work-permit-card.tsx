@@ -11,7 +11,7 @@ import {
   XCircle,
 } from "lucide-react"
 
-import { Badge } from "@/components/ui/badge"
+import { WorkPermitStatusBadge } from "@/components/shared/sparta-status-badge"
 import { buttonVariants } from "@/components/ui/button"
 import {
   Card,
@@ -137,12 +137,7 @@ export function WorkPermitCard({
                 <CardDescription>SAT/FRM/MED/003</CardDescription>
               </div>
             </div>
-            <Badge
-              variant={status === "REJECTED" ? "destructive" : "secondary"}
-              className={isFinal ? "bg-emerald-50 text-emerald-800" : undefined}
-            >
-              {status ? WORK_PERMIT_STATUS_LABELS[status] : "Perlu diajukan"}
-            </Badge>
+            <WorkPermitStatusBadge status={status} />
           </div>
         </CardHeader>
         <CardContent>

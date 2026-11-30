@@ -17,7 +17,7 @@ import {
   Search,
   X,
 } from "lucide-react"
-import { CHECKLIST_STATUS_LABELS } from "@/lib/reports/checklist-status-labels"
+import { ChecklistStatusBadge } from "@/components/es-dashboard/checklist-status-badge"
 import * as XLSX from "xlsx"
 
 import type { RealReportItem } from "@/lib/manager-dashboard-types"
@@ -364,11 +364,6 @@ export function AdminReportsTable({
                   </TableRow>
                 ) : (
                   filteredReports.map((report) => {
-                    const isCoord = report.status === "PENDING_COORD"
-                    const isManager = report.status === "PENDING_MANAGER"
-                    const isCompleted = report.status === "COMPLETED"
-                    const isDraft = report.status === "DRAFT"
-                    const isRejected = report.status === "REJECTED"
 
                     const targetName =
                       report.equipment?.name || report.room?.name || report.area.name
@@ -443,36 +438,7 @@ export function AdminReportsTable({
 
                         {/* 7. Status Pill */}
                         <TableCell className="whitespace-normal py-3.5 px-4 align-top whitespace-nowrap">
-                          {isDraft && (
-                            <span className="inline-flex items-center rounded-full bg-slate-100 px-3 py-0.5 text-xs font-semibold text-slate-600 border border-slate-200">
-                              Draft
-                            </span>
-                          )}
-                          {isCompleted && (
-                            <span className="inline-flex items-center rounded-full bg-emerald-50 px-3 py-0.5 text-xs font-semibold text-emerald-700 border border-emerald-200">
-                              Selesai
-                            </span>
-                          )}
-                          {isCoord && (
-                            <span className="inline-flex items-center rounded-full bg-purple-50 px-3 py-0.5 text-xs font-semibold text-purple-700 border border-purple-200">
-                              Review Coord
-                            </span>
-                          )}
-                          {isManager && (
-                            <span className="inline-flex items-center rounded-full bg-amber-50 px-3 py-0.5 text-xs font-semibold text-amber-800 border border-amber-200/80">
-                              Review Manager
-                            </span>
-                          )}
-                          {isRejected && (
-                            <span className="inline-flex items-center rounded-full bg-rose-50 px-3 py-0.5 text-xs font-semibold text-rose-700 border border-rose-200">
-                              Ditolak
-                            </span>
-                          )}
-                          {!isDraft && !isCompleted && !isCoord && !isManager && !isRejected && (
-                            <span className="inline-flex items-center rounded-full bg-slate-100 px-3 py-0.5 text-xs font-semibold text-slate-600 border border-slate-200">
-                              {CHECKLIST_STATUS_LABELS[report.status] ?? report.status}
-                            </span>
-                          )}
+                          <ChecklistStatusBadge status={report.status} />
                         </TableCell>
 
                         {/* 8. Aksi */}

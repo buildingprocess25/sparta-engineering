@@ -66,6 +66,7 @@ import {
 import type { ChecklistRevisionHistory } from "@/lib/reports/checklist-revision-history"
 import { CompletionEvidencePanel } from "@/components/es-dashboard/completion-evidence-panel"
 import { Badge } from "@/components/ui/badge"
+import { ChecklistStatusBadge } from "@/components/es-dashboard/checklist-status-badge"
 import { Button } from "@/components/ui/button"
 import { Label } from "@/components/ui/label"
 import {
@@ -604,7 +605,6 @@ export function ReportDetailView({
   const isInProgress = report.status === "IN_PROGRESS"
   const isDraft = report.status === "DRAFT"
   const needsRevision = report.status === "NEEDS_REVISION"
-  const isRejected = report.status === "REJECTED"
   const isReviewer = ["COORD", "MANAGER", "REQUESTER", "ADMIN_HO", "SUPER_ADMIN"].includes(userRole || "")
   const canReview =
     !needsChecklistFollowUp(payload) &&
@@ -904,57 +904,7 @@ export function ReportDetailView({
             </h1>
 
             {/* Status Badge */}
-            {isCompleted && (
-              <span className="inline-flex items-center rounded-lg bg-emerald-100/90 px-2.5 py-1 text-xs font-bold text-emerald-800 border border-emerald-200">
-                Selesai
-              </span>
-            )}
-            {isCoord && (
-              <span className="inline-flex items-center rounded-lg bg-[#ff8a2a]/15 px-2.5 py-1 text-xs font-bold text-[#b85600] border border-[#ff8a2a]/30">
-                Review Coord
-              </span>
-            )}
-            {isManager && (
-              <span className="inline-flex items-center rounded-lg bg-amber-100 px-2.5 py-1 text-xs font-bold text-amber-800 border border-amber-200">
-                Review Manager
-              </span>
-            )}
-            {isPendingRequester && (
-              <span className="inline-flex items-center rounded-lg bg-purple-100 px-2.5 py-1 text-xs font-bold text-purple-800 border border-purple-200">
-                Review Requester
-              </span>
-            )}
-            {isWaitingPju && <Badge variant="outline" className="border-amber-200 bg-amber-50 text-amber-900">Menunggu PJU</Badge>}
-            {isWaitingPb && (
-              <span className="inline-flex items-center rounded-lg bg-amber-100 px-2.5 py-1 text-xs font-bold text-amber-900 border border-amber-300">
-                Menunggu PB
-              </span>
-            )}
-            {isWaitingParts && (
-              <span className="inline-flex items-center rounded-lg bg-blue-100 px-2.5 py-1 text-xs font-bold text-blue-800 border border-blue-200">
-                Menunggu Part
-              </span>
-            )}
-            {isInProgress && (
-              <span className="inline-flex items-center rounded-lg bg-indigo-100 px-2.5 py-1 text-xs font-bold text-indigo-800 border border-indigo-200">
-                Sedang Dikerjakan
-              </span>
-            )}
-            {isDraft && (
-              <span className="inline-flex items-center rounded-lg bg-slate-200/80 px-2.5 py-1 text-xs font-bold text-slate-700 border border-slate-300">
-                Draft
-              </span>
-            )}
-            {needsRevision && (
-              <span className="inline-flex items-center rounded-lg border border-orange-200 bg-orange-50 px-2.5 py-1 text-xs font-bold text-orange-900">
-                Perlu Revisi
-              </span>
-            )}
-            {isRejected && (
-              <span className="inline-flex items-center rounded-lg bg-rose-100 px-2.5 py-1 text-xs font-bold text-rose-800 border border-rose-200">
-                Ditolak
-              </span>
-            )}
+            <ChecklistStatusBadge status={report.status} />
             {report.workPermit && (
               <span className="inline-flex items-center gap-1 rounded-lg bg-emerald-50 px-2.5 py-1 text-xs font-bold text-emerald-800 border border-emerald-200">
                 <ShieldCheck className="size-3.5 text-emerald-600" />

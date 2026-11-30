@@ -27,7 +27,9 @@ import {
 
 import { CameraCaptureButton } from "@/components/es-dashboard/camera-capture-button"
 import { Button } from "@/components/ui/button"
+import { SpartaChoiceGroup } from "@/components/shared/sparta-choice-group"
 import { Input } from "@/components/ui/input"
+import { SpartaDatePicker } from "@/components/ui/sparta-date-picker"
 import {
   Select,
   SelectContent,
@@ -396,15 +398,14 @@ export function FrmTs022Form({
           </div>
 
           <div className="space-y-1.5">
-            <Label className="inline-block leading-normal gap-0 select-text flex items-center gap-1.5 text-xs font-semibold text-[#374151]">
+            <Label htmlFor="ts022-date" className="inline-block leading-normal gap-0 select-text flex items-center gap-1.5 text-xs font-semibold text-[#374151]">
               <Calendar className="size-3.5 text-[#ff8a2a]" />
               Tanggal Pengecekan <span className="text-red-500">*</span>
             </Label>
-            <Input
-              type="date"
+            <SpartaDatePicker
+              id="ts022-date"
               value={inspectionDate}
-              onChange={(e) => setInspectionDate(e.target.value)}
-              className="h-10 rounded-xl border-[#e5e5e5] bg-white text-xs text-[#111111] focus-visible:ring-[#ff8a2a]"
+              onChange={setInspectionDate}
             />
           </div>
         </div>
@@ -631,73 +632,58 @@ export function FrmTs022Form({
                           </div>
 
                           {/* Segmented condition options (clean, single row) */}
-                          <div className="flex items-center gap-1.5 shrink-0">
-                            <Button variant="ghost"
-                              type="button"
-                              onClick={() => {
-                                updateItem(item.id, {
-                                  condition: "BAIK",
-                                  photos: [],
-                                  notes: "",
-                                  handler: undefined,
-                                  repairForm: undefined,
-                                  followUpCode: undefined,
-                                })
-                              }}
-                              className={["inline-block h-auto shrink gap-0 whitespace-normal rounded-none border-0 bg-transparent p-0 font-normal text-inherit shadow-none hover:bg-transparent hover:text-inherit", cn(
-                                "flex-1 rounded-xl border px-3 py-2 text-xs font-bold transition-all sm:flex-none",
-                                itemState.condition === "BAIK"
-                                  ? "border-emerald-500 bg-emerald-50 text-emerald-700 shadow-xs"
-                                  : "border-[#e8e8e6] bg-[#f5f5f3] text-[#707784] hover:border-[#d0d0d0] hover:text-[#111111]"
-                              )].filter(Boolean).join(" ")}
-                            >
-                              Baik (V)
-                            </Button>
-
-                            <Button variant="ghost"
-                              type="button"
-                              onClick={() => {
-                                updateItem(item.id, {
-                                  condition: "RUSAK",
-                                  handler: itemState.handler || "BES",
-                                  followUpCode: itemState.followUpCode || "R",
-                                  repairForm:
-                                    itemState.repairForm || "SAT/FRM/TS/065_REV:00_161020",
-                                  notes: itemState.notes || "Form Penggantian Spare Part (065)",
-                                })
-                              }}
-                              className={["inline-block h-auto shrink gap-0 whitespace-normal rounded-none border-0 bg-transparent p-0 font-normal text-inherit shadow-none hover:bg-transparent hover:text-inherit", cn(
-                                "flex-1 rounded-xl border px-3 py-2 text-xs font-bold transition-all sm:flex-none",
-                                isDamaged
-                                  ? "border-red-500 bg-red-50 text-red-600 shadow-xs"
-                                  : "border-[#e8e8e6] bg-[#f5f5f3] text-[#707784] hover:border-[#d0d0d0] hover:text-[#111111]"
-                              )].filter(Boolean).join(" ")}
-                            >
-                              Rusak (X)
-                            </Button>
-
-                            <Button variant="ghost"
-                              type="button"
-                              onClick={() => {
-                                updateItem(item.id, {
-                                  condition: "TIDAK_ADA",
-                                  photos: [],
-                                  notes: "",
-                                  handler: undefined,
-                                  repairForm: undefined,
-                                  followUpCode: undefined,
-                                })
-                              }}
-                              className={["inline-block h-auto shrink gap-0 whitespace-normal rounded-none border-0 bg-transparent p-0 font-normal text-inherit shadow-none hover:bg-transparent hover:text-inherit", cn(
-                                "flex-1 rounded-xl border px-3 py-2 text-xs font-bold transition-all sm:flex-none",
-                                itemState.condition === "TIDAK_ADA"
-                                  ? "border-[#111111] bg-[#111111] text-white shadow-xs font-bold"
-                                  : "border-[#e8e8e6] bg-[#f5f5f3] text-[#707784] hover:border-[#d0d0d0] hover:text-[#111111]"
-                              )].filter(Boolean).join(" ")}
-                            >
-                              Tidak Ada (T)
-                            </Button>
-                          </div>
+                          <SpartaChoiceGroup
+                            value={itemState.condition}
+                            ariaLabel={"Kondisi " + item.label}
+                            className="sm:w-auto"
+                            options={[
+                              {
+      value: "BAIK",
+      label: "Baik (V)",
+      tone: "success",
+      onSelect: () => {
+                                  updateItem(item.id, {
+                                    condition: "BAIK",
+                                    photos: [],
+                                    notes: "",
+                                    handler: undefined,
+                                    repairForm: undefined,
+                                    followUpCode: undefined,
+                                  })
+                                },
+    },
+                              {
+      value: "RUSAK",
+      label: "Rusak (X)",
+      tone: "danger",
+      onSelect: () => {
+                                  updateItem(item.id, {
+                                    condition: "RUSAK",
+                                    handler: itemState.handler || "BES",
+                                    followUpCode: itemState.followUpCode || "R",
+                                    repairForm:
+                                      itemState.repairForm || "SAT/FRM/TS/065_REV:00_161020",
+                                    notes: itemState.notes || "Form Penggantian Spare Part (065)",
+                                  })
+                                },
+    },
+                              {
+      value: "TIDAK_ADA",
+      label: "Tidak Ada (T)",
+      tone: "neutral",
+      onSelect: () => {
+                                  updateItem(item.id, {
+                                    condition: "TIDAK_ADA",
+                                    photos: [],
+                                    notes: "",
+                                    handler: undefined,
+                                    repairForm: undefined,
+                                    followUpCode: undefined,
+                                  })
+                                },
+    },
+                            ]}
+                          />
                         </div>
 
                         {/* Follow-up Section when Damaged (Rusak) or has photos */}
@@ -732,32 +718,25 @@ export function FrmTs022Form({
                               <p className="mb-2 text-[11px] font-bold text-[#707784] tracking-wider uppercase">
                                 AKAN DIHANDLE <span className="text-red-500">*</span>
                               </p>
-                              <div className="flex rounded-xl bg-[#f5f5f3] p-1">
-                                <Button variant="ghost"
-                                  type="button"
-                                  onClick={() => updateItem(item.id, { handler: "BES" })}
-                                  className={["inline-block h-auto shrink gap-0 whitespace-normal rounded-none border-0 bg-transparent p-0 font-normal text-inherit shadow-none hover:bg-transparent hover:text-inherit", cn(
-                                    "flex-1 rounded-lg py-2.5 text-[13px] font-semibold transition-all",
-                                    itemState.handler === "BES"
-                                      ? "bg-[#ff8a2a] text-white shadow"
-                                      : "text-[#707784] hover:text-[#111111]"
-                                  )].filter(Boolean).join(" ")}
-                                >
-                                  BES
-                                </Button>
-                                <Button variant="ghost"
-                                  type="button"
-                                  onClick={() => updateItem(item.id, { handler: "EKSTERNAL" })}
-                                  className={["inline-block h-auto shrink gap-0 whitespace-normal rounded-none border-0 bg-transparent p-0 font-normal text-inherit shadow-none hover:bg-transparent hover:text-inherit", cn(
-                                    "flex-1 rounded-lg py-2.5 text-[13px] font-semibold transition-all",
-                                    itemState.handler === "EKSTERNAL"
-                                      ? "bg-[#ff8a2a] text-white shadow"
-                                      : "text-[#707784] hover:text-[#111111]"
-                                  )].filter(Boolean).join(" ")}
-                                >
-                                  Eksternal
-                                </Button>
-                              </div>
+                              <SpartaChoiceGroup
+                                value={itemState.handler}
+                                ariaLabel={"Penanganan " + item.label}
+                                className="w-full"
+                                options={[
+                                  {
+      value: "BES",
+      label: "BES",
+      tone: "primary",
+      onSelect: () => updateItem(item.id, { handler: "BES" }),
+    },
+                                  {
+      value: "EKSTERNAL",
+      label: "Eksternal",
+      tone: "primary",
+      onSelect: () => updateItem(item.id, { handler: "EKSTERNAL" }),
+    },
+                                ]}
+                              />
                             </div>
 
                             {/* 3. FOTO BUKTI */}

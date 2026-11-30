@@ -36,6 +36,7 @@ import {
 import { CameraCaptureButton } from "@/components/es-dashboard/camera-capture-button"
 import { Button } from "@/components/ui/button"
 import { Input } from "@/components/ui/input"
+import { SpartaDatePicker } from "@/components/ui/sparta-date-picker"
 import {
   Select,
   SelectContent,
@@ -467,15 +468,14 @@ export function FrmTsm013Form({
           </div>
 
           <div className="space-y-1.5">
-            <Label className="inline-block leading-normal gap-0 select-text flex items-center gap-1.5 text-xs font-semibold text-[#374151]">
+            <Label htmlFor="tsm013-date" className="inline-block leading-normal gap-0 select-text flex items-center gap-1.5 text-xs font-semibold text-[#374151]">
               <Calendar className="size-3.5 text-[#ff8a2a]" />
               Tanggal Pengecekan <span className="text-red-500">*</span>
             </Label>
-            <Input
-              type="date"
+            <SpartaDatePicker
+              id="tsm013-date"
               value={inspectionDate}
-              onChange={(e) => setInspectionDate(e.target.value)}
-              className="h-10 rounded-xl border-[#e5e5e5] bg-white text-xs text-[#111111] focus-visible:ring-[#ff8a2a]"
+              onChange={setInspectionDate}
             />
           </div>
 

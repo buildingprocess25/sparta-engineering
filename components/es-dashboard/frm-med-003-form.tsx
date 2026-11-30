@@ -32,7 +32,10 @@ import {
 import type { Prisma } from "@/generated/prisma"
 import type { WorkPermitSafetyPayload } from "@/lib/work-permits/ui-payload"
 import { Label } from "@/components/ui/label"
+import { Field, FieldLabel } from "@/components/ui/field"
 import { Input } from "@/components/ui/input"
+import { SpartaDatePicker } from "@/components/ui/sparta-date-picker"
+import { SpartaTimePicker } from "@/components/ui/sparta-time-picker"
 import { Textarea } from "@/components/ui/textarea"
 
 export type WorkPermitFullData = {
@@ -663,83 +666,66 @@ export function FrmMed003Form({
             </Select>
           </div>
 
-          <div>
-            <Label className="inline-block leading-normal gap-0 select-text mb-1.5 block text-xs font-semibold text-[#475569]">
-              Tanggal Pekerjaan <span className="text-red-500">*</span>
-            </Label>
-            <input
-              type="date"
-              required
-              readOnly={isReadOnly}
-              disabled={isReadOnly}
+          <Field className="gap-2">
+            <FieldLabel htmlFor="med003-work-date">
+              Tanggal Pekerjaan
+              <span className="text-destructive">*</span>
+            </FieldLabel>
+
+            <SpartaDatePicker
+              id="med003-work-date"
               value={tanggal}
-              onChange={(e) => setTanggal(e.target.value)}
-              className={inputClass}
+              onChange={setTanggal}
+              required
+              disabled={isReadOnly}
+              readOnly={isReadOnly}
             />
-          </div>
+          </Field>
 
-          <div>
-            <Label className="inline-block leading-normal gap-0 select-text mb-1.5 block text-xs font-semibold text-[#475569]">
-              Lama Pekerjaan / Jam <span className="text-red-500">*</span>
-            </Label>
+          <fieldset className="min-w-0 space-y-2">
+            <legend className="text-sm font-medium">
+              Lama Pekerjaan / Jam
+              <span className="text-destructive"> *</span>
+            </legend>
+
             <div className="grid grid-cols-2 gap-2">
-              <div className="relative">
-                <input
-                  type="time"
-                  required
-                  readOnly={isReadOnly}
-                  disabled={isReadOnly}
-                  value={jamMulai}
-                  onChange={(e) => setJamMulai(e.target.value)}
-                  onClick={(e) => {
-                    if (isReadOnly) return
-                    try {
-                      e.currentTarget.showPicker?.()
-                    } catch {}
-                  }}
-                  className={cn(
-                    inputClass,
-                    isReadOnly ? "cursor-not-allowed" : "cursor-pointer",
-                    !jamMulai &&
-                      "text-transparent [&::-webkit-datetime-edit]:opacity-0 [&::-webkit-calendar-picker-indicator]:hidden [&::-webkit-calendar-picker-indicator]:opacity-0"
-                  )}
-                />
-                {!jamMulai && (
-                  <span className="pointer-events-none absolute left-3 top-1/2 -translate-y-1/2 text-sm text-[#94a3b8]">
-                    Jam Mulai
-                  </span>
-                )}
-              </div>
+              <Field className="min-w-0 gap-1.5">
+                <FieldLabel
+                  htmlFor="med003-start-time"
+                  className="text-xs text-muted-foreground"
+                >
+                  Jam Mulai
+                </FieldLabel>
 
-              <div className="relative">
-                <input
-                  type="time"
+                <SpartaTimePicker
+                  id="med003-start-time"
+                  value={jamMulai}
+                  onChange={setJamMulai}
                   required
-                  readOnly={isReadOnly}
                   disabled={isReadOnly}
-                  value={jamSelesai}
-                  onChange={(e) => setJamSelesai(e.target.value)}
-                  onClick={(e) => {
-                    if (isReadOnly) return
-                    try {
-                      e.currentTarget.showPicker?.()
-                    } catch {}
-                  }}
-                  className={cn(
-                    inputClass,
-                    isReadOnly ? "cursor-not-allowed" : "cursor-pointer",
-                    !jamSelesai &&
-                      "text-transparent [&::-webkit-datetime-edit]:opacity-0 [&::-webkit-calendar-picker-indicator]:hidden [&::-webkit-calendar-picker-indicator]:opacity-0"
-                  )}
+                  readOnly={isReadOnly}
                 />
-                {!jamSelesai && (
-                  <span className="pointer-events-none absolute left-3 top-1/2 -translate-y-1/2 text-sm text-[#94a3b8]">
-                    Jam Selesai
-                  </span>
-                )}
-              </div>
+              </Field>
+
+              <Field className="min-w-0 gap-1.5">
+                <FieldLabel
+                  htmlFor="med003-end-time"
+                  className="text-xs text-muted-foreground"
+                >
+                  Jam Selesai
+                </FieldLabel>
+
+                <SpartaTimePicker
+                  id="med003-end-time"
+                  value={jamSelesai}
+                  onChange={setJamSelesai}
+                  required
+                  disabled={isReadOnly}
+                  readOnly={isReadOnly}
+                />
+              </Field>
             </div>
-          </div>
+          </fieldset>
         </div>
       </section>
 

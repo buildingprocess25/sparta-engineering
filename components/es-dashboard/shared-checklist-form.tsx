@@ -19,6 +19,7 @@ import { useRouter } from "next/navigation"
 
 import { CameraCaptureButton } from "@/components/es-dashboard/camera-capture-button"
 import { Button } from "@/components/ui/button"
+import { SpartaChoiceGroup } from "@/components/shared/sparta-choice-group"
 import { Input } from "@/components/ui/input"
 import { Textarea } from "@/components/ui/textarea"
 import {
@@ -618,32 +619,25 @@ export function SharedChecklistForm({
                                         </Button>
                                       </div>
                                     ) : (
-                                      <div className="flex rounded-xl bg-[#f5f5f3] p-1">
-                                        <Button variant="ghost"
-                                          type="button"
-                                          onClick={() => updateItem(item.id, index, { handler: "BES" })}
-                                          className={cn(
-                                            "flex-1 rounded-lg py-2.5 text-[13px] font-semibold transition-all",
-                                            state.handler === "BES"
-                                              ? "bg-[#ff8a2a] text-white shadow"
-                                              : "text-[#707784] hover:text-[#111111]"
-                                          )}
-                                        >
-                                          BES
-                                        </Button>
-                                        <Button variant="ghost"
-                                          type="button"
-                                          onClick={() => updateItem(item.id, index, { handler: "EKSTERNAL" })}
-                                          className={cn(
-                                            "flex-1 rounded-lg py-2.5 text-[13px] font-semibold transition-all",
-                                            state.handler === "EKSTERNAL"
-                                              ? "bg-[#ff8a2a] text-white shadow"
-                                              : "text-[#707784] hover:text-[#111111]"
-                                          )}
-                                        >
-                                          Eksternal
-                                        </Button>
-                                      </div>
+                                      <SpartaChoiceGroup
+                                        value={state.handler}
+                                        ariaLabel={"Penanganan " + item.label + " unit " + (index + 1)}
+                                        className="w-full"
+                                        options={[
+                                          {
+      value: "BES",
+      label: "BES",
+      tone: "primary",
+      onSelect: () => updateItem(item.id, index, { handler: "BES" }),
+    },
+                                          {
+      value: "EKSTERNAL",
+      label: "Eksternal",
+      tone: "primary",
+      onSelect: () => updateItem(item.id, index, { handler: "EKSTERNAL" }),
+    },
+                                        ]}
+                                      />
                                     )}
                                   </div>
                                 </div>
