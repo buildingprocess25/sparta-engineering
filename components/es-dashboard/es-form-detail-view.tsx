@@ -65,6 +65,8 @@ import {
 } from "@/lib/reports/report-display"
 import type { ChecklistRevisionHistory } from "@/lib/reports/checklist-revision-history"
 import { RevisionHistory } from "@/components/reports/checklist-revision-history"
+import { ReportNotesPanel } from "@/components/reports/report-notes-panel"
+import { extractReportNotesSummary } from "@/lib/reports/report-notes"
 import { executeReportSparePartAction } from "@/app/dashboard/reports/actions"
 
 function formatIndoWib(dateInput?: string | null): string {
@@ -133,6 +135,8 @@ export interface EsFormDetailViewProps {
   }
   userRole?: string
   revisionUrl?: string | null
+  /** V14.6G.2: correct only Form 014/065 without reopening the checklist. */
+  followUpRevisionUrl?: string | null
   canEditRevision?: boolean
   followUp?: { href: string; label: string }
   currentUser?: {
@@ -148,9 +152,17 @@ type PreviewPhoto = {
   url: string
 }
 
+const REVIEW_STAGE_LABELS: Record<string, string> = {
+  PENDING_COORD: "BEC",
+  PENDING_MANAGER: "BNM Manager",
+  PENDING_REQUESTER: "Requester",
+}
+const REVIEW_ROLE_LABELS: Record<string, string> = { COORD: "BEC", MANAGER: "BNM Manager", REQUESTER: "Requester" }
+
 export function EsFormDetailView({
   report,
   revisionUrl,
+  followUpRevisionUrl,
   canEditRevision,
   followUp,
 }: EsFormDetailViewProps) {
@@ -202,6 +214,7 @@ export function EsFormDetailView({
   const rawItems: ChecklistPayloadItem[] = React.useMemo(() => getReportItems(report.checklistPayload), [report.checklistPayload])
   const activeRevision = report.revisions.find((entry) => !entry.resubmittedAt)
   const isRevision = report.status === "NEEDS_REVISION"
+  const isRejected = report.status === "REJECTED"
   const permitStatus = report.workPermit?.status
   const permitApproved = permitStatus === "APPROVED" || permitStatus === "COMPLETED"
   const PermitIcon = permitApproved ? ShieldCheck : Shield
@@ -248,6 +261,11 @@ export function EsFormDetailView({
   const normalizedApproval = React.useMemo(
     () => normalizeApprovalHistory(report.approvalHistory),
     [report.approvalHistory],
+  )
+  const latestRejection = normalizedApproval.filter((entry) => entry.decision === "reject").at(-1)
+  const notesSummary = React.useMemo(
+    () => extractReportNotesSummary(report),
+    [report],
   )
   const normalizedExecution = React.useMemo(
     () => normalizeExecutionHistory(report.executionHistory),
@@ -433,20 +451,64 @@ export function EsFormDetailView({
             </Button>
           </div>
         )}
+        {isRejected && (
+          <section className="space-y-2 rounded-xl border border-rose-200 bg-rose-50 p-4">
+            <h2 className="text-sm font-bold text-rose-900">Ditolak Permanen</h2>
+            {latestRejection && (
+              <p className="text-xs font-medium text-rose-950">
+                Oleh {REVIEW_ROLE_LABELS[latestRejection.role] ?? (latestRejection.role || "Reviewer")} · {latestRejection.actorName}
+                {latestRejection.decidedAt ? ` · ${formatIndoWib(latestRejection.decidedAt)}` : ""}
+              </p>
+            )}
+            <p className="whitespace-pre-wrap break-words text-sm text-slate-800">
+              {latestRejection?.notes || "Alasan penolakan tidak tersimpan."}
+            </p>
+            <p className="text-xs text-slate-700">
+              Laporan ini ditutup dan tidak dapat diedit atau dikirim ulang. Riwayat tetap tersimpan.
+            </p>
+          </section>
+        )}
         {isRevision && (
           <section className="space-y-3 rounded-xl border border-orange-200 bg-orange-50 p-4">
             <h2 className="text-sm font-bold text-orange-900">Perlu Revisi</h2>
+            {activeRevision && (
+              <p className="text-xs font-medium text-orange-950">
+                Diminta oleh {REVIEW_STAGE_LABELS[activeRevision.reviewStage ?? ""] ?? "Reviewer"}
+                {activeRevision.reviewerName ? ` · ${activeRevision.reviewerName}` : ""}
+                {activeRevision.requestedAt ? ` · ${formatIndoWib(activeRevision.requestedAt)}` : ""}
+              </p>
+            )}
             <p className="whitespace-pre-wrap break-words text-sm text-slate-800">
               {activeRevision?.reason ?? "Alasan revisi sebelumnya tidak tersimpan."}
             </p>
+            <p className="text-xs text-slate-700">
+              Setelah diperbaiki, laporan kembali ke reviewer yang meminta revisi dengan nomor laporan yang sama.
+            </p>
             {revisionUrl && canEditRevision && (
-              <Button nativeButton={false} size="lg" render={<Link href={revisionUrl} />}>
-                Perbaiki Laporan
-              </Button>
+              <div className="flex flex-col gap-2 sm:flex-row">
+                {followUpRevisionUrl && (
+                  <Button nativeButton={false} size="lg" render={<Link href={followUpRevisionUrl} />}>
+                    Perbaiki Form 014/065 Saja
+                  </Button>
+                )}
+                <Button
+                  nativeButton={false}
+                  size="lg"
+                  variant={followUpRevisionUrl ? "outline" : "default"}
+                  render={<Link href={revisionUrl} />}
+                >
+                  {followUpRevisionUrl ? "Perbaiki Checklist & Form" : "Perbaiki Laporan"}
+                </Button>
+              </div>
+            )}
+            {followUpRevisionUrl && canEditRevision && (
+              <p className="text-xs text-slate-600">
+                Pilih &quot;Perbaiki Form 014/065 Saja&quot; bila revisi hanya menyangkut estimasi atau rincian spare part. Hasil checklist dan foto tidak berubah.
+              </p>
             )}
             {revisionUrl && !canEditRevision && (
               <div className="space-y-2">
-                <p className="text-sm text-slate-700">Aktifkan Izin Kerja bulan ini untuk memperbaiki laporan.</p>
+                <p className="text-sm text-slate-700">Revisi ini mencakup pemeriksaan ulang atau pekerjaan fisik di lapangan. Aktifkan Izin Kerja bulan ini untuk memperbaiki laporan.</p>
                 <Button nativeButton={false} size="lg" variant="outline" render={<Link href="/dashboard/reports/new/work-permit" />}>
                   Buka Izin Kerja
                 </Button>
@@ -1036,10 +1098,11 @@ export function EsFormDetailView({
                           ? `Disetujui ${entry.role} (${entry.actorName})`
                           : entry.decision === "reject_revision"
                             ? `Minta Revisi ${entry.role} (${entry.actorName})`
-                            : `Ditolak ${entry.role} (${entry.actorName})`}
+                            : `Ditolak permanen ${entry.role} (${entry.actorName})`}
                       </span>
                       <span className="text-[11px] text-slate-500">
                         {formatIndoWib(entry.decidedAt)}
+                        {entry.reportVersion ? ` · Versi laporan ${entry.reportVersion}` : ""}
                         {entry.notes ? ` · "${entry.notes}"` : ""}
                       </span>
                     </div>
@@ -1063,14 +1126,13 @@ export function EsFormDetailView({
           </Card>
         )}
 
-        {/* General Notes (if any) */}
-        {payload.generalNotes && (
-          <div className="rounded-2xl border border-[#dedede] bg-white p-4 shadow-xs">
-            <h3 className="text-xs font-bold text-[#111111]">Catatan Tambahan (General Notes)</h3>
-            <p className="mt-1.5 text-xs text-[#555555] leading-relaxed bg-[#fbfbfb] border border-[#f0f0f0] p-3 rounded-xl">
-              {payload.generalNotes}
-            </p>
-          </div>
+        {/* Catatan BES dan reviewer (V14.6A) */}
+        {(notesSummary.reportNotes.some((note) => note.section !== "ITEM") || notesSummary.reviewerNotes.length > 0) && (
+          <ReportNotesPanel
+            {...notesSummary}
+            showItemNotes={false}
+            description="Catatan pengajuan Anda serta catatan, alasan revisi, atau alasan penolakan dari reviewer."
+          />
         )}
 
         {/* Sticky Bottom Actions Bar */}

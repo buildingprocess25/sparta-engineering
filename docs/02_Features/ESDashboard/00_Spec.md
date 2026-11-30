@@ -482,3 +482,15 @@ type safety without changing the existing business workflow.
 - Preserve existing report payload values.
 - No changes to database, API or approval workflow.
 - Browser interaction testing remains required.
+
+## V14.5R.2D.2A: Extended Checklist Choice Groups
+
+- Extend SpartaChoiceGroup to TS/016, TS/029, TS/043, TS/045 and TS/064.
+- Standardize five condition groups and five handler groups.
+- Preserve each form's allowed condition options and labels.
+- Preserve TS/064 OK and Nok terminology.
+- Preserve original condition and handler callbacks.
+- Preserve photo, notes, repair forms and actionTaken values.
+- Preserve existing validation and submission workflows.
+- No database, API or approval workflow changes.
+- Browser interaction verification remains required.

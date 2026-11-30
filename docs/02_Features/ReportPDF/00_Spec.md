@@ -1,6 +1,6 @@
 # Report PDF status and approvals
 
-Status: Active. Updated: 2026-11-24.
+Status: Active. Updated: 2026-11-30.
 
 ## Behavior
 
@@ -18,6 +18,11 @@ does not invent signatories or approval times.
 PDF pages show the current status, including waiting for PJU, waiting for parts,
 waiting for PB, and work in progress. The PDF includes:
 - Checklist item results & general notes
+- V14.6A: band `CATATAN LAPORAN & APPROVAL` with the full, wrapped text of
+  administrative notes (`generalNotes`, `catatanKeterangan`, `keterangan`),
+  item notes, Form 014 notes, Form 065 `analisa`/`tindakan` (V14.6H), and every reviewer note in `approvalHistory`
+  (see `docs/02_Features/ReportReviewFlow/00_Spec.md`). Table cells may still
+  abbreviate notes; this band is the complete record.
 - Follow-up summary (Form 014 material estimates, Form 065 equipment identity,
   analysis, action, spare parts, or explicit Repair Tanpa Biaya)
 - Recorded reviewer approvals (Coordinator, Manager, and Requester when

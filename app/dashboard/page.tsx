@@ -9,6 +9,8 @@ import { StatsGrid } from "@/components/es-dashboard/stats-grid"
 import { WelcomePanel } from "@/components/es-dashboard/welcome-panel"
 import { TodoSummaryPanel } from "@/components/es-dashboard/todo-summary-panel"
 import { WorkPermitCard } from "@/components/es-dashboard/work-permit-card"
+import { RevisionInboxPanel } from "@/components/es-dashboard/revision-inbox-panel"
+import { getEsRevisionRows } from "@/lib/reports/es-navigation-data"
 import {
   getEsDashboardStats,
   getEsDashboardUserContext,
@@ -51,11 +53,17 @@ export default async function DashboardPage(props: DashboardPageProps) {
 
   if (role === "ES") {
     const workPermitSnapshotAt = new Date().toISOString()
-    const [userContext, stats, todoData, workPermitStatus] = await Promise.all([
+    const [userContext, stats, todoData, workPermitStatus, revisionRows] = await Promise.all([
       getEsDashboardUserContext(session?.userId as string),
       getEsDashboardStats(),
       getUserTodoTasks(session?.userId as string),
       getTodayWorkPermitStatus(session?.userId as string),
+      // V14.6C: a failing revision query must not take the whole dashboard down.
+      // V14.6H: null = unavailable (shown as an error), [] = no revisions.
+      getEsRevisionRows(session?.userId as string).catch((error): null => {
+        console.error("ES revision inbox unavailable", error)
+        return null
+      }),
     ])
 
     return (
@@ -63,6 +71,7 @@ export default async function DashboardPage(props: DashboardPageProps) {
         <DashboardShell className="es-report-surface es-light-workspace" contentClassName="max-w-md sm:max-w-xl md:max-w-3xl lg:max-w-4xl sm:px-6 md:px-8">
           <DashboardHeader email={session?.email as string} role={role} workPermitSnapshotAt={workPermitSnapshotAt} />
           <WelcomePanel user={userContext} />
+          <RevisionInboxPanel reports={revisionRows} />
           <WorkPermitCard initialStatus={workPermitStatus} />
           <ReportFlow hasActivePermit={workPermitStatus?.status === "APPROVED"} />
           <TodoSummaryPanel todoData={todoData} hasActivePermit={workPermitStatus?.status === "APPROVED"} />

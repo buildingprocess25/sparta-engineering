@@ -82,6 +82,60 @@ export type NormalizedApprovalEntry = {
   decision: string
   notes: string
   decidedAt: string
+  /** Revision round of the report version this decision applies to (V14.6E). Null for legacy entries. */
+  reportVersion: number | null
+  /** V14.6F: reviewer required re-inspection / field work for this revision request. */
+  requiresFieldWork: boolean
+}
+
+export const REVIEW_STAGES = ["PENDING_COORD", "PENDING_MANAGER", "PENDING_REQUESTER"] as const
+export type ReviewStage = (typeof REVIEW_STAGES)[number]
+
+export function isReviewStage(value: unknown): value is ReviewStage {
+  return typeof value === "string" && (REVIEW_STAGES as readonly string[]).includes(value)
+}
+
+const ROLE_REVIEW_STAGE: Record<string, ReviewStage> = {
+  COORD: "PENDING_COORD",
+  MANAGER: "PENDING_MANAGER",
+  REQUESTER: "PENDING_REQUESTER",
+}
+
+/** Review stage of one decision: the recorded stage, or the reviewer role for legacy entries. */
+export function getApprovalEntryStage(entry: NormalizedApprovalEntry): ReviewStage | null {
+  if (isReviewStage(entry.stage)) return entry.stage
+  return ROLE_REVIEW_STAGE[entry.role] ?? null
+}
+
+/**
+ * Effective decision per review stage (V14.6E Return to Reviewer).
+ *
+ * A revision returns to the stage that requested it, so earlier approvals at other
+ * stages stay valid. Each stage uses its latest decision. A `reject_revision` only
+ * stays effective while the report is still `NEEDS_REVISION` and it is the latest
+ * decision; once resubmitted, that stage is pending again for the new version.
+ */
+export function getEffectiveStageDecisions(
+  history: NormalizedApprovalEntry[],
+  status?: string | null,
+): Partial<Record<ReviewStage, NormalizedApprovalEntry>> {
+  const result: Partial<Record<ReviewStage, NormalizedApprovalEntry>> = {}
+  history.forEach((entry, index) => {
+    const stage = getApprovalEntryStage(entry)
+    if (!stage) return
+    const isOpenRevision = status === "NEEDS_REVISION" && index === history.length - 1
+    if (entry.decision === "reject_revision" && !isOpenRevision) {
+      delete result[stage]
+      return
+    }
+    result[stage] = entry
+  })
+  return result
+}
+
+/** Revision round the next decision applies to: 1 + revisions already resubmitted. */
+export function getCurrentReportVersion(history: NormalizedApprovalEntry[]): number {
+  return 1 + history.filter((entry) => entry.decision === "reject_revision").length
 }
 
 /** Normalize approvalHistory entries supporting both current and legacy field names. */
@@ -99,6 +153,9 @@ export function normalizeApprovalHistory(raw: unknown): NormalizedApprovalEntry[
     const decision = String(r.decision ?? "").trim()
     const notes = String(r.notes ?? "").trim()
     const decidedAt = r.decidedAt ? String(r.decidedAt) : ""
+    const reportVersion = typeof r.reportVersion === "number" && Number.isInteger(r.reportVersion) && r.reportVersion > 0
+      ? r.reportVersion
+      : null
 
     if (!decision && !actorName && !role) continue
     result.push({
@@ -109,6 +166,8 @@ export function normalizeApprovalHistory(raw: unknown): NormalizedApprovalEntry[
       decision,
       notes,
       decidedAt,
+      reportVersion,
+      requiresFieldWork: r.requiresFieldWork === true,
     })
   }
 

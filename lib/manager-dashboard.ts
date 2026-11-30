@@ -4,6 +4,8 @@ export type { RealReportItem } from "./manager-dashboard-types"
 export { mapRealStatsToDashboardData } from "./manager-dashboard-types"
 import type { RealReportItem } from "./manager-dashboard-types"
 import type { Prisma } from "@/generated/prisma"
+import { AWAITING_WORK_STATUSES } from "@/lib/reports/report-status-groups"
+import { REPAIR_TANPA_BIAYA, REPAIR_TANPA_BIAYA_LABEL } from "@/lib/reports/checklist-follow-up"
 
 export async function getDashboardReportScope(userId: unknown): Promise<Prisma.ChecklistReportWhereInput> {
   const user = typeof userId === "string" ? await getPrisma().user.findUnique({
@@ -47,6 +49,7 @@ export async function getRealDashboardStats(areaFilter: AreaFilter, reportScope:
     statusGroup,
     categoryGroup,
     recentReports,
+    repairCompletedCount,
   ] = await Promise.all([
     prisma.equipment.count({
       where:
@@ -101,6 +104,19 @@ export async function getRealDashboardStats(areaFilter: AreaFilter, reportScope:
         task: { select: { assignment: { select: { room: true } } } },
       },
     }),
+    // V14.6H: COMPLETED with a recorded FINISH_WORK = repair finished; otherwise checklist final only.
+    // V14.6D: an approved "Repair Tanpa Biaya" (Coord → Manager, no work order) is also a finished repair.
+    prisma.checklistReport.count({
+      where: {
+        AND: [areaWhere, { status: "COMPLETED" }, {
+          OR: [
+            { executionHistory: { array_contains: [{ action: "FINISH_WORK" }] } },
+            { checklistPayload: { path: ["items"], array_contains: [{ repairForm: REPAIR_TANPA_BIAYA }] } },
+            { checklistPayload: { path: ["items"], array_contains: [{ repairFormName: REPAIR_TANPA_BIAYA_LABEL }] } },
+          ],
+        }],
+      },
+    }),
   ])
 
   // Count by status
@@ -134,6 +150,10 @@ export async function getRealDashboardStats(areaFilter: AreaFilter, reportScope:
     statusCounts.PENDING_REQUESTER
 
   const completedCount = statusCounts.COMPLETED
+  const repairCompleted = Math.min(repairCompletedCount, completedCount)
+  const checklistCompletedCount = completedCount - repairCompleted
+  const awaitingWorkCount = AWAITING_WORK_STATUSES.reduce((sum, status) => sum + (statusCounts[status] ?? 0), 0)
+  const needsRevisionCount = statusCounts.NEEDS_REVISION ?? 0
   const rejectedCount = statusCounts.REJECTED
   const draftCount = statusCounts.DRAFT
 
@@ -148,6 +168,10 @@ export async function getRealDashboardStats(areaFilter: AreaFilter, reportScope:
     totalReports,
     activeReportsCount,
     completedCount,
+    checklistCompletedCount,
+    repairCompletedCount: repairCompleted,
+    awaitingWorkCount,
+    needsRevisionCount,
     rejectedCount,
     draftCount,
     completionPercentage,
@@ -178,6 +202,7 @@ export async function getRealDashboardStats(areaFilter: AreaFilter, reportScope:
         equipment: r.equipment,
         author: r.author,
         checklistPayload: r.checklistPayload,
+      approvalHistory: r.approvalHistory,
         drivePhotoFileIds: r.drivePhotoFileIds,
         itemsCount: itemsList.length > 0 ? itemsList.length : r.items.length,
         defectCount,
@@ -273,6 +298,7 @@ export async function getRealAdminReports(reportScope: Prisma.ChecklistReportWhe
       equipment: r.equipment,
       author: r.author,
       checklistPayload: r.checklistPayload,
+      approvalHistory: r.approvalHistory,
       drivePhotoFileIds: r.drivePhotoFileIds,
       itemsCount: itemsList.length > 0 ? itemsList.length : r.items.length,
       defectCount,

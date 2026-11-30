@@ -16,6 +16,25 @@ export const POST = createPhotoUploadPostHandler({
     const user = await getWorkPermitUser()
     return user?.NIK === authorId && Boolean(await getActiveWorkPermit(user))
   },
+  async revisionNeedsActivePermit(reportCode) {
+    const [{ getPrisma }, { revisionEditNeedsActivePermit }] = await Promise.all([
+      import("@/lib/prisma"), import("@/lib/reports/revision-permit"),
+    ])
+    const report = await getPrisma().checklistReport.findUnique({
+      where: { reportCode },
+      select: {
+        approvalHistory: true,
+        checklistPayload: true,
+        revisions: { where: { resubmittedAt: null }, select: { id: true }, take: 1 },
+      },
+    })
+    if (!report) return true
+    return revisionEditNeedsActivePermit({
+      approvalHistory: report.approvalHistory,
+      payload: report.checklistPayload,
+      openRevisionId: report.revisions[0]?.id,
+    })
+  },
   async recordUploadedPhoto(reportCode, fileId, kind) {
     const { getPrisma } = await import("@/lib/prisma")
     const prisma = getPrisma()

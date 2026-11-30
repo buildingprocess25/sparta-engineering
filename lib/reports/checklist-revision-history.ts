@@ -10,6 +10,8 @@ export type ChecklistRevisionHistory = {
   requestedAt: string | null
   resubmittedAt: string | null
   changes: RevisionChange[]
+  /** V14.6F: whether the resubmission was administrative or field work, and the additional permit used. */
+  workScope?: { scope: "ADMINISTRATIVE" | "FIELD_WORK"; requiredBy: "REVIEWER" | "BES" | null; permitCode: string | null } | null
 }
 
 const fieldLabels: Record<string, string> = {
@@ -24,7 +26,7 @@ const fieldLabels: Record<string, string> = {
 
 const hiddenFields = new Set([
   "id", "label", "url", "formName", "repairFormName", "followUpCompleted", "followUpCompletedAt",
-  "followUp014Summary", "followUp065Summary",
+  "followUp014Summary", "followUp065Summary", "revisionWorkLog",
 ])
 
 export function describeRevisionChanges(previous: unknown, current: unknown): RevisionChange[] {

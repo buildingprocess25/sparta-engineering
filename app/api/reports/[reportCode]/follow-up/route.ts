@@ -3,7 +3,7 @@ import { revalidatePath } from "next/cache"
 import { getPrisma } from "@/lib/prisma"
 import { ACTIVE_WORK_PERMIT_REQUIRED, getActiveWorkPermit } from "@/lib/work-permits/active-permit"
 import { getWorkPermitUser } from "@/lib/work-permits/current-user"
-import { saveChecklistFollowUp } from "@/lib/reports/checklist-submission"
+import { REVISION_ROUTE_ERRORS, saveChecklistFollowUp } from "@/lib/reports/checklist-submission"
 import { generateAndUploadReportPdf } from "@/lib/reports/drive-pdf-service"
 
 export async function POST(
@@ -27,11 +27,14 @@ export async function POST(
       )
     }
 
+    // V14.6F: the service decides whether this save needs a permit (initial follow-up or field-work revision).
     const permit = await getActiveWorkPermit(user)
-    if (!permit) {
+    const result = await saveChecklistFollowUp(getPrisma(), {
+      reportCode, authorId: user.NIK, permitId: permit?.id ?? null, permitCode: permit?.permitCode ?? null, version, items,
+    })
+    if (result === "PERMIT_REQUIRED") {
       return NextResponse.json({ message: ACTIVE_WORK_PERMIT_REQUIRED }, { status: 403 })
     }
-    const result = await saveChecklistFollowUp(getPrisma(), { reportCode, authorId: user.NIK, permitId: permit.id, version, items })
     if (result === "NOT_FOUND") {
       return NextResponse.json(
         { message: "Laporan tidak ditemukan." },
@@ -44,6 +47,9 @@ export async function POST(
     }
     if (result === "INVALID") {
       return NextResponse.json({ message: "Periksa kembali jenis tindak lanjut, jumlah, dan harga yang diisi." }, { status: 400 })
+    }
+    if (result === "INVALID_REVISION_HISTORY" || result === "REQUESTER_NOT_REQUIRED") {
+      return NextResponse.json({ message: REVISION_ROUTE_ERRORS[result] }, { status: 409 })
     }
 
     try {
@@ -58,7 +64,8 @@ export async function POST(
     revalidatePath(`/dashboard/reports/${reportCode}`)
     revalidatePath(`/dashboard/reports/${reportCode}/follow-up`)
 
-    return NextResponse.json({ ok: true })
+    const saved = await getPrisma().checklistReport.findUnique({ where: { reportCode }, select: { status: true } })
+    return NextResponse.json({ ok: true, status: saved?.status })
   } catch (error) {
     console.error("Error saving follow-up form:", error)
     return NextResponse.json(

@@ -9,8 +9,9 @@ import { ReportFlowShell } from "@/components/es-dashboard/report-flow-shell"
 import { FollowUpFormsEditor } from "@/components/es-dashboard/follow-up-forms-editor"
 import { ReportCompletionSuccess } from "@/components/es-dashboard/report-completion-success"
 import { Button } from "@/components/ui/button"
-import { FORM_014, FORM_065, getReportItems, needsChecklistFollowUp } from "@/lib/reports/checklist-follow-up"
+import { FORM_014, FORM_065, getReportItems, hasChecklistFollowUpForms, needsChecklistFollowUp } from "@/lib/reports/checklist-follow-up"
 import { editableChecklistOwner } from "@/lib/reports/checklist-submission"
+import { revisionEditNeedsActivePermit } from "@/lib/reports/revision-permit"
 
 export default async function FollowUpOrchestratorPage({
   params,
@@ -83,9 +84,11 @@ export default async function FollowUpOrchestratorPage({
   const { followUp014Summary, followUp065Summary } = payload
   const isRevision = report.status === "NEEDS_REVISION"
   const needsFollowUp = needsChecklistFollowUp(payload)
-  if (isRevision && !needsFollowUp) redirect(detailHref)
+  // V14.6G.2: during a revision, a completed Form 014/065 can be corrected directly.
+  const directRevision = isRevision && !needsFollowUp && hasChecklistFollowUpForms(payload)
+  if (isRevision && !needsFollowUp && !directRevision) redirect(detailHref)
 
-  if (!needsFollowUp) {
+  if (!needsFollowUp && !directRevision) {
     return (
       <ReportFlowShell
         eyebrow="TINDAK LANJUT"
@@ -120,7 +123,14 @@ export default async function FollowUpOrchestratorPage({
     redirect(detailHref)
   }
 
-  if (!(await getActiveWorkPermit(user))) {
+  // V14.6F: the initial follow-up and field-work revisions need an active permit; administrative revisions do not.
+  const openRevision = isRevision
+    ? await getPrisma().checklistReportRevision.findFirst({ where: { reportId: report.id, resubmittedAt: null }, select: { id: true, reason: true } })
+    : null
+  const needsPermit = !isRevision || revisionEditNeedsActivePermit({
+    approvalHistory: report.approvalHistory, payload: report.checklistPayload, openRevisionId: openRevision?.id,
+  })
+  if (needsPermit && !(await getActiveWorkPermit(user))) {
     return (
       <ReportFlowShell
         eyebrow="TINDAK LANJUT"
@@ -139,11 +149,21 @@ export default async function FollowUpOrchestratorPage({
   return (
     <ReportFlowShell
       eyebrow="TINDAK LANJUT"
-      title="Form Tindak Lanjut Perbaikan"
-      description="Lengkapi rincian estimasi biaya atau spare part untuk item yang rusak."
+      title={isRevision ? `Perbaiki Form Tindak Lanjut ${reportCode}` : "Form Tindak Lanjut Perbaikan"}
+      description={
+        directRevision
+          ? "Perbaiki rincian Form 014/065 saja. Hasil checklist, foto, dan nomor laporan tetap seperti semula."
+          : "Lengkapi rincian estimasi biaya atau spare part untuk item yang rusak."
+      }
       backHref={detailHref}
       backLabel="Kembali ke Detail Laporan"
     >
+      {isRevision && (
+        <div className="mb-4 rounded-xl border border-orange-200 bg-orange-50 p-4 text-sm text-slate-800">
+          <p className="font-semibold">Alasan revisi</p>
+          <p className="whitespace-pre-wrap break-words">{openRevision?.reason ?? "Alasan revisi sebelumnya tidak tersimpan."}</p>
+        </div>
+      )}
       <FollowUpFormsEditor
         reportCode={reportCode}
         version={report.updatedAt.toISOString()}

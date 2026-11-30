@@ -12,6 +12,7 @@ export type PdfReportPhoto = {
 }
 
 import { getChecklistConditionDisplay } from "@/lib/checklists/condition-display"
+import { extractReportNotesSummary } from "./report-notes"
 import {
   FORM_014,
   FORM_065,
@@ -28,6 +29,7 @@ import {
   type ReportCompletionEvidence,
 } from "@/lib/reports/completion-evidence"
 import {
+  getEffectiveStageDecisions,
   normalizeApprovalHistory,
   normalizeExecutionHistory,
 } from "@/lib/reports/report-display"
@@ -134,20 +136,13 @@ export function isReportFinal(data: {
   const history = normalizeApprovalHistory(data.approvalHistory)
   if (history.length === 0) return false
 
-  const lastRevIdx = history.map((h) => h.decision).lastIndexOf("reject_revision")
-  const activeCycle = lastRevIdx >= 0 ? history.slice(lastRevIdx + 1) : history
-
-  const hasCoord = activeCycle.some(
-    (h) => h.decision === "approve" && (h.role === "COORD" || h.stage === "PENDING_COORD")
-  )
-  const hasManager = activeCycle.some(
-    (h) => h.decision === "approve" && (h.role === "MANAGER" || h.stage === "PENDING_MANAGER")
-  )
+  // V14.6E: revisions return to the requesting stage, so approvals of other stages stay valid.
+  const effective = getEffectiveStageDecisions(history, data.status)
+  const hasCoord = effective.PENDING_COORD?.decision === "approve"
+  const hasManager = effective.PENDING_MANAGER?.decision === "approve"
 
   if (requiresRequesterReview(data.checklistPayload) || isSparePartProposal(data.checklistPayload)) {
-    const hasRequester = activeCycle.some(
-      (h) => h.decision === "approve" && (h.role === "REQUESTER" || h.stage === "PENDING_REQUESTER")
-    )
+    const hasRequester = effective.PENDING_REQUESTER?.decision === "approve"
     return hasCoord && hasManager && hasRequester
   }
 
@@ -167,7 +162,7 @@ export function getStatusLabel(status?: string | null): string {
     case "NEEDS_REVISION":
       return "Perlu Revisi"
     case "REJECTED":
-      return "Ditolak"
+      return "Ditolak Permanen"
     case "WAITING_PJU":
       return "Menunggu PJU"
     case "WAITING_PB":
@@ -997,6 +992,48 @@ export async function generateReportPdfBuffer(data: PdfReportData): Promise<Buff
   }
 
   // ==========================================
+  // SECTION: CATATAN LAPORAN & APPROVAL (V14.6A) — teks lengkap, tidak dipotong
+  // ==========================================
+  const notesSummary = extractReportNotesSummary({
+    checklistPayload: data.checklistPayload,
+    approvalHistory: data.approvalHistory,
+  })
+  const noteEntries: Array<{ heading: string; body: string }> = []
+  const legacyGeneralNotes = typeof data.generalNotes === "string" ? data.generalNotes.trim() : ""
+  if (legacyGeneralNotes && !notesSummary.reportNotes.some((note) => note.key === "generalNotes")) {
+    noteEntries.push({ heading: "Catatan umum", body: legacyGeneralNotes })
+  }
+  for (const note of notesSummary.reportNotes) {
+    noteEntries.push({ heading: note.section === "ITEM" ? `Catatan item - ${note.label}` : note.label, body: note.text })
+  }
+  for (const note of notesSummary.reviewerNotes) {
+    const decidedAt = note.decidedAt ? ` - ${formatWib(note.decidedAt)}` : ""
+    const version = note.reportVersion ? ` - Versi laporan ${note.reportVersion}` : ""
+    noteEntries.push({ heading: `${note.roleLabel} ${note.actorName} - ${note.decisionLabel}${version}${decidedAt}`, body: note.text })
+  }
+
+  if (noteEntries.length > 0) {
+    drawBandHeader("CATATAN LAPORAN & APPROVAL")
+    const noteSize = 6.8
+    const noteLineHeight = 9.5
+    const noteWidth = contentWidth - 12
+    for (const entry of noteEntries) {
+      for (const line of wrapPdfText(entry.heading, fontBold, noteSize, noteWidth)) {
+        ensureSectionSpace(noteLineHeight + 2)
+        page.drawText(line, { x: marginX + 4, y: currentY, size: noteSize, font: fontBold, color: rgb(0.1, 0.14, 0.2) })
+        currentY -= noteLineHeight
+      }
+      for (const line of wrapPdfText(entry.body, fontRegular, noteSize, noteWidth - 6)) {
+        ensureSectionSpace(noteLineHeight + 2)
+        page.drawText(line, { x: marginX + 10, y: currentY, size: noteSize, font: fontRegular, color: rgb(0.15, 0.2, 0.28) })
+        currentY -= noteLineHeight
+      }
+      currentY -= 3
+    }
+    currentY -= 6
+  }
+
+  // ==========================================
   // SECTION: KOTAK TANDA TANGAN 3 TINGKAT
   // (Diletakkan di BAWAH section foto)
   // ==========================================
@@ -1092,23 +1129,11 @@ export async function generateReportPdfBuffer(data: PdfReportData): Promise<Buff
     color: rgb(0.08, 0.1, 0.15),
   })
 
-  const history = normalizeApprovalHistory(data.approvalHistory)
-  const lastRevSigIdx = history.map((h) => h.decision).lastIndexOf("reject_revision")
-  const activeSigCycle =
-    lastRevSigIdx >= 0
-      ? data.status === "NEEDS_REVISION" || data.status === "REJECTED"
-        ? history
-        : history.slice(lastRevSigIdx + 1)
-      : history
-  const coordApproval = activeSigCycle
-    .filter((h) => h.role === "COORD" || h.stage === "PENDING_COORD")
-    .slice(-1)[0]
-  const mgrApproval = activeSigCycle
-    .filter((h) => h.role === "MANAGER" || h.stage === "PENDING_MANAGER")
-    .slice(-1)[0]
-  const reqApproval = activeSigCycle
-    .filter((h) => h.role === "REQUESTER" || h.stage === "PENDING_REQUESTER")
-    .slice(-1)[0]
+  // V14.6E: each signature box shows its stage's effective decision (see getEffectiveStageDecisions).
+  const effectiveSig = getEffectiveStageDecisions(normalizeApprovalHistory(data.approvalHistory), data.status)
+  const coordApproval = effectiveSig.PENDING_COORD
+  const mgrApproval = effectiveSig.PENDING_MANAGER
+  const reqApproval = effectiveSig.PENDING_REQUESTER
 
   // Diperiksa oleh (Coordinator)
   page.drawText("Diperiksa oleh :", {
@@ -1132,7 +1157,7 @@ export async function generateReportPdfBuffer(data: PdfReportData): Promise<Buff
         ? "Disetujui"
         : coordApproval.decision === "reject_revision"
           ? "Minta Revisi"
-          : "Ditolak"
+          : "Ditolak Permanen"
     const dateText = formatWib(coordApproval.decidedAt)
     page.drawText(`${coordApproval.actorName}`, {
       x: marginX + sigColWidth + 8,
@@ -1204,7 +1229,7 @@ export async function generateReportPdfBuffer(data: PdfReportData): Promise<Buff
         ? "Disetujui"
         : mgrApproval.decision === "reject_revision"
           ? "Minta Revisi"
-          : "Ditolak"
+          : "Ditolak Permanen"
     const dateText = formatWib(mgrApproval.decidedAt)
     page.drawText(`${mgrApproval.actorName}`, {
       x: marginX + sigColWidth * 2 + 8,
@@ -1279,7 +1304,7 @@ export async function generateReportPdfBuffer(data: PdfReportData): Promise<Buff
           ? "Disetujui"
           : reqApproval.decision === "reject_revision"
             ? "Minta Revisi"
-            : "Ditolak"
+            : "Ditolak Permanen"
       page.drawText(
         `${reqApproval.actorName} (${reqApproval.role || "REQUESTER"}) · ${decText} · ${formatWib(reqApproval.decidedAt)}${reqApproval.notes ? ` · ${reqApproval.notes.slice(0, 40)}` : ""}`,
         {
@@ -1306,6 +1331,45 @@ export async function generateReportPdfBuffer(data: PdfReportData): Promise<Buff
 
   const pdfBytes = await pdfDoc.save()
   return Buffer.from(pdfBytes)
+}
+
+/** Replace characters the standard Helvetica (WinAnsi) font cannot encode, keeping line breaks. */
+export function toPdfSafeText(value: string): string {
+  return value
+    .replace(/\r\n?/g, "\n")
+    .replace(/\t/g, " ")
+    .replace(/[^\n\x20-\x7E\xA0-\xFF\u2013\u2014\u2018\u2019\u201C\u201D\u2022\u2026\u20AC]/gu, "?")
+}
+
+type PdfMeasureFont = { widthOfTextAtSize(text: string, size: number): number }
+
+/** Word-wrap free text to the given width; very long words are split by character. */
+export function wrapPdfText(value: string, font: PdfMeasureFont, size: number, maxWidth: number): string[] {
+  const lines: string[] = []
+  const fits = (text: string) => font.widthOfTextAtSize(text, size) <= maxWidth
+  for (const paragraph of toPdfSafeText(value).split("\n")) {
+    let line = ""
+    for (const word of paragraph.split(/ +/).filter(Boolean)) {
+      const candidate = line ? `${line} ${word}` : word
+      if (fits(candidate)) {
+        line = candidate
+        continue
+      }
+      if (line) lines.push(line)
+      line = ""
+      let rest = word
+      while (!fits(rest)) {
+        let cut = rest.length - 1
+        while (cut > 1 && !fits(rest.slice(0, cut))) cut--
+        lines.push(rest.slice(0, cut))
+        rest = rest.slice(cut)
+      }
+      line = rest
+    }
+    lines.push(line)
+  }
+  while (lines.length > 1 && lines.at(-1) === "") lines.pop()
+  return lines
 }
 
 function drawPageFooter(p: PDFPage, nraInfo: { nra: string; refNra: string }) {

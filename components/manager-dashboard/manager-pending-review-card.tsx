@@ -1,5 +1,6 @@
 "use client"
 
+import { isInReviewQueue } from "@/lib/reports/report-status-groups"
 import * as React from "react"
 import Link from "next/link"
 import { ArrowUpRight, CheckCircle2, FileText } from "lucide-react"
@@ -46,11 +47,10 @@ export function ManagerPendingReviewCard({
     return () => window.clearInterval(timer)
   }, [])
 
-  // Prioritize pending reports, otherwise take recent reports
-  const pending = reports.filter(
-    (r) => r.status === "PENDING_COORD" || r.status === "PENDING_MANAGER"
-  )
-  const pendingReports = (pending.length > 0 ? pending : reports).slice(0, 5)
+  // V14.6H: only reports waiting at this viewer's own stage (all stages for HO/admin), never a
+  // fallback to non-pending reports, and never reports whose Form 014/065 is still incomplete.
+  const queue = reports.filter((r) => isInReviewQueue(r, viewerRole))
+  const pendingReports = queue.slice(0, 5)
 
   const handleOpenReview = (report: RealReportItem) => {
     setSelectedReport(report)
@@ -69,7 +69,7 @@ export function ManagerPendingReviewCard({
                   Laporan Menunggu Review
                 </h2>
                 <span className="inline-flex items-center rounded-full bg-amber-50 px-2 py-0.5 text-[11px] font-bold text-amber-700 border border-amber-200/80">
-                  {reports.filter((r) => r.status === "PENDING_COORD" || r.status === "PENDING_MANAGER").length} Antrean
+                  {queue.length} Antrean
                 </span>
               </div>
               <p className="mt-0.5 text-xs text-slate-500">

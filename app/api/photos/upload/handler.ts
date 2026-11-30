@@ -54,6 +54,11 @@ export type PhotoUploadHandlerDeps = {
   getSession(): Promise<Session | null>
   loadReport(reportCode: string): Promise<LoadedReport | null>
   hasActiveWorkPermit?(authorId: string): Promise<boolean>
+  /**
+   * V14.6F: whether uploading to an open revision needs an active permit (field-work revision).
+   * Administrative revisions may add evidence photos of work already done. Missing dep = required.
+   */
+  revisionNeedsActivePermit?(reportCode: string): Promise<boolean>
   recordUploadedPhoto?(
     reportCode: string,
     fileId: string,
@@ -257,7 +262,11 @@ export function createPhotoUploadPostHandler(deps: PhotoUploadHandlerDeps) {
     if (report.status !== "DRAFT" && report.status !== "NEEDS_REVISION") {
       return jsonError("Report is not editable", 422)
     }
-    if (report.status === "NEEDS_REVISION" && !(await deps.hasActiveWorkPermit?.(session.userId))) {
+    if (
+      report.status === "NEEDS_REVISION" &&
+      (deps.revisionNeedsActivePermit ? await deps.revisionNeedsActivePermit(report.reportCode) : true) &&
+      !(await deps.hasActiveWorkPermit?.(session.userId))
+    ) {
       return jsonError("Izin Kerja K3 bulan ini harus disetujui Manager.", 403)
     }
     if (report.formCode && report.formCode !== context.formCode) {

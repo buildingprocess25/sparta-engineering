@@ -45,6 +45,10 @@ import {
   DialogDescription,
 } from "@/components/ui/dialog"
 import { needsChecklistFollowUp } from "@/lib/reports/checklist-follow-up"
+import { extractReportNotesSummary } from "@/lib/reports/report-notes"
+import { ReportNotesPanel } from "@/components/reports/report-notes-panel"
+import { RevisionFieldWorkOption } from "@/components/reports/revision-field-work-option"
+import { REVIEW_DECISION_COPY } from "@/lib/reports/review-decision-copy"
 
 interface ReportReviewModalProps {
   report: RealReportItem | null
@@ -81,6 +85,7 @@ function ReportReviewSession({
   const [activeTab, setActiveTab] = React.useState<"checklist" | "defect" | "history">("checklist")
   const [activeDialog, setActiveDialog] = React.useState<DialogMode>("NONE")
   const [decisionNotes, setDecisionNotes] = React.useState("")
+  const [requiresFieldWork, setRequiresFieldWork] = React.useState(false)
   const [notesError, setNotesError] = React.useState<string | null>(null)
   const [isSubmitting, setIsSubmitting] = React.useState(false)
   const [decisionFinished, setDecisionFinished] = React.useState(false)
@@ -97,6 +102,7 @@ function ReportReviewSession({
   if (payload && typeof payload === "object" && "items" in payload && Array.isArray(payload.items)) {
     itemsList = payload.items as ReviewChecklistItem[]
   }
+  const notesSummary = extractReportNotesSummary(report)
 
   const defectiveItems = itemsList.filter(
     (i) => i.condition === "RUSAK" || i.condition === "REPAIR"
@@ -115,12 +121,12 @@ function ReportReviewSession({
   const handleConfirmDecision = async () => {
     if (!canApprove || activeDialog === "NONE" || decisionLock.current) return
     if (activeDialog === "REVISION" && !decisionNotes.trim()) {
-      setNotesError("Catatan revisi wajib diisi agar teknisi tahu apa yang perlu diperbaiki.")
+      setNotesError(REVIEW_DECISION_COPY.reject_revision.notesRequired)
       return
     }
 
     if (activeDialog === "REJECT" && !decisionNotes.trim()) {
-      setNotesError("Alasan penolakan laporan wajib diisi.")
+      setNotesError(REVIEW_DECISION_COPY.reject.notesRequired)
       return
     }
 
@@ -133,7 +139,9 @@ function ReportReviewSession({
 
     let res
     try {
-      res = await reviewReportDecision(report.id, decision, decisionNotes.trim(), new Date(report.updatedAt).toISOString())
+      res = await reviewReportDecision(report.id, decision, decisionNotes.trim(), new Date(report.updatedAt).toISOString(), {
+        requiresFieldWork: decision === "reject_revision" && requiresFieldWork,
+      })
     } catch {
       decisionLock.current = false
       setIsSubmitting(false)
@@ -315,6 +323,13 @@ function ReportReviewSession({
                 </div>
               </div>
 
+              {/* Catatan BES dan reviewer sebelumnya (V14.6A) */}
+              <ReportNotesPanel
+                {...notesSummary}
+                showItemNotes={itemsList.length === 0}
+                description="Catatan pengajuan BES dan catatan reviewer sebelumnya. Catatan per item tampil di tabel di bawah."
+              />
+
               {/* Checklist Parameters Table */}
               <div className="rounded-xl border border-slate-200 overflow-hidden bg-white">
                 <Table className="w-full text-left text-xs">
@@ -481,7 +496,7 @@ function ReportReviewSession({
             ) : isRejected ? (
               <span className="inline-flex items-center gap-1.5 text-rose-700 font-bold">
                 <XCircle className="size-4" />
-                Laporan ini berstatus ditolak.
+                Laporan ini ditolak permanen dan tidak dapat dikirim ulang.
               </span>
             ) : (
               <span>Pemeriksaan laporan pemeliharaan oleh pimpinan operasional.</span>
@@ -498,14 +513,14 @@ function ReportReviewSession({
                 className="flex items-center gap-1.5 rounded-xl border border-rose-300 bg-white px-3.5 py-2 text-xs font-bold text-rose-700 hover:bg-rose-50 transition-colors shadow-2xs"
               >
                 <XCircle className="size-3.5" />
-                <span>Tolak</span>
+                <span>Tolak Permanen</span>
               </Button>
 
               {/* Revision */}
               <Button variant="ghost"
                 type="button"
                 disabled={isSubmitting || decisionFinished}
-                onClick={() => { setFeedbackToast(null); setActiveDialog("REVISION") }}
+                onClick={() => { setFeedbackToast(null); setRequiresFieldWork(false); setActiveDialog("REVISION") }}
                 className="flex items-center gap-1.5 rounded-xl border border-amber-300 bg-white px-3.5 py-2 text-xs font-bold text-amber-800 hover:bg-amber-50 transition-colors shadow-2xs"
               >
                 <RotateCcw className="size-3.5" />
@@ -594,7 +609,7 @@ function ReportReviewSession({
                   Kembalikan Laporan untuk Revisi
                 </AlertDialogTitle>
                 <AlertDialogDescription className="mt-1 text-center text-xs leading-relaxed text-slate-600">
-                  Teknisi ES harus memperbaiki data checklist atau foto sebelum laporan dapat diproses kembali.
+                  {REVIEW_DECISION_COPY.reject_revision.consequence}
                 </AlertDialogDescription>
 
                 <div className="mt-3">
@@ -617,6 +632,15 @@ function ReportReviewSession({
                   {notesError && (
                     <p role="alert" className="mt-1 text-[11px] text-rose-600 font-medium">{notesError}</p>
                   )}
+                </div>
+
+                <div className="mt-3">
+                  <RevisionFieldWorkOption
+                    id="modal-review-field-work"
+                    checked={requiresFieldWork}
+                    onCheckedChange={setRequiresFieldWork}
+                    disabled={isSubmitting}
+                  />
                 </div>
 
                 <div className="mt-4 flex items-center justify-end gap-2">
@@ -643,10 +667,10 @@ function ReportReviewSession({
             {activeDialog === "REJECT" && (
               <>
                 <AlertDialogTitle className="text-center text-base font-bold text-slate-900">
-                  Tolak Laporan
+                  Tolak Laporan Permanen
                 </AlertDialogTitle>
                 <AlertDialogDescription className="mt-1 text-center text-xs leading-relaxed text-slate-600">
-                  Laporan akan ditolak dan tidak dilanjutkan. Berikan alasan penolakan.
+                  {REVIEW_DECISION_COPY.reject.consequence}
                 </AlertDialogDescription>
 
                 <div className="mt-3">
@@ -686,7 +710,7 @@ function ReportReviewSession({
                     onClick={handleConfirmDecision}
                     className="rounded-xl bg-rose-600 px-4 py-1.5 text-xs font-bold text-white hover:bg-rose-700 disabled:opacity-50"
                   >
-                    {isSubmitting ? "Menolak..." : "Tolak Laporan"}
+                    {isSubmitting ? "Menolak..." : "Tolak Permanen"}
                   </Button>
                 </div>
               </>

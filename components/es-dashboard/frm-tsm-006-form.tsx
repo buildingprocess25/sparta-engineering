@@ -2,7 +2,7 @@
 
 import { readPhotoUploadResponse } from "@/lib/photos/photo-upload-client"
 
-import { restoreChecklistItems } from "@/lib/checklists/edit-state"
+import { lockedMaintenanceType, restoreChecklistItems } from "@/lib/checklists/edit-state"
 import * as React from "react"
 import Image from "next/image"
 import {
@@ -121,7 +121,7 @@ export function FrmTsm006Form({
 }: FrmTsm006FormProps) {
   const [jenisHydrant, setJenisHydrant] = React.useState(initialPayload?.jenisHydrant ?? "IHB - OHB")
   const plannedTypes: Partial<Record<ChecklistPeriodType, JenisPerawatanOption>> = { WEEKLY: "GENERAL_MINGGUAN", MONTHLY: "BULANAN", SEMESTER: "ENAM_BULANAN" }
-  const plannedType = checklistPeriod ? plannedTypes[checklistPeriod] : undefined
+  const plannedType = lockedMaintenanceType(initialPayload?.jenisPerawatan, plannedTypes, checklistPeriod)
   const [manualType, setJenisPerawatan] = React.useState<JenisPerawatanOption | "">(
     (initialPayload?.jenisPerawatan ?? "") as JenisPerawatanOption | "",
   )

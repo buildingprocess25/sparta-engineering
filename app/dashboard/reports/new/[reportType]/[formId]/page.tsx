@@ -31,6 +31,7 @@ import { isFrmTsm001Payload } from "@/lib/checklists/payload-001"
 import { isFrmTsm004Payload } from "@/lib/checklists/payload-004"
 import { asPayloadRecord } from "@/lib/reports/checklist-follow-up"
 import { editableChecklistOwner } from "@/lib/reports/checklist-submission"
+import { findRevisionWorkLog, reviewerRequiresFieldWork } from "@/lib/reports/revision-permit"
 import { getActiveWorkPermit } from "@/lib/work-permits/active-permit"
 import { getWorkPermitUser } from "@/lib/work-permits/current-user"
 import { buttonVariants } from "@/components/ui/button"
@@ -48,6 +49,7 @@ type DynamicFormPageProps = {
     period?: string
     taskId?: string
     revision?: string
+    fieldWork?: string
   }>
 }
 
@@ -216,7 +218,7 @@ export default async function DynamicFormPage({
         where: { reportCode: queryParams.revision, status: "NEEDS_REVISION", ...editableChecklistOwner(user.NIK) },
         include: {
           area: true, room: true, equipment: true,
-          revisions: { where: { resubmittedAt: null }, select: { reason: true }, take: 1 },
+          revisions: { where: { resubmittedAt: null }, select: { id: true, reason: true }, take: 1 },
         },
       })
     : null
@@ -224,7 +226,16 @@ export default async function DynamicFormPage({
     notFound()
   }
   const activePermit = await getActiveWorkPermit(user)
-  if (!activePermit) {
+  // V14.6F: an administrative revision can be edited without an active permit. Field work —
+  // required by the reviewer, already declared for this revision, or declared now — still needs one.
+  const openRevisionId = revision?.revisions[0]?.id
+  const reviewerFieldWork = revision ? reviewerRequiresFieldWork(revision.approvalHistory) : false
+  const loggedFieldWork = revision && openRevisionId
+    ? findRevisionWorkLog(revision.checklistPayload, openRevisionId)?.scope === "FIELD_WORK"
+    : false
+  const declaredFieldWork = Boolean(revision) && queryParams.fieldWork === "1"
+  const fieldWorkRevision = reviewerFieldWork || loggedFieldWork || declaredFieldWork
+  if (!activePermit && (!revision || fieldWorkRevision)) {
     redirect(revision
       ? `/dashboard/reports/${queryParams.revision}`
       : queryParams.taskId ? "/dashboard" : "/dashboard/reports/new")
@@ -242,6 +253,7 @@ export default async function DynamicFormPage({
 
     area = revision.area
     periodKey = savedPeriodKey
+    checklistPeriod = revision.period ?? undefined
     reportCode = queryParams.revision
     roomName = revision.equipment
       ? `${revision.equipment.name}${revision.equipment.unitNo ? ` Unit ${revision.equipment.unitNo}` : ""}`
@@ -383,7 +395,7 @@ export default async function DynamicFormPage({
     watermarkUserLabel: `${user.name} (${user.NIK})`,
     watermarkUserRole: user.role,
     submitAction: revision
-      ? submitChecklistRevisionAction.bind(null, reportCode, revision.updatedAt.toISOString())
+      ? submitChecklistRevisionAction.bind(null, reportCode, revision.updatedAt.toISOString(), declaredFieldWork)
       : submitChecklistAction,
   }
 
@@ -413,7 +425,48 @@ export default async function DynamicFormPage({
           <p className="whitespace-pre-wrap break-words">{revision.revisions[0]?.reason ?? "Alasan revisi sebelumnya tidak tersimpan."}</p>
         </div>
       )}
-      {activePermit && (
+      {revision && (
+        <div className="mb-4 space-y-2 rounded-xl border border-slate-200 bg-white p-4 text-sm text-slate-800">
+          {reviewerFieldWork ? (
+            <p>
+              <span className="font-semibold">Reviewer meminta pemeriksaan ulang atau pekerjaan fisik di lapangan.</span>{" "}
+              Izin kerja aktif wajib dan dicatat sebagai izin tambahan. Izin asli laporan tetap tersimpan.
+            </p>
+          ) : fieldWorkRevision ? (
+            <>
+              <p>
+                <span className="font-semibold">Revisi dengan pemeriksaan ulang atau pekerjaan fisik baru.</span>{" "}
+                Izin kerja aktif dicatat sebagai izin tambahan. Izin asli laporan tetap tersimpan.
+              </p>
+              {!loggedFieldWork && (
+                <Link href={`?revision=${encodeURIComponent(reportCode)}`} className={buttonVariants({ variant: "outline", size: "sm" })}>
+                  Kembali ke revisi administratif
+                </Link>
+              )}
+            </>
+          ) : (
+            <>
+              <p>
+                <span className="font-semibold">Revisi administratif.</span>{" "}
+                Koreksi catatan, kesalahan input, estimasi, atau penambahan foto bukti pekerjaan yang sudah dilakukan tidak memerlukan izin kerja baru.
+              </p>
+              <p className="text-slate-600">
+                Jika Anda melakukan pemeriksaan ulang, pengukuran baru, atau pekerjaan fisik, pilih opsi di bawah sebelum mengubah isian. Izin kerja aktif wajib.
+              </p>
+              {activePermit ? (
+                <Link href={`?revision=${encodeURIComponent(reportCode)}&fieldWork=1`} className={buttonVariants({ variant: "outline", size: "sm" })}>
+                  Ada pemeriksaan ulang / pekerjaan fisik baru
+                </Link>
+              ) : (
+                <Link href="/dashboard/reports/new/work-permit" className={buttonVariants({ variant: "outline", size: "sm" })}>
+                  Pekerjaan fisik baru memerlukan Izin Kerja aktif
+                </Link>
+              )}
+            </>
+          )}
+        </div>
+      )}
+      {activePermit && (!revision || fieldWorkRevision) && (
         <div className="mb-4 flex flex-col sm:flex-row sm:items-center justify-between gap-2 rounded-xl border border-emerald-200 bg-emerald-50/90 px-4 py-2.5 text-xs text-emerald-900 shadow-2xs">
           <div className="flex items-center gap-2">
             <span className="font-semibold text-slate-700">Nomor Izin Kerja K3 (MED/003):</span>

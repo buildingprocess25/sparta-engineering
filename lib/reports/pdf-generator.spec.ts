@@ -206,3 +206,50 @@ test("PDF renders normalized approverName, Requester approval, execution timesta
   assert.match(fullText, /Pengambilan Stock Barang Dicatat/)
   assert.match(fullText, /Pak Joko/)
 })
+
+test("V14.6A PDF prints full BES notes and every reviewer note without truncation", async () => {
+  const longItemNote = "Bearing roda kiri aus dan berbunyi saat beban penuh sehingga perlu penggantian segera sebelum operasional shift malam dimulai kembali"
+  const text = await renderedText({
+    ...report,
+    status: "PENDING_MANAGER",
+    approvalHistory: [
+      { ...coordinator, notes: "Foto sudah sesuai, mohon Manager cek estimasi biaya material" },
+      { ...manager, decision: "reject_revision", notes: "Lengkapi nomor unit 😀 pada item pompa" },
+    ],
+    checklistPayload: {
+      formCode: "FRM_TS_028",
+      generalNotes: "Area charger basah setelah hujan\r\nperlu dikeringkan",
+      items: [{ id: "a", label: "Roda", condition: "RUSAK", notes: longItemNote, photos: [] }],
+    },
+  })
+  assert.match(text, /CATATAN LAPORAN & APPROVAL/)
+  assert.match(text, /Area charger basah setelah hujan/)
+  assert.match(text, /perlu dikeringkan/)
+  assert.match(text, /shift malam dimulai kembali/)
+  assert.match(text, /BEC Rina Coordinator - Disetujui/)
+  assert.match(text, /mohon Manager cek estimasi biaya material/)
+  assert.match(text, /BNM Manager Budi Manager - Minta Revisi/)
+  assert.match(text, /Lengkapi nomor unit \? pada item pompa/)
+})
+
+test("V14.6A PDF keeps legacy generalNotes and genset/panel notes", async () => {
+  const legacy = await renderedText({ ...report, generalNotes: "Catatan lama tanpa payload" })
+  assert.match(legacy, /Catatan lama tanpa payload/)
+  const panel = await renderedText({ ...report, formCode: "FRM_TSM_004", checklistPayload: { formCode: "FRM_TSM_004", panels: [], keterangan: "Panel 2 terasa panas" } })
+  assert.match(panel, /Keterangan pengukuran panel/)
+  assert.match(panel, /Panel 2 terasa panas/)
+})
+
+test("V14.6H PDF prints Form 065 analysis and action in the notes band", async () => {
+  const text = await renderedText({
+    ...report,
+    checklistPayload: {
+      formCode: "FRM_TS_028",
+      items: [{ id: "a", label: "Roda", condition: "RUSAK", photos: [], repairForm: "SAT/FRM/TS/065_REV:00_161020",
+        followUp065: { jenis: "PERBAIKAN", analisa: "Bearing roda aus", tindakan: "Ganti bearing roda", parts: [] } }],
+    },
+  })
+  assert.match(text, /Analisa Form 065 · Roda/)
+  assert.match(text, /Bearing roda aus/)
+  assert.match(text, /Ganti bearing roda/)
+})

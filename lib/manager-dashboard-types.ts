@@ -36,6 +36,7 @@ export interface RealReportItem {
     role: string
   }
   checklistPayload: unknown
+  approvalHistory?: unknown
   drivePhotoFileIds: unknown
   itemsCount: number
   defectCount: number
@@ -49,6 +50,10 @@ export function mapRealStatsToDashboardData(stats: {
   totalReports: number
   activeReportsCount: number
   completedCount: number
+  checklistCompletedCount?: number
+  repairCompletedCount?: number
+  awaitingWorkCount?: number
+  needsRevisionCount?: number
   rejectedCount: number
   draftCount: number
   completionPercentage: number
@@ -84,18 +89,19 @@ export function mapRealStatsToDashboardData(stats: {
       equipmentCompletion: stats.completionPercentage,
       roomCompletion: stats.completionPercentage,
       completionSubDescription: "Selesai dibanding seluruh target checklist di database",
+      // V14.6H: replaces duplicated/placeholder values with the real meaning of "Selesai".
       completionSubMetrics: {
         completed: stats.completedCount,
-        equipmentCompleted: stats.completedCount,
-        roomCompleted: 0,
-        overdue: 0,
+        checklistCompleted: stats.checklistCompletedCount ?? 0,
+        repairCompleted: stats.repairCompletedCount ?? 0,
+        awaitingWork: stats.awaitingWorkCount ?? 0,
       },
       approvalCount: stats.activeReportsCount,
       approvalFormatted: `${stats.activeReportsCount} Laporan`,
       approvalArrow: "↗",
       preventiveApprovalCount: stats.categoryCounts.PREVENTIVE || 0,
       incidentalApprovalCount: stats.categoryCounts.INCIDENTAL || 0,
-      approvalSubDescription: "Laporan aktif menunggu review berjenjang (Coord, Manager)",
+      approvalSubDescription: `Menunggu review berjenjang (Coord, Manager, Requester) · ${stats.needsRevisionCount ?? 0} laporan sedang direvisi BES`,
       approvalSubMetrics: {
         pendingCoord,
         pendingManager,

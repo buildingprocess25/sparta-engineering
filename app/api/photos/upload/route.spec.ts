@@ -107,6 +107,34 @@ for (const activePermit of [false, true]) {
   }))
   assert.equal(result.status, activePermit ? 200 : 403)
 }
+
+// V14.6F: administrative revisions accept evidence photos without a new permit; field-work revisions do not.
+for (const fieldWork of [false, true]) {
+  const uploadRevision = createPhotoUploadPostHandler({
+    getSession: async () => ({ userId: "ES001", role: "ES" }),
+    loadReport: async () => ({
+      reportCode: "ENG-OFFICE-202609-001",
+      authorId: "ES001",
+      status: "NEEDS_REVISION",
+      formCode: "FRM_TSM_003",
+      periodKey: "2026-09",
+      area: { name: "Office" },
+      author: { branchName: "BANJARMASIN" },
+    }),
+    hasActiveWorkPermit: async () => false,
+    revisionNeedsActivePermit: async () => fieldWork,
+    rootFolderId: "root",
+    ensureEvidenceFolder: async () => "evidence",
+    uploadPhoto: async () => ({ success: true, fileId: "file", url: "/api/photos/file" }),
+  })
+  const result = await uploadRevision(await makeRequest({
+    kind: "CHECKLIST_ITEM",
+    reportCode: "ENG-OFFICE-202609-001",
+    formCode: "FRM_TSM_003",
+    itemId: "air_conditioner",
+  }))
+  assert.equal(result.status, fieldWork ? 403 : 200)
+}
 // V6 regression: invalid MIME, oversized, empty image, and Drive exceptions.
 const goodContext = {
   kind: "CHECKLIST_ITEM",

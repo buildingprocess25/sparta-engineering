@@ -240,6 +240,7 @@ export function FollowUpFormsEditor({
     followUpType: "014" | "065" | "NONE"
     totalCost014?: number
     itemsCount065?: number
+    status?: string
   }>({ followUpType: "NONE" })
 
   // Current active unit
@@ -489,8 +490,11 @@ export function FollowUpFormsEditor({
         const err = await res.json()
         throw new Error(err.message || "Gagal menyimpan form tindak lanjut.")
       }
+      const saved = (await res.json().catch(() => null)) as { status?: unknown } | null
 
       setSavedSummary({
+        // V14.6E: a resubmitted revision may return to Manager or Requester, not only Coord.
+        status: typeof saved?.status === "string" ? saved.status : undefined,
         followUpType: has014 ? "014" : has065 ? "065" : "NONE",
         totalCost014: has014 ? grandTotal014 : undefined,
         itemsCount065: has065 ? followUpUnits.filter((u) => u.formType === "065").length : undefined,
@@ -514,7 +518,7 @@ export function FollowUpFormsEditor({
         targetName={context.targetName || context.areaName}
         branchName={context.branchName}
         authorName={context.authorName}
-        status="PENDING_COORD"
+        status={savedSummary.status ?? "PENDING_COORD"}
         followUpType={savedSummary.followUpType}
         followUpSummary={{
           totalCost014: savedSummary.totalCost014,

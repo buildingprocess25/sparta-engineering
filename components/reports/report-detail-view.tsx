@@ -60,10 +60,15 @@ import {
   formatChecklistPeriodLabel,
   getReportCompletenessSummary,
   hasExecutionAction,
+  getEffectiveStageDecisions,
   normalizeApprovalHistory,
   normalizeExecutionHistory,
 } from "@/lib/reports/report-display"
 import type { ChecklistRevisionHistory } from "@/lib/reports/checklist-revision-history"
+import { extractReportNotesSummary } from "@/lib/reports/report-notes"
+import { ReportNotesPanel } from "@/components/reports/report-notes-panel"
+import { RevisionFieldWorkOption } from "@/components/reports/revision-field-work-option"
+import { REVIEW_DECISION_COPY } from "@/lib/reports/review-decision-copy"
 import { CompletionEvidencePanel } from "@/components/es-dashboard/completion-evidence-panel"
 import { Badge } from "@/components/ui/badge"
 import { ChecklistStatusBadge } from "@/components/es-dashboard/checklist-status-badge"
@@ -318,6 +323,7 @@ export function ReportDetailView({
   const router = useRouter()
   const [reviewDecision, setReviewDecision] = React.useState<ReviewDecision | null>(null)
   const [reviewNotes, setReviewNotes] = React.useState("")
+  const [reviewRequiresFieldWork, setReviewRequiresFieldWork] = React.useState(false)
   const [reviewFeedback, setReviewFeedback] = React.useState<{
     message: string
     isError: boolean
@@ -546,6 +552,7 @@ export function ReportDetailView({
   function openReviewDecision(decision: ReviewDecision) {
     setReviewDecision(decision)
     setReviewNotes("")
+    setReviewRequiresFieldWork(false)
     setReviewFeedback(null)
   }
 
@@ -561,7 +568,9 @@ export function ReportDetailView({
 
     startReview(async () => {
       try {
-        const result = await reviewReportDecision(report.id, decision, notes, report.updatedAt)
+        const result = await reviewReportDecision(report.id, decision, notes, report.updatedAt, {
+          requiresFieldWork: decision === "reject_revision" && reviewRequiresFieldWork,
+        })
         if (!result.success) {
           setReviewFeedback({
             message: result.error || "Keputusan review gagal disimpan.",
@@ -631,6 +640,10 @@ export function ReportDetailView({
     () => normalizeExecutionHistory(report.executionHistory),
     [report.executionHistory],
   )
+  const notesSummary = React.useMemo(
+    () => extractReportNotesSummary(report),
+    [report],
+  )
   const storedEvidence = React.useMemo(
     () => readStoredCompletionEvidence(report.checklistPayload),
     [report.checklistPayload],
@@ -652,11 +665,11 @@ export function ReportDetailView({
   const pjuRecorded = hasExecutionAction(report.executionHistory, "PROCESS_PJU")
   const stockPickedUp = hasExecutionAction(report.executionHistory, "PICKUP_STOCK")
 
-  const lastRevIdx = normalizedApproval.map((h) => h.decision).lastIndexOf("reject_revision")
-  const activeCycleApprovals = lastRevIdx >= 0 ? normalizedApproval.slice(lastRevIdx + 1) : normalizedApproval
-  const latestCoordApproval = activeCycleApprovals.filter((h) => h.role === "COORD").slice(-1)[0]
-  const latestMgrApproval = activeCycleApprovals.filter((h) => h.role === "MANAGER").slice(-1)[0]
-  const latestReqApproval = activeCycleApprovals.filter((h) => h.role === "REQUESTER").slice(-1)[0]
+  // V14.6E: approvals of other stages stay valid after a revision returns to the requesting stage.
+  const effectiveApprovals = getEffectiveStageDecisions(normalizedApproval, report.status)
+  const latestCoordApproval = effectiveApprovals.PENDING_COORD
+  const latestMgrApproval = effectiveApprovals.PENDING_MANAGER
+  const latestReqApproval = effectiveApprovals.PENDING_REQUESTER
   const has065 = hasForm065FollowUp(payload)
 
   return (
@@ -1118,7 +1131,7 @@ export function ReportDetailView({
                         ? `Disetujui (${latestCoordApproval.actorName})`
                         : latestCoordApproval.decision === "reject_revision"
                           ? "Minta Revisi"
-                          : "Ditolak"
+                          : "Ditolak Permanen"
                       : isCoord
                         ? "Menunggu Review"
                         : "-"}
@@ -1132,7 +1145,7 @@ export function ReportDetailView({
                         ? `Disetujui (${latestMgrApproval.actorName})`
                         : latestMgrApproval.decision === "reject_revision"
                           ? "Minta Revisi"
-                          : "Ditolak"
+                          : "Ditolak Permanen"
                       : isManager
                         ? "Menunggu Review"
                         : "-"}
@@ -1147,7 +1160,7 @@ export function ReportDetailView({
                           ? `Disetujui (${latestReqApproval.actorName})`
                           : latestReqApproval.decision === "reject_revision"
                             ? "Minta Revisi"
-                            : "Ditolak"
+                            : "Ditolak Permanen"
                         : isPendingRequester
                           ? "Menunggu Review"
                           : "-"}
@@ -1263,6 +1276,7 @@ export function ReportDetailView({
         {/* 5. Tab Content: Checklist */}
         {activeTab === "checklist" && (
           <div className="mt-5 space-y-6">
+            <ReportNotesPanel {...notesSummary} showItemNotes={false} />
             {/* Sub-Filters Pill & Search */}
             <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
               <div className="flex flex-wrap items-center gap-2">
@@ -1834,10 +1848,10 @@ export function ReportDetailView({
                             ? `Disetujui oleh ${app.role} (${app.actorName})`
                             : isRevision
                               ? `Minta Revisi oleh ${app.role} (${app.actorName})`
-                              : `Ditolak oleh ${app.role} (${app.actorName})`}
+                              : `Ditolak permanen oleh ${app.role} (${app.actorName})`}
                         </p>
                         <p className="text-[11px] text-slate-500 mt-0.5">
-                          Tahap: {app.stage || "-"} · NIK: {app.actorNik || "-"}
+                          Tahap: {app.stage || "-"}{app.reportVersion ? ` · Versi laporan ${app.reportVersion}` : ""} · NIK: {app.actorNik || "-"}
                           {app.notes ? ` · Catatan: "${app.notes}"` : ""}
                         </p>
                         <p className="text-[10px] text-slate-400 mt-1 font-mono">
@@ -1887,6 +1901,10 @@ export function ReportDetailView({
         {/* 9. Tab Content: Aksi Review (Hanya Reviewer) */}
         {isReviewer && !(userRole === "REQUESTER" && isCompleted) && activeTab === "aksi" && (
           <div className="mt-5 space-y-4">
+            <ReportNotesPanel
+              {...notesSummary}
+              description="Baca seluruh catatan BES dan reviewer sebelumnya sebelum memberi keputusan."
+            />
             <div className="rounded-xl border border-slate-200/90 bg-white p-5 shadow-2xs">
               <h3 className="text-xs font-black uppercase tracking-wide text-slate-900">
                 Panel Persetujuan & Keputusan Reviewer
@@ -1928,7 +1946,7 @@ export function ReportDetailView({
                     className="inline-flex h-10 items-center justify-center rounded-lg border border-rose-300 bg-rose-50 px-5 text-xs font-bold text-rose-900 hover:bg-rose-100 disabled:opacity-50"
                   >
                     <X className="mr-1.5 size-4" />
-                    Tolak Laporan
+                    Tolak Permanen
                   </Button>
                 </div>
               )}
@@ -1970,12 +1988,17 @@ export function ReportDetailView({
                             : "Setujui Form 065 ini?"
                       : reviewDecision === "reject_revision"
                         ? "Kembalikan laporan untuk revisi?"
-                        : "Tolak laporan ini?"}
+                        : "Tolak laporan ini secara permanen?"}
                   </AlertDialogTitle>
+                  {reviewDecision !== "approve" && (
+                    <p className="mt-2 text-center text-xs leading-relaxed text-slate-700">
+                      {REVIEW_DECISION_COPY[reviewDecision].consequence}
+                    </p>
+                  )}
                   <Label className="mt-3 block whitespace-normal text-xs font-medium leading-relaxed">
                     {reviewDecision === "approve"
                       ? "Catatan persetujuan (opsional)"
-                      : "Catatan keputusan (wajib)"}
+                      : REVIEW_DECISION_COPY[reviewDecision].notesLabel}
                     <Textarea
                       className="mt-1.5"
                       value={reviewNotes}
@@ -1989,6 +2012,14 @@ export function ReportDetailView({
                       rows={3}
                     />
                   </Label>
+                  {reviewDecision === "reject_revision" && (
+                    <RevisionFieldWorkOption
+                      id="detail-review-field-work"
+                      checked={reviewRequiresFieldWork}
+                      onCheckedChange={setReviewRequiresFieldWork}
+                      disabled={isReviewPending}
+                    />
+                  )}
                   {reviewFeedback?.isError && (
                     <Alert variant="destructive">
                       <AlertDescription>

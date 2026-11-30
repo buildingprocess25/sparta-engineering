@@ -1,5 +1,6 @@
 "use client"
 
+import { isPendingReview, REVISION_STATUS } from "@/lib/reports/report-status-groups"
 import { DashboardNotifications } from "@/components/dashboard-notifications"
 
 import * as React from "react"
@@ -110,12 +111,7 @@ export function AdminReportsTable({
 
       // Quick filter
       if (quickFilter === "active") {
-        if (
-          r.status !== "PENDING_COORD" &&
-          r.status !== "PENDING_MANAGER" &&
-          r.status !== "PENDING_REQUESTER"
-        )
-          return false
+        if (!isPendingReview(r.status)) return false
       } else if (quickFilter === "review_coord") {
         if (r.status !== "PENDING_COORD") return false
       } else if (quickFilter === "review_manager") {
@@ -130,10 +126,10 @@ export function AdminReportsTable({
         // SLA calculation: over 2 days from createdAt
         const createdMs = new Date(r.createdAt).getTime()
         const diffDays = (nowMs - createdMs) / (1000 * 60 * 60 * 24)
-        const isPending = r.status === "PENDING_COORD" || r.status === "PENDING_MANAGER"
-        if (!isPending || diffDays <= 2) return false
+        if (!isPendingReview(r.status) || diffDays <= 2) return false
       } else if (quickFilter === "revision") {
-        if (r.status !== "DRAFT" && r.status !== "REJECTED") return false
+        // V14.6H: "Revisi" means reports returned to the BES (NEEDS_REVISION), not drafts or rejections.
+        if (r.status !== REVISION_STATUS) return false
       }
 
       // Search query filter

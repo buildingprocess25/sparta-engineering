@@ -5,9 +5,10 @@ import { getSession } from "@/lib/session"
 import { ReportDetailView } from "@/components/reports/report-detail-view"
 import { EsFormDetailView } from "@/components/es-dashboard/es-form-detail-view"
 import { ManagerSidebar } from "@/components/manager-dashboard/manager-sidebar"
-import { asPayloadRecord, hasCostEstimateFollowUp, needsChecklistFollowUp } from "@/lib/reports/checklist-follow-up"
+import { asPayloadRecord, hasChecklistFollowUpForms, hasCostEstimateFollowUp, needsChecklistFollowUp } from "@/lib/reports/checklist-follow-up"
 import { describeRevisionChanges, getChecklistRevisionUrl } from "@/lib/reports/checklist-revision-history"
 import { getActiveWorkPermit } from "@/lib/work-permits/active-permit"
+import { findRevisionWorkLog, revisionEditNeedsActivePermit } from "@/lib/reports/revision-permit"
 
 export default async function ReportDetailPage({
   params,
@@ -68,12 +69,16 @@ export default async function ReportDetailPage({
     reportCode,
     createdAt: report.createdAt.toISOString(),
     updatedAt: report.updatedAt.toISOString(),
-    revisions: report.revisions.map(({ previousPayload, resubmittedPayload, requestedAt, resubmittedAt, ...entry }) => ({
-      ...entry,
-      requestedAt: requestedAt?.toISOString() ?? null,
-      resubmittedAt: resubmittedAt?.toISOString() ?? null,
-      changes: isReviewer && resubmittedAt ? describeRevisionChanges(previousPayload, resubmittedPayload) : [],
-    })),
+    revisions: report.revisions.map(({ previousPayload, resubmittedPayload, requestedAt, resubmittedAt, ...entry }) => {
+      const work = findRevisionWorkLog(resubmittedAt ? resubmittedPayload : report.checklistPayload, entry.id)
+      return {
+        ...entry,
+        requestedAt: requestedAt?.toISOString() ?? null,
+        resubmittedAt: resubmittedAt?.toISOString() ?? null,
+        changes: isReviewer && resubmittedAt ? describeRevisionChanges(previousPayload, resubmittedPayload) : [],
+        workScope: work ? { scope: work.scope, requiredBy: work.requiredBy, permitCode: work.permitCode } : null,
+      }
+    }),
   }
 
   if (!isReviewer) {
@@ -81,7 +86,12 @@ export default async function ReportDetailPage({
     const editUrl = userRole === "ES" && report.status === "NEEDS_REVISION"
       ? getChecklistRevisionUrl(reportCode, report.formCode ?? (typeof savedFormCode === "string" ? savedFormCode : null))
       : null
-    const canEdit = Boolean(editUrl && await getActiveWorkPermit(user))
+    // V14.6F: administrative revisions open without a permit; field-work revisions still need one.
+    const openRevisionId = report.revisions.find((entry) => !entry.resubmittedAt)?.id ?? null
+    const editNeedsPermit = revisionEditNeedsActivePermit({
+      approvalHistory: report.approvalHistory, payload: report.checklistPayload, openRevisionId,
+    })
+    const canEdit = Boolean(editUrl && (!editNeedsPermit || await getActiveWorkPermit(user)))
     const canResumeFollowUp = userRole === "ES" &&
       (!report.taskId || report.task?.assignment.userNik === user.NIK) &&
       report.status === "PENDING_COORD" && needsChecklistFollowUp(report.checklistPayload)
@@ -97,6 +107,9 @@ export default async function ReportDetailPage({
         userRole={userRole}
         currentUser={currentUserData}
         revisionUrl={editUrl}
+        followUpRevisionUrl={editUrl && hasChecklistFollowUpForms(report.checklistPayload)
+          ? `/dashboard/reports/${encodeURIComponent(reportCode)}/follow-up`
+          : null}
         canEditRevision={canEdit}
         followUp={followUp}
       />

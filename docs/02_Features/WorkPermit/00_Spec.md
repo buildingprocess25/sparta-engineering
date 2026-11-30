@@ -110,6 +110,7 @@ Keputusan P1 MED/003:
    - Saat BES membuka form checklist rutin (dari To-Do) maupun perbaikan/non-rutin (dari Buat Laporan), nomor MED/003 aktif otomatis ditampilkan secara jelas.
    - Hubungan laporan dengan izin kerja tersimpan persisten melalui `ChecklistReport.workPermitId` sehingga tetap terlihat saat detail laporan dibuka kembali.
    - Pemeriksaan keabsahan izin aktif tetap diwajibkan untuk pekerjaan rutin maupun non-rutin (perbaikan by AHO / Temuan ES).
+   - V14.6F: revisi laporan yang bersifat administratif (koreksi input, catatan, estimasi, foto bukti pekerjaan yang sudah dilakukan) tidak memerlukan izin aktif. Pemeriksaan ulang, pengukuran baru, dan pekerjaan fisik pada revisi tetap memerlukan izin aktif dan dicatat sebagai izin tambahan. Checklist baru, Mulai Pekerjaan, dan Selesai Pekerjaan tidak berubah.
 
 ## Validasi
 

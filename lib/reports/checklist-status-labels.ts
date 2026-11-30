@@ -9,5 +9,5 @@ export const CHECKLIST_STATUS_LABELS: Record<string, string> = {
   WAITING_PARTS: "Menunggu Part",
   IN_PROGRESS: "Sedang Dikerjakan",
   COMPLETED: "Selesai",
-  REJECTED: "Ditolak",
+  REJECTED: "Ditolak Permanen",
 }

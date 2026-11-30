@@ -1,5 +1,18 @@
 import type { ChecklistRevisionHistory } from "@/lib/reports/checklist-revision-history"
 
+const STAGE_LABELS: Record<string, string> = {
+  PENDING_COORD: "BEC",
+  PENDING_MANAGER: "BNM Manager",
+  PENDING_REQUESTER: "Requester",
+}
+
+function workScopeLabel(workScope: ChecklistRevisionHistory["workScope"]) {
+  if (!workScope) return null
+  if (workScope.scope === "ADMINISTRATIVE") return "Revisi administratif · tanpa izin kerja baru"
+  const source = workScope.requiredBy === "REVIEWER" ? "diminta reviewer" : "dinyatakan BES"
+  return `Pemeriksaan ulang / pekerjaan fisik (${source}) · izin tambahan ${workScope.permitCode ?? "tidak tercatat"}`
+}
+
 export function RevisionHistory({ revisions }: { revisions: ChecklistRevisionHistory[] }) {
   if (!revisions.length) return null
 
@@ -14,10 +27,13 @@ export function RevisionHistory({ revisions }: { revisions: ChecklistRevisionHis
         <article key={revision.id} className="space-y-2 rounded-xl border border-slate-200 bg-white p-4 text-sm">
           <p className="font-semibold text-slate-900">
             {revision.reviewerName ? `${revision.reviewerName} (${revision.reviewerId})` : "Reviewer tidak tercatat"}
-            {revision.reviewStage && ` · ${revision.reviewStage === "PENDING_COORD" ? "Koordinator" : "Manager"}`}
+            {revision.reviewStage && ` · ${STAGE_LABELS[revision.reviewStage] ?? revision.reviewStage}`}
             {revision.requestedAt && ` · ${formatDate(revision.requestedAt)}`}
           </p>
           <p className="whitespace-pre-wrap break-words text-slate-700">{revision.reason ?? "Alasan revisi sebelumnya tidak tersimpan."}</p>
+          {workScopeLabel(revision.workScope) && (
+            <p className="text-xs font-medium text-slate-700">{workScopeLabel(revision.workScope)}</p>
+          )}
           {revision.resubmittedAt && (
             <details>
               <summary className="cursor-pointer font-semibold text-slate-800">

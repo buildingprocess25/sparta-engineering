@@ -88,6 +88,12 @@ export function needsChecklistFollowUp(payload: unknown) {
   return data.followUpCompleted !== true && getReportItems(payload).some((item) => followUpForm(item, isV7Form))
 }
 
+/** True when at least one checklist item uses Form 014 or Form 065 (filled or not). */
+export function hasChecklistFollowUpForms(payload: unknown) {
+  const isV7Form = isV7TargetFormCode(asPayloadRecord(payload).formCode)
+  return getReportItems(payload).some((item) => followUpForm(item, isV7Form))
+}
+
 function itemKey(item: FollowUpItem) {
   return JSON.stringify([item.id, item.unitNo || ""])
 }
@@ -175,9 +181,21 @@ export function needsPbProcurement(payload: unknown): boolean {
   })
 }
 
-export function completeChecklistFollowUp(payload: unknown, submitted: unknown, completedAt: Date) {
+/**
+ * Store Form 014/065 details on the server-side checklist items. Checklist answers (condition,
+ * photos, notes) always come from the stored payload; only follow-up details are taken from input.
+ * `allowCompleted` (V14.6G.2, revisions only) lets an already completed follow-up be corrected
+ * directly without reopening the checklist.
+ */
+export function completeChecklistFollowUp(
+  payload: unknown,
+  submitted: unknown,
+  completedAt: Date,
+  options: { allowCompleted?: boolean } = {},
+) {
   const items = getReportItems(payload)
-  if (!Array.isArray(submitted) || submitted.length !== items.length || !needsChecklistFollowUp(payload)) return null
+  const editable = needsChecklistFollowUp(payload) || (options.allowCompleted === true && hasChecklistFollowUpForms(payload))
+  if (!Array.isArray(submitted) || submitted.length !== items.length || !editable) return null
 
   let totalCost = 0
   let itemCount = 0

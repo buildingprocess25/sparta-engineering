@@ -43,3 +43,17 @@ export function restoreChecklistAction(item: ChecklistPayloadItem) {
         : state.notes
   return { ...state, notes, meterValue: item.value, actionTaken: item.actionTaken ?? legacyAction }
 }
+
+/**
+ * V14.6D: a revision keeps the maintenance type chosen in the original report (e.g. hydrant or PLTS
+ * "jenis perawatan"); otherwise the type planned for the checklist period applies. `undefined`
+ * means neither is known and the BES may choose manually (legacy data only).
+ */
+export function lockedMaintenanceType<T extends string>(
+  saved: unknown,
+  planned: Partial<Record<string, T>>,
+  period?: string,
+): T | undefined {
+  if (typeof saved === "string" && (Object.values(planned) as string[]).includes(saved)) return saved as T
+  return period ? planned[period] : undefined
+}

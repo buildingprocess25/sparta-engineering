@@ -24,7 +24,7 @@ di proyek ini.
 
 ### Revisi audit laporan 17 November 2026
 
-`ChecklistReport.approvalHistory` dan `executionHistory` adalah Json array dengan default `[]`, hanya ditulis server dalam transaksi perubahan status. Keputusan menyimpan `reviewerId`, `reviewerName`, `reviewerRole`, `stage`, `decision`, `decidedAt`, dan `notes`. Pelaksanaan menyimpan `actorId`, `actorName`, `action`, `fromStatus`, `toStatus`, `occurredAt`, dan `notes`. Data ini terpisah dari jawaban checklist agar tidak dapat dipalsukan melalui payload form.
+`ChecklistReport.approvalHistory` dan `executionHistory` adalah Json array dengan default `[]`, hanya ditulis server dalam transaksi perubahan status. Keputusan menyimpan `reviewerId`, `reviewerName`, `reviewerRole`, `stage`, `decision`, `decidedAt`, dan `notes`. Sejak V14.6E keputusan baru juga menyimpan `reportVersion` (putaran revisi: 1 + jumlah `reject_revision` sebelumnya) dan `reviewedVersion` (`updatedAt` laporan yang direview); entri lama tanpa field ini tetap valid. Sejak V14.6F keputusan `reject_revision` menyimpan `requiresFieldWork` (boolean): reviewer meminta pemeriksaan ulang/pekerjaan fisik sehingga BES wajib izin aktif untuk kirim ulang. Pelaksanaan menyimpan `actorId`, `actorName`, `action`, `fromStatus`, `toStatus`, `occurredAt`, dan `notes`. Data ini terpisah dari jawaban checklist agar tidak dapat dipalsukan melalui payload form.
 
 `ReportStatus` ditambah `WAITING_PB`, `WAITING_PARTS`, dan `IN_PROGRESS`. Penggantian spare part 065 wajib melalui `PENDING_REQUESTER` sebelum status pelaksanaan. Data lama tidak diberi identitas persetujuan fiktif; riwayat kosong tetap kosong. Lihat [spesifikasi Form 065](../02_Features/SparePartFollowUp/00_Spec.md).
 
@@ -97,7 +97,7 @@ Constraint: `@@unique([roomId, formCode, period])`. Tabel ini menggantikan `Area
 | periodKey | String? | Penanda periode unik (misal "2026-W37", "2026-09", "2026-Q3", "2026-S2"). Berlaku hanya untuk PREVENTIVE |
 | status | ReportStatus | Enum (DRAFT, NEEDS_REVISION, PENDING_COORD, PENDING_MANAGER, PENDING_REQUESTER, WAITING_PJU, WAITING_PB, WAITING_PARTS, IN_PROGRESS, COMPLETED, REJECTED). Default: `DRAFT` |
 | isSafe | Boolean | True jika 100% aman (bypass Requester approval) |
-| checklistPayload | Json | One JSON object containing submitted checklist item results |
+| checklistPayload | Json | One JSON object containing submitted checklist item results. V14.6F: server-owned `revisionWorkLog` array (per revisi: `revisionId`, `reportVersion`, `scope` ADMINISTRATIVE/FIELD_WORK, `requiredBy` REVIEWER/BES, `permitId`, `permitCode` izin tambahan, `recordedAt`); nilai kiriman client dibuang |
 | drivePhotoFileIds | Json | Array of Google Drive file IDs uploaded for the report |
 | finalPdfDriveUrl | String? | Future final PDF Drive URL |
 | finalPdfFolderUrl | String? | Future final PDF folder URL |
@@ -117,7 +117,7 @@ Catatan baca notifikasi terkait antrean atau keputusan checklist dan izin K3. Ku
 | id | String | Primary key |
 | reportId | String | Relasi ke ChecklistReport |
 | reason, reviewerId, reviewerName | String? | Alasan dan identitas reviewer saat permintaan. Kosong untuk riwayat lama yang tidak tercatat |
-| reviewStage | ReportStatus? | `PENDING_COORD` atau `PENDING_MANAGER` saat diminta revisi |
+| reviewStage | ReportStatus? | `PENDING_COORD`, `PENDING_MANAGER`, atau `PENDING_REQUESTER` saat diminta revisi. Sumber tujuan pengajuan ulang (V14.6E) |
 | requestedAt, resubmittedAt | DateTime? | Waktu permintaan dan pengiriman ulang |
 | previousPayload, resubmittedPayload | Json, Json? | Isian saat dikembalikan dan saat dikirim ulang |
 

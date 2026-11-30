@@ -128,7 +128,7 @@ test("weekly checklist notes round-trip without adding the inspection header aga
   })
 })
 
-test("revision with 065 returns the same routine report to COORD and then Manager", async () => {
+test("V14.6E revisions return to the requesting BEC, Manager and Requester stage without repeating approvals", async () => {
   const reportCode = "ENG-WH-202611-003"
   const initial = { ...base, formCode: "FRM_TS_063", items: [{ ...item, followUp065: details065 }], followUpCompleted: true }
   const report = {
@@ -136,9 +136,11 @@ test("revision with 065 returns the same routine report to COORD and then Manage
     status: "PENDING_COORD" as ReportStatus, formCode: initial.formCode, period: initial.period,
     periodKey, updatedAt: now, checklistPayload: initial,
     drivePhotoFileIds: [photo.fileId, "unit-photo-1", "selfie-photo-1"],
+    workPermitId: "permit-original" as string | null, approvalHistory: [] as unknown,
     area: { code: areaCode }, author: { branchName: "HO" },
   }
   let revision: Record<string, unknown> | undefined
+  const revisions: Array<Record<string, unknown>> = []
   const tx = {
     user: {
       findUnique: async ({ where }: { where: { NIK: string } }) => ({
@@ -163,12 +165,19 @@ test("revision with 065 returns the same routine report to COORD and then Manage
       },
     },
     checklistReportRevision: {
-      create: async ({ data }: { data: Record<string, unknown> }) => { revision = { id: "revision", ...data } },
-      findFirstOrThrow: async () => {
-        assert.ok(revision && !revision.resubmittedAt)
-        return revision
+      create: async ({ data }: { data: Record<string, unknown> }) => {
+        revision = { id: `revision-${revisions.length + 1}`, resubmittedAt: null, ...data }
+        revisions.push(revision)
       },
-      update: async ({ data }: { data: Record<string, unknown> }) => { Object.assign(revision!, data) },
+      findMany: async ({ where }: { where: { reportId: string } }) => revisions
+        .filter((row) => row.reportId === where.reportId && !row.resubmittedAt)
+        .map((row) => ({ id: row.id, reviewStage: row.reviewStage })),
+      updateMany: async ({ where, data }: { where: { id: string }; data: Record<string, unknown> }) => {
+        const row = revisions.find((entry) => entry.id === where.id && !entry.resubmittedAt)
+        if (!row) return { count: 0 }
+        Object.assign(row, data)
+        return { count: 1 }
+      },
     },
     workPermit: {
       findMany: async () => [
@@ -218,18 +227,56 @@ test("revision with 065 returns the same routine report to COORD and then Manage
   assert.equal(report.reportCode, reportCode)
   assert.equal(report.taskId, "cmwiybcfe0004vwuvb87hw4zs")
   assert.equal(report.status, "PENDING_COORD")
+  assert.equal(report.workPermitId, "permit-original")
   assert.ok(revision?.resubmittedAt instanceof Date)
   assert.deepEqual(getReportItems(revision?.resubmittedPayload)[0].followUp065, details065)
   assert.ok((await review("coord", "approve", revisionVersion)).error)
   assert.equal((await review("coord", "approve")).nextStatus, "PENDING_MANAGER")
 
+  // Resubmit the open revision (checklist, then the retained Form 065) as the owning BES.
+  const resubmit = async (notes: string) => {
+    const payload = { ...base, formCode: initial.formCode, items: [{ ...item, notes }] }
+    assert.deepEqual(await saveChecklistSubmission(prisma, {
+      ...input, revisionVersion: report.updatedAt.toISOString(), payload,
+    }), { pendingFollowUp: true })
+    assert.equal(await saveChecklistFollowUp(prisma, {
+      ...input, version: report.updatedAt.toISOString(), items: getReportItems(report.checklistPayload),
+    }), "SAVED")
+  }
+
+  // Manager revision returns directly to Manager; BEC approval of version 2 is not repeated.
+  assert.equal((await review("manager", "reject_revision")).nextStatus, "NEEDS_REVISION")
+  assert.equal(revision?.reviewStage, "PENDING_MANAGER")
+  await resubmit("Nomor unit dilengkapi")
+  assert.equal(report.status, "PENDING_MANAGER")
+  assert.equal(report.workPermitId, "permit-original")
+  assert.ok((await review("coord", "approve")).error)
+
   // Form 065 PENGGANTIAN_SPARE_PART: ACC Manager forwards to PENDING_REQUESTER (not completed)
   assert.equal((await review("manager", "approve")).nextStatus, "PENDING_REQUESTER")
   assert.equal(report.status, "PENDING_REQUESTER")
 
+  // Requester revision returns directly to Requester.
+  assert.equal((await review("requester", "reject_revision")).nextStatus, "NEEDS_REVISION")
+  assert.equal(revision?.reviewStage, "PENDING_REQUESTER")
+  await resubmit("Jumlah part diperjelas")
+  assert.equal(report.status, "PENDING_REQUESTER")
+  assert.equal(revisions.filter((row) => !row.resubmittedAt).length, 0)
+
   // Requester (WHM/DWHM) reviews Form 065 proposal: stock parts result in WAITING_PARTS
   assert.equal((await review("requester", "approve")).nextStatus, "WAITING_PARTS")
   assert.equal(report.status, "WAITING_PARTS")
+
+  // Every decision records the report version it applies to.
+  const history = report.approvalHistory as Array<{ role: string; decision: string; reportVersion: number }>
+  assert.deepEqual(history.map((h) => [h.role, h.decision, h.reportVersion]), [
+    ["COORD", "reject_revision", 1],
+    ["COORD", "approve", 2],
+    ["MANAGER", "reject_revision", 2],
+    ["MANAGER", "approve", 3],
+    ["REQUESTER", "reject_revision", 3],
+    ["REQUESTER", "approve", 4],
+  ])
 
   // BES execution: Start work (verified active permit) -> IN_PROGRESS
   const exec = (

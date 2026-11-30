@@ -27,14 +27,23 @@ export async function submitChecklistAction(input: SubmitChecklistInput) {
   return submitChecklist(input)
 }
 
-export async function submitChecklistRevisionAction(reportCode: string, version: string, input: SubmitChecklistInput) {
-  if (input?.reportCode !== reportCode || typeof version !== "string") {
+/**
+ * Resubmit a revision. `declaredFieldWork` is the BES statement that new re-inspection or field work
+ * was done; it can only require a permit, never waive one the reviewer required (checked server-side).
+ */
+export async function submitChecklistRevisionAction(
+  reportCode: string,
+  version: string,
+  declaredFieldWork: boolean,
+  input: SubmitChecklistInput,
+) {
+  if (input?.reportCode !== reportCode || typeof version !== "string" || typeof declaredFieldWork !== "boolean") {
     return { ok: false as const, errors: ["Versi revisi laporan tidak valid."] }
   }
-  return submitChecklist(input, version)
+  return submitChecklist(input, version, declaredFieldWork)
 }
 
-async function submitChecklist(input: SubmitChecklistInput, revisionVersion?: string) {
+async function submitChecklist(input: SubmitChecklistInput, revisionVersion?: string, declaredFieldWork = false) {
   const user = await getWorkPermitUser()
   if (user?.role !== "ES") {
     return { ok: false as const, errors: ["Sesi tidak valid."] }
@@ -96,22 +105,29 @@ async function submitChecklist(input: SubmitChecklistInput, revisionVersion?: st
     return { ok: false as const, errors: validationResult.errors }
   }
 
+  // New checklists always need an active permit. Revisions are checked inside the transaction:
+  // administrative corrections pass without one, field work (reviewer-required or declared) does not.
   const permit = await getActiveWorkPermit(user)
-  if (!permit) {
+  if (!permit && revisionVersion === undefined) {
     return { ok: false as const, errors: [ACTIVE_WORK_PERMIT_REQUIRED] }
   }
 
   const submittedReport = await saveChecklistSubmission(getPrisma(), {
     ...input,
     authorId: user.NIK,
-    permitId: permit.id,
+    permitId: permit?.id ?? null,
+    permitCode: permit?.permitCode ?? null,
     isSafe,
     photoFileIds,
     revisionVersion,
+    declaredFieldWork,
   })
 
   if (!submittedReport) {
     return { ok: false as const, errors: ["Laporan tidak tersedia atau sudah berubah. Muat ulang halaman."] }
+  }
+  if ("error" in submittedReport) {
+    return { ok: false as const, errors: [submittedReport.error] }
   }
 
   // Automatic PDF generation & Google Drive upload

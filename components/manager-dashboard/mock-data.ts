@@ -35,9 +35,12 @@ export interface ManagerDashboardData {
     completionSubDescription: string
     completionSubMetrics: {
       completed: number
-      equipmentCompleted: number
-      roomCompleted: number
-      overdue: number
+      /** COMPLETED without repair work (checklist approved final). */
+      checklistCompleted: number
+      /** COMPLETED after FINISH_WORK (repair finished). */
+      repairCompleted: number
+      /** Approved, waiting for PJU/PB/parts or work in progress. */
+      awaitingWork: number
     }
     approvalCount: number
     approvalFormatted: string
@@ -216,9 +219,9 @@ export const MANAGER_DASHBOARD_DATA: Record<AreaFilter, ManagerDashboardData> = 
       completionSubDescription: "Selesai dibanding seluruh target checklist preventif",
       completionSubMetrics: {
         completed: 40546,
-        equipmentCompleted: 31572,
-        roomCompleted: 8974,
-        overdue: 0,
+        checklistCompleted: 31572,
+        repairCompleted: 8974,
+        awaitingWork: 0,
       },
       approvalCount: 127,
       approvalFormatted: "127 Laporan",
@@ -326,9 +329,9 @@ export const MANAGER_DASHBOARD_DATA: Record<AreaFilter, ManagerDashboardData> = 
       completionSubDescription: "Selesai dibanding target checklist area Office",
       completionSubMetrics: {
         completed: 12410,
-        equipmentCompleted: 8180,
-        roomCompleted: 4230,
-        overdue: 0,
+        checklistCompleted: 8180,
+        repairCompleted: 4230,
+        awaitingWork: 0,
       },
       approvalCount: 24,
       approvalFormatted: "24 Laporan",
@@ -436,9 +439,9 @@ export const MANAGER_DASHBOARD_DATA: Record<AreaFilter, ManagerDashboardData> = 
       completionSubDescription: "Selesai dibanding target checklist area Warehouse",
       completionSubMetrics: {
         completed: 28136,
-        equipmentCompleted: 23392,
-        roomCompleted: 4744,
-        overdue: 0,
+        checklistCompleted: 23392,
+        repairCompleted: 4744,
+        awaitingWork: 0,
       },
       approvalCount: 103,
       approvalFormatted: "103 Laporan",

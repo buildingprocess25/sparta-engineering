@@ -181,7 +181,7 @@ export function ManagerKpiSummary({
               </div>
 
               <div>
-                <p className="text-[11px] font-medium text-slate-400">Ditolak</p>
+                <p className="text-[11px] font-medium text-slate-400">Ditolak Permanen</p>
                 <div className="flex items-center gap-1">
                   <span className="text-sm font-bold text-slate-800">
                     {overview.reportsSubMetrics.rejected.toLocaleString("id-ID")}
@@ -250,30 +250,30 @@ export function ManagerKpiSummary({
               </div>
 
               <div>
-                <p className="text-[11px] font-medium text-slate-400">Equipment Selesai</p>
+                <p className="text-[11px] font-medium text-slate-400">Checklist Selesai</p>
                 <div className="flex items-center gap-1">
                   <span className="text-sm font-bold text-[#0284c7]">
-                    {overview.completionSubMetrics.equipmentCompleted.toLocaleString("id-ID")}
+                    {overview.completionSubMetrics.checklistCompleted.toLocaleString("id-ID")}
                   </span>
                   <ArrowUpRight className="size-3 text-[#0284c7]" />
                 </div>
               </div>
 
               <div>
-                <p className="text-[11px] font-medium text-slate-400">Ruangan Selesai</p>
+                <p className="text-[11px] font-medium text-slate-400">Perbaikan Selesai</p>
                 <div className="flex items-center gap-1">
                   <span className="text-sm font-bold text-amber-600">
-                    {overview.completionSubMetrics.roomCompleted.toLocaleString("id-ID")}
+                    {overview.completionSubMetrics.repairCompleted.toLocaleString("id-ID")}
                   </span>
                   <ArrowUpRight className="size-3 text-amber-600" />
                 </div>
               </div>
 
               <div>
-                <p className="text-[11px] font-medium text-slate-400">Terlewat / Overdue</p>
+                <p className="text-[11px] font-medium text-slate-400">Menunggu Pekerjaan</p>
                 <div className="flex items-center gap-1">
                   <span className="text-sm font-bold text-slate-700">
-                    {overview.completionSubMetrics.overdue.toLocaleString("id-ID")}
+                    {overview.completionSubMetrics.awaitingWork.toLocaleString("id-ID")}
                   </span>
                 </div>
               </div>

@@ -10,12 +10,14 @@ import {
   type SparePartExecutionAction,
 } from "@/lib/reports/checklist-review"
 import { generateAndUploadReportPdf } from "@/lib/reports/drive-pdf-service"
+import { REVIEW_DECISION_COPY } from "@/lib/reports/review-decision-copy"
 
 export async function reviewReportDecision(
   reportId: string,
   decision: "approve" | "reject_revision" | "reject",
   notes: string,
   version: string,
+  options?: { requiresFieldWork?: boolean },
 ) {
   try {
     const session = await getSession()
@@ -29,7 +31,7 @@ export async function reviewReportDecision(
 
     const decisionNotes = typeof notes === "string" ? notes.trim() : ""
     if (decision !== "approve" && !decisionNotes) {
-      return { error: "Catatan keputusan wajib diisi." }
+      return { error: REVIEW_DECISION_COPY[decision].notesRequired }
     }
 
     const result = await saveChecklistReview(getPrisma(), {
@@ -38,6 +40,7 @@ export async function reviewReportDecision(
       reviewerId: session.userId,
       decision,
       notes: decisionNotes,
+      requiresFieldWork: options?.requiresFieldWork === true,
     })
     if (!result.nextStatus) return { error: result.error }
     const { nextStatus, reportCode } = result
@@ -72,9 +75,7 @@ export async function reviewReportDecision(
       message:
         decision === "approve"
           ? approvalMessage[nextStatus] ?? "Persetujuan tersimpan."
-          : decision === "reject_revision"
-            ? `Laporan dikembalikan untuk revisi: ${decisionNotes}`
-            : "Laporan telah ditolak.",
+          : `${REVIEW_DECISION_COPY[decision].success} Alasan: ${decisionNotes}`,
     }
   } catch {
     return { error: "Gagal memproses keputusan laporan." }

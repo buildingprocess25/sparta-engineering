@@ -13,8 +13,9 @@ import {
   readStoredCompletionEvidence,
   validateCompletionEvidence,
 } from "./completion-evidence"
-import { hasExecutionAction } from "./report-display"
+import { getCurrentReportVersion, hasExecutionAction, normalizeApprovalHistory } from "./report-display"
 import { selectActiveWorkPermit } from "../work-permits/active-period"
+import { REVIEW_DECISION_COPY } from "./review-decision-copy"
 import { getWorkPermitCalendarPeriod } from "../work-permits/calendar"
 
 export type ReportReviewDecision = "approve" | "reject_revision" | "reject"
@@ -32,7 +33,13 @@ export async function saveChecklistReview(prisma: PrismaClient, input: {
   reviewerId: string
   decision: ReportReviewDecision
   notes: string
+  /** V14.6F: only meaningful for `reject_revision`; BES then needs an active permit to resubmit. */
+  requiresFieldWork?: boolean
 }) {
+  // V14.6B: both Minta Revisi and Tolak Permanen require a reason, enforced in the service too.
+  if (input.decision !== "approve" && !input.notes?.trim()) {
+    return { error: REVIEW_DECISION_COPY[input.decision].notesRequired }
+  }
   return prisma.$transaction(async (tx) => {
     const reviewer = await tx.user.findUnique({
       where: { NIK: input.reviewerId },
@@ -105,6 +112,10 @@ export async function saveChecklistReview(prisma: PrismaClient, input: {
       decision: input.decision,
       notes: input.notes,
       decidedAt: now.toISOString(),
+      // V14.6E: the decision applies only to this report version (revision round + reviewed snapshot).
+      reportVersion: getCurrentReportVersion(normalizeApprovalHistory(existingHistory)),
+      reviewedVersion: report.updatedAt.toISOString(),
+      ...(input.decision === "reject_revision" && { requiresFieldWork: input.requiresFieldWork === true }),
     }
 
     const updated = await tx.checklistReport.updateMany({

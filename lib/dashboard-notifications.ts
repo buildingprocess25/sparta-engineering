@@ -9,6 +9,8 @@ import {
 } from "@/lib/dashboard-notices"
 import { getPrisma } from "@/lib/prisma"
 import { needsChecklistFollowUp } from "@/lib/reports/checklist-follow-up"
+import { normalizeApprovalHistory } from "@/lib/reports/report-display"
+import { getCompletionKind } from "@/lib/reports/report-status-groups"
 import { formatWorkPermitMonth } from "@/lib/work-permits/active-period"
 import { getWorkPermitDetailHref, getWorkPermitPdfHref } from "@/lib/work-permits/links"
 import { getWorkPermitNotifications } from "@/lib/work-permits/notifications"
@@ -18,7 +20,7 @@ export type NotificationUser = Pick<User, "NIK" | "role" | "branchName">
 const reportStages = { COORD: "PENDING_COORD", MANAGER: "PENDING_MANAGER", REQUESTER: "PENDING_REQUESTER" } as const
 const besReportTitles = {
   NEEDS_REVISION: "Laporan perlu direvisi",
-  REJECTED: "Laporan ditolak",
+  REJECTED: "Laporan ditolak permanen",
   COMPLETED: "Laporan selesai",
   WAITING_PJU: "Laporan menunggu PJU",
   WAITING_PB: "Laporan menunggu PB",
@@ -51,12 +53,21 @@ async function getReportNotices(user: NotificationUser): Promise<DashboardNotice
     : { status: stage, author: { branchName: { equals: branch, mode: "insensitive" } } }
   const reports = await getPrisma().checklistReport.findMany({
     where: { ...scope, reportCode: { not: null } },
-    select: { id: true, status: true, reportCode: true, updatedAt: true, checklistPayload: true },
+    select: { id: true, status: true, reportCode: true, updatedAt: true, checklistPayload: true, approvalHistory: true, executionHistory: true },
   })
 
   return reports.flatMap((report) => {
     if (!report.reportCode || (!isBes && needsChecklistFollowUp(report.checklistPayload))) return []
-    const title = isBes ? besReportTitles[report.status as keyof typeof besReportTitles] : "Laporan siap direview"
+    // V14.6H: say what actually happened — a resubmitted revision, or which kind of "selesai".
+    const resubmittedRevision = normalizeApprovalHistory(report.approvalHistory).at(-1)?.decision === "reject_revision"
+    const completion = getCompletionKind(report)
+    const title = !isBes
+      ? resubmittedRevision ? "Revisi siap direview ulang" : "Laporan siap direview"
+      : completion === "REPAIR_COMPLETED"
+        ? "Pekerjaan perbaikan selesai"
+        : completion === "CHECKLIST_COMPLETED"
+          ? "Laporan disetujui final"
+          : besReportTitles[report.status as keyof typeof besReportTitles]
     const occurredAt = report.updatedAt.toISOString()
     return [{
       id: `report:${report.id}:${report.status}:${occurredAt}`,
@@ -64,7 +75,8 @@ async function getReportNotices(user: NotificationUser): Promise<DashboardNotice
       title,
       reference: report.reportCode,
       href: `/dashboard/reports/${encodeURIComponent(report.reportCode)}`,
-      actionLabel: isBes ? "Lihat laporan" : "Review laporan",
+      // V14.6C: the notice is a shortcut; the dashboard and report list also list every open revision.
+      actionLabel: isBes ? (report.status === "NEEDS_REVISION" ? "Perbaiki laporan" : "Lihat laporan") : "Review laporan",
       occurredAt,
       readAt: null,
       attention: report.status === "WAITING_PJU",
