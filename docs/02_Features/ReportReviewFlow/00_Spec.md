@@ -440,6 +440,22 @@ Data (migration `20261202000100_report_replacement`, additive):
   Pencegah duplikat laporan rutin: `taskId` unique (satu laporan aktif per tugas)
   dan pencarian slot di reservasi draft (mengabaikan `REJECTED`).
 
+## U4 — Tampilan Detail Laporan (2026-12-01)
+
+Arah UI flat (DESIGN.md). Isi, tab, keputusan review, pelaksanaan, dan validasi tidak berubah.
+
+- **Detail BES** memakai kerangka BES adaptif (U3): header lengket dengan tombol kembali
+  (ke Perlu Revisi bila laporan sedang direvisi, selain itu ke Dashboard), kode laporan,
+  status, lonceng, dan profil; rail kiri di desktop dan menu bawah di HP/tablet. Bar bawah
+  "Kembali ke To-Do List Dashboard" diganti menu bawah standar. Lebar konten maksimal 896px.
+- **Detail reviewer** tetap di kerangka reviewer (U2).
+- Keduanya: ukuran huruf mengikuti skala DESIGN.md (tidak ada 9/10/11px), sudut kontainer
+  `rounded-lg`, bayangan hanya untuk overlay (pratinjau foto, dialog), warna lewat token
+  (`text-foreground`, `text-muted-foreground`, `border-border`, `bg-muted`, `bg-brand-soft`,
+  `text-brand-strong`) alih-alih kelas `stone`/`orange` langsung.
+- Pemecahan file detail reviewer (±2.000 baris) ditunda sampai ada tes tampilan; perubahan U4
+  hanya kelas tampilan agar perilaku tidak bergeser.
+
 ## Roadmap
 
 | Tahap | Pekerjaan | Status |

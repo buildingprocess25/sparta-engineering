@@ -371,7 +371,7 @@ export function CompletionEvidencePanel({
               <CardDescription className="break-words">{reportCode}{formLabel ? ` · ${formLabel}` : ""}</CardDescription>
             </div>
           </div>
-          <Badge variant="outline" className="border-orange-200 bg-orange-50 text-orange-900">Sedang Dikerjakan</Badge>
+          <Badge variant="outline" className="border-brand/40 bg-brand-soft text-accent-foreground">Sedang Dikerjakan</Badge>
         </div>
       </CardHeader>
       <CardContent>

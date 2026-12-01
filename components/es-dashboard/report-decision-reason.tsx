@@ -22,7 +22,7 @@ export function ReportDecisionReason({
     <div
       className={
         isRevision
-          ? "rounded-lg border border-orange-200 bg-orange-50 p-2.5 text-xs text-orange-950"
+          ? "rounded-lg border border-brand/40 bg-brand-soft p-2.5 text-xs text-accent-foreground"
           : "rounded-lg border border-red-200 bg-red-50 p-2.5 text-xs text-red-950"
       }
     >

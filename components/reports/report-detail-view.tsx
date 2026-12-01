@@ -706,12 +706,12 @@ export function ReportDetailView({
   const has065 = hasForm065FollowUp(payload)
 
   return (
-    <div className="w-full bg-background text-stone-800 antialiased">
+    <div className="w-full bg-background text-foreground antialiased">
       {/* U2: page frame, breadcrumb and notifications come from ReviewerShell. */}
       <div className="w-full">
         {report.revisions.length > 0 && activeTab !== "riwayat" && (
           <div className="mb-4">
-            <Button variant="outline" type="button" onClick={() => setActiveTab("riwayat")} className="rounded-lg border border-orange-200 bg-orange-50 px-3 py-2 text-sm font-semibold text-orange-900">
+            <Button variant="outline" type="button" onClick={() => setActiveTab("riwayat")} className="rounded-lg border border-brand/40 bg-brand-soft px-3 py-2 text-sm font-semibold text-accent-foreground">
               {needsRevision ? "Perlu Revisi" : "Laporan pernah direvisi"} · Lihat riwayat
             </Button>
           </div>
@@ -765,14 +765,14 @@ export function ReportDetailView({
         )}
 
         {(isWaitingPju || isWaitingPb || isWaitingParts || isInProgress) && (
-          <div className="mb-4 rounded-xl border border-orange-200 bg-brand-soft p-4 text-xs text-ink shadow-2xs space-y-3">
+          <div className="mb-4 rounded-lg border border-brand/40 bg-brand-soft p-4 text-xs text-ink space-y-3">
             <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
               <div className="flex items-start sm:items-center gap-3">
-                <div className="rounded-lg bg-orange-100 p-2 text-brand-strong shrink-0">
+                <div className="rounded-lg bg-brand-soft p-2 text-brand-strong shrink-0">
                   <Wrench className="size-4" />
                 </div>
                 <div>
-                  <p className="font-bold text-stone-900">
+                  <p className="font-bold text-foreground">
                     {isWaitingPju
                       ? "Tahap: Menunggu PJU Online (Form 014)"
                       : isWaitingPb
@@ -781,7 +781,7 @@ export function ReportDetailView({
                           ? "Tahap: Menunggu Part / Pengambilan Stock"
                           : "Tahap: Sedang Dikerjakan (Perbaikan Unit)"}
                   </p>
-                  <p className="text-[11px] text-stone-600 mt-0.5">
+                  <p className="text-xs text-muted-foreground mt-0.5">
                     {isWaitingPju
                       ? "Catat proses PJU Online terlebih dahulu sebelum teknisi memulai pekerjaan di lapangan."
                       : isWaitingPb
@@ -825,7 +825,7 @@ export function ReportDetailView({
                         type="button"
                         disabled={isExecutionPending}
                         onClick={() => handleExecuteAction("PROCESS_PJU")}
-                        className="inline-flex h-8 items-center gap-1.5 rounded-lg bg-amber-600 px-3 text-xs font-bold text-white shadow-2xs hover:bg-amber-700 disabled:opacity-50"
+                        className="inline-flex h-8 items-center gap-1.5 rounded-lg bg-amber-600 px-3 text-xs font-bold text-white hover:bg-amber-700 disabled:opacity-50"
                       >
                         <CheckCircle2 className="size-3.5" />
                         <span>{pjuRecorded ? "Catat Ulang PJU Online" : "Catat Proses PJU Online"}</span>
@@ -835,7 +835,7 @@ export function ReportDetailView({
                           type="button"
                           disabled={isExecutionPending}
                           onClick={() => handleExecuteAction("START_WORK")}
-                          className="inline-flex h-8 items-center gap-1.5 rounded-lg bg-brand px-3 text-xs font-bold text-ink shadow-2xs hover:bg-brand-hover disabled:opacity-50"
+                          className="inline-flex h-8 items-center gap-1.5 rounded-lg bg-brand px-3 text-xs font-bold text-ink hover:bg-brand-hover disabled:opacity-50"
                         >
                           <Wrench className="size-3.5" />
                           <span>Mulai Pekerjaan</span>
@@ -848,7 +848,7 @@ export function ReportDetailView({
                       type="button"
                       disabled={isExecutionPending}
                       onClick={() => handleExecuteAction("PROCESS_PB")}
-                      className="inline-flex h-8 items-center gap-1.5 rounded-lg bg-amber-600 px-3 text-xs font-bold text-white shadow-2xs hover:bg-amber-700 disabled:opacity-50"
+                      className="inline-flex h-8 items-center gap-1.5 rounded-lg bg-amber-600 px-3 text-xs font-bold text-white hover:bg-amber-700 disabled:opacity-50"
                     >
                       <CheckCircle2 className="size-3.5" />
                       <span>Konfirmasi PB Diproses</span>
@@ -860,7 +860,7 @@ export function ReportDetailView({
                         type="button"
                         disabled={isExecutionPending}
                         onClick={() => handleExecuteAction("PICKUP_STOCK")}
-                        className="inline-flex h-8 items-center gap-1.5 rounded-lg border border-stone-300 bg-white px-3 text-xs font-bold text-stone-800 shadow-2xs hover:bg-stone-50 disabled:opacity-50"
+                        className="inline-flex h-8 items-center gap-1.5 rounded-lg border border-border bg-white px-3 text-xs font-bold text-foreground hover:bg-muted disabled:opacity-50"
                       >
                         <CheckCircle2 className="size-3.5" />
                         <span>{stockPickedUp ? "Catat Ulang Pengambilan Stock" : "Catat Pengambilan Stock"}</span>
@@ -869,7 +869,7 @@ export function ReportDetailView({
                         type="button"
                         disabled={isExecutionPending || (stockRequired && !stockPickedUp)}
                         onClick={() => handleExecuteAction("START_WORK")}
-                        className="inline-flex h-8 items-center gap-1.5 rounded-lg bg-brand px-3 text-xs font-bold text-ink shadow-2xs hover:bg-brand-hover disabled:opacity-50"
+                        className="inline-flex h-8 items-center gap-1.5 rounded-lg bg-brand px-3 text-xs font-bold text-ink hover:bg-brand-hover disabled:opacity-50"
                       >
                         <Wrench className="size-3.5" />
                         <span>Mulai Pekerjaan</span>
@@ -905,7 +905,7 @@ export function ReportDetailView({
             {executionFeedback && (
               <p
                 role={executionFeedback.isError ? "alert" : "status"}
-                className={cn("text-[11px] font-semibold", executionFeedback.isError ? "text-red-700" : "text-emerald-700")}
+                className={cn("text-xs font-semibold", executionFeedback.isError ? "text-red-700" : "text-emerald-700")}
               >
                 {executionFeedback.message}
               </p>
@@ -916,7 +916,7 @@ export function ReportDetailView({
         {/* 2. Hero Header Row (matches sparta-maintenance layout) */}
         <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
           <div className="flex flex-wrap items-center gap-2.5">
-            <h1 className="font-mono text-2xl font-black tracking-tight text-stone-900 sm:text-3xl">
+            <h1 className="font-mono text-2xl font-black tracking-tight text-foreground sm:text-3xl">
               {report.reportCode}
             </h1>
 
@@ -932,8 +932,8 @@ export function ReportDetailView({
 
             {/* Badge Item Diperbaiki / Bermasalah */}
             {itemsWithIssues.length > 0 ? (
-              <span className="inline-flex items-center gap-1.5 rounded-lg bg-stone-100 px-2.5 py-1 text-xs font-semibold text-stone-700 border border-stone-200">
-                <Wrench className="size-3 text-stone-600" />
+              <span className="inline-flex items-center gap-1.5 rounded-lg bg-muted px-2.5 py-1 text-xs font-semibold text-muted-foreground border border-border">
+                <Wrench className="size-3 text-muted-foreground" />
                 <span>{itemsWithIssues.length} item diperbaiki</span>
               </span>
             ) : (
@@ -951,11 +951,11 @@ export function ReportDetailView({
               href={userRole === "REQUESTER" && isCompleted ? `/api/reports/${report.reportCode}/pdf` : currentPdfUrl || `/api/reports/${report.reportCode}/pdf`}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex h-9 items-center gap-2 rounded-lg bg-ink px-3.5 text-xs font-bold text-white shadow-2xs hover:bg-ink transition-colors"
+              className="inline-flex h-9 items-center gap-2 rounded-lg bg-ink px-3.5 text-xs font-bold text-white hover:bg-ink transition-colors"
             >
               <FileText className="size-3.5 text-brand-strong" />
               <span>{isCompleted ? "Laporan Final PDF" : "Lihat Draft PDF"}</span>
-              <ExternalLink className="size-3 text-stone-400" />
+              <ExternalLink className="size-3 text-muted-foreground" />
             </a>
 
             {/* Requester can read the final PDF but cannot regenerate it. */}
@@ -964,12 +964,12 @@ export function ReportDetailView({
               type="button"
               onClick={handleSyncPdf}
               disabled={isGeneratingPdf}
-              className="inline-flex h-9 items-center gap-2 rounded-lg border border-stone-300 bg-white px-3.5 text-xs font-bold text-stone-700 shadow-2xs hover:bg-stone-50 transition-colors disabled:opacity-60"
+              className="inline-flex h-9 items-center gap-2 rounded-lg border border-border bg-white px-3.5 text-xs font-bold text-muted-foreground hover:bg-muted transition-colors disabled:opacity-60"
             >
               {isGeneratingPdf ? (
                 <Loader2 className="size-3.5 animate-spin text-brand-strong" />
               ) : (
-                <RefreshCw className="size-3.5 text-stone-500" />
+                <RefreshCw className="size-3.5 text-muted-foreground" />
               )}
               <span>Siapkan Laporan Lengkap PDF</span>
             </Button>
@@ -979,9 +979,9 @@ export function ReportDetailView({
             {isAuthor && !isCompleted && (
               <Link
                 href={`/dashboard/reports/${report.reportCode}/follow-up`}
-                className="inline-flex h-9 items-center gap-2 rounded-lg border border-stone-300 bg-white px-3 text-xs font-semibold text-stone-700 shadow-2xs hover:bg-stone-50 transition-colors"
+                className="inline-flex h-9 items-center gap-2 rounded-lg border border-border bg-white px-3 text-xs font-semibold text-muted-foreground hover:bg-muted transition-colors"
               >
-                <Wrench className="size-3.5 text-stone-500" />
+                <Wrench className="size-3.5 text-muted-foreground" />
                 <span className="hidden sm:inline">Intervensi</span>
               </Link>
             )}
@@ -989,82 +989,82 @@ export function ReportDetailView({
         </div>
 
         {/* 3. Metadata Card (2 Baris persis screenshot sparta-maintenance) */}
-        <div className="mt-5 overflow-hidden rounded-xl border border-stone-200/90 bg-white shadow-2xs">
+        <div className="mt-5 overflow-hidden rounded-lg border border-border/90 bg-white">
           {/* Baris 1: Target, Lokasi, NIK Teknisi, Nama Teknisi, Cabang */}
           <div className="grid grid-cols-2 gap-4 p-5 sm:grid-cols-5">
             <div>
-              <p className="text-[11px] font-bold text-stone-400 uppercase tracking-wider">
+              <p className="text-xs font-bold text-muted-foreground uppercase tracking-wider">
                 Target / Objek
               </p>
-              <p className="mt-1 font-bold text-stone-900">{targetName}</p>
-              <p className="text-xs text-stone-500">{targetSub}</p>
+              <p className="mt-1 font-bold text-foreground">{targetName}</p>
+              <p className="text-xs text-muted-foreground">{targetSub}</p>
             </div>
 
             <div>
-              <p className="text-[11px] font-bold text-stone-400 uppercase tracking-wider">
+              <p className="text-xs font-bold text-muted-foreground uppercase tracking-wider">
                 Lokasi / Area
               </p>
-              <p className="mt-1 font-bold text-stone-900">{report.area.name}</p>
-              <p className="text-xs text-stone-500">
+              <p className="mt-1 font-bold text-foreground">{report.area.name}</p>
+              <p className="text-xs text-muted-foreground">
                 {report.room?.name || report.area.type}
               </p>
             </div>
 
             <div>
-              <p className="text-[11px] font-bold text-stone-400 uppercase tracking-wider">
+              <p className="text-xs font-bold text-muted-foreground uppercase tracking-wider">
                 NIK Teknisi ES
               </p>
-              <p className="mt-1 font-mono font-bold text-stone-900">{report.author.NIK}</p>
+              <p className="mt-1 font-mono font-bold text-foreground">{report.author.NIK}</p>
             </div>
 
             <div>
-              <p className="text-[11px] font-bold text-stone-400 uppercase tracking-wider">
+              <p className="text-xs font-bold text-muted-foreground uppercase tracking-wider">
                 Nama Teknisi ES
               </p>
-              <p className="mt-1 font-bold text-stone-900">{report.author.name}</p>
+              <p className="mt-1 font-bold text-foreground">{report.author.name}</p>
             </div>
 
             <div>
-              <p className="text-[11px] font-bold text-stone-400 uppercase tracking-wider">
+              <p className="text-xs font-bold text-muted-foreground uppercase tracking-wider">
                 Cabang
               </p>
-              <p className="mt-1 font-bold text-stone-900">{branchName}</p>
+              <p className="mt-1 font-bold text-foreground">{branchName}</p>
             </div>
           </div>
 
-          <div className="h-px bg-stone-100" />
+          <div className="h-px bg-muted" />
 
           {/* Baris 2: Laporan, Waktu, Biaya, Approval */}
-          <div className="grid grid-cols-1 gap-6 bg-stone-50/50 p-5 sm:grid-cols-4">
+          <div className="grid grid-cols-1 gap-6 bg-muted/50 p-5 sm:grid-cols-4">
             {/* Kolom Laporan */}
             <div>
-              <p className="text-[11px] font-bold text-stone-400 uppercase tracking-wider">
+              <p className="text-xs font-bold text-muted-foreground uppercase tracking-wider">
                 Laporan
               </p>
               <div className="mt-2 space-y-1.5 text-xs">
                 <div className="flex justify-between gap-2">
-                  <span className="text-stone-500">Periode:</span>
-                  <span className="font-bold text-stone-900 text-right">{periodLabel}</span>
+                  <span className="text-muted-foreground">Periode:</span>
+                  <span className="font-bold text-foreground text-right">{periodLabel}</span>
                 </div>
                 <div className="flex justify-between gap-2">
-                  <span className="text-stone-500">Item terisi:</span>
-                  <span className="font-bold text-stone-900">
+                  <span className="text-muted-foreground">Item terisi:</span>
+                  <span className="font-bold text-foreground">
                     {completeness.filledItems}
                     {completeness.expectedItems ? ` / ${completeness.expectedItems}` : ""} item
                   </span>
                 </div>
                 <div className="flex justify-between gap-2">
-                  <span className="text-stone-500">Item bermasalah:</span>
+                  <span className="text-muted-foreground">Item bermasalah:</span>
                   <span className="font-bold text-red-600">{itemsWithIssues.length} item</span>
                 </div>
                 <div className="flex justify-between gap-2">
-                  <span className="text-stone-500">Tindak lanjut:</span>
+                  <span className="text-muted-foreground">Tindak lanjut:</span>
                   <span className={cn("font-bold text-right", completeness.followUpComplete ? "text-emerald-700" : "text-amber-700")}>
                     {completeness.followUpLabel}
                   </span>
                 </div>
                 <div className="flex justify-between gap-2">
-                  <span className="text-stone-500">Bukti selesai:</span>
+                  <span className="text-muted-foreground">Bukti selesai:</span>
                   <span className={cn("font-bold text-right", completeness.evidenceComplete ? "text-emerald-700" : "text-amber-700")}>
                     {completeness.evidenceLabel}
                   </span>
@@ -1074,21 +1074,21 @@ export function ReportDetailView({
 
             {/* Kolom Waktu */}
             <div>
-              <p className="text-[11px] font-bold text-stone-400 uppercase tracking-wider">
+              <p className="text-xs font-bold text-muted-foreground uppercase tracking-wider">
                 Waktu
               </p>
               <div className="mt-2 space-y-1.5 text-xs">
                 <div className="flex justify-between">
-                  <span className="text-stone-500">Dibuat:</span>
-                  <span className="font-medium text-stone-800">{formatIndoDateTime(report.createdAt)}</span>
+                  <span className="text-muted-foreground">Dibuat:</span>
+                  <span className="font-medium text-foreground">{formatIndoDateTime(report.createdAt)}</span>
                 </div>
                 <div className="flex justify-between">
-                  <span className="text-stone-500">Update laporan:</span>
-                  <span className="font-medium text-stone-800">{formatIndoDateTime(report.updatedAt)}</span>
+                  <span className="text-muted-foreground">Update laporan:</span>
+                  <span className="font-medium text-foreground">{formatIndoDateTime(report.updatedAt)}</span>
                 </div>
                 <div className="flex justify-between">
-                  <span className="text-stone-500">Selesai final:</span>
-                  <span className="font-medium text-stone-800">
+                  <span className="text-muted-foreground">Selesai final:</span>
+                  <span className="font-medium text-foreground">
                     {isCompleted ? (getReportCompletedAt(report) ? formatIndoDateTime(getReportCompletedAt(report)!) : "Tidak tercatat") : "-"}
                   </span>
                 </div>
@@ -1097,24 +1097,24 @@ export function ReportDetailView({
 
             {/* Kolom Biaya */}
             <div>
-              <p className="text-[11px] font-bold text-stone-400 uppercase tracking-wider">
+              <p className="text-xs font-bold text-muted-foreground uppercase tracking-wider">
                 Biaya
               </p>
               <div className="mt-2 space-y-1.5 text-xs">
                 <div className="flex justify-between">
-                  <span className="text-stone-500">Estimasi:</span>
+                  <span className="text-muted-foreground">Estimasi:</span>
                   <span className="font-bold text-brand-strong">
                     {totalEstimasi === null ? "-" : formatRupiah(totalEstimasi)}
                   </span>
                 </div>
                 <div className="flex justify-between">
-                  <span className="text-stone-500">Realisasi:</span>
+                  <span className="text-muted-foreground">Realisasi:</span>
                   <span className="font-bold text-emerald-600">
                     {actualCost === null ? "-" : formatRupiah(actualCost)}
                   </span>
                 </div>
                 <div className="flex justify-between">
-                  <span className="text-stone-500">Selisih:</span>
+                  <span className="text-muted-foreground">Selisih:</span>
                   <span className="font-bold text-brand-strong">
                     {costVariance === null ? "-" : formatRupiah(costVariance)}
                   </span>
@@ -1124,13 +1124,13 @@ export function ReportDetailView({
 
             {/* Kolom Review / Rantai Approval */}
             <div>
-              <p className="text-[11px] font-bold text-stone-400 uppercase tracking-wider">
+              <p className="text-xs font-bold text-muted-foreground uppercase tracking-wider">
                 Persetujuan
               </p>
               <div className="mt-2 space-y-1.5 text-xs">
                 <div className="flex justify-between gap-2">
-                  <span className="text-stone-500">Review Coord:</span>
-                  <span className="font-bold text-stone-800 text-right">
+                  <span className="text-muted-foreground">Review Coord:</span>
+                  <span className="font-bold text-foreground text-right">
                     {latestCoordApproval
                       ? latestCoordApproval.decision === "approve"
                         ? `Disetujui (${latestCoordApproval.actorName})`
@@ -1143,8 +1143,8 @@ export function ReportDetailView({
                   </span>
                 </div>
                 <div className="flex justify-between gap-2">
-                  <span className="text-stone-500">Review Manager:</span>
-                  <span className="font-bold text-stone-800 text-right">
+                  <span className="text-muted-foreground">Review Manager:</span>
+                  <span className="font-bold text-foreground text-right">
                     {latestMgrApproval
                       ? latestMgrApproval.decision === "approve"
                         ? `Disetujui (${latestMgrApproval.actorName})`
@@ -1158,8 +1158,8 @@ export function ReportDetailView({
                 </div>
                 {(needsRequester || has065 || latestReqApproval) && (
                   <div className="flex justify-between gap-2">
-                    <span className="text-stone-500">Review Requester:</span>
-                    <span className="font-bold text-stone-800 text-right">
+                    <span className="text-muted-foreground">Review Requester:</span>
+                    <span className="font-bold text-foreground text-right">
                       {latestReqApproval
                         ? latestReqApproval.decision === "approve"
                           ? `Disetujui (${latestReqApproval.actorName})`
@@ -1173,8 +1173,8 @@ export function ReportDetailView({
                   </div>
                 )}
                 <div className="flex justify-between gap-2">
-                  <span className="text-stone-500">Google Drive:</span>
-                  <span className="font-medium text-stone-700">
+                  <span className="text-muted-foreground">Google Drive:</span>
+                  <span className="font-medium text-muted-foreground">
                     {currentPdfUrl ? (
                       <a
                         href={currentPdfUrl}
@@ -1185,7 +1185,7 @@ export function ReportDetailView({
                         Tersinkron <ExternalLink className="size-2.5" />
                       </a>
                     ) : (
-                      <span className="text-stone-400">Belum diupload</span>
+                      <span className="text-muted-foreground">Belum diupload</span>
                     )}
                   </span>
                 </div>
@@ -1195,7 +1195,7 @@ export function ReportDetailView({
         </div>
 
         {/* 4. Tabs Navigation Bar */}
-        <div className="mt-6 flex border-b border-stone-200 bg-white rounded-t-xl px-2 pt-1 shadow-2xs">
+        <div className="mt-6 flex border-b border-border bg-white rounded-t-lg px-2 pt-1">
           <Button variant="ghost"
             type="button"
             onClick={() => setActiveTab("checklist")}
@@ -1203,12 +1203,12 @@ export function ReportDetailView({
               "h-auto flex items-center gap-2 border-b-2 px-4 py-3 text-xs font-bold transition-colors",
               activeTab === "checklist"
                 ? "border-brand text-brand-strong"
-                : "border-transparent text-stone-500 hover:text-stone-900"
+                : "border-transparent text-muted-foreground hover:text-foreground"
             )}
           >
             <ClipboardCheck className="size-4" />
             <span>Checklist</span>
-            <span className="rounded-md bg-stone-100 px-1.5 py-0.5 text-[10px] font-bold text-stone-700">
+            <span className="rounded-md bg-muted px-1.5 py-0.5 text-xs font-bold text-muted-foreground">
               {rawItems.length}
             </span>
           </Button>
@@ -1220,12 +1220,12 @@ export function ReportDetailView({
               "h-auto flex items-center gap-2 border-b-2 px-4 py-3 text-xs font-bold transition-colors",
               activeTab === "pekerjaan"
                 ? "border-brand text-brand-strong"
-                : "border-transparent text-stone-500 hover:text-stone-900"
+                : "border-transparent text-muted-foreground hover:text-foreground"
             )}
           >
             <Wrench className="size-4" />
             <span>Pekerjaan & Biaya</span>
-            <span className="rounded-md bg-amber-100 px-1.5 py-0.5 text-[10px] font-bold text-amber-800">
+            <span className="rounded-md bg-amber-100 px-1.5 py-0.5 text-xs font-bold text-amber-800">
               {workItems.length}
             </span>
           </Button>
@@ -1237,12 +1237,12 @@ export function ReportDetailView({
               "h-auto flex items-center gap-2 border-b-2 px-4 py-3 text-xs font-bold transition-colors",
               activeTab === "dokumentasi"
                 ? "border-brand text-brand-strong"
-                : "border-transparent text-stone-500 hover:text-stone-900"
+                : "border-transparent text-muted-foreground hover:text-foreground"
             )}
           >
             <Camera className="size-4" />
             <span>Dokumentasi</span>
-            <span className="rounded-md bg-emerald-100 px-1.5 py-0.5 text-[10px] font-bold text-emerald-800">
+            <span className="rounded-md bg-emerald-100 px-1.5 py-0.5 text-xs font-bold text-emerald-800">
               {totalCombinedPhotosCount}
             </span>
           </Button>
@@ -1254,7 +1254,7 @@ export function ReportDetailView({
               "h-auto flex items-center gap-2 border-b-2 px-4 py-3 text-xs font-bold transition-colors",
               activeTab === "riwayat"
                 ? "border-brand text-brand-strong"
-                : "border-transparent text-stone-500 hover:text-stone-900"
+                : "border-transparent text-muted-foreground hover:text-foreground"
             )}
           >
             <History className="size-4" />
@@ -1269,7 +1269,7 @@ export function ReportDetailView({
                 "h-auto flex items-center gap-2 border-b-2 px-4 py-3 text-xs font-bold transition-colors",
                 activeTab === "aksi"
                   ? "border-brand text-brand-strong"
-                  : "border-transparent text-stone-500 hover:text-stone-900"
+                  : "border-transparent text-muted-foreground hover:text-foreground"
               )}
             >
               <ShieldAlert className="size-4" />
@@ -1291,8 +1291,8 @@ export function ReportDetailView({
                   className={cn(
                     "rounded-lg px-3 py-1.5 text-xs font-bold transition-colors",
                     checklistFilter === "semua"
-                      ? "bg-ink text-white shadow-2xs"
-                      : "bg-white text-stone-700 border border-stone-200 hover:bg-stone-50"
+                      ? "bg-ink text-white"
+                      : "bg-white text-muted-foreground border border-border hover:bg-muted"
                   )}
                 >
                   Semua ({rawItems.length})
@@ -1303,8 +1303,8 @@ export function ReportDetailView({
                   className={cn(
                     "rounded-lg px-3 py-1.5 text-xs font-bold transition-colors",
                     checklistFilter === "bermasalah"
-                      ? "bg-brand text-stone-950 shadow-2xs"
-                      : "bg-white text-stone-700 border border-stone-200 hover:bg-stone-50"
+                      ? "bg-brand text-foreground"
+                      : "bg-white text-muted-foreground border border-border hover:bg-muted"
                   )}
                 >
                   Bermasalah ({itemsWithIssues.length})
@@ -1315,8 +1315,8 @@ export function ReportDetailView({
                   className={cn(
                     "rounded-lg px-3 py-1.5 text-xs font-bold transition-colors",
                     checklistFilter === "ada_foto"
-                      ? "bg-ink text-white shadow-2xs"
-                      : "bg-white text-stone-700 border border-stone-200 hover:bg-stone-50"
+                      ? "bg-ink text-white"
+                      : "bg-white text-muted-foreground border border-border hover:bg-muted"
                   )}
                 >
                   Ada foto ({itemsWithPhotos.length})
@@ -1324,13 +1324,13 @@ export function ReportDetailView({
               </div>
 
               <div className="relative w-full sm:w-64">
-                <Search className="pointer-events-none absolute left-3 top-2.5 size-3.5 text-stone-400" />
+                <Search className="pointer-events-none absolute left-3 top-2.5 size-3.5 text-muted-foreground" />
                 <Input
                   type="text"
                   placeholder="Cari item checklist..."
                   value={searchItem}
                   onChange={(e) => setSearchItem(e.target.value)}
-                  className="h-8.5 w-full rounded-lg border border-stone-200 bg-white pl-8 pr-3 text-xs placeholder:text-stone-400 focus:border-brand focus:outline-none"
+                  className="h-8.5 w-full rounded-lg border border-border bg-white pl-8 pr-3 text-xs placeholder:text-muted-foreground focus:border-brand focus:outline-none"
                 />
               </div>
             </div>
@@ -1339,23 +1339,23 @@ export function ReportDetailView({
             {groupedCategories.map((group) => (
               <div
                 key={group.id}
-                className="overflow-hidden rounded-xl border border-stone-200/90 bg-white shadow-2xs"
+                className="overflow-hidden rounded-lg border border-border/90 bg-white"
               >
                 {/* Group Category Header */}
-                <div className="flex items-center justify-between border-b border-stone-200 bg-stone-50/80 px-4 py-3">
+                <div className="flex items-center justify-between border-b border-border bg-muted/80 px-4 py-3">
                   <div>
-                    <h3 className="text-xs font-black uppercase tracking-wide text-stone-900">
+                    <h3 className="text-xs font-black uppercase tracking-wide text-foreground">
                       {group.title}
                     </h3>
-                    <p className="text-[11px] text-stone-500 mt-0.5">
+                    <p className="text-xs text-muted-foreground mt-0.5">
                       {group.items.length} item ditampilkan
                     </p>
                   </div>
                   <div className="flex items-center gap-2 text-xs">
-                    <span className="rounded-md bg-red-50 px-2 py-0.5 font-bold text-red-700 text-[11px] border border-red-200">
+                    <span className="rounded-md bg-red-50 px-2 py-0.5 font-bold text-red-700 text-xs border border-red-200">
                       {group.issuesCount} bermasalah
                     </span>
-                    <span className="rounded-md bg-stone-100 px-2 py-0.5 font-bold text-stone-600 text-[11px]">
+                    <span className="rounded-md bg-muted px-2 py-0.5 font-bold text-muted-foreground text-xs">
                       {group.photosCount} foto
                     </span>
                   </div>
@@ -1365,7 +1365,7 @@ export function ReportDetailView({
                 <div className="overflow-x-auto">
                   <Table className="w-full text-left text-xs">
                     <TableHeader>
-                      <TableRow className="border-b border-stone-200 bg-stone-50/50 text-[11px] font-bold text-stone-500 uppercase tracking-wider">
+                      <TableRow className="border-b border-border bg-muted/50 text-xs font-bold text-muted-foreground uppercase tracking-wider">
                         <TableHead className="whitespace-normal py-2.5 px-4 w-16">ID</TableHead>
                         <TableHead className="whitespace-normal py-2.5 px-4">Item</TableHead>
                         <TableHead className="whitespace-normal py-2.5 px-4 w-32">Kondisi</TableHead>
@@ -1373,7 +1373,7 @@ export function ReportDetailView({
                         <TableHead className="whitespace-normal py-2.5 px-4 w-28">Realisasi</TableHead>
                       </TableRow>
                     </TableHeader>
-                    <TableBody className="divide-y divide-stone-100">
+                    <TableBody className="divide-y divide-border">
                       {group.items.map((item) => {
                         const condDisplay = getChecklistConditionDisplay(item.condition)
                         const badgeStyles: Record<typeof condDisplay.tone, string> = {
@@ -1381,8 +1381,8 @@ export function ReportDetailView({
                           danger: "bg-red-50 text-red-700 border-red-200",
                           urgent: "bg-red-100 text-red-900 border-red-300",
                           warning: "bg-amber-50 text-amber-800 border-amber-200",
-                          info: "bg-brand-soft text-brand-strong border-orange-200",
-                          neutral: "bg-stone-100 text-stone-600 border-stone-200",
+                          info: "bg-brand-soft text-brand-strong border-brand/40",
+                          neutral: "bg-muted text-muted-foreground border-border",
                         }
                         const estimate = getItemEstimate(item)
 
@@ -1390,15 +1390,15 @@ export function ReportDetailView({
                           <TableRow
                             key={item.id}
                             id={`item-row-${item.id}`}
-                            className="hover:bg-stone-50/80 transition-colors"
+                            className="hover:bg-muted/80 transition-colors"
                           >
-                            <TableCell className="whitespace-normal py-3 px-4 font-mono font-bold text-stone-500">
+                            <TableCell className="whitespace-normal py-3 px-4 font-mono font-bold text-muted-foreground">
                               {item.id}
                             </TableCell>
                             <TableCell className="whitespace-normal py-3 px-4">
-                              <p className="font-bold text-stone-900">{item.label}</p>
+                              <p className="font-bold text-foreground">{item.label}</p>
                               {item.notes && (
-                                <p className="text-[11px] text-stone-500 mt-0.5">
+                                <p className="text-xs text-muted-foreground mt-0.5">
                                   Catatan: {item.notes}
                                 </p>
                               )}
@@ -1414,7 +1414,7 @@ export function ReportDetailView({
                                           title: `${item.label} (Foto ${idx + 1})`,
                                         })
                                       }
-                                      className="group relative size-10 overflow-hidden p-0 rounded-md border border-stone-200 hover:border-brand"
+                                      className="group relative size-10 overflow-hidden p-0 rounded-md border border-border hover:border-brand"
                                     >
                                       {/* eslint-disable-next-line @next/next/no-img-element */}
                                       <img
@@ -1443,10 +1443,10 @@ export function ReportDetailView({
                                 ) : null}
                               </span>
                             </TableCell>
-                            <TableCell className="whitespace-normal py-3 px-4 whitespace-nowrap text-stone-500 font-medium">
+                            <TableCell className="whitespace-normal py-3 px-4 whitespace-nowrap text-muted-foreground font-medium">
                               {estimate === null ? "—" : formatRupiah(estimate)}
                             </TableCell>
-                            <TableCell className="whitespace-normal py-3 px-4 whitespace-nowrap text-stone-500 font-medium">
+                            <TableCell className="whitespace-normal py-3 px-4 whitespace-nowrap text-muted-foreground font-medium">
                               —
                             </TableCell>
                           </TableRow>
@@ -1463,26 +1463,26 @@ export function ReportDetailView({
         {/* 6. Tab Content: Pekerjaan & Biaya */}
         {activeTab === "pekerjaan" && (
           <div className="mt-5 space-y-4">
-            <div className="rounded-xl border border-stone-200/90 bg-white p-5 shadow-2xs">
-              <h3 className="text-xs font-black uppercase tracking-wide text-stone-900">
+            <div className="rounded-lg border border-border/90 bg-white p-5">
+              <h3 className="text-xs font-black uppercase tracking-wide text-foreground">
                 Rincian Pekerjaan Perbaikan & Suku Cadang
               </h3>
-              <p className="text-xs text-stone-500 mt-1">
+              <p className="text-xs text-muted-foreground mt-1">
                 Daftar temuan kondisi abnormal yang memerlukan penggantian spare part atau tindak lanjut teknisi.
               </p>
 
               {workItems.length === 0 ? (
-                <div className="mt-6 rounded-lg border border-dashed border-stone-200 p-8 text-center">
+                <div className="mt-6 rounded-lg border border-dashed border-border p-8 text-center">
                   <CheckCircle2 className="mx-auto size-8 text-emerald-500" />
-                  <p className="mt-2 text-xs font-bold text-stone-800">
+                  <p className="mt-2 text-xs font-bold text-foreground">
                     Tidak ada temuan pekerjaan abnormal
                   </p>
-                  <p className="text-[11px] text-stone-400">
+                  <p className="text-xs text-muted-foreground">
                     Seluruh item checklist berada dalam kondisi baik dan berfungsi normal.
                   </p>
                 </div>
               ) : (
-                <div className="mt-4 divide-y divide-stone-100">
+                <div className="mt-4 divide-y divide-border">
                   {workItems.map((item, idx) => {
                     const followUp014 = getFollowUp014(item)
                     const materials = getMaterials014(followUp014)
@@ -1498,11 +1498,11 @@ export function ReportDetailView({
                         <div className="flex flex-wrap items-start justify-between gap-3">
                           <div>
                             <div className="flex flex-wrap items-center gap-2">
-                              <span className="font-mono text-xs font-bold text-stone-500">
+                              <span className="font-mono text-xs font-bold text-muted-foreground">
                                 #{idx + 1}
                               </span>
-                              <span className="text-xs font-bold text-stone-900">{item.label}</span>
-                              <span className="rounded bg-red-50 px-1.5 py-0.5 text-[10px] font-bold text-red-700 border border-red-200">
+                              <span className="text-xs font-bold text-foreground">{item.label}</span>
+                              <span className="rounded bg-red-50 px-1.5 py-0.5 text-xs font-bold text-red-700 border border-red-200">
                                 {getChecklistConditionDisplay(item.condition).shortLabel}
                               </span>
                               {item.repairForm === REPAIR_TANPA_BIAYA && (
@@ -1511,25 +1511,25 @@ export function ReportDetailView({
                                 </Badge>
                               )}
                             </div>
-                            {item.notes && <p className="mt-1 text-xs text-stone-500">Catatan: {item.notes}</p>}
+                            {item.notes && <p className="mt-1 text-xs text-muted-foreground">Catatan: {item.notes}</p>}
                           </div>
                           <div className="text-right">
-                            <p className="text-xs font-bold text-stone-900">
+                            <p className="text-xs font-bold text-foreground">
                               {estimate === null ? "—" : formatRupiah(estimate)}
                             </p>
-                            <p className="text-[10px] text-stone-400">Estimasi Biaya</p>
+                            <p className="text-xs text-muted-foreground">Estimasi Biaya</p>
                           </div>
                         </div>
 
                         {followUp014 && (
-                          <div className="mt-3 space-y-3 rounded-lg border border-stone-200 bg-stone-50 p-4 text-xs">
-                            <h4 className="font-bold text-stone-900">
+                          <div className="mt-3 space-y-3 rounded-lg border border-border bg-muted p-4 text-xs">
+                            <h4 className="font-bold text-foreground">
                               Form 014 · Estimasi Biaya Sipil &amp; ME
                             </h4>
                             {materials.length > 0 ? (
                               <div className="overflow-x-auto">
                                 <Table className="w-full min-w-[540px] text-left">
-                                  <TableHeader className="border-b border-stone-200 text-stone-600">
+                                  <TableHeader className="border-b border-border text-muted-foreground">
                                     <TableRow>
                                       <TableHead scope="col" className="whitespace-normal p-2">Material / Pekerjaan</TableHead>
                                       <TableHead scope="col" className="whitespace-normal p-2 text-right">Jumlah</TableHead>
@@ -1538,7 +1538,7 @@ export function ReportDetailView({
                                       <TableHead scope="col" className="whitespace-normal p-2 text-right">Subtotal</TableHead>
                                     </TableRow>
                                   </TableHeader>
-                                  <TableBody className="divide-y divide-stone-200">
+                                  <TableBody className="divide-y divide-border">
                                     {materials.map((material, index) => {
                                       const quantity = readMaterialNumber(material.jumlah)
                                       const unitPrice = readMaterialNumber(material.hargaUnit)
@@ -1562,12 +1562,12 @@ export function ReportDetailView({
                                 </Table>
                               </div>
                             ) : (
-                              <p className="text-stone-600">Belum ada rincian material tersimpan.</p>
+                              <p className="text-muted-foreground">Belum ada rincian material tersimpan.</p>
                             )}
                             {followUp014.catatan && (
-                              <p className="whitespace-pre-line text-stone-600">Catatan estimasi: {followUp014.catatan}</p>
+                              <p className="whitespace-pre-line text-muted-foreground">Catatan estimasi: {followUp014.catatan}</p>
                             )}
-                            <div className="flex justify-between gap-3 border-t border-stone-200 pt-2 font-bold">
+                            <div className="flex justify-between gap-3 border-t border-border pt-2 font-bold">
                               <span>Total Estimasi Form 014</span>
                               <span>{estimate === null ? "—" : formatRupiah(estimate)}</span>
                             </div>
@@ -1575,8 +1575,8 @@ export function ReportDetailView({
                         )}
 
                         {followUp065 && (
-                          <div className="mt-3 space-y-3 rounded-lg border border-stone-200 bg-stone-50 p-4 text-xs">
-                            <h4 className="font-bold text-stone-900">{FORM_065_LABEL}</h4>
+                          <div className="mt-3 space-y-3 rounded-lg border border-border bg-muted p-4 text-xs">
+                            <h4 className="font-bold text-foreground">{FORM_065_LABEL}</h4>
                             <dl className="grid gap-3 sm:grid-cols-2">
                               {[
                                 ["Jenis pekerjaan", workType],
@@ -1588,15 +1588,15 @@ export function ReportDetailView({
                                 ["Tindakan", followUp065.tindakan],
                               ].map(([label, value]) => (
                                 <div key={label}>
-                                  <dt className="text-stone-500">{label}</dt>
-                                  <dd className="mt-0.5 break-words font-semibold text-stone-900">{value || "—"}</dd>
+                                  <dt className="text-muted-foreground">{label}</dt>
+                                  <dd className="mt-0.5 break-words font-semibold text-foreground">{value || "—"}</dd>
                                 </div>
                               ))}
                             </dl>
                             {parts.length > 0 && (
                               <div className="overflow-x-auto">
                                 <Table className="w-full min-w-[420px] text-left">
-                                  <TableHeader className="border-b border-stone-200 text-stone-600">
+                                  <TableHeader className="border-b border-border text-muted-foreground">
                                     <TableRow>
                                       <TableHead className="whitespace-normal p-2">Spare Part</TableHead>
                                       <TableHead className="whitespace-normal p-2">No. Part / Seri</TableHead>
@@ -1604,7 +1604,7 @@ export function ReportDetailView({
                                       <TableHead className="whitespace-normal p-2 text-right">Jumlah</TableHead>
                                     </TableRow>
                                   </TableHeader>
-                                  <TableBody className="divide-y divide-stone-200">
+                                  <TableBody className="divide-y divide-border">
                                     {parts.map((part, partIndex) => (
                                       <TableRow key={part.id || partIndex}>
                                         <TableCell className="whitespace-normal p-2">{part.namaPart || "—"}</TableCell>
@@ -1619,7 +1619,7 @@ export function ReportDetailView({
                                 </Table>
                               </div>
                             )}
-                            <div className="pt-2 border-t border-stone-200">
+                            <div className="pt-2 border-t border-border">
                               <Button variant="ghost" size="sm"
                                 type="button"
                                 onClick={() => {
@@ -1649,22 +1649,22 @@ export function ReportDetailView({
             </div>
 
             {storedEvidence && (storedEvidence.form014 || storedEvidence.form065) && (
-              <div className="rounded-xl border border-emerald-200 bg-white p-5 shadow-2xs space-y-3 text-xs">
+              <div className="rounded-lg border border-emerald-200 bg-white p-5 space-y-3 text-xs">
                 <div className="flex flex-wrap items-center justify-between gap-2">
-                  <h3 className="text-xs font-black uppercase tracking-wide text-stone-900">
+                  <h3 className="text-xs font-black uppercase tracking-wide text-foreground">
                     Bukti Penyelesaian Pekerjaan
                   </h3>
-                  <span className="text-[11px] text-stone-500">
+                  <span className="text-xs text-muted-foreground">
                     Dilaporkan oleh {storedEvidence.submittedByName || storedEvidence.submittedByNik || "-"} ·{" "}
                     {storedEvidence.submittedAt ? formatIndoDateTime(storedEvidence.submittedAt) : "-"}
                   </span>
                 </div>
                 {storedEvidence.form014 && (
-                  <div className="rounded-lg border border-orange-200 bg-orange-50/40 p-3 space-y-1.5">
-                    <p className="font-bold text-orange-950">
+                  <div className="rounded-lg border border-brand/40 bg-brand-soft/40 p-3 space-y-1.5">
+                    <p className="font-bold text-accent-foreground">
                       Form 014 · Actual Pembelian Barang: {formatRupiah(storedEvidence.form014.actualPurchaseAmount)}
                     </p>
-                    <p className="text-stone-700">
+                    <p className="text-muted-foreground">
                       Foto Saat Pekerjaan: {storedEvidence.form014.workPhotos.length} | Foto Bon Pembelian:{" "}
                       {storedEvidence.form014.receiptPhotos.length} | Bukti Transfer Pengembalian:{" "}
                       {storedEvidence.form014.refundTransferPhotos.length}
@@ -1672,23 +1672,23 @@ export function ReportDetailView({
                   </div>
                 )}
                 {storedEvidence.form065 && (
-                  <div className="rounded-lg border border-stone-200 bg-stone-100/40 p-3 space-y-1.5">
-                    <p className="font-bold text-stone-950">
+                  <div className="rounded-lg border border-border bg-muted/40 p-3 space-y-1.5">
+                    <p className="font-bold text-foreground">
                       Form 065 · Serah Terima Unit:{" "}
                       {storedEvidence.form065.handoverConfirmed ? "Terkonfirmasi" : "Belum"} (Penerima:{" "}
                       {storedEvidence.form065.handoverRecipient})
                     </p>
                     {storedEvidence.form065.handoverNotes && (
-                      <p className="text-stone-700">Catatan serah terima: {storedEvidence.form065.handoverNotes}</p>
+                      <p className="text-muted-foreground">Catatan serah terima: {storedEvidence.form065.handoverNotes}</p>
                     )}
-                    <p className="text-stone-700">
+                    <p className="text-muted-foreground">
                       Foto dengan Unit: {storedEvidence.form065.repairWithUnitPhotos.length} | Foto Selfie dengan User:{" "}
                       {storedEvidence.form065.selfieWithUserPhotos.length}
                     </p>
                   </div>
                 )}
                 {storedEvidence.notes && (
-                  <p className="text-stone-600">Catatan penyelesaian: {storedEvidence.notes}</p>
+                  <p className="text-muted-foreground">Catatan penyelesaian: {storedEvidence.notes}</p>
                 )}
               </div>
             )}
@@ -1698,21 +1698,21 @@ export function ReportDetailView({
         {/* 7. Tab Content: Dokumentasi */}
         {activeTab === "dokumentasi" && (
           <div className="mt-5 space-y-4">
-            <div className="rounded-xl border border-stone-200/90 bg-white p-5 shadow-2xs">
-              <h3 className="text-xs font-black uppercase tracking-wide text-stone-900">
+            <div className="rounded-lg border border-border/90 bg-white p-5">
+              <h3 className="text-xs font-black uppercase tracking-wide text-foreground">
                 Galeri Foto Bukti Pemeriksaan Lapangan
               </h3>
-              <p className="text-xs text-stone-500 mt-1">
+              <p className="text-xs text-muted-foreground mt-1">
                 Foto bukti dokumentasi yang diambil teknisi saat pelaksanaan checklist di lapangan.
               </p>
 
               {totalPhotosCount === 0 ? (
-                <div className="mt-6 rounded-lg border border-dashed border-stone-200 p-8 text-center">
+                <div className="mt-6 rounded-lg border border-dashed border-border p-8 text-center">
                   <ImageIcon className="mx-auto size-8 text-stone-300" />
-                  <p className="mt-2 text-xs font-bold text-stone-800">
+                  <p className="mt-2 text-xs font-bold text-foreground">
                     Belum ada foto dokumentasi
                   </p>
-                  <p className="text-[11px] text-stone-400">
+                  <p className="text-xs text-muted-foreground">
                     Teknisi belum mengunggah foto bukti untuk laporan ini.
                   </p>
                 </div>
@@ -1728,7 +1728,7 @@ export function ReportDetailView({
                             title: `${it.label} (Foto ${pIdx + 1})`,
                           })
                         }
-                        className="group relative cursor-pointer overflow-hidden rounded-lg border border-stone-200 bg-stone-100 hover:border-brand transition-all"
+                        className="group relative cursor-pointer overflow-hidden rounded-lg border border-border bg-muted hover:border-brand transition-all"
                       >
                         {/* eslint-disable-next-line @next/next/no-img-element */}
                         <img
@@ -1737,8 +1737,8 @@ export function ReportDetailView({
                           className="aspect-square size-full object-cover transition-transform group-hover:scale-105"
                         />
                         <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/80 via-black/40 to-transparent p-2 text-white">
-                          <p className="line-clamp-1 text-[10px] font-bold">{it.label}</p>
-                          <p className="text-[9px] text-stone-300 font-mono">{photo.fileId?.slice(0, 8)}</p>
+                          <p className="line-clamp-1 text-xs font-bold">{it.label}</p>
+                          <p className="text-xs text-stone-300 font-mono">{photo.fileId?.slice(0, 8)}</p>
                         </div>
                       </div>
                     ))
@@ -1748,11 +1748,11 @@ export function ReportDetailView({
             </div>
 
             {completionPhotoCount > 0 && storedEvidence && (
-              <div className="rounded-xl border border-stone-200/90 bg-white p-5 shadow-2xs">
-                <h3 className="text-xs font-black uppercase tracking-wide text-stone-900">
+              <div className="rounded-lg border border-border/90 bg-white p-5">
+                <h3 className="text-xs font-black uppercase tracking-wide text-foreground">
                   Galeri Foto Bukti Penyelesaian Pekerjaan
                 </h3>
-                <p className="text-xs text-stone-500 mt-1">
+                <p className="text-xs text-muted-foreground mt-1">
                   Dokumentasi pelaksanaan perbaikan, bon pembelian, bukti transfer pengembalian, dan serah terima unit.
                 </p>
                 <div className="mt-5 grid grid-cols-2 gap-4 sm:grid-cols-4 lg:grid-cols-6">
@@ -1780,7 +1780,7 @@ export function ReportDetailView({
                             title: `${group.label} (${pIdx + 1})`,
                           })
                         }
-                        className="group relative cursor-pointer overflow-hidden rounded-lg border border-stone-200 bg-stone-100 hover:border-brand transition-all"
+                        className="group relative cursor-pointer overflow-hidden rounded-lg border border-border bg-muted hover:border-brand transition-all"
                       >
                         {/* eslint-disable-next-line @next/next/no-img-element */}
                         <img
@@ -1789,8 +1789,8 @@ export function ReportDetailView({
                           className="aspect-square size-full object-cover transition-transform group-hover:scale-105"
                         />
                         <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/80 via-black/40 to-transparent p-2 text-white">
-                          <p className="line-clamp-1 text-[10px] font-bold">{group.label}</p>
-                          <p className="text-[9px] text-stone-300 font-mono">{photo.fileId.slice(0, 8)}</p>
+                          <p className="line-clamp-1 text-xs font-bold">{group.label}</p>
+                          <p className="text-xs text-stone-300 font-mono">{photo.fileId.slice(0, 8)}</p>
                         </div>
                       </div>
                     )),
@@ -1805,18 +1805,18 @@ export function ReportDetailView({
         {activeTab === "riwayat" && (
           <div className="mt-5 space-y-4">
             <RevisionHistory revisions={report.revisions} />
-            <div className="rounded-xl border border-stone-200/90 bg-white p-5 shadow-2xs">
-              <h3 className="text-xs font-black uppercase tracking-wide text-stone-900">
+            <div className="rounded-lg border border-border/90 bg-white p-5">
+              <h3 className="text-xs font-black uppercase tracking-wide text-foreground">
                 Riwayat & Log Aktivitas Laporan
               </h3>
-              <div className="mt-6 relative border-l border-stone-200 ml-4 space-y-6 pb-2">
+              <div className="mt-6 relative border-l border-border ml-4 space-y-6 pb-2">
                 <div className="relative pl-6">
                   <div className="absolute -left-1.5 top-1 size-3 rounded-full border-2 border-white bg-stone-400" />
-                  <p className="text-xs font-bold text-stone-900">Laporan Dibuat (Draft)</p>
-                  <p className="text-[11px] text-stone-500 mt-0.5">
+                  <p className="text-xs font-bold text-foreground">Laporan Dibuat (Draft)</p>
+                  <p className="text-xs text-muted-foreground mt-0.5">
                     Oleh {report.author.name} ({report.author.NIK})
                   </p>
-                  <p className="text-[10px] text-stone-400 mt-1 font-mono">
+                  <p className="text-xs text-muted-foreground mt-1 font-mono">
                     {formatIndoDateTime(report.createdAt)}
                   </p>
                 </div>
@@ -1824,13 +1824,13 @@ export function ReportDetailView({
                 {!isDraft && !report.revisions.length && (
                   <div className="relative pl-6">
                     <div className="absolute -left-1.5 top-1 size-3 rounded-full border-2 border-white bg-brand" />
-                    <p className="text-xs font-bold text-stone-900">
+                    <p className="text-xs font-bold text-foreground">
                       Disubmit ke Antrean Review Coordinator
                     </p>
-                    <p className="text-[11px] text-stone-500 mt-0.5">
+                    <p className="text-xs text-muted-foreground mt-0.5">
                       Laporan checklist diselesaikan dan diteruskan untuk review level BMC.
                     </p>
-                    <p className="text-[10px] text-stone-400 mt-1 font-mono">
+                    <p className="text-xs text-muted-foreground mt-1 font-mono">
                       {getReviewSubmittedAt(report) ? formatIndoDateTime(getReviewSubmittedAt(report)!) : "Waktu submit tidak tercatat (laporan historis)"}
                     </p>
                   </div>
@@ -1848,18 +1848,18 @@ export function ReportDetailView({
                           "absolute -left-1.5 top-1 size-3 rounded-full border-2 border-white",
                           isApprove ? "bg-emerald-600" : isRevision ? "bg-amber-500" : "bg-red-600"
                         )} />
-                        <p className="text-xs font-bold text-stone-900">
+                        <p className="text-xs font-bold text-foreground">
                           {isApprove
                             ? `Disetujui oleh ${app.role} (${app.actorName})`
                             : isRevision
                               ? `Minta Revisi oleh ${app.role} (${app.actorName})`
                               : `Ditolak permanen oleh ${app.role} (${app.actorName})`}
                         </p>
-                        <p className="text-[11px] text-stone-500 mt-0.5">
+                        <p className="text-xs text-muted-foreground mt-0.5">
                           Tahap: {app.stage || "-"}{app.reportVersion ? ` · Versi laporan ${app.reportVersion}` : ""} · NIK: {app.actorNik || "-"}
                           {app.notes ? ` · Catatan: "${app.notes}"` : ""}
                         </p>
-                        <p className="text-[10px] text-stone-400 mt-1 font-mono">
+                        <p className="text-xs text-muted-foreground mt-1 font-mono">
                           {formatIndoDateTime(app.decidedAt)}
                         </p>
                       </div>
@@ -1869,15 +1869,15 @@ export function ReportDetailView({
                   return (
                     <div key={`exec-${idx}`} className="relative pl-6">
                       <div className="absolute -left-1.5 top-1 size-3 rounded-full border-2 border-white bg-brand" />
-                      <p className="text-xs font-bold text-stone-900">
+                      <p className="text-xs font-bold text-foreground">
                         {ex.actionLabel} · {ex.actorName} ({ex.actorNik})
                       </p>
-                      <p className="text-[11px] text-stone-500 mt-0.5">
+                      <p className="text-xs text-muted-foreground mt-0.5">
                         Status: {ex.previousStatus} → {ex.nextStatus}
                         {ex.referenceNo ? ` · Ref: ${ex.referenceNo}` : ""}
                         {ex.notes ? ` · Catatan: "${ex.notes}"` : ""}
                       </p>
-                      <p className="text-[10px] text-stone-400 mt-1 font-mono">
+                      <p className="text-xs text-muted-foreground mt-1 font-mono">
                         {formatIndoDateTime(ex.performedAt)}
                       </p>
                     </div>
@@ -1887,13 +1887,13 @@ export function ReportDetailView({
                 {isCompleted && (
                   <div className="relative pl-6">
                     <div className="absolute -left-1.5 top-1 size-3 rounded-full border-2 border-white bg-emerald-600" />
-                    <p className="text-xs font-bold text-stone-900">
+                    <p className="text-xs font-bold text-foreground">
                       Disetujui & Selesai (Final)
                     </p>
-                    <p className="text-[11px] text-stone-500 mt-0.5">
+                    <p className="text-xs text-muted-foreground mt-0.5">
                       Laporan telah diverifikasi penuh dan ditutup dengan sukses.
                     </p>
-                    <p className="text-[10px] text-stone-400 mt-1 font-mono">
+                    <p className="text-xs text-muted-foreground mt-1 font-mono">
                       {getReportCompletedAt(report) ? formatIndoDateTime(getReportCompletedAt(report)!) : "Waktu selesai tidak tercatat"}
                     </p>
                   </div>
@@ -1910,11 +1910,11 @@ export function ReportDetailView({
               {...notesSummary}
               description="Baca seluruh catatan BES dan reviewer sebelumnya sebelum memberi keputusan."
             />
-            <div className="rounded-xl border border-stone-200/90 bg-white p-5 shadow-2xs">
-              <h3 className="text-xs font-black uppercase tracking-wide text-stone-900">
+            <div className="rounded-lg border border-border/90 bg-white p-5">
+              <h3 className="text-xs font-black uppercase tracking-wide text-foreground">
                 Panel Persetujuan & Keputusan Reviewer
               </h3>
-              <p className="text-xs text-stone-500 mt-1">
+              <p className="text-xs text-muted-foreground mt-1">
                 Tinjau kelengkapan form checklist sebelum memberikan status persetujuan.
               </p>
 
@@ -1957,7 +1957,7 @@ export function ReportDetailView({
               )}
 
               {!canReview && (
-                <p className="mt-4 text-xs text-stone-600">
+                <p className="mt-4 text-xs text-muted-foreground">
                   Laporan ini tidak sedang menunggu keputusan akunmu.
                 </p>
               )}
@@ -1996,7 +1996,7 @@ export function ReportDetailView({
                         : "Tolak laporan ini secara permanen?"}
                   </AlertDialogTitle>
                   {reviewDecision !== "approve" && (
-                    <p className="mt-2 text-center text-xs leading-relaxed text-stone-700">
+                    <p className="mt-2 text-center text-xs leading-relaxed text-muted-foreground">
                       {REVIEW_DECISION_COPY[reviewDecision].consequence}
                     </p>
                   )}
@@ -2038,7 +2038,7 @@ export function ReportDetailView({
                       type="button"
                       disabled={isReviewPending}
                       onClick={() => setReviewDecision(null)}
-                      className="rounded-lg border border-stone-300 px-4 py-2 text-xs font-semibold disabled:opacity-50"
+                      className="rounded-lg border border-border px-4 py-2 text-xs font-semibold disabled:opacity-50"
                     >
                       Batal
                     </Button>
