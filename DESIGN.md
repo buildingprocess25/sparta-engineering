@@ -13,6 +13,25 @@ SPARTA uses a luxury operational interface: black/silver structure, white workin
 
 Use orange deliberately. It should mark action and urgency, not decorate every card.
 
+### Palette tokens (2026-12-01, V14.6L)
+
+Decided with the product owner: orange action, warm neutral, ink black. Tokens live in
+`app/globals.css` (`@theme inline` and the light working-surface block).
+
+| Token / class | Value | Use |
+|---|---|---|
+| `brand` (`bg-brand`) | `#ff8a2a` | Fill of primary buttons, active toggles, markers. Always with ink text (8:1). Never as text on white. |
+| `brand-hover` | `#e0751d` | Hover fill of brand buttons. |
+| `brand-strong` (`text-brand-strong`) | `#c2410c` | Orange **text** on light surfaces (5.2:1). |
+| `brand-soft` (`bg-brand-soft`) | `#fff3e7` | Tinted surface for the active / in-progress state. |
+| `ink` (`text-ink`) | `#111111` | Primary text, identity black, text on brand fill. |
+| Neutrals | Tailwind `stone` | One warm-neutral family for surfaces, borders, secondary text (`stone-600`+ for text). No `slate`/`zinc`/`gray` mixing. |
+
+Status colors are limited to three semantic hues: green (`emerald`) = selesai, amber = perlu
+perhatian / revisi / menunggu proses luar, red = ditolak / terlewat. Waiting-for-approval stages use
+neutral chips whose label names the role; the in-progress state uses brand orange. No per-role hues
+(purple, blue, indigo) and no decorative blue/sky info boxes.
+
 ## Materials
 
 - Glassmorphism appears as subtle white/silver surfaces with restrained borders, backdrop blur, and layered highlights.

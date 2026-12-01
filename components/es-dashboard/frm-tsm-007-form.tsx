@@ -374,8 +374,8 @@ export function FrmTsm007Form({
                               <div>
                                 <p className="mb-2 text-[11px] font-bold text-[#707784] tracking-wider uppercase">AKAN DIHANDLE <span className="text-red-500">*</span></p>
                                 <div className="flex rounded-xl bg-[#f5f5f3] p-1">
-                                  <Button variant="ghost" type="button" onClick={() => updateItem(item.id, { handler: "BES" })} className={["inline-block h-auto shrink gap-0 whitespace-normal rounded-none border-0 bg-transparent p-0 font-normal text-inherit shadow-none hover:bg-transparent hover:text-inherit", cn("flex-1 rounded-lg py-2.5 text-[13px] font-semibold transition-all", state?.handler === "BES" ? "bg-[#ff8a2a] text-white shadow" : "text-[#707784] hover:text-[#111111]")].filter(Boolean).join(" ")}>BES</Button>
-                                  <Button variant="ghost" type="button" onClick={() => updateItem(item.id, { handler: "EKSTERNAL" })} className={["inline-block h-auto shrink gap-0 whitespace-normal rounded-none border-0 bg-transparent p-0 font-normal text-inherit shadow-none hover:bg-transparent hover:text-inherit", cn("flex-1 rounded-lg py-2.5 text-[13px] font-semibold transition-all", state?.handler === "EKSTERNAL" ? "bg-[#ff8a2a] text-white shadow" : "text-[#707784] hover:text-[#111111]")].filter(Boolean).join(" ")}>Eksternal</Button>
+                                  <Button variant="ghost" type="button" onClick={() => updateItem(item.id, { handler: "BES" })} className={["inline-block h-auto shrink gap-0 whitespace-normal rounded-none border-0 bg-transparent p-0 font-normal text-inherit shadow-none hover:bg-transparent hover:text-inherit", cn("flex-1 rounded-lg py-2.5 text-[13px] font-semibold transition-all", state?.handler === "BES" ? "bg-[#ff8a2a] text-[#111111] shadow" : "text-[#707784] hover:text-[#111111]")].filter(Boolean).join(" ")}>BES</Button>
+                                  <Button variant="ghost" type="button" onClick={() => updateItem(item.id, { handler: "EKSTERNAL" })} className={["inline-block h-auto shrink gap-0 whitespace-normal rounded-none border-0 bg-transparent p-0 font-normal text-inherit shadow-none hover:bg-transparent hover:text-inherit", cn("flex-1 rounded-lg py-2.5 text-[13px] font-semibold transition-all", state?.handler === "EKSTERNAL" ? "bg-[#ff8a2a] text-[#111111] shadow" : "text-[#707784] hover:text-[#111111]")].filter(Boolean).join(" ")}>Eksternal</Button>
                                 </div>
                               </div>
                               <div className="border-t border-[#eeeeec] pt-4">
@@ -457,7 +457,7 @@ export function FrmTsm007Form({
       )}
 
       <div className="pt-2">
-        <Button type="button" onClick={handleSubmit} disabled={isPending} className="h-12 w-full rounded-2xl bg-[#ff8a2a] text-sm font-bold text-white shadow-lg shadow-[#ff8a2a]/25 transition-all hover:bg-[#ea580c] disabled:opacity-50">
+        <Button type="button" onClick={handleSubmit} disabled={isPending} className="h-12 w-full rounded-2xl bg-[#ff8a2a] text-sm font-bold text-[#111111] shadow-lg shadow-[#ff8a2a]/25 transition-all hover:bg-[#ea580c] disabled:opacity-50">
           {isPending ? (
             <div className="flex items-center gap-2"><Loader2 className="size-4 animate-spin" /><span>Menyimpan Laporan PLTS...</span></div>
           ) : (

@@ -835,7 +835,7 @@ export function FrmTs045Form({
           type="button"
           onClick={handleSubmit}
           disabled={!canSubmit || isSubmitting}
-          className="h-12 w-full rounded-2xl bg-[#ff8a2a] text-sm font-bold text-white shadow-lg shadow-[#ff8a2a]/25 transition-all hover:bg-[#ea580c] disabled:opacity-50"
+          className="h-12 w-full rounded-2xl bg-[#ff8a2a] text-sm font-bold text-[#111111] shadow-lg shadow-[#ff8a2a]/25 transition-all hover:bg-[#ea580c] disabled:opacity-50"
         >
           {isSubmitting ? (
             <div className="flex items-center gap-2">

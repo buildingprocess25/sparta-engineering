@@ -644,7 +644,7 @@ export function SharedChecklistForm({
                                       <div className="flex rounded-xl bg-[#f5f5f3] p-1">
                                         <Button variant="ghost"
                                           type="button"
-                                          className="flex-1 rounded-lg py-2.5 text-[13px] font-semibold transition-all bg-[#ff8a2a] text-white shadow cursor-default"
+                                          className="flex-1 rounded-lg py-2.5 text-[13px] font-semibold transition-all bg-[#ff8a2a] text-[#111111] shadow cursor-default"
                                         >
                                           BES
                                         </Button>

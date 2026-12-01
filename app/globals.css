@@ -5,6 +5,14 @@
 @custom-variant dark (&:is(.dark *));
 
 @theme inline {
+    /* SPARTA brand palette (V14.6L): orange action, warm neutral, ink black.
+       brand = button/marker fill (pair with ink text, 8:1), brand-strong = orange TEXT on light (5.2:1),
+       brand-soft = tinted surface for the active/attention state, ink = primary text and identity black. */
+    --color-brand: #ff8a2a;
+    --color-brand-hover: #e0751d;
+    --color-brand-strong: #c2410c;
+    --color-brand-soft: #fff3e7;
+    --color-ink: #111111;
     --font-heading: var(--font-sans);
     --font-sans: Geist, ui-sans-serif, sans-serif, system-ui;
     --color-sidebar-ring: var(--sidebar-ring);
@@ -240,29 +248,30 @@ body:has([data-sparta-workspace="light"]),
 .notification-workspace {
     color-scheme: light;
 
-    --background: #f8fafc;
-    --foreground: #0f172a;
+    /* V14.6L: one warm-neutral family (stone) instead of blue-tinted slate. */
+    --background: #fafaf9;
+    --foreground: #111111;
 
     --card: #ffffff;
-    --card-foreground: #0f172a;
+    --card-foreground: #111111;
 
     --popover: #ffffff;
-    --popover-foreground: #0f172a;
+    --popover-foreground: #111111;
 
     --primary: #ff8a2a;
-    --primary-foreground: #171717;
+    --primary-foreground: #111111;
 
-    --secondary: #f1f5f9;
-    --secondary-foreground: #334155;
+    --secondary: #f5f5f4;
+    --secondary-foreground: #44403c;
 
-    --muted: #f1f5f9;
-    --muted-foreground: #475569;
+    --muted: #f5f5f4;
+    --muted-foreground: #57534e;
 
     --accent: #fff3e7;
     --accent-foreground: #7c2d12;
 
-    --border: #e2e8f0;
-    --input: #94a3b8;
+    --border: #e7e5e4;
+    --input: #a8a29e;
 
     --destructive: #a91932;
     --destructive-foreground: #ffffff;

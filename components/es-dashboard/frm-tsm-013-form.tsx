@@ -826,7 +826,7 @@ export function FrmTsm013Form({
                                   className={["inline-block h-auto shrink gap-0 whitespace-normal rounded-none border-0 bg-transparent p-0 font-normal text-inherit shadow-none hover:bg-transparent hover:text-inherit", cn(
                                     "flex-1 rounded-lg py-2.5 text-[13px] font-semibold transition-all",
                                     itemState.handler === "BES"
-                                      ? "bg-[#ff8a2a] text-white shadow"
+                                      ? "bg-[#ff8a2a] text-[#111111] shadow"
                                       : "text-[#707784] hover:text-[#111111]"
                                   )].filter(Boolean).join(" ")}
                                 >
@@ -838,7 +838,7 @@ export function FrmTsm013Form({
                                   className={["inline-block h-auto shrink gap-0 whitespace-normal rounded-none border-0 bg-transparent p-0 font-normal text-inherit shadow-none hover:bg-transparent hover:text-inherit", cn(
                                     "flex-1 rounded-lg py-2.5 text-[13px] font-semibold transition-all",
                                     itemState.handler === "EKSTERNAL"
-                                      ? "bg-[#ff8a2a] text-white shadow"
+                                      ? "bg-[#ff8a2a] text-[#111111] shadow"
                                       : "text-[#707784] hover:text-[#111111]"
                                   )].filter(Boolean).join(" ")}
                                 >
@@ -995,7 +995,7 @@ export function FrmTsm013Form({
         <Button
           type="submit"
           disabled={submitting}
-          className="w-full sm:w-auto h-11 px-6 rounded-xl bg-[#ff8a2a] hover:bg-[#e67519] text-white font-bold text-xs shadow-md transition-all flex items-center justify-center gap-2"
+          className="w-full sm:w-auto h-11 px-6 rounded-xl bg-[#ff8a2a] hover:bg-[#e67519] text-[#111111] font-bold text-xs shadow-md transition-all flex items-center justify-center gap-2"
         >
           {submitting ? (
             <>

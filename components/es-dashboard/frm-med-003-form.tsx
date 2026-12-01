@@ -973,7 +973,7 @@ export function FrmMed003Form({
                   "h-7 px-3 rounded-lg text-xs font-semibold transition-colors shadow-xs",
                   isReadOnly && "cursor-not-allowed opacity-90",
                   hotWorkActive
-                    ? "bg-[#ff8a2a] text-white hover:bg-[#e0751d]"
+                    ? "bg-[#ff8a2a] text-[#111111] hover:bg-[#e0751d]"
                     : "border border-[#e2e8f0] bg-white text-[#475569] hover:bg-[#f8fafc] hover:text-[#111111]"
                 )].filter(Boolean).join(" ")}
               >
@@ -1051,7 +1051,7 @@ export function FrmMed003Form({
                   "h-7 px-3 rounded-lg text-xs font-semibold transition-colors shadow-xs",
                   isReadOnly && "cursor-not-allowed opacity-90",
                   heightActive
-                    ? "bg-[#ff8a2a] text-white hover:bg-[#e0751d]"
+                    ? "bg-[#ff8a2a] text-[#111111] hover:bg-[#e0751d]"
                     : "border border-[#e2e8f0] bg-white text-[#475569] hover:bg-[#f8fafc] hover:text-[#111111]"
                 )].filter(Boolean).join(" ")}
               >
@@ -1129,7 +1129,7 @@ export function FrmMed003Form({
                   "h-7 px-3 rounded-lg text-xs font-semibold transition-colors shadow-xs",
                   isReadOnly && "cursor-not-allowed opacity-90",
                   confineActive
-                    ? "bg-[#ff8a2a] text-white hover:bg-[#e0751d]"
+                    ? "bg-[#ff8a2a] text-[#111111] hover:bg-[#e0751d]"
                     : "border border-[#e2e8f0] bg-white text-[#475569] hover:bg-[#f8fafc] hover:text-[#111111]"
                 )].filter(Boolean).join(" ")}
               >
@@ -1203,7 +1203,7 @@ export function FrmMed003Form({
                   "h-7 px-3 rounded-lg text-xs font-semibold transition-colors shadow-xs",
                   isReadOnly && "cursor-not-allowed opacity-90",
                   electricalActive
-                    ? "bg-[#ff8a2a] text-white hover:bg-[#e0751d]"
+                    ? "bg-[#ff8a2a] text-[#111111] hover:bg-[#e0751d]"
                     : "border border-[#e2e8f0] bg-white text-[#475569] hover:bg-[#f8fafc] hover:text-[#111111]"
                 )].filter(Boolean).join(" ")}
               >
@@ -1459,7 +1459,7 @@ export function FrmMed003Form({
           <Button
             type="submit"
             disabled={isSubmitting}
-            className="h-12 md:h-14 w-full bg-[#ff8a2a] hover:bg-[#e0751d] text-white font-semibold rounded-xl gap-2 shadow-sm text-sm md:text-base cursor-pointer"
+            className="h-12 md:h-14 w-full bg-[#ff8a2a] hover:bg-[#e0751d] text-[#111111] font-semibold rounded-xl gap-2 shadow-sm text-sm md:text-base cursor-pointer"
           >
             {isSubmitting ? (
               "Menyimpan Izin Kerja..."

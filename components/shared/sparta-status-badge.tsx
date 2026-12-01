@@ -15,16 +15,18 @@ export type SpartaStatusTone =
   | "manager"
   | "requester"
 
+// V14.6L: brand palette only. Waiting stages are neutral (the label names who), the active/in-progress
+// state is brand orange, and only three semantic hues remain: green done, amber needs attention, red rejected.
 const toneClasses: Record<SpartaStatusTone, string> = {
-  neutral: "border-slate-200 bg-slate-100 text-slate-700",
+  neutral: "border-stone-200 bg-stone-100 text-stone-700",
   success: "border-emerald-200 bg-emerald-50 text-emerald-800",
-  danger: "border-rose-200 bg-rose-50 text-rose-800",
+  danger: "border-red-200 bg-red-50 text-red-800",
   warning: "border-amber-200 bg-amber-50 text-amber-900",
-  info: "border-sky-200 bg-sky-50 text-sky-800",
-  revision: "border-orange-200 bg-orange-50 text-orange-900",
-  coordinator: "border-purple-200 bg-purple-50 text-purple-800",
-  manager: "border-blue-200 bg-blue-50 text-blue-800",
-  requester: "border-indigo-200 bg-indigo-50 text-indigo-800",
+  info: "border-orange-200 bg-brand-soft text-brand-strong",
+  revision: "border-amber-300 bg-amber-50 text-amber-900",
+  coordinator: "border-stone-200 bg-stone-100 text-stone-800",
+  manager: "border-stone-200 bg-stone-100 text-stone-800",
+  requester: "border-stone-200 bg-stone-100 text-stone-800",
 }
 
 type SpartaStatusBadgeProps = {
@@ -59,7 +61,7 @@ export function SpartaStatusBadge({
 
 const permitTones: Record<string, SpartaStatusTone> = {
   PENDING_MANAGER: "manager",
-  PENDING_P2K3: "warning",
+  PENDING_P2K3: "manager",
   PENDING_SECRETARY: "coordinator",
   APPROVED: "success",
   COMPLETED: "success",

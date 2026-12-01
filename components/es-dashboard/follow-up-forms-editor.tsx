@@ -835,7 +835,7 @@ export function FollowUpFormsEditor({
                   onClick={() => updateField065(activeUnit.key, "jenis", "PERBAIKAN")}
                   className={`h-10 rounded-lg text-xs font-bold transition-all ${
                     itemData.jenis === "PERBAIKAN"
-                      ? "bg-[#ff8a2a] text-white shadow-sm"
+                      ? "bg-[#ff8a2a] text-[#111111] shadow-sm"
                       : "text-zinc-600 hover:text-zinc-900"
                   }`}
                 >
@@ -846,7 +846,7 @@ export function FollowUpFormsEditor({
                   onClick={() => updateField065(activeUnit.key, "jenis", "PENGGANTIAN_SPARE_PART")}
                   className={`h-10 rounded-lg text-xs font-bold transition-all ${
                     itemData.jenis === "PENGGANTIAN_SPARE_PART"
-                      ? "bg-[#ff8a2a] text-white shadow-sm"
+                      ? "bg-[#ff8a2a] text-[#111111] shadow-sm"
                       : "text-zinc-600 hover:text-zinc-900"
                   }`}
                 >
@@ -1136,7 +1136,7 @@ export function FollowUpFormsEditor({
             <Button variant="default"
               type="button"
               onClick={handleNext}
-              className="inline-flex h-11 items-center justify-center gap-1.5 rounded-xl bg-[#ff8a2a] px-5 text-xs font-bold text-white shadow-sm hover:bg-[#f07b1a] transition-all active:scale-95"
+              className="inline-flex h-11 items-center justify-center gap-1.5 rounded-xl bg-[#ff8a2a] px-5 text-xs font-bold text-[#111111] shadow-sm hover:bg-[#f07b1a] transition-all active:scale-95"
             >
               Selanjutnya
               <ChevronRight className="size-4" />
@@ -1146,7 +1146,7 @@ export function FollowUpFormsEditor({
               type="button"
               onClick={handleSubmit}
               disabled={isSubmitting}
-              className="inline-flex h-11 items-center justify-center gap-2 rounded-xl bg-[#ff8a2a] px-5 text-xs font-bold text-white shadow-[0_4px_14px_rgba(255,138,42,0.35)] hover:bg-[#f07b1a] transition-all disabled:opacity-50 active:scale-95"
+              className="inline-flex h-11 items-center justify-center gap-2 rounded-xl bg-[#ff8a2a] px-5 text-xs font-bold text-[#111111] shadow-[0_4px_14px_rgba(255,138,42,0.35)] hover:bg-[#f07b1a] transition-all disabled:opacity-50 active:scale-95"
             >
               {isSubmitting ? (
                 <>

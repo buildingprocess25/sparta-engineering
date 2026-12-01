@@ -776,7 +776,7 @@ export function FrmTsm001Form({
                     className={["inline-block h-auto shrink gap-0 whitespace-normal rounded-none border-0 bg-transparent p-0 font-normal text-inherit shadow-none hover:bg-transparent hover:text-inherit", cn(
                       "flex-1 rounded-lg py-2 text-xs font-semibold transition-all",
                       atsTest.handler === "BES"
-                        ? "bg-[#ff8a2a] text-white shadow"
+                        ? "bg-[#ff8a2a] text-[#111111] shadow"
                         : "text-[#707784] hover:text-[#111111]"
                     )].filter(Boolean).join(" ")}
                   >
@@ -790,7 +790,7 @@ export function FrmTsm001Form({
                     className={["inline-block h-auto shrink gap-0 whitespace-normal rounded-none border-0 bg-transparent p-0 font-normal text-inherit shadow-none hover:bg-transparent hover:text-inherit", cn(
                       "flex-1 rounded-lg py-2 text-xs font-semibold transition-all",
                       atsTest.handler === "EKSTERNAL"
-                        ? "bg-[#ff8a2a] text-white shadow"
+                        ? "bg-[#ff8a2a] text-[#111111] shadow"
                         : "text-[#707784] hover:text-[#111111]"
                     )].filter(Boolean).join(" ")}
                   >
@@ -1030,7 +1030,7 @@ export function FrmTsm001Form({
           type="button"
           onClick={handleSubmit}
           disabled={isPending}
-          className="h-12 w-full rounded-xl bg-[#ff8a2a] text-sm font-bold text-white shadow-lg shadow-[#ff8a2a]/20 hover:bg-[#e67a22] disabled:opacity-50"
+          className="h-12 w-full rounded-xl bg-[#ff8a2a] text-sm font-bold text-[#111111] shadow-lg shadow-[#ff8a2a]/20 hover:bg-[#e67a22] disabled:opacity-50"
         >
           {isPending ? (
             <div className="flex items-center gap-2">

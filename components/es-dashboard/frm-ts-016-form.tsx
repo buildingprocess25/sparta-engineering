@@ -938,7 +938,7 @@ export function FrmTs016Form({
           type="button"
           onClick={handleSubmit}
           disabled={isPending}
-          className="h-12 w-full rounded-xl bg-[#ff8a2a] text-sm font-bold text-white shadow-lg shadow-[#ff8a2a]/20 hover:bg-[#e67a22] disabled:opacity-50"
+          className="h-12 w-full rounded-xl bg-[#ff8a2a] text-sm font-bold text-[#111111] shadow-lg shadow-[#ff8a2a]/20 hover:bg-[#e67a22] disabled:opacity-50"
         >
           {isPending ? (
             <div className="flex items-center gap-2">

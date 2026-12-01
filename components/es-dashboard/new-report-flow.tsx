@@ -66,7 +66,7 @@ export function NewReportFlow({ userNik, initialWorkPermitStatus }: NewReportFlo
               className={
                 hasWorkPermit
                   ? "shrink-0 inline-flex items-center justify-center rounded-xl bg-emerald-700 px-4 py-2 sm:px-5 sm:py-2.5 text-xs sm:text-sm font-semibold text-white hover:bg-emerald-800 transition-colors shadow-xs"
-                  : "shrink-0 inline-flex items-center justify-center rounded-xl bg-[#ff8a2a] px-4 py-2 sm:px-5 sm:py-2.5 text-xs sm:text-sm font-semibold text-white hover:bg-[#e0751d] transition-colors shadow-xs"
+                  : "shrink-0 inline-flex items-center justify-center rounded-xl bg-[#ff8a2a] px-4 py-2 sm:px-5 sm:py-2.5 text-xs sm:text-sm font-semibold text-[#111111] hover:bg-[#e0751d] transition-colors shadow-xs"
               }
             >
               {hasWorkPermit ? "Lihat Izin Kerja" : "Buka Form"}

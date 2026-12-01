@@ -903,7 +903,7 @@ export function FrmTs064Form({
             <Button
               type="submit"
               disabled={submitting || (!isRepairMode && evaluatedCount < totalItemsCount)}
-              className="h-11 rounded-xl bg-[#ff8a2a] px-6 text-xs font-bold text-white shadow-md hover:bg-[#e0751e] disabled:opacity-50"
+              className="h-11 rounded-xl bg-[#ff8a2a] px-6 text-xs font-bold text-[#111111] shadow-md hover:bg-[#e0751e] disabled:opacity-50"
             >
               {submitting ? (
                 <>

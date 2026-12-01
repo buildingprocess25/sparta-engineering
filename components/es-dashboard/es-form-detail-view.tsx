@@ -921,13 +921,13 @@ export function EsFormDetailView({
                                       "inline-block rounded-lg px-3 py-1 text-xs font-bold",
                                       item.handler === "EKSTERNAL"
                                         ? "bg-gray-100 text-gray-400"
-                                        : "bg-[#ff8a2a] text-white shadow-xs"
+                                        : "bg-[#ff8a2a] text-[#111111] shadow-xs"
                                     )}
                                   >
                                     BES
                                   </span>
                                   {item.handler === "EKSTERNAL" && (
-                                    <span className="inline-block rounded-lg bg-[#ff8a2a] px-3 py-1 text-xs font-bold text-white shadow-xs">
+                                    <span className="inline-block rounded-lg bg-[#ff8a2a] px-3 py-1 text-xs font-bold text-[#111111] shadow-xs">
                                       Eksternal
                                     </span>
                                   )}
@@ -1154,7 +1154,7 @@ export function EsFormDetailView({
           <Button
             type="button"
             onClick={() => router.push("/dashboard")}
-            className="h-11 w-full bg-[#ff8a2a] text-white font-bold text-xs shadow-md hover:bg-[#f07b1a]"
+            className="h-11 w-full bg-[#ff8a2a] text-[#111111] font-bold text-xs shadow-md hover:bg-[#f07b1a]"
           >
             <Home className="mr-1.5 size-4" />
             Kembali ke To-Do List Dashboard

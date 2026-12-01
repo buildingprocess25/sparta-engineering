@@ -820,7 +820,7 @@ export function FrmTs063Form({
                                   className={["inline-block h-auto shrink gap-0 whitespace-normal rounded-none border-0 bg-transparent p-0 font-normal text-inherit shadow-none hover:bg-transparent hover:text-inherit", cn(
                                     "flex-1 rounded-lg py-2.5 text-[13px] font-semibold transition-all",
                                     state.handler === "BES"
-                                      ? "bg-[#ff8a2a] text-white shadow"
+                                      ? "bg-[#ff8a2a] text-[#111111] shadow"
                                       : "text-[#707784] hover:text-[#111111]"
                                   )].filter(Boolean).join(" ")}
                                 >
@@ -834,7 +834,7 @@ export function FrmTs063Form({
                                   className={["inline-block h-auto shrink gap-0 whitespace-normal rounded-none border-0 bg-transparent p-0 font-normal text-inherit shadow-none hover:bg-transparent hover:text-inherit", cn(
                                     "flex-1 rounded-lg py-2.5 text-[13px] font-semibold transition-all",
                                     state.handler === "EKSTERNAL"
-                                      ? "bg-[#ff8a2a] text-white shadow"
+                                      ? "bg-[#ff8a2a] text-[#111111] shadow"
                                       : "text-[#707784] hover:text-[#111111]"
                                   )].filter(Boolean).join(" ")}
                                 >
@@ -1026,7 +1026,7 @@ export function FrmTs063Form({
             type="button"
             onClick={handleSubmit}
             disabled={isPending}
-            className="h-11 rounded-xl bg-[#ff8a2a] px-6 text-sm font-bold text-white shadow-md hover:bg-[#e6761b] disabled:opacity-50"
+            className="h-11 rounded-xl bg-[#ff8a2a] px-6 text-sm font-bold text-[#111111] shadow-md hover:bg-[#e6761b] disabled:opacity-50"
           >
             {isPending ? (
               <>

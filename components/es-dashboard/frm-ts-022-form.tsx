@@ -892,7 +892,7 @@ export function FrmTs022Form({
         <Button
           type="submit"
           disabled={submitting}
-          className="w-full sm:w-auto h-11 px-6 rounded-xl bg-[#ff8a2a] hover:bg-[#e67519] text-white font-bold text-xs shadow-md transition-all flex items-center justify-center gap-2"
+          className="w-full sm:w-auto h-11 px-6 rounded-xl bg-[#ff8a2a] hover:bg-[#e67519] text-[#111111] font-bold text-xs shadow-md transition-all flex items-center justify-center gap-2"
         >
           {submitting ? (
             <>

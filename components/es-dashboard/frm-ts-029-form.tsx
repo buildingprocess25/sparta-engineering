@@ -943,7 +943,7 @@ export function FrmTs029Form({
           type="button"
           onClick={handleSubmit}
           disabled={isPending || (!isRepairMode && evaluatedCount < totalCount)}
-          className="bg-[#ff8a2a] hover:bg-[#e67316] text-white font-bold px-6 h-11 text-sm shadow-sm transition-all"
+          className="bg-[#ff8a2a] hover:bg-[#e67316] text-[#111111] font-bold px-6 h-11 text-sm shadow-sm transition-all"
         >
           {isPending ? (
             <>
