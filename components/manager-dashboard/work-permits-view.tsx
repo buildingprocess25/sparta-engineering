@@ -309,13 +309,13 @@ export function WorkPermitsView({
     <div className="space-y-5">
       <div className="space-y-6">
       {/* Header Bar */}
-      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-stone-200 pb-5">
+      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-border pb-5">
         <div>
           <p className="font-mono text-xs text-muted-foreground">SAT/FRM/MED/003</p>
           <h1 className="mt-1 text-2xl font-semibold tracking-tight text-foreground">
             Persetujuan Izin Kerja K3
           </h1>
-          <p className="mt-1 text-sm text-stone-600">
+          <p className="mt-1 text-sm text-muted-foreground">
             Verifikasi kelayakan keselamatan kerja dan pengesahan izin kerja teknisi BES sebelum pekerjaan dimulai.
           </p>
         </div>
@@ -326,7 +326,7 @@ export function WorkPermitsView({
             <Download data-icon="inline-start" />
             Ekspor XLSX
           </Button>
-          <div className="flex items-center gap-2 rounded-xl border border-amber-200 bg-amber-50 px-3.5 py-2">
+          <div className="flex items-center gap-2 rounded-lg border border-amber-200 bg-amber-50 px-3.5 py-2">
             <Clock className="size-4 text-amber-600 animate-pulse" />
             <span className="text-xs font-bold text-amber-900">
               {pendingCount} Menunggu Approval
@@ -340,23 +340,23 @@ export function WorkPermitsView({
         <div
           onClick={() => setFilter("ALL")}
           className={cn(
-            "cursor-pointer rounded-xl border p-4 transition-all shadow-2xs",
+            "cursor-pointer rounded-lg border p-4 transition-all",
             filter === "ALL"
-              ? "border-brand bg-orange-50/50 ring-1 ring-brand"
-              : "border-stone-200 bg-white hover:border-stone-300"
+              ? "border-brand bg-brand-soft/50 ring-1 ring-brand"
+              : "border-border bg-white hover:border-border"
           )}
         >
-          <p className="text-xs font-medium text-stone-500">Total Izin Kerja</p>
-          <p className="mt-1.5 text-2xl font-black text-stone-900">{permits.length}</p>
+          <p className="text-xs font-medium text-muted-foreground">Total Izin Kerja</p>
+          <p className="mt-1.5 text-2xl font-black text-foreground">{permits.length}</p>
         </div>
 
         <div
           onClick={() => setFilter("PENDING")}
           className={cn(
-            "cursor-pointer rounded-xl border p-4 transition-all shadow-2xs",
+            "cursor-pointer rounded-lg border p-4 transition-all",
             filter === "PENDING"
               ? "border-amber-500 bg-amber-50 ring-1 ring-amber-500"
-              : "border-stone-200 bg-white hover:border-stone-300"
+              : "border-border bg-white hover:border-border"
           )}
         >
           <p className="text-xs font-medium text-amber-700">Menunggu Review</p>
@@ -366,10 +366,10 @@ export function WorkPermitsView({
         <div
           onClick={() => setFilter("APPROVED")}
           className={cn(
-            "cursor-pointer rounded-xl border p-4 transition-all shadow-2xs",
+            "cursor-pointer rounded-lg border p-4 transition-all",
             filter === "APPROVED"
               ? "border-emerald-500 bg-emerald-50 ring-1 ring-emerald-500"
-              : "border-stone-200 bg-white hover:border-stone-300"
+              : "border-border bg-white hover:border-border"
           )}
         >
           <p className="text-xs font-medium text-emerald-700">Disetujui (Aktif)</p>
@@ -379,10 +379,10 @@ export function WorkPermitsView({
         <div
           onClick={() => setFilter("REJECTED")}
           className={cn(
-            "cursor-pointer rounded-xl border p-4 transition-all shadow-2xs",
+            "cursor-pointer rounded-lg border p-4 transition-all",
             filter === "REJECTED"
               ? "border-red-500 bg-red-50 ring-1 ring-red-500"
-              : "border-stone-200 bg-white hover:border-stone-300"
+              : "border-border bg-white hover:border-border"
           )}
         >
           <p className="text-xs font-medium text-red-700">Ditolak / Revisi</p>
@@ -393,18 +393,18 @@ export function WorkPermitsView({
       {/* Search and Filters Bar */}
       <div className="flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-3">
         <div className="relative flex-1 max-w-md">
-          <Search className="absolute left-3 top-1/2 -translate-y-1/2 size-4 text-stone-400" />
+          <Search className="absolute left-3 top-1/2 -translate-y-1/2 size-4 text-muted-foreground" />
           <Input aria-label="Cari izin kerja"
             type="text"
             value={search}
             onChange={(e) => setSearch(e.target.value)}
             placeholder="Cari kode izin kerja, nama teknisi, NIK, atau pekerjaan..."
-            className="w-full rounded-xl border border-stone-200 bg-white pl-9 pr-8 py-2 text-xs text-stone-900 placeholder:text-stone-400 focus:border-brand focus:outline-hidden focus:ring-1 focus:ring-brand"
+            className="w-full rounded-lg border border-border bg-white pl-9 pr-8 py-2 text-xs text-foreground placeholder:text-muted-foreground focus:border-brand focus:outline-hidden focus:ring-1 focus:ring-brand"
           />
           {search && (
             <Button variant="ghost" size="icon-xs" aria-label="Hapus pencarian" type="button"
               onClick={() => setSearch("")}
-              className="absolute right-2.5 top-1/2 -translate-y-1/2 text-stone-400 hover:text-stone-600"
+              className="absolute right-2.5 top-1/2 -translate-y-1/2 text-muted-foreground hover:text-muted-foreground"
             >
               <X className="size-3.5" />
             </Button>
@@ -426,8 +426,8 @@ export function WorkPermitsView({
               className={cn(
                 "rounded-lg px-3 py-1.5 text-xs font-semibold whitespace-nowrap transition-colors",
                 filter === item.key
-                  ? "bg-brand text-stone-950 shadow-2xs font-bold"
-                  : "bg-white text-stone-600 border border-stone-200 hover:bg-stone-50"
+                  ? "bg-brand text-foreground font-bold"
+                  : "bg-white text-muted-foreground border border-border hover:bg-muted"
               )}
             >
               {item.label}
@@ -437,9 +437,9 @@ export function WorkPermitsView({
       </div>
 
       {/* Permits Table */}
-      <div className="rounded-2xl border border-stone-200 bg-white shadow-xs overflow-hidden">
+      <div className="rounded-lg border border-border bg-white overflow-hidden">
         <Table className="w-full text-left text-xs">
-            <TableHeader className="border-b border-stone-200 bg-stone-50/75 text-[11px] font-bold text-stone-600 uppercase tracking-wider">
+            <TableHeader className="border-b border-border bg-muted/75 text-xs font-bold text-muted-foreground uppercase tracking-wider">
               <TableRow>
                 <TableHead className="whitespace-normal px-4 py-3.5">Kode Izin Kerja</TableHead>
                 <TableHead className="whitespace-normal px-4 py-3.5">Tanggal / Durasi</TableHead>
@@ -450,11 +450,11 @@ export function WorkPermitsView({
                 <TableHead className="whitespace-normal px-4 py-3.5 text-right">Aksi</TableHead>
               </TableRow>
             </TableHeader>
-            <TableBody className="divide-y divide-stone-100">
+            <TableBody className="divide-y divide-border">
               {filteredPermits.length === 0 ? (
                 <TableRow>
-                  <TableCell colSpan={7} className="whitespace-normal px-4 py-12 text-center text-stone-500">
-                    <ShieldCheck className="mx-auto size-8 text-stone-300 mb-2" />
+                  <TableCell colSpan={7} className="whitespace-normal px-4 py-12 text-center text-muted-foreground">
+                    <ShieldCheck className="mx-auto size-8 text-input mb-2" />
                     Tidak ada pengajuan izin kerja yang sesuai dengan filter.
                   </TableCell>
                 </TableRow>
@@ -467,56 +467,56 @@ export function WorkPermitsView({
                   const hasConfined = safety.confinedSpace?.active
 
                   return (
-                    <TableRow key={p.id} className="hover:bg-stone-50/80 transition-colors">
-                      <TableCell className="whitespace-normal px-4 py-3.5 font-mono font-bold text-stone-900">
+                    <TableRow key={p.id} className="hover:bg-muted/80 transition-colors">
+                      <TableCell className="whitespace-normal px-4 py-3.5 font-mono font-bold text-foreground">
                         {p.permitCode}
                       </TableCell>
-                      <TableCell className="whitespace-normal px-4 py-3.5 text-stone-600">
+                      <TableCell className="whitespace-normal px-4 py-3.5 text-muted-foreground">
                         <div>
                           {formatWorkPermitDateRange(p.workDate, p.workEndDate)}
                         </div>
-                        <div className="text-[10px] text-stone-400">{p.duration}</div>
+                        <div className="text-xs text-muted-foreground">{p.duration}</div>
                       </TableCell>
                       <TableCell className="whitespace-normal px-4 py-3.5">
-                        <div className="font-semibold text-stone-900">
+                        <div className="font-semibold text-foreground">
                           {p.applicant?.name || p.applicantNik}
                         </div>
-                        <div className="text-[10px] text-stone-500">
+                        <div className="text-xs text-muted-foreground">
                           NIK: {p.applicantNik} • {p.applicant?.branchName || "Cabang"}
                         </div>
                       </TableCell>
                       <TableCell className="whitespace-normal px-4 py-3.5 max-w-xs">
-                        <div className="font-semibold text-stone-900 truncate">
+                        <div className="font-semibold text-foreground truncate">
                           {p.kegiatan}
                         </div>
-                        <div className="text-[10px] text-stone-500 truncate">
+                        <div className="text-xs text-muted-foreground truncate">
                           {p.lokasi} • {p.kontraktor || "INTERNAL"}
                         </div>
                       </TableCell>
                       <TableCell className="whitespace-normal px-4 py-3.5">
                         <div className="flex items-center gap-1 flex-wrap">
                           {hasHotWork && (
-                            <span className="inline-flex items-center gap-0.5 rounded px-1.5 py-0.5 text-[9px] font-bold bg-amber-50 text-amber-900 border border-amber-200">
+                            <span className="inline-flex items-center gap-0.5 rounded px-1.5 py-0.5 text-xs font-bold bg-amber-50 text-amber-900 border border-amber-200">
                               <Flame className="size-2.5" /> Api/Las
                             </span>
                           )}
                           {hasHeight && (
-                            <span className="inline-flex items-center gap-0.5 rounded px-1.5 py-0.5 text-[9px] font-bold bg-amber-50 text-amber-900 border border-amber-200">
+                            <span className="inline-flex items-center gap-0.5 rounded px-1.5 py-0.5 text-xs font-bold bg-amber-50 text-amber-900 border border-amber-200">
                               <AlertTriangle className="size-2.5" /> Ketinggian
                             </span>
                           )}
                           {hasElectrical && (
-                            <span className="inline-flex items-center gap-0.5 rounded px-1.5 py-0.5 text-[9px] font-bold bg-amber-50 text-amber-900 border border-amber-200">
+                            <span className="inline-flex items-center gap-0.5 rounded px-1.5 py-0.5 text-xs font-bold bg-amber-50 text-amber-900 border border-amber-200">
                               <Zap className="size-2.5" /> Listrik
                             </span>
                           )}
                           {hasConfined && (
-                            <span className="inline-flex items-center gap-0.5 rounded px-1.5 py-0.5 text-[9px] font-bold bg-amber-50 text-amber-900 border border-amber-200">
+                            <span className="inline-flex items-center gap-0.5 rounded px-1.5 py-0.5 text-xs font-bold bg-amber-50 text-amber-900 border border-amber-200">
                               <HardHat className="size-2.5" /> Ruang Terbatas
                             </span>
                           )}
                           {!hasHotWork && !hasHeight && !hasElectrical && !hasConfined && (
-                            <span className="text-[10px] text-stone-400">Standar K3</span>
+                            <span className="text-xs text-muted-foreground">Standar K3</span>
                           )}
                         </div>
                       </TableCell>
@@ -532,8 +532,8 @@ export function WorkPermitsView({
                           className={cn(
                             "inline-flex items-center gap-1 rounded-lg px-2.5 py-1 text-xs font-bold transition-colors",
                             p.status.startsWith("PENDING_")
-                              ? "bg-brand text-stone-950 hover:bg-brand-hover"
-                              : "bg-stone-100 text-stone-700 hover:bg-stone-200"
+                              ? "bg-brand text-foreground hover:bg-brand-hover"
+                              : "bg-muted text-muted-foreground hover:bg-border"
                           )}
                         >
                           <span>{p.status.startsWith("PENDING_") ? "Review & Sahkan" : "Lihat Detail"}</span>
@@ -558,18 +558,18 @@ export function WorkPermitsView({
         {selectedPermit && (
           <DialogContent
             showCloseButton={false}
-            className="flex max-h-[90dvh] w-full flex-col gap-0 overflow-hidden rounded-2xl bg-white p-0 shadow-2xl sm:max-w-3xl"
+            className="flex max-h-[90dvh] w-full flex-col gap-0 overflow-hidden rounded-lg bg-white p-0 sm:max-w-3xl"
           >
             {/* Modal Header */}
-            <div className="flex items-center justify-between border-b border-stone-200 px-6 py-4 bg-stone-50">
+            <div className="flex items-center justify-between border-b border-border px-6 py-4 bg-muted">
               <div>
                 <div className="flex items-center gap-2">
-                  <span className="font-mono text-xs font-bold text-stone-500">
+                  <span className="font-mono text-xs font-bold text-muted-foreground">
                     {selectedPermit.permitCode}
                   </span>
                   <WorkPermitStatusBadge status={selectedPermit.status} />
                 </div>
-                <DialogTitle className="mt-1 text-lg font-bold text-stone-900">
+                <DialogTitle className="mt-1 text-lg font-bold text-foreground">
                   Form Izin Kerja (SAT/FRM/MED/003)
                 </DialogTitle>
                 <DialogDescription className="sr-only">
@@ -579,158 +579,158 @@ export function WorkPermitsView({
               <Button variant="ghost" size="icon" aria-label="Tutup detail izin kerja" type="button"
                 disabled={actionLoading}
                 onClick={closePermitDetails}
-                className="rounded-lg p-1.5 text-stone-400 hover:bg-stone-200 hover:text-stone-600"
+                className="rounded-lg p-1.5 text-muted-foreground hover:bg-border hover:text-muted-foreground"
               >
                 <X className="size-5" />
               </Button>
             </div>
 
             {/* Modal Body */}
-            <div className="flex-1 overflow-y-auto p-6 space-y-6 text-xs text-stone-700">
+            <div className="flex-1 overflow-y-auto p-6 space-y-6 text-xs text-muted-foreground">
               {/* Section 1: Data Identitas */}
-              <div className="rounded-xl border border-stone-200 bg-stone-50/50 p-4 grid grid-cols-2 sm:grid-cols-3 gap-4">
+              <div className="rounded-lg border border-border bg-muted/50 p-4 grid grid-cols-2 sm:grid-cols-3 gap-4">
                 <div>
-                  <span className="text-[10px] font-semibold text-stone-400 uppercase">
+                  <span className="text-xs font-semibold text-muted-foreground uppercase">
                     Kegiatan / Pekerjaan
                   </span>
-                  <p className="mt-0.5 font-bold text-stone-900">{selectedPermit.kegiatan}</p>
+                  <p className="mt-0.5 font-bold text-foreground">{selectedPermit.kegiatan}</p>
                 </div>
                 <div>
-                  <span className="text-[10px] font-semibold text-stone-400 uppercase">
+                  <span className="text-xs font-semibold text-muted-foreground uppercase">
                     Lokasi Pekerjaan
                   </span>
-                  <p className="mt-0.5 font-bold text-stone-900">{selectedPermit.lokasi}</p>
+                  <p className="mt-0.5 font-bold text-foreground">{selectedPermit.lokasi}</p>
                 </div>
                 <div>
-                  <span className="text-[10px] font-semibold text-stone-400 uppercase">
+                  <span className="text-xs font-semibold text-muted-foreground uppercase">
                     Pelaksana
                   </span>
-                  <p className="mt-0.5 font-bold text-stone-900">
+                  <p className="mt-0.5 font-bold text-foreground">
                     {selectedPermit.kontraktor || "INTERNAL"}
                   </p>
                 </div>
                 <div>
-                  <span className="text-[10px] font-semibold text-stone-400 uppercase">
+                  <span className="text-xs font-semibold text-muted-foreground uppercase">
                     Tanggal Berlaku
                   </span>
-                  <p className="mt-0.5 font-bold text-stone-900">
+                  <p className="mt-0.5 font-bold text-foreground">
                     {formatWorkPermitDateRange(selectedPermit.workDate, selectedPermit.workEndDate)}
                   </p>
                 </div>
                 <div>
-                  <span className="text-[10px] font-semibold text-stone-400 uppercase">
+                  <span className="text-xs font-semibold text-muted-foreground uppercase">
                     Estimasi Waktu
                   </span>
-                  <p className="mt-0.5 font-bold text-stone-900">{selectedPermit.duration}</p>
+                  <p className="mt-0.5 font-bold text-foreground">{selectedPermit.duration}</p>
                 </div>
                 <div>
-                  <span className="text-[10px] font-semibold text-stone-400 uppercase">
+                  <span className="text-xs font-semibold text-muted-foreground uppercase">
                     PIC Pengawas SAT
                   </span>
-                  <p className="mt-0.5 font-bold text-stone-900">{selectedPermit.picSat}</p>
+                  <p className="mt-0.5 font-bold text-foreground">{selectedPermit.picSat}</p>
                 </div>
               </div>
 
               {/* Section 2: Pekerja */}
               <div>
-                <h4 className="font-bold text-stone-900 mb-2">Daftar Pekerja Lapangan</h4>
+                <h4 className="font-bold text-foreground mb-2">Daftar Pekerja Lapangan</h4>
                 <div className="flex items-center gap-2 flex-wrap">
                   {Array.isArray(selectedPermit.workers) && selectedPermit.workers.length > 0 ? (
                     selectedPermit.workers.filter((w): w is string => typeof w === "string").map((w, idx) => (
                       <span
                         key={idx}
-                        className="inline-flex items-center gap-1.5 rounded-lg border border-stone-200 bg-white px-3 py-1.5 text-xs font-semibold text-stone-800"
+                        className="inline-flex items-center gap-1.5 rounded-lg border border-border bg-white px-3 py-1.5 text-xs font-semibold text-foreground"
                       >
-                        <User className="size-3.5 text-stone-400" />
+                        <User className="size-3.5 text-muted-foreground" />
                         {w}
                       </span>
                     ))
                   ) : (
-                    <span className="text-stone-400 italic">Hanya pemohon sendiri</span>
+                    <span className="text-muted-foreground italic">Hanya pemohon sendiri</span>
                   )}
                 </div>
               </div>
 
               {/* Section 3: Aspek Risiko & APD */}
               <div>
-                <h4 className="font-bold text-stone-900 mb-2">Checklist Aspek Risiko & APD</h4>
+                <h4 className="font-bold text-foreground mb-2">Checklist Aspek Risiko & APD</h4>
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                   {/* Hot Work */}
-                  <div className="rounded-xl border border-stone-200 p-3">
-                    <div className="flex items-center gap-1.5 font-bold text-stone-900 mb-1">
+                  <div className="rounded-lg border border-border p-3">
+                    <div className="flex items-center gap-1.5 font-bold text-foreground mb-1">
                       <Flame className="size-3.5 text-amber-700" />
                       <span>Kerja Api (Hot Work):</span>
                       <span
                         className={cn(
-                          "ml-auto text-[10px] px-1.5 py-0.5 rounded font-bold",
+                          "ml-auto text-xs px-1.5 py-0.5 rounded font-bold",
                           selectedSafety.hotWork?.active
                             ? "bg-amber-100 text-amber-900"
-                            : "bg-stone-100 text-stone-500"
+                            : "bg-muted text-muted-foreground"
                         )}
                       >
                         {selectedSafety.hotWork?.active ? "AKTIF" : "TIDAK"}
                       </span>
                     </div>
                     {selectedSafety.hotWork?.active && (
-                      <div className="text-[11px] text-stone-600">
+                      <div className="text-xs text-muted-foreground">
                         Item: {formatItemsList(selectedSafety.hotWork?.items)}
                       </div>
                     )}
                   </div>
 
                   {/* Ketinggian */}
-                  <div className="rounded-xl border border-stone-200 p-3">
-                    <div className="flex items-center gap-1.5 font-bold text-stone-900 mb-1">
+                  <div className="rounded-lg border border-border p-3">
+                    <div className="flex items-center gap-1.5 font-bold text-foreground mb-1">
                       <AlertTriangle className="size-3.5 text-amber-700" />
                       <span>Kerja Ketinggian & Galian:</span>
                       <span
                         className={cn(
-                          "ml-auto text-[10px] px-1.5 py-0.5 rounded font-bold",
+                          "ml-auto text-xs px-1.5 py-0.5 rounded font-bold",
                           selectedSafety.workHeight?.active
                             ? "bg-amber-100 text-amber-900"
-                            : "bg-stone-100 text-stone-500"
+                            : "bg-muted text-muted-foreground"
                         )}
                       >
                         {selectedSafety.workHeight?.active ? "AKTIF" : "TIDAK"}
                       </span>
                     </div>
                     {selectedSafety.workHeight?.active && (
-                      <div className="text-[11px] text-stone-600">
+                      <div className="text-xs text-muted-foreground">
                         Item: {formatItemsList(selectedSafety.workHeight?.items)}
                       </div>
                     )}
                   </div>
 
                   {/* Listrik */}
-                  <div className="rounded-xl border border-stone-200 p-3">
-                    <div className="flex items-center gap-1.5 font-bold text-stone-900 mb-1">
+                  <div className="rounded-lg border border-border p-3">
+                    <div className="flex items-center gap-1.5 font-bold text-foreground mb-1">
                       <Zap className="size-3.5 text-amber-700" />
                       <span>Listrik Tegangan Tinggi:</span>
                       <span
                         className={cn(
-                          "ml-auto text-[10px] px-1.5 py-0.5 rounded font-bold",
+                          "ml-auto text-xs px-1.5 py-0.5 rounded font-bold",
                           selectedSafety.electrical?.active
                             ? "bg-amber-100 text-amber-900"
-                            : "bg-stone-100 text-stone-500"
+                            : "bg-muted text-muted-foreground"
                         )}
                       >
                         {selectedSafety.electrical?.active ? "AKTIF" : "TIDAK"}
                       </span>
                     </div>
                     {selectedSafety.electrical?.active && (
-                      <div className="text-[11px] text-stone-600">
+                      <div className="text-xs text-muted-foreground">
                         Item: {formatItemsList(selectedSafety.electrical?.items)}
                       </div>
                     )}
                   </div>
 
                   {/* APD Standar */}
-                  <div className="rounded-xl border border-stone-200 p-3">
-                    <div className="flex items-center gap-1.5 font-bold text-stone-900 mb-1">
-                      <HardHat className="size-3.5 text-stone-600" />
+                  <div className="rounded-lg border border-border p-3">
+                    <div className="flex items-center gap-1.5 font-bold text-foreground mb-1">
+                      <HardHat className="size-3.5 text-muted-foreground" />
                       <span>APD yang Disiapkan:</span>
                     </div>
-                    <div className="text-[11px] text-stone-600">
+                    <div className="text-xs text-muted-foreground">
                       {formatItemsList(selectedSafety.apd?.items) !== "-"
                         ? formatItemsList(selectedSafety.apd?.items)
                         : "Standar Helm & Sepatu Safety"}
@@ -742,15 +742,15 @@ export function WorkPermitsView({
               {/* Section 4: Riwayat Persetujuan Multilevel */}
               {Array.isArray(selectedPermit.approvalHistory) && selectedPermit.approvalHistory.length > 0 && (
                 <div>
-                  <h4 className="font-bold text-stone-900 mb-2">Riwayat Persetujuan Multilevel</h4>
-                  <div className="space-y-2 rounded-xl border border-stone-200 bg-stone-50/50 p-3">
+                  <h4 className="font-bold text-foreground mb-2">Riwayat Persetujuan Multilevel</h4>
+                  <div className="space-y-2 rounded-lg border border-border bg-muted/50 p-3">
                     {(selectedPermit.approvalHistory as WorkPermitApprovalHistoryEntry[]).map((entry, idx) => (
-                      <div key={idx} className="flex items-start justify-between gap-2 text-xs border-b border-stone-200/60 pb-2 last:border-0 last:pb-0">
+                      <div key={idx} className="flex items-start justify-between gap-2 text-xs border-b border-border/60 pb-2 last:border-0 last:pb-0">
                         <div>
-                          <p className="font-bold text-stone-900">
+                          <p className="font-bold text-foreground">
                             {entry.approvalRole || entry.role} · {entry.actorName || entry.name} ({entry.actorNik || entry.nik})
                           </p>
-                          <p className="text-[11px] text-stone-500 mt-0.5">
+                          <p className="text-xs text-muted-foreground mt-0.5">
                             Tahap: {entry.stage} · Keputusan:{" "}
                             <span className={cn("font-bold", entry.decision === "APPROVED" ? "text-emerald-700" : "text-red-700")}>
                               {entry.decision === "APPROVED" ? "Disetujui" : "Ditolak"}
@@ -758,7 +758,7 @@ export function WorkPermitsView({
                             {entry.notes ? ` · "${entry.notes}"` : ""}
                           </p>
                         </div>
-                        <span className="text-[10px] text-stone-400 font-mono shrink-0">
+                        <span className="text-xs text-muted-foreground font-mono shrink-0">
                           {entry.decidedAt ? new Date(entry.decidedAt).toLocaleString("id-ID") : "-"}
                         </span>
                       </div>
@@ -769,7 +769,7 @@ export function WorkPermitsView({
 
               {/* Catatan / Alasan Penyetuju */}
               <div>
-                <Label htmlFor="work-permit-manager-note" className="block font-bold text-stone-900 mb-1.5">
+                <Label htmlFor="work-permit-manager-note" className="block font-bold text-foreground mb-1.5">
                   Catatan / Alasan (Opsional jika setuju, wajib untuk Minta Revisi atau Tolak Permanen)
                 </Label>
                 <Textarea id="work-permit-manager-note"
@@ -778,18 +778,18 @@ export function WorkPermitsView({
                   disabled={actionLoading}
                   onChange={(e) => setManagerNoteInput(e.target.value)}
                   placeholder="Contoh: Pastikan safety harness selalu terpasang pada scaffolding..."
-                  className="w-full rounded-xl border border-stone-200 p-3 text-xs text-stone-900 placeholder:text-stone-400 focus:border-brand focus:outline-hidden focus:ring-1 focus:ring-brand"
+                  className="w-full rounded-lg border border-border p-3 text-xs text-foreground placeholder:text-muted-foreground focus:border-brand focus:outline-hidden focus:ring-1 focus:ring-brand"
                 />
               </div>
             </div>
 
             {/* Modal Footer */}
-            <div className="flex items-center justify-between border-t border-stone-200 bg-stone-50 px-6 py-4">
+            <div className="flex items-center justify-between border-t border-border bg-muted px-6 py-4">
               <Button variant="outline"
                 type="button"
                 disabled={actionLoading}
                 onClick={closePermitDetails}
-                className="rounded-xl border border-stone-200 bg-white px-4 py-2.5 text-xs font-bold text-stone-700 hover:bg-stone-100"
+                className="rounded-lg border border-border bg-white px-4 py-2.5 text-xs font-bold text-muted-foreground hover:bg-muted"
               >
                 Tutup
               </Button>
@@ -801,7 +801,7 @@ export function WorkPermitsView({
                       type="button"
                       disabled={actionLoading}
                       onClick={() => requestDecision("reject")}
-                      className="inline-flex items-center gap-1.5 rounded-xl border border-red-200 bg-red-50 px-4 py-2.5 text-xs font-bold text-red-700 hover:bg-red-100 disabled:opacity-50"
+                      className="inline-flex items-center gap-1.5 rounded-lg border border-red-200 bg-red-50 px-4 py-2.5 text-xs font-bold text-red-700 hover:bg-red-100 disabled:opacity-50"
                     >
                       <XCircle className="size-4" />
                       <span>Tolak Permanen</span>
@@ -811,7 +811,7 @@ export function WorkPermitsView({
                       type="button"
                       disabled={actionLoading}
                       onClick={() => requestDecision("revise")}
-                      className="inline-flex items-center gap-1.5 rounded-xl px-4 py-2.5 text-xs font-bold disabled:opacity-50"
+                      className="inline-flex items-center gap-1.5 rounded-lg px-4 py-2.5 text-xs font-bold disabled:opacity-50"
                     >
                       <span>Minta Revisi</span>
                     </Button>
@@ -820,7 +820,7 @@ export function WorkPermitsView({
                       type="button"
                       disabled={actionLoading}
                       onClick={() => requestDecision("approve")}
-                      className="inline-flex items-center gap-1.5 rounded-xl bg-brand px-5 py-2.5 text-xs font-bold text-stone-950 shadow-xs hover:bg-brand-hover disabled:opacity-50"
+                      className="inline-flex items-center gap-1.5 rounded-lg bg-brand px-5 py-2.5 text-xs font-bold text-foreground hover:bg-brand-hover disabled:opacity-50"
                     >
                       <CheckCircle2 className="size-4" />
                       <span>Setujui & Sahkan Izin Kerja</span>
@@ -861,7 +861,7 @@ export function WorkPermitsView({
             variant={pendingDecision === "reject" ? "destructive" : "default"}
             onClick={confirmDecision}
             className={pendingDecision === "approve"
-              ? "bg-brand text-stone-950 hover:bg-brand-hover"
+              ? "bg-brand text-foreground hover:bg-brand-hover"
               : undefined}
           >
             {pendingDecision === "reject" ? "Tolak Permanen" : pendingDecision === "revise" ? "Minta Revisi" : "Setujui"}

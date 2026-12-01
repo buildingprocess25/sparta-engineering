@@ -170,7 +170,7 @@ function unavailable(
       title={title}
       description={description}
     >
-      <div className="rounded-2xl border border-border bg-white p-4 text-sm leading-6 text-muted-foreground shadow-sm">
+      <div className="rounded-lg border border-border bg-white p-4 text-sm leading-6 text-muted-foreground">
         {existingReportCode ? (
           <div className="flex flex-wrap items-center gap-3">
             <Link
@@ -412,7 +412,7 @@ export default async function DynamicFormPage({
           <span>{meta.eyebrow}</span>
           {isRepair && (
             <>
-              <span className="text-white font-normal"> - </span>
+              <span className="font-normal"> · </span>
               <span>PERBAIKAN</span>
             </>
           )}
@@ -422,13 +422,13 @@ export default async function DynamicFormPage({
       description={isRepair && formId !== "frm-tsm-004" ? "Pilih item yang rusak dan wajib sertakan foto." : meta.description}
     >
       {revision && (
-        <div className="mb-4 space-y-1 rounded-xl border border-orange-200 bg-orange-50 p-4 text-sm text-stone-800">
+        <div className="mb-4 space-y-1 rounded-lg border border-brand/40 bg-brand-soft p-4 text-sm text-foreground">
           <p className="font-semibold">{roomName || area.name} · {periodKey}</p>
           <p className="whitespace-pre-wrap break-words">{revision.revisions[0]?.reason ?? "Alasan revisi sebelumnya tidak tersimpan."}</p>
         </div>
       )}
       {revision && (
-        <div className="mb-4 space-y-2 rounded-xl border border-stone-200 bg-white p-4 text-sm text-stone-800">
+        <div className="mb-4 space-y-2 rounded-lg border border-border bg-white p-4 text-sm text-foreground">
           {reviewerFieldWork ? (
             <p>
               <span className="font-semibold">Reviewer meminta pemeriksaan ulang atau pekerjaan fisik di lapangan.</span>{" "}
@@ -452,7 +452,7 @@ export default async function DynamicFormPage({
                 <span className="font-semibold">Revisi administratif.</span>{" "}
                 Koreksi catatan, kesalahan input, estimasi, atau penambahan foto bukti pekerjaan yang sudah dilakukan tidak memerlukan izin kerja baru.
               </p>
-              <p className="text-stone-600">
+              <p className="text-muted-foreground">
                 Jika Anda melakukan pemeriksaan ulang, pengukuran baru, atau pekerjaan fisik, pilih opsi di bawah sebelum mengubah isian. Izin kerja aktif wajib.
               </p>
               {activePermit ? (
@@ -469,14 +469,14 @@ export default async function DynamicFormPage({
         </div>
       )}
       {activePermit && (!revision || fieldWorkRevision) && (
-        <div className="mb-4 flex flex-col sm:flex-row sm:items-center justify-between gap-2 rounded-xl border border-emerald-200 bg-emerald-50/90 px-4 py-2.5 text-xs text-emerald-900 shadow-2xs">
+        <div className="mb-4 flex flex-col sm:flex-row sm:items-center justify-between gap-2 rounded-lg border border-emerald-200 bg-emerald-50/90 px-4 py-2.5 text-xs text-emerald-900">
           <div className="flex items-center gap-2">
-            <span className="font-semibold text-stone-700">Nomor Izin Kerja K3 (MED/003):</span>
+            <span className="font-semibold text-muted-foreground">Nomor Izin Kerja K3 (MED/003):</span>
             <span className="font-mono font-bold text-emerald-950 bg-emerald-100/90 px-2 py-0.5 rounded border border-emerald-300">
               {activePermit.permitCode}
             </span>
           </div>
-          <span className="inline-flex items-center self-start sm:self-auto rounded-md bg-emerald-100 px-2 py-0.5 text-[10px] font-bold text-emerald-800 border border-emerald-200">
+          <span className="inline-flex items-center self-start sm:self-auto rounded-md bg-emerald-100 px-2 py-0.5 text-xs font-bold text-emerald-800 border border-emerald-200">
             Terverifikasi (Disetujui Lengkap)
           </span>
         </div>

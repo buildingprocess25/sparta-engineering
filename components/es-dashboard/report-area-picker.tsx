@@ -122,7 +122,7 @@ export function ReportAreaPicker({
   }
 
   return (
-    <div className="flex flex-col gap-5 rounded-2xl border border-border bg-white p-4 shadow-sm">
+    <div className="flex flex-col gap-5 rounded-lg border border-border bg-white p-4">
       {/* Step 1: Pilih Area */}
       <section>
         <div className="flex items-start gap-3">
@@ -150,10 +150,10 @@ export function ReportAreaPicker({
                   aria-pressed={isSelected}
                   onClick={() => chooseArea(area.id)}
                   className={["inline-block h-auto shrink gap-0 whitespace-normal rounded-none border-0 bg-transparent p-0 font-normal text-inherit shadow-none hover:bg-transparent hover:text-inherit", (cn(
-                    "relative min-h-24 rounded-xl border p-3 text-left transition-colors overflow-hidden",
+                    "relative min-h-24 rounded-lg border p-3 text-left transition-colors overflow-hidden",
                     isSelected
                       ? "border-brand bg-brand-soft"
-                      : "border-border bg-background hover:border-stone-300",
+                      : "border-border bg-background hover:border-border",
                   ))].filter(Boolean).join(" ")}
                 >
                   <div className="flex items-start justify-between">
@@ -170,7 +170,7 @@ export function ReportAreaPicker({
             })}
           </div>
         ) : (
-          <p className="mt-3 rounded-xl border border-border bg-background p-3 text-sm leading-5 text-muted-foreground">
+          <p className="mt-3 rounded-lg border border-border bg-background p-3 text-sm leading-5 text-muted-foreground">
             <span className="block font-semibold text-foreground">
               {areaIssue?.title ?? "Data area belum tersedia"}
             </span>
@@ -240,9 +240,9 @@ export function ReportAreaPicker({
               <ComboboxInput
                 aria-label="Cari ruangan"
                 placeholder="Cari ruangan…"
-                className="h-12 w-full rounded-xl border-border bg-background text-foreground"
+                className="h-12 w-full rounded-lg border-border bg-background text-foreground"
               />
-              <ComboboxContent className="rounded-xl border-border bg-white">
+              <ComboboxContent className="rounded-lg border-border bg-white">
                 <ComboboxEmpty>Ruangan tidak ditemukan.</ComboboxEmpty>
                 <ComboboxList className="max-h-[220px] overflow-y-auto">
                   {(room) => (
@@ -285,7 +285,7 @@ export function ReportAreaPicker({
                 setSearchForm(event.target.value)
                 setFormId(undefined)
               }}
-              className="h-11 rounded-xl"
+              className="h-11 rounded-lg"
             />
             {matchingForms.length ? (
               <div className="grid max-h-[340px] grid-cols-1 gap-3 overflow-y-auto pr-1 pb-1 scrollbar-thin">

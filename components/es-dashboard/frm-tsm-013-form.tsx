@@ -11,26 +11,15 @@ import {
   Building2,
   Calendar,
   Check,
-  CheckCircle2,
   ChevronDown,
   ChevronUp,
-  Droplet,
-  Droplets,
   FileText,
-  Filter,
   Gauge,
-  Info,
   Loader2,
   MapPin,
-  Pipette,
-  Power,
   Search,
   Send,
-  Sparkles,
   Trash2,
-  Waves,
-  Wrench,
-  Zap,
 } from "lucide-react"
 
 import { CameraCaptureButton } from "@/components/es-dashboard/camera-capture-button"
@@ -63,7 +52,7 @@ import { cn } from "@/lib/utils"
 import { Label } from "@/components/ui/label"
 import { Textarea } from "@/components/ui/textarea"
 import { CHECKLIST_SUBMIT_MESSAGES, startActionToast } from "@/lib/ui/action-toast"
-import { readPhotoUploadResponse } from "@/lib/photos/photo-upload-client"
+import { uploadChecklistItemPhoto } from "@/lib/photos/photo-upload-client"
 
 export type FrmTsm013FormProps = {
   reportCode: string
@@ -208,24 +197,7 @@ export function FrmTsm013Form({
     setErrors([])
 
     try {
-      const formData = new FormData()
-      formData.set("file", file)
-      formData.set(
-        "context",
-        JSON.stringify({
-          kind: "CHECKLIST_ITEM",
-          reportCode,
-          formCode,
-          itemId,
-          sequence: (items[itemId]?.photos?.length || 0) + 1,
-        })
-      )
-
-      const response = await fetch("/api/photos/upload", {
-        method: "POST",
-        body: formData,
-      })
-      const payload = await readPhotoUploadResponse(response)
+      const payload = await uploadChecklistItemPhoto(file, { reportCode, formCode, itemId, sequence: (items[itemId]?.photos?.length || 0) + 1 })
 
       setItems((prev) => ({
         ...prev,
@@ -409,7 +381,7 @@ export function FrmTsm013Form({
     <form onSubmit={handleSubmit} className="space-y-6">
       {/* Alert Error Banner */}
       {errors.length > 0 && (
-        <div className="rounded-2xl border border-red-200 bg-red-50 p-4 text-xs text-red-700 shadow-sm">
+        <div className="rounded-lg border border-red-200 bg-red-50 p-4 text-xs text-red-700">
           <div className="flex items-center gap-2 font-bold mb-1">
             <AlertCircle className="h-4 w-4 text-red-600" />
             Harap periksa kembali pengisian Anda:
@@ -423,13 +395,13 @@ export function FrmTsm013Form({
       )}
 
       {/* Header Document & Identity Card */}
-      <div className="rounded-2xl border border-border bg-white p-5 shadow-sm space-y-4">
+      <div className="rounded-lg border border-border bg-white p-5 space-y-4">
         <div className="border-b border-border pb-3">
           <div className="flex items-center gap-2">
-            <span className="rounded-md bg-brand-soft px-2 py-0.5 text-[11px] font-bold text-brand-strong border border-brand/20">
+            <span className="rounded-md bg-brand-soft px-2 py-0.5 text-xs font-bold text-brand-strong border border-brand/20">
               FRM_TSM_013
             </span>
-            <span className="text-[11px] font-medium text-muted-foreground">
+            <span className="text-xs font-medium text-muted-foreground">
               {FRM_TSM_013_NRA}
             </span>
           </div>
@@ -439,13 +411,13 @@ export function FrmTsm013Form({
         </div>
 
         {/* Chemical Dosage Standard Card */}
-        <div className="rounded-xl border border-border bg-background p-3.5 flex items-start gap-3">
+        <div className="rounded-lg border border-border bg-background p-3.5 flex items-start gap-3">
           <div className="grid size-7 place-items-center rounded-lg bg-brand-soft text-brand-strong shrink-0 mt-0.5">
             <Beaker className="size-3.5" />
           </div>
           <div className="text-xs text-foreground leading-relaxed">
             <span className="font-bold text-foreground">Standar Dosis Chemical (Water Recycle):</span>
-            <div className="mt-1 flex flex-wrap items-center gap-x-4 gap-y-1 text-[11px] text-muted-foreground">
+            <div className="mt-1 flex flex-wrap items-center gap-x-4 gap-y-1 text-xs text-muted-foreground">
               <span className="inline-flex items-center gap-1">
                 • Pemakaian Tawas: <b className="text-foreground font-semibold">1 kg / 1 m³</b>
               </span>
@@ -467,7 +439,7 @@ export function FrmTsm013Form({
             <Input
               value={areaName}
               readOnly
-              className="h-10 rounded-xl border-border bg-muted text-xs font-medium text-foreground"
+              className="h-10 rounded-lg border-border bg-muted text-xs font-medium text-foreground"
             />
           </div>
 
@@ -493,7 +465,7 @@ export function FrmTsm013Form({
               placeholder="Contoh: JZ01 / WH01"
               value={locationCode}
               onChange={(e) => setLocationCode(e.target.value)}
-              className="h-10 rounded-xl border-border bg-white text-xs text-foreground placeholder:text-muted-foreground focus-visible:ring-brand"
+              className="h-10 rounded-lg border-border bg-white text-xs text-foreground placeholder:text-muted-foreground focus-visible:ring-brand"
             />
           </div>
 
@@ -505,7 +477,7 @@ export function FrmTsm013Form({
             <Input
               value={`Bulanan (${periodKey})`}
               readOnly
-              className="h-10 rounded-xl border-border bg-muted text-xs font-medium text-foreground"
+              className="h-10 rounded-lg border-border bg-muted text-xs font-medium text-foreground"
             />
           </div>
         </div>
@@ -520,13 +492,13 @@ export function FrmTsm013Form({
             placeholder="Kondisi umum kejernihan air, pompa, ketersediaan tawas/kaporit..."
             value={generalNotes}
             onChange={(e) => setGeneralNotes(e.target.value)}
-            className="h-10 rounded-xl border-border bg-white text-xs text-foreground placeholder:text-muted-foreground focus-visible:ring-brand"
+            className="h-10 rounded-lg border-border bg-white text-xs text-foreground placeholder:text-muted-foreground focus-visible:ring-brand"
           />
         </div>
       </div>
 
       {/* Sticky Progress & Search Bar */}
-      <div className="sticky top-3 z-20 space-y-2.5 rounded-2xl border border-border bg-white/95 p-4 shadow-md backdrop-blur-md">
+      <div className="sticky top-3 z-20 space-y-2.5 rounded-lg border border-border bg-white/95 p-4 backdrop-blur-md">
         <div className="flex items-center justify-between text-xs">
           <div className="flex items-center gap-2">
             <span className="font-bold text-foreground">Kelengkapan Pemeriksaan:</span>
@@ -534,7 +506,7 @@ export function FrmTsm013Form({
               {evaluatedCount} dari {totalItemsCount} item selesai
             </span>
             {damagedCount > 0 && (
-              <span className="rounded-md bg-red-100 px-1.5 py-0.5 text-[11px] font-bold text-red-700">
+              <span className="rounded-md bg-red-100 px-1.5 py-0.5 text-xs font-bold text-red-700">
                 {damagedCount} Nok
               </span>
             )}
@@ -557,7 +529,7 @@ export function FrmTsm013Form({
             value={searchQuery}
             onChange={(e) => setSearchQuery(e.target.value)}
             placeholder="Cari item pemeriksaan water recycle (misal: ruang filter, pompa, kaporit, pipa)..."
-            className="h-10 w-full rounded-xl border-border bg-background pl-9 text-xs text-foreground placeholder:text-muted-foreground focus-visible:ring-brand"
+            className="h-10 w-full rounded-lg border-border bg-background pl-9 text-xs text-foreground placeholder:text-muted-foreground focus-visible:ring-brand"
           />
         </div>
       </div>
@@ -578,7 +550,7 @@ export function FrmTsm013Form({
           return (
             <div
               key={category.id}
-              className="rounded-2xl border border-border bg-white shadow-sm overflow-hidden transition-all"
+              className="rounded-lg border border-border bg-white overflow-hidden transition-all"
             >
               {/* Category Header */}
               <div
@@ -586,12 +558,12 @@ export function FrmTsm013Form({
                 className="flex items-center justify-between p-4 cursor-pointer select-none bg-background hover:bg-muted transition-colors border-b border-border"
               >
                 <div className="flex items-center gap-3">
-                  <div className="grid h-8 w-8 place-items-center rounded-xl bg-brand-soft text-brand-strong">
+                  <div className="grid h-8 w-8 place-items-center rounded-lg bg-brand-soft text-brand-strong">
                     <Icon className="h-4 w-4" />
                   </div>
                   <div>
                     <h2 className="text-xs font-bold text-foreground">{category.title}</h2>
-                    <span className="text-[11px] text-muted-foreground">
+                    <span className="text-xs text-muted-foreground">
                       {categoryEvaluated} dari {categoryItems.length} item diperiksa
                     </span>
                   </div>
@@ -606,7 +578,7 @@ export function FrmTsm013Form({
                       e.stopPropagation()
                       markCategoryAllGood(category.id)
                     }}
-                    className="h-7 px-2.5 text-[11px] font-semibold text-emerald-700 bg-emerald-50 hover:bg-emerald-100 hover:text-emerald-800 rounded-lg"
+                    className="h-7 px-2.5 text-xs font-semibold text-emerald-700 bg-emerald-50 hover:bg-emerald-100 hover:text-emerald-800 rounded-lg"
                   >
                     Semua OK
                   </Button>
@@ -637,7 +609,7 @@ export function FrmTsm013Form({
                       <div
                         key={item.id}
                         className={cn(
-                          "rounded-xl p-3 transition-colors",
+                          "rounded-lg p-3 transition-colors",
                           idx > 0 && "pt-4",
                           isDamaged && "bg-red-50/20"
                         )}
@@ -649,11 +621,11 @@ export function FrmTsm013Form({
                               <span className="text-xs font-bold text-foreground">
                                 {item.label}
                               </span>
-                              <span className="rounded-md bg-muted border border-border px-1.5 py-0.5 text-[10px] font-semibold text-muted-foreground">
+                              <span className="rounded-md bg-muted border border-border px-1.5 py-0.5 text-xs font-semibold text-muted-foreground">
                                 {item.activity}
                               </span>
                             </div>
-                            <p className="text-[11px] text-muted-foreground">
+                            <p className="text-xs text-muted-foreground">
                               Standar: <span className="text-secondary-foreground font-medium">{item.conditionDesc}</span>
                             </p>
                           </div>
@@ -674,9 +646,9 @@ export function FrmTsm013Form({
                                 })
                               }}
                               className={["inline-block h-auto shrink gap-0 whitespace-normal rounded-none border-0 bg-transparent p-0 font-normal text-inherit shadow-none hover:bg-transparent hover:text-inherit", cn(
-                                "flex-1 sm:flex-initial rounded-xl border px-3.5 py-1.5 text-xs font-bold transition-all whitespace-nowrap text-center",
+                                "flex-1 sm:flex-initial rounded-lg border px-3.5 py-1.5 text-xs font-bold transition-all whitespace-nowrap text-center",
                                 itemState.condition === "BAIK" && itemState.actionTaken !== "Tes"
-                                  ? "border-emerald-500 bg-emerald-50 text-emerald-700 shadow-xs"
+                                  ? "border-emerald-500 bg-emerald-50 text-emerald-700"
                                   : "border-border bg-muted text-muted-foreground hover:border-border hover:text-foreground"
                               )].filter(Boolean).join(" ")}
                             >
@@ -698,9 +670,9 @@ export function FrmTsm013Form({
                                   })
                                 }}
                                 className={["inline-block h-auto shrink gap-0 whitespace-normal rounded-none border-0 bg-transparent p-0 font-normal text-inherit shadow-none hover:bg-transparent hover:text-inherit", cn(
-                                  "flex-1 sm:flex-initial rounded-xl border px-3.5 py-1.5 text-xs font-bold transition-all whitespace-nowrap text-center",
+                                  "flex-1 sm:flex-initial rounded-lg border px-3.5 py-1.5 text-xs font-bold transition-all whitespace-nowrap text-center",
                                   itemState.condition === "CLEAN"
-                                    ? "border-brand bg-brand-soft text-brand-strong shadow-xs"
+                                    ? "border-brand bg-brand-soft text-brand-strong"
                                     : "border-border bg-muted text-muted-foreground hover:border-border hover:text-foreground"
                                 )].filter(Boolean).join(" ")}
                               >
@@ -725,9 +697,9 @@ export function FrmTsm013Form({
                                   })
                                 }}
                                 className={["inline-block h-auto shrink gap-0 whitespace-normal rounded-none border-0 bg-transparent p-0 font-normal text-inherit shadow-none hover:bg-transparent hover:text-inherit", cn(
-                                  "flex-1 sm:flex-initial rounded-xl border px-3.5 py-1.5 text-xs font-bold transition-all whitespace-nowrap text-center",
+                                  "flex-1 sm:flex-initial rounded-lg border px-3.5 py-1.5 text-xs font-bold transition-all whitespace-nowrap text-center",
                                   itemState.condition === "ADJUST_OR_ADD"
-                                    ? "border-amber-500 bg-amber-50 text-amber-700 shadow-xs"
+                                    ? "border-amber-500 bg-amber-50 text-amber-700"
                                     : "border-border bg-muted text-muted-foreground hover:border-border hover:text-foreground"
                                 )].filter(Boolean).join(" ")}
                               >
@@ -750,9 +722,9 @@ export function FrmTsm013Form({
                                   })
                                 }}
                                 className={["inline-block h-auto shrink gap-0 whitespace-normal rounded-none border-0 bg-transparent p-0 font-normal text-inherit shadow-none hover:bg-transparent hover:text-inherit", cn(
-                                  "flex-1 sm:flex-initial rounded-xl border px-3.5 py-1.5 text-xs font-bold transition-all whitespace-nowrap text-center",
+                                  "flex-1 sm:flex-initial rounded-lg border px-3.5 py-1.5 text-xs font-bold transition-all whitespace-nowrap text-center",
                                   itemState.condition === "BAIK" && itemState.actionTaken === "Tes"
-                                    ? "border-brand bg-brand-soft text-brand-strong shadow-xs"
+                                    ? "border-brand bg-brand-soft text-brand-strong"
                                     : "border-border bg-muted text-muted-foreground hover:border-border hover:text-foreground"
                                 )].filter(Boolean).join(" ")}
                               >
@@ -773,9 +745,9 @@ export function FrmTsm013Form({
                                 })
                               }}
                               className={["inline-block h-auto shrink gap-0 whitespace-normal rounded-none border-0 bg-transparent p-0 font-normal text-inherit shadow-none hover:bg-transparent hover:text-inherit", cn(
-                                "flex-1 sm:flex-initial rounded-xl border px-3.5 py-1.5 text-xs font-bold transition-all whitespace-nowrap text-center",
+                                "flex-1 sm:flex-initial rounded-lg border px-3.5 py-1.5 text-xs font-bold transition-all whitespace-nowrap text-center",
                                 isDamaged
-                                  ? "border-red-500 bg-red-50 text-red-600 shadow-xs"
+                                  ? "border-red-500 bg-red-50 text-red-600"
                                   : "border-border bg-muted text-muted-foreground hover:border-border hover:text-foreground"
                               )].filter(Boolean).join(" ")}
                             >
@@ -786,7 +758,7 @@ export function FrmTsm013Form({
 
                         {/* Special Field for Meteran Air: Input Angka Meter (m³) */}
                         {item.isMeterInput && (
-                          <div className="mt-2 rounded-xl border border-border bg-background p-3">
+                          <div className="mt-2 rounded-lg border border-border bg-background p-3">
                             <Label className="inline-block leading-normal gap-0 select-text mb-1.5 flex items-center gap-1.5 text-xs font-bold text-foreground">
                               <Gauge className="size-3.5 text-brand-strong" />
                               Angka Meteran Air Terbaca (m³) <span className="text-red-500">*</span>
@@ -803,7 +775,7 @@ export function FrmTsm013Form({
                                   notes: `Angka Meteran: ${val} m³`,
                                 })
                               }}
-                              className="h-10 rounded-xl border-border bg-white text-xs font-semibold text-foreground placeholder:text-muted-foreground focus-visible:ring-brand"
+                              className="h-10 rounded-lg border-border bg-white text-xs font-semibold text-foreground placeholder:text-muted-foreground focus-visible:ring-brand"
                             />
                           </div>
                         )}
@@ -813,10 +785,10 @@ export function FrmTsm013Form({
                           <div className="mt-5 border-t border-border pt-4 flex flex-col gap-4">
                             {/* 1. AKAN DIHANDLE */}
                             <div>
-                              <p className="mb-2 text-[11px] font-bold text-muted-foreground tracking-wider uppercase">
+                              <p className="mb-2 text-xs font-bold text-muted-foreground tracking-wider uppercase">
                                 AKAN DIHANDLE <span className="text-red-500">*</span>
                               </p>
-                              <div className="flex rounded-xl bg-muted p-1">
+                              <div className="flex rounded-lg bg-muted p-1">
                                 <Button variant="ghost"
                                   type="button"
                                   onClick={() => updateItem(item.id, { handler: "BES" })}
@@ -874,7 +846,7 @@ export function FrmTsm013Form({
                                             url: photo.url,
                                           })
                                         }
-                                        className="inline-block h-auto shrink gap-0 whitespace-normal rounded-none border-0 bg-transparent p-0 font-normal text-inherit shadow-none hover:bg-transparent hover:text-inherit group block overflow-hidden rounded-xl border border-border bg-ink text-left shadow-[0_4px_14px_rgba(17,17,17,0.08)]"
+                                        className="inline-block h-auto shrink gap-0 whitespace-normal rounded-none border-0 bg-transparent p-0 font-normal text-inherit shadow-none hover:bg-transparent hover:text-inherit group block overflow-hidden rounded-lg border border-border bg-ink text-left"
                                       >
                                         <Image
                                           src={photo.url}
@@ -888,10 +860,11 @@ export function FrmTsm013Form({
                                       <Button variant="ghost"
                                         type="button"
                                         onClick={() => removePhoto(item.id, photo.fileId)}
-                                        className="inline-block h-auto shrink gap-0 whitespace-normal rounded-none border-0 bg-transparent p-0 font-normal text-inherit shadow-none hover:bg-transparent hover:text-inherit absolute -right-1 -top-1 grid size-5 place-items-center rounded-full bg-red-600 text-white shadow transition-transform hover:scale-110 active:scale-95"
+                                        className="absolute -right-2 -top-2 grid size-8 place-items-center rounded-full border-2 border-card bg-red-700 p-0 text-white hover:bg-red-800 hover:text-white focus-visible:outline-2 focus-visible:outline-ring"
                                         title="Hapus foto"
+                                        aria-label="Hapus foto"
                                       >
-                                        <Trash2 className="size-3" />
+                                        <Trash2 aria-hidden="true" className="size-4" />
                                       </Button>
                                     </div>
                                   ))}
@@ -911,7 +884,7 @@ export function FrmTsm013Form({
 
                             {/* 3. TINDAK LANJUT */}
                             <div className="border-t border-border pt-4">
-                              <p className="mb-2 text-[11px] font-bold text-muted-foreground tracking-wider uppercase">
+                              <p className="mb-2 text-xs font-bold text-muted-foreground tracking-wider uppercase">
                                 TINDAK LANJUT <span className="text-red-500">*</span>
                               </p>
                               <Select
@@ -929,14 +902,14 @@ export function FrmTsm013Form({
                                   })
                                 }
                               >
-                                <SelectTrigger className="w-full h-11 rounded-xl border-border bg-white text-[13px] text-foreground focus:ring-brand focus:ring-offset-0">
+                                <SelectTrigger className="w-full h-11 rounded-lg border-border bg-white text-[13px] text-foreground focus:ring-brand focus:ring-offset-0">
                                   <span className={cn("flex-1 text-left truncate", !itemState.repairForm && "text-muted-foreground")}>
                                     {itemState.repairForm
                                       ? FOLLOW_UP_OPTIONS.find((o) => o.id === itemState.repairForm)?.label || itemState.repairForm
                                       : "Pilih form tindak lanjut"}
                                   </span>
                                 </SelectTrigger>
-                                <SelectContent alignItemWithTrigger={false} className="rounded-xl border-border bg-white shadow-lg">
+                                <SelectContent alignItemWithTrigger={false} className="rounded-lg border-border bg-white">
                                   {FOLLOW_UP_OPTIONS.map((opt) => (
                                     <SelectItem
                                       key={opt.id}
@@ -952,14 +925,14 @@ export function FrmTsm013Form({
 
                             {/* 4. KETERANGAN */}
                             <div className="border-t border-border pt-4">
-                              <p className="mb-2 text-[11px] font-bold text-muted-foreground tracking-wider uppercase">
+                              <p className="mb-2 text-xs font-bold text-muted-foreground tracking-wider uppercase">
                                 KETERANGAN <span className="text-red-500">*</span>
                               </p>
                               <Textarea
                                 value={itemState.notes}
                                 onChange={(e) => updateItem(item.id, { notes: e.target.value })}
                                 placeholder="Jelaskan kondisi kerusakan atau temuan water recycle secara detail..."
-                                className="field-sizing-fixed min-h-0 w-full min-h-[80px] rounded-xl border border-border bg-white p-3 text-[13px] text-foreground shadow-[0_2px_8px_rgba(17,17,17,0.02)] outline-none placeholder:text-muted-foreground focus-visible:border-brand/50 focus-visible:ring-3 focus-visible:ring-brand/20 resize-y"
+                                className="field-sizing-fixed min-h-0 w-full min-h-[80px] rounded-lg border border-border bg-white p-3 text-[13px] text-foreground outline-none placeholder:text-muted-foreground focus-visible:border-brand/50 focus-visible:ring-3 focus-visible:ring-brand/20 resize-y"
                               />
                             </div>
                           </div>
@@ -975,7 +948,7 @@ export function FrmTsm013Form({
       </div>
 
       {/* Bottom Submit Actions */}
-      <div className="flex flex-col sm:flex-row items-center justify-between gap-3 rounded-2xl border border-border bg-white p-4 shadow-sm">
+      <div className="flex flex-col sm:flex-row items-center justify-between gap-3 rounded-lg border border-border bg-white p-4">
         <div className="text-xs text-muted-foreground text-center sm:text-left">
           {evaluatedCount === totalItemsCount ? (
             <span className="flex items-center gap-1.5 text-emerald-600 font-semibold">
@@ -992,7 +965,7 @@ export function FrmTsm013Form({
         <Button
           type="submit"
           disabled={submitting}
-          className="w-full sm:w-auto h-11 px-6 rounded-xl bg-brand hover:bg-brand-hover text-foreground font-bold text-xs shadow-md transition-all flex items-center justify-center gap-2"
+          className="w-full sm:w-auto h-11 px-6 rounded-lg bg-brand hover:bg-brand-hover text-foreground font-bold text-xs transition-all flex items-center justify-center gap-2"
         >
           {submitting ? (
             <>

@@ -444,8 +444,8 @@ export function FrmMed003Form({
 
   // Standard input class with subtle light grey border
   const inputClass = isReadOnly
-    ? "h-10 w-full rounded-xl border border-border bg-background px-3 text-sm text-foreground cursor-not-allowed select-none font-medium"
-    : "h-10 w-full rounded-xl border border-border bg-white px-3 text-sm text-foreground placeholder:text-muted-foreground focus:border-brand focus:ring-2 focus:ring-brand/20 outline-none transition-all"
+    ? "h-10 w-full rounded-lg border border-border bg-background px-3 text-sm text-foreground cursor-not-allowed select-none font-medium"
+    : "h-10 w-full rounded-lg border border-border bg-white px-3 text-sm text-foreground placeholder:text-muted-foreground focus:border-brand focus:ring-2 focus:ring-brand/20 outline-none transition-all"
 
   return (
     <form onSubmit={handleSubmit} className="flex flex-col gap-6">
@@ -453,14 +453,14 @@ export function FrmMed003Form({
       {isReadOnly && initialData ? (
         <div
           className={cn(
-            "rounded-2xl border p-4 shadow-xs",
+            "rounded-lg border p-4",
             initialData.status === "APPROVED"
               ? "border-emerald-200 bg-emerald-50/70 text-emerald-950"
               : initialData.status === "PENDING_MANAGER"
               ? "border-amber-200 bg-amber-50/70 text-amber-950"
               : initialData.status === "REJECTED"
               ? "border-red-200 bg-red-50/70 text-red-950"
-              : "border-stone-200 bg-stone-50 text-stone-900"
+              : "border-border bg-muted text-foreground"
           )}
         >
           <div className="flex items-start gap-3">
@@ -476,25 +476,25 @@ export function FrmMed003Form({
             />
             <div className="text-sm flex-1">
               <div className="flex items-center gap-2 flex-wrap">
-                <span className="font-bold text-stone-900">
+                <span className="font-bold text-foreground">
                   Form Izin Kerja (SAT/FRM/MED/003)
                 </span>
                 <span
                   className={cn(
-                    "text-[10px] font-bold px-2 py-0.5 rounded border",
+                    "text-xs font-bold px-2 py-0.5 rounded border",
                     initialData.status === "APPROVED"
                       ? "bg-emerald-100 text-emerald-800 border-emerald-200"
                       : initialData.status === "PENDING_MANAGER"
                       ? "bg-amber-100 text-amber-900 border-amber-200"
                       : initialData.status === "PENDING_P2K3"
-                      ? "bg-orange-100 text-orange-900 border-orange-200"
+                      ? "bg-brand-soft text-accent-foreground border-brand/40"
                       : initialData.status === "PENDING_SECRETARY"
-                      ? "bg-stone-100 text-stone-900 border-stone-200"
+                      ? "bg-muted text-foreground border-border"
                       : initialData.status === "NEEDS_REVISION"
                       ? "bg-amber-100 text-amber-900 border-amber-200"
                       : initialData.status === "REJECTED"
                       ? "bg-red-100 text-red-900 border-red-200"
-                      : "bg-stone-100 text-stone-800 border-stone-200"
+                      : "bg-muted text-foreground border-border"
                   )}
                 >
                   {initialData.status === "APPROVED"
@@ -511,11 +511,11 @@ export function FrmMed003Form({
                     ? "Ditolak Permanen"
                     : "Selesai"}
                 </span>
-                <span className="font-mono text-xs font-semibold text-stone-500">
+                <span className="font-mono text-xs font-semibold text-muted-foreground">
                   {initialData.permitCode}
                 </span>
               </div>
-              <p className="mt-1 text-xs leading-relaxed text-stone-600">
+              <p className="mt-1 text-xs leading-relaxed text-muted-foreground">
                 {initialData.status === "APPROVED"
                   ? `Izin kerja disahkan oleh ${initialData.manager?.name || "Manager"}${
                       initialData.managerSignedAt
@@ -531,7 +531,7 @@ export function FrmMed003Form({
           </div>
         </div>
       ) : revision ? (
-        <div role="status" className="rounded-2xl border border-amber-300 bg-amber-50 p-4 text-amber-950 shadow-xs">
+        <div role="status" className="rounded-lg border border-amber-300 bg-amber-50 p-4 text-amber-950">
           <div className="flex items-start gap-3">
             <ShieldCheck className="size-5 shrink-0 text-amber-600 mt-0.5" />
             <div className="text-sm">
@@ -548,7 +548,7 @@ export function FrmMed003Form({
           </div>
         </div>
       ) : (
-        <div className="rounded-2xl border border-amber-200 bg-amber-50/70 p-4 text-amber-900 shadow-xs">
+        <div className="rounded-lg border border-amber-200 bg-amber-50/70 p-4 text-amber-900">
           <div className="flex items-start gap-3">
             <ShieldCheck className="size-5 shrink-0 text-brand-strong mt-0.5" />
             <div className="text-sm">
@@ -564,26 +564,26 @@ export function FrmMed003Form({
       )}
 
       {/* Bagian 1: Informasi Pokok Pekerjaan */}
-      <section className="rounded-2xl border border-border bg-white p-4 shadow-xs">
+      <section className="rounded-lg border border-border bg-white p-4">
         <div className="flex items-center gap-2 border-b border-border pb-3">
-          <span className="grid size-6 place-items-center rounded-full bg-ink text-xs font-bold text-white">
+          <span className="grid size-6 place-items-center rounded-full bg-brand text-xs font-bold text-ink">
             1
           </span>
           <h2 className="font-semibold text-foreground">Informasi Pokok Pekerjaan</h2>
         </div>
 
         {/* Periode Masa Berlaku Izin Kerja (Full-Width Highlight Banner) */}
-        <div className="mt-4 rounded-xl border border-amber-200/90 bg-amber-50/70 p-3.5 sm:p-4">
+        <div className="mt-4 rounded-lg border border-amber-200/90 bg-amber-50/70 p-3.5 sm:p-4">
           <div className="flex items-center justify-between gap-3 flex-wrap">
             <div>
-              <Label className="inline-block leading-normal gap-0 select-text block text-xs sm:text-sm font-bold text-stone-900">
+              <Label className="inline-block leading-normal gap-0 select-text block text-xs sm:text-sm font-bold text-foreground">
                 Periode Masa Berlaku Izin Kerja <span className="text-red-500">*</span>
               </Label>
-              <p className="mt-0.5 text-[11px] sm:text-xs text-stone-600">
+              <p className="mt-0.5 text-xs sm:text-xs text-muted-foreground">
                 Izin kerja berlaku selama 1 bulan kalender penuh untuk seluruh checklist rutin.
               </p>
             </div>
-            <span className="shrink-0 rounded-lg bg-amber-100 border border-amber-300 px-3 py-1.5 text-xs sm:text-sm font-bold text-amber-900 shadow-2xs">
+            <span className="shrink-0 rounded-lg bg-amber-100 border border-amber-300 px-3 py-1.5 text-xs sm:text-sm font-bold text-amber-900">
               {(() => {
                 try {
                   const [y, m] = targetPeriod.split("-").map(Number)
@@ -598,7 +598,7 @@ export function FrmMed003Form({
 
           {!isReadOnly && !revision && (
             <div className="mt-3 flex items-center gap-2 pt-2.5 border-t border-amber-200/60 flex-wrap">
-              <span className="text-[11px] sm:text-xs font-semibold text-stone-700">Pilihan Periode:</span>
+              <span className="text-xs sm:text-xs font-semibold text-muted-foreground">Pilihan Periode:</span>
               <Button variant="ghost"
                 type="button"
                 onClick={() => {
@@ -609,8 +609,8 @@ export function FrmMed003Form({
                 className={["inline-block h-auto shrink gap-0 whitespace-normal rounded-none border-0 bg-transparent p-0 font-normal text-inherit shadow-none hover:bg-transparent hover:text-inherit", cn(
                   "rounded-lg px-2.5 py-1 text-xs font-bold transition-all border cursor-pointer",
                   targetPeriod === currentPeriod
-                    ? "bg-amber-600 text-white border-amber-600 shadow-2xs"
-                    : "bg-white text-stone-700 border-stone-300 hover:bg-stone-50"
+                    ? "bg-amber-700 text-white border-amber-700"
+                    : "bg-white text-muted-foreground border-border hover:bg-muted"
                 )].filter(Boolean).join(" ")}
               >
                 Bulan Berjalan ({(() => {
@@ -632,8 +632,8 @@ export function FrmMed003Form({
                 className={["inline-block h-auto shrink gap-0 whitespace-normal rounded-none border-0 bg-transparent p-0 font-normal text-inherit shadow-none hover:bg-transparent hover:text-inherit", cn(
                   "rounded-lg px-2.5 py-1 text-xs font-bold transition-all border cursor-pointer",
                   targetPeriod === nextPeriod
-                    ? "bg-amber-600 text-white border-amber-600 shadow-2xs"
-                    : "bg-white text-stone-700 border-stone-300 hover:bg-stone-50"
+                    ? "bg-amber-700 text-white border-amber-700"
+                    : "bg-white text-muted-foreground border-border hover:bg-muted"
                 )].filter(Boolean).join(" ")}
               >
                 Bulan Depan (H- {(() => {
@@ -704,7 +704,7 @@ export function FrmMed003Form({
             >
               <SelectTrigger
                 className={cn(
-                  "w-full !h-10 h-10 rounded-xl border border-border px-3 text-sm focus:border-brand focus:ring-2 focus:ring-brand/20 outline-none transition-all font-medium",
+                  "w-full !h-10 h-10 rounded-lg border border-border px-3 text-sm focus:border-brand focus:ring-2 focus:ring-brand/20 outline-none transition-all font-medium",
                   isReadOnly
                     ? "bg-background text-foreground cursor-not-allowed select-none"
                     : "bg-white text-foreground cursor-pointer"
@@ -716,7 +716,7 @@ export function FrmMed003Form({
               </SelectTrigger>
               <SelectContent
                 alignItemWithTrigger={false}
-                className="rounded-xl border border-border bg-white p-1 shadow-lg"
+                className="rounded-lg border border-border bg-white p-1"
               >
                 <SelectItem
                   value="Internal"
@@ -818,9 +818,9 @@ export function FrmMed003Form({
       </section>
 
       {/* Bagian 2: Pekerja & Persyaratan Administrasi */}
-      <section className="rounded-2xl border border-border bg-white p-4 shadow-xs">
+      <section className="rounded-lg border border-border bg-white p-4">
         <div className="flex items-center gap-2 border-b border-border pb-3">
-          <span className="grid size-6 place-items-center rounded-full bg-ink text-xs font-bold text-white">
+          <span className="grid size-6 place-items-center rounded-full bg-brand text-xs font-bold text-ink">
             2
           </span>
           <h2 className="font-semibold text-foreground">
@@ -838,7 +838,7 @@ export function FrmMed003Form({
               <Button variant="ghost"
                 type="button"
                 onClick={addWorker}
-                className="inline-block h-auto shrink gap-0 whitespace-normal rounded-none border-0 bg-transparent p-0 font-normal text-inherit shadow-none hover:bg-transparent hover:text-inherit h-7 px-2.5 rounded-lg border border-border bg-white text-xs font-semibold text-foreground hover:bg-background hover:border-input flex items-center gap-1 transition-colors shadow-xs"
+                className="inline-block h-auto shrink gap-0 whitespace-normal rounded-none border-0 bg-transparent p-0 font-normal text-inherit shadow-none hover:bg-transparent hover:text-inherit h-7 px-2.5 rounded-lg border border-border bg-white text-xs font-semibold text-foreground hover:bg-background hover:border-input flex items-center gap-1 transition-colors"
               >
                 <Plus className="size-3 text-brand-strong" /> Tambah Pekerja
               </Button>
@@ -864,7 +864,7 @@ export function FrmMed003Form({
                   <Button variant="ghost"
                     type="button"
                     onClick={() => removeWorker(idx)}
-                    className="inline-block h-auto shrink gap-0 whitespace-normal rounded-none border-0 bg-transparent p-0 font-normal text-inherit shadow-none hover:bg-transparent hover:text-inherit h-10 w-10 shrink-0 rounded-xl border border-red-200 bg-red-50 text-red-600 hover:bg-red-100 flex items-center justify-center transition-colors"
+                    className="inline-block h-auto shrink gap-0 whitespace-normal rounded-none border-0 bg-transparent p-0 font-normal text-inherit shadow-none hover:bg-transparent hover:text-inherit h-10 w-10 shrink-0 rounded-lg border border-red-200 bg-red-50 text-red-600 hover:bg-red-100 flex items-center justify-center transition-colors"
                     title="Hapus pekerja"
                   >
                     <Trash2 className="size-4" />
@@ -893,7 +893,7 @@ export function FrmMed003Form({
               <Label
                 key={item.id}
                 className={["inline-block leading-normal gap-0 select-text", cn(
-                  "flex items-center gap-2.5 rounded-xl border p-2.5 text-xs font-medium transition-colors",
+                  "flex items-center gap-2.5 rounded-lg border p-2.5 text-xs font-medium transition-colors",
                   isReadOnly ? "cursor-not-allowed opacity-90" : "cursor-pointer",
                   adminReqs[item.id]
                     ? "border-brand bg-brand-soft text-foreground"
@@ -930,7 +930,7 @@ export function FrmMed003Form({
               onChange={(e) => setAdminLainnyaText(e.target.value)}
               placeholder="Sebutkan persyaratan administrasi lainnya"
               className={cn(
-                "h-9 w-full rounded-xl border border-border bg-white px-3 text-xs text-foreground placeholder:text-muted-foreground focus:border-brand outline-none disabled:bg-muted disabled:text-muted-foreground",
+                "h-9 w-full rounded-lg border border-border bg-white px-3 text-xs text-foreground placeholder:text-muted-foreground focus:border-brand outline-none disabled:bg-muted disabled:text-muted-foreground",
                 isReadOnly && "cursor-not-allowed select-none bg-background text-foreground"
               )}
             />
@@ -939,9 +939,9 @@ export function FrmMed003Form({
       </section>
 
       {/* Bagian 3: Jenis Pekerjaan Berisiko & APD/APK Khusus */}
-      <section className="rounded-2xl border border-border bg-white p-4 shadow-xs">
+      <section className="rounded-lg border border-border bg-white p-4">
         <div className="flex items-center gap-2 border-b border-border pb-3">
-          <span className="grid size-6 place-items-center rounded-full bg-ink text-xs font-bold text-white">
+          <span className="grid size-6 place-items-center rounded-full bg-brand text-xs font-bold text-ink">
             3
           </span>
           <h2 className="font-semibold text-foreground">
@@ -957,7 +957,7 @@ export function FrmMed003Form({
 
         <div className="mt-4 space-y-3.5">
           {/* 1. Hot Work */}
-          <div className="rounded-xl border border-border bg-white p-3.5">
+          <div className="rounded-lg border border-border bg-white p-3.5">
             <div className="flex items-center justify-between">
               <div className="flex items-center gap-2">
                 <Flame className="size-4 text-brand-strong" />
@@ -970,7 +970,7 @@ export function FrmMed003Form({
                 disabled={isReadOnly}
                 onClick={() => !isReadOnly && setHotWorkActive(!hotWorkActive)}
                 className={["inline-block h-auto shrink gap-0 whitespace-normal rounded-none border-0 bg-transparent p-0 font-normal text-inherit shadow-none hover:bg-transparent hover:text-inherit", cn(
-                  "h-7 px-3 rounded-lg text-xs font-semibold transition-colors shadow-xs",
+                  "h-7 px-3 rounded-lg text-xs font-semibold transition-colors",
                   isReadOnly && "cursor-not-allowed opacity-90",
                   hotWorkActive
                     ? "bg-brand text-foreground hover:bg-brand-hover"
@@ -1035,7 +1035,7 @@ export function FrmMed003Form({
           </div>
 
           {/* 2. Work Height & Excavation */}
-          <div className="rounded-xl border border-border bg-white p-3.5">
+          <div className="rounded-lg border border-border bg-white p-3.5">
             <div className="flex items-center justify-between">
               <div className="flex items-center gap-2">
                 <HardHat className="size-4 text-brand-strong" />
@@ -1048,7 +1048,7 @@ export function FrmMed003Form({
                 disabled={isReadOnly}
                 onClick={() => !isReadOnly && setHeightActive(!heightActive)}
                 className={["inline-block h-auto shrink gap-0 whitespace-normal rounded-none border-0 bg-transparent p-0 font-normal text-inherit shadow-none hover:bg-transparent hover:text-inherit", cn(
-                  "h-7 px-3 rounded-lg text-xs font-semibold transition-colors shadow-xs",
+                  "h-7 px-3 rounded-lg text-xs font-semibold transition-colors",
                   isReadOnly && "cursor-not-allowed opacity-90",
                   heightActive
                     ? "bg-brand text-foreground hover:bg-brand-hover"
@@ -1113,7 +1113,7 @@ export function FrmMed003Form({
           </div>
 
           {/* 3. Confined Space */}
-          <div className="rounded-xl border border-border bg-white p-3.5">
+          <div className="rounded-lg border border-border bg-white p-3.5">
             <div className="flex items-center justify-between">
               <div className="flex items-center gap-2">
                 <AlertTriangle className="size-4 text-brand-strong" />
@@ -1126,7 +1126,7 @@ export function FrmMed003Form({
                 disabled={isReadOnly}
                 onClick={() => !isReadOnly && setConfineActive(!confineActive)}
                 className={["inline-block h-auto shrink gap-0 whitespace-normal rounded-none border-0 bg-transparent p-0 font-normal text-inherit shadow-none hover:bg-transparent hover:text-inherit", cn(
-                  "h-7 px-3 rounded-lg text-xs font-semibold transition-colors shadow-xs",
+                  "h-7 px-3 rounded-lg text-xs font-semibold transition-colors",
                   isReadOnly && "cursor-not-allowed opacity-90",
                   confineActive
                     ? "bg-brand text-foreground hover:bg-brand-hover"
@@ -1187,7 +1187,7 @@ export function FrmMed003Form({
           </div>
 
           {/* 4. High Voltage Electrical */}
-          <div className="rounded-xl border border-border bg-white p-3.5">
+          <div className="rounded-lg border border-border bg-white p-3.5">
             <div className="flex items-center justify-between">
               <div className="flex items-center gap-2">
                 <Zap className="size-4 text-brand-strong" />
@@ -1200,7 +1200,7 @@ export function FrmMed003Form({
                 disabled={isReadOnly}
                 onClick={() => !isReadOnly && setElectricalActive(!electricalActive)}
                 className={["inline-block h-auto shrink gap-0 whitespace-normal rounded-none border-0 bg-transparent p-0 font-normal text-inherit shadow-none hover:bg-transparent hover:text-inherit", cn(
-                  "h-7 px-3 rounded-lg text-xs font-semibold transition-colors shadow-xs",
+                  "h-7 px-3 rounded-lg text-xs font-semibold transition-colors",
                   isReadOnly && "cursor-not-allowed opacity-90",
                   electricalActive
                     ? "bg-brand text-foreground hover:bg-brand-hover"
@@ -1267,9 +1267,9 @@ export function FrmMed003Form({
       </section>
 
       {/* Bagian 4: Standar APD & Fire Protection */}
-      <section className="rounded-2xl border border-border bg-white p-4 shadow-xs">
+      <section className="rounded-lg border border-border bg-white p-4">
         <div className="flex items-center gap-2 border-b border-border pb-3">
-          <span className="grid size-6 place-items-center rounded-full bg-ink text-xs font-bold text-white">
+          <span className="grid size-6 place-items-center rounded-full bg-brand text-xs font-bold text-ink">
             4
           </span>
           <h2 className="font-semibold text-foreground">
@@ -1303,7 +1303,7 @@ export function FrmMed003Form({
               <Label
                 key={apd.id}
                 className={["inline-block leading-normal gap-0 select-text", cn(
-                  "flex items-center gap-2 rounded-xl border p-2 text-xs font-medium transition-colors",
+                  "flex items-center gap-2 rounded-lg border p-2 text-xs font-medium transition-colors",
                   isReadOnly ? "cursor-not-allowed opacity-90" : "cursor-pointer",
                   apdItems[apd.id]
                     ? "border-brand bg-brand-soft text-foreground"
@@ -1350,7 +1350,7 @@ export function FrmMed003Form({
               <Label
                 key={fp.id}
                 className={["inline-block leading-normal gap-0 select-text", cn(
-                  "flex items-center gap-2 rounded-xl border p-2 text-xs font-medium transition-colors",
+                  "flex items-center gap-2 rounded-lg border p-2 text-xs font-medium transition-colors",
                   isReadOnly ? "cursor-not-allowed opacity-90" : "cursor-pointer",
                   fireProtectionItems[fp.id]
                     ? "border-brand bg-brand-soft text-foreground"
@@ -1386,9 +1386,9 @@ export function FrmMed003Form({
       </section>
 
       {/* Bagian 5: Pengesahan & Catatan Pasca Pekerjaan */}
-      <section className="rounded-2xl border border-border bg-white p-4 shadow-xs">
+      <section className="rounded-lg border border-border bg-white p-4">
         <div className="flex items-center gap-2 border-b border-border pb-3">
-          <span className="grid size-6 place-items-center rounded-full bg-ink text-xs font-bold text-white">
+          <span className="grid size-6 place-items-center rounded-full bg-brand text-xs font-bold text-ink">
             5
           </span>
           <h2 className="font-semibold text-foreground">
@@ -1397,7 +1397,7 @@ export function FrmMed003Form({
         </div>
 
         {initialData?.managerNotes && (
-          <div className="mt-4 rounded-xl border border-amber-200 bg-amber-50/70 p-3.5 text-xs text-amber-950">
+          <div className="mt-4 rounded-lg border border-amber-200 bg-amber-50/70 p-3.5 text-xs text-amber-950">
             <span className="font-bold block mb-1">Catatan / Arahan Manager:</span>
             <p className="leading-relaxed">{initialData.managerNotes}</p>
           </div>
@@ -1415,7 +1415,7 @@ export function FrmMed003Form({
             onChange={(e) => setCatatanPasca(e.target.value)}
             placeholder="Catatan kondisi area setelah pekerjaan selesai, kebersihan, isolasi, dan keselamatan..."
             className={["field-sizing-fixed min-h-0", cn(
-              "w-full rounded-xl border border-border p-3 text-sm resize-y outline-none transition-all",
+              "w-full rounded-lg border border-border p-3 text-sm resize-y outline-none transition-all",
               isReadOnly
                 ? "bg-background text-foreground cursor-not-allowed select-none font-medium"
                 : "bg-white text-foreground placeholder:text-muted-foreground focus:border-brand focus:ring-2 focus:ring-brand/20"
@@ -1423,7 +1423,7 @@ export function FrmMed003Form({
           />
         </div>
 
-        <div className="mt-4 rounded-xl bg-background border border-border p-3 text-xs text-muted-foreground">
+        <div className="mt-4 rounded-lg bg-background border border-border p-3 text-xs text-muted-foreground">
           <p className="font-semibold text-foreground">Alur Persetujuan (Approval):</p>
           <ul className="mt-1 list-disc pl-4 space-y-0.5">
             <li>Pemohon: Branch Engineering Support ({picSat || "ES"})</li>
@@ -1431,7 +1431,7 @@ export function FrmMed003Form({
             <li>Penyetujui 2: P2K3 / Delegate*</li>
             <li>Penyetujui 3: Sekretaris P2K3</li>
           </ul>
-          <p className="mt-2 text-[11px] italic text-muted-foreground">
+          <p className="mt-2 text-xs italic text-muted-foreground">
             * Diisi / disetujui apabila pekerjaan dilakukan di Branch (Office, Warehouse, Depo, Bulky).
           </p>
         </div>
@@ -1442,14 +1442,14 @@ export function FrmMed003Form({
         <div className="flex flex-col sm:flex-row gap-2.5 pt-2">
           <Link
             href={historyHref ?? (isFromNonRoutine ? "/dashboard/reports/new" : "/dashboard")}
-            className="flex h-12 flex-1 items-center justify-center gap-2 rounded-xl bg-stone-900 text-sm font-semibold text-white shadow-sm hover:bg-stone-800 transition-colors"
+            className="flex h-12 flex-1 items-center justify-center gap-2 rounded-lg bg-ink text-sm font-semibold text-white hover:bg-ink/85 transition-colors"
           >
             <ArrowLeft className="size-4" aria-hidden="true" />
             {historyHref ? "Kembali ke Riwayat" : "Kembali ke Dashboard"}
           </Link>
           <Link
             href="/dashboard/reports/new/work-permit?mode=new"
-            className="flex h-12 flex-1 items-center justify-center gap-2 rounded-xl border border-stone-200 bg-white text-xs sm:text-sm font-semibold text-stone-700 hover:bg-stone-50 transition-colors"
+            className="flex h-12 flex-1 items-center justify-center gap-2 rounded-lg border border-border bg-white text-xs sm:text-sm font-semibold text-muted-foreground hover:bg-muted transition-colors"
           >
             Ajukan Izin Kerja Baru (Jika Berganti Pekerjaan)
           </Link>
@@ -1459,7 +1459,7 @@ export function FrmMed003Form({
           <Button
             type="submit"
             disabled={isSubmitting}
-            className="h-12 md:h-14 w-full bg-brand hover:bg-brand-hover text-foreground font-semibold rounded-xl gap-2 shadow-sm text-sm md:text-base cursor-pointer"
+            className="h-12 md:h-14 w-full bg-brand hover:bg-brand-hover text-foreground font-semibold rounded-lg gap-2 text-sm md:text-base cursor-pointer"
           >
             {isSubmitting ? (
               "Menyimpan Izin Kerja..."

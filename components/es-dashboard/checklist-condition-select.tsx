@@ -42,7 +42,7 @@ function getTriggerStyle(value?: ChecklistCondition | "") {
     case "REPAIR":
       return "border-amber-300 bg-amber-50/80 text-amber-900"
     case "TIDAK_ADA":
-      return "border-stone-300 bg-stone-100 text-stone-700"
+      return "border-border bg-muted text-muted-foreground"
     default:
       return "border-border bg-white text-foreground"
   }
@@ -77,7 +77,7 @@ export function ChecklistConditionSelect({
       <SelectTrigger
         aria-label={ariaLabel}
         className={cn(
-          "!h-10 h-10 w-full rounded-xl border px-3 text-xs font-semibold shadow-none transition-colors outline-none",
+          "!h-10 h-10 w-full rounded-lg border px-3 text-xs font-semibold shadow-none transition-colors outline-none",
           "focus:border-brand focus:ring-2 focus:ring-brand/20 focus-visible:border-brand focus-visible:ring-2 focus-visible:ring-brand/20",
           getTriggerStyle(value),
           className,
@@ -90,13 +90,13 @@ export function ChecklistConditionSelect({
       <SelectContent
         alignItemWithTrigger={false}
         sideOffset={4}
-        className="rounded-xl border border-border bg-white p-1 shadow-xl ring-1 ring-black/5"
+        className="rounded-lg border border-border bg-white p-1 ring-1 ring-black/5"
       >
         <SelectGroup>
           {allowClear && value ? (
             <SelectItem
               value={CLEAR_VALUE}
-              className="cursor-pointer rounded-lg px-3 py-2 text-xs font-medium text-muted-foreground hover:bg-stone-100 focus:bg-stone-100"
+              className="cursor-pointer rounded-lg px-3 py-2 text-xs font-medium text-muted-foreground hover:bg-muted focus:bg-muted"
             >
               {clearLabel}
             </SelectItem>

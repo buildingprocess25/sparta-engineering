@@ -147,3 +147,6 @@ Keputusan:
 5. Titik warna tahap SLA memakai brand / brand-tint / ink, tanpa biru atau ungu.
 6. Kartu Menunggu Review dan Batas SLA mengikuti token (tanpa stone/orange literal, tanpa teks 11px).
 7. `manager-status-sla-distribution.tsx` dihapus karena tidak dipakai.
+8. Tahap 2 (2026-12-01): brand `#ff7a2e`; hero Laporan Selesai berteks ink di atas gradasi oranye
+   terang. Izin Kerja K3 dan modal review: warna literal orange/stone diganti token, teks 9–11px
+   menjadi 12px (header gelap modal tetap, dibahas di U5).

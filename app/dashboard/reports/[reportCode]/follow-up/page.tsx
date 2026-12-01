@@ -159,7 +159,7 @@ export default async function FollowUpOrchestratorPage({
       backLabel="Kembali ke Detail Laporan"
     >
       {isRevision && (
-        <div className="mb-4 rounded-xl border border-orange-200 bg-orange-50 p-4 text-sm text-stone-800">
+        <div className="mb-4 rounded-lg border border-brand/40 bg-brand-soft p-4 text-sm text-foreground">
           <p className="font-semibold">Alasan revisi</p>
           <p className="whitespace-pre-wrap break-words">{openRevision?.reason ?? "Alasan revisi sebelumnya tidak tersimpan."}</p>
         </div>

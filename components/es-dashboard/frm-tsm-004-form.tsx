@@ -115,24 +115,24 @@ export function FrmTsm004Form({
   return (
     <form onSubmit={handleSubmit} className="space-y-8">
       {errorMsg && (
-        <div className="flex items-center gap-3 rounded-xl bg-red-50 p-4 text-red-700">
+        <div className="flex items-center gap-3 rounded-lg bg-red-50 p-4 text-red-700">
           <AlertCircle className="h-5 w-5 shrink-0" />
           <p className="text-sm font-medium">{errorMsg}</p>
         </div>
       )}
 
-      <div className="rounded-2xl border border-stone-200 bg-white shadow-sm">
-        <div className="border-b border-stone-100 bg-stone-50/50 px-5 py-4">
-          <h3 className="font-semibold text-stone-900">
+      <div className="rounded-lg border border-border bg-white">
+        <div className="border-b border-border bg-muted/50 px-5 py-4">
+          <h3 className="font-semibold text-foreground">
             Pengukuran Tegangan Panel
           </h3>
-          <p className="mt-1 text-sm text-stone-500">
+          <p className="mt-1 text-sm text-muted-foreground">
             Isi nilai tegangan (dalam Volt) untuk setiap fasa. Kosongkan jika
             panel tidak tersedia di area ini.
           </p>
         </div>
 
-        <div className="w-full border-t border-stone-100">
+        <div className="w-full border-t border-border">
           {FRM_TSM_004_PANELS.map((panel) => {
             const data = measurements[panel.id]
             const isFilled = Object.values(data).some(
@@ -143,15 +143,15 @@ export function FrmTsm004Form({
             return (
               <div
                 key={panel.id}
-                className="border-b border-stone-100 last:border-0"
+                className="border-b border-border last:border-0"
               >
                 <Button variant="ghost"
                   type="button"
                   onClick={() => setExpandedPanel(isExpanded ? null : panel.id)}
-                  className="inline-block h-auto shrink gap-0 whitespace-normal rounded-none border-0 bg-transparent p-0 font-normal text-inherit shadow-none hover:bg-transparent hover:text-inherit flex w-full items-center justify-between bg-white px-5 py-4 hover:bg-stone-50 focus:outline-none"
+                  className="inline-block h-auto shrink gap-0 whitespace-normal rounded-none border-0 bg-transparent p-0 font-normal text-inherit shadow-none hover:bg-transparent hover:text-inherit flex w-full items-center justify-between bg-white px-5 py-4 hover:bg-muted focus:outline-none"
                 >
                   <div className="flex items-center gap-3 text-left">
-                    <span className="font-medium text-stone-900">
+                    <span className="font-medium text-foreground">
                       {panel.label}
                     </span>
                     {isFilled && (
@@ -159,7 +159,7 @@ export function FrmTsm004Form({
                     )}
                   </div>
                   <ChevronDown
-                    className={`h-5 w-5 text-stone-400 transition-transform duration-200 ${
+                    className={`h-5 w-5 text-muted-foreground transition-transform duration-200 ${
                       isExpanded ? "rotate-180" : ""
                     }`}
                   />
@@ -168,7 +168,7 @@ export function FrmTsm004Form({
                   <div className="px-5 pt-2 pb-5">
                     <div className="grid grid-cols-2 gap-4 sm:grid-cols-3">
                       <div className="space-y-2">
-                        <Label className="inline-block leading-normal gap-0 select-text text-xs font-semibold text-stone-500">
+                        <Label className="inline-block leading-normal gap-0 select-text text-xs font-semibold text-muted-foreground">
                           R-N (Volt)
                         </Label>
                         <Input
@@ -181,7 +181,7 @@ export function FrmTsm004Form({
                         />
                       </div>
                       <div className="space-y-2">
-                        <Label className="inline-block leading-normal gap-0 select-text text-xs font-semibold text-stone-500">
+                        <Label className="inline-block leading-normal gap-0 select-text text-xs font-semibold text-muted-foreground">
                           S-N (Volt)
                         </Label>
                         <Input
@@ -194,7 +194,7 @@ export function FrmTsm004Form({
                         />
                       </div>
                       <div className="space-y-2">
-                        <Label className="inline-block leading-normal gap-0 select-text text-xs font-semibold text-stone-500">
+                        <Label className="inline-block leading-normal gap-0 select-text text-xs font-semibold text-muted-foreground">
                           T-N (Volt)
                         </Label>
                         <Input
@@ -207,7 +207,7 @@ export function FrmTsm004Form({
                         />
                       </div>
                       <div className="space-y-2">
-                        <Label className="inline-block leading-normal gap-0 select-text text-xs font-semibold text-stone-500">
+                        <Label className="inline-block leading-normal gap-0 select-text text-xs font-semibold text-muted-foreground">
                           R-S (Volt)
                         </Label>
                         <Input
@@ -220,7 +220,7 @@ export function FrmTsm004Form({
                         />
                       </div>
                       <div className="space-y-2">
-                        <Label className="inline-block leading-normal gap-0 select-text text-xs font-semibold text-stone-500">
+                        <Label className="inline-block leading-normal gap-0 select-text text-xs font-semibold text-muted-foreground">
                           S-T (Volt)
                         </Label>
                         <Input
@@ -233,7 +233,7 @@ export function FrmTsm004Form({
                         />
                       </div>
                       <div className="space-y-2">
-                        <Label className="inline-block leading-normal gap-0 select-text text-xs font-semibold text-stone-500">
+                        <Label className="inline-block leading-normal gap-0 select-text text-xs font-semibold text-muted-foreground">
                           T-R (Volt)
                         </Label>
                         <Input
@@ -254,17 +254,17 @@ export function FrmTsm004Form({
         </div>
       </div>
 
-      <div className="rounded-2xl border border-stone-200 bg-white p-5 shadow-sm">
-        <h3 className="mb-3 font-semibold text-stone-900">Keterangan</h3>
+      <div className="rounded-lg border border-border bg-white p-5">
+        <h3 className="mb-3 font-semibold text-foreground">Keterangan</h3>
         <Textarea
           placeholder="Tuliskan catatan tambahan (opsional)..."
           value={keterangan}
           onChange={(e: React.ChangeEvent<HTMLTextAreaElement>) =>
             setKeterangan(e.target.value)
           }
-          className="field-sizing-fixed min-h-0 min-h-[100px] w-full rounded-md border border-stone-300 p-3 text-sm focus:border-brand focus:ring-1 focus:ring-stone-500 focus:outline-none"
+          className="field-sizing-fixed min-h-0 min-h-[100px] w-full rounded-md border border-border p-3 text-sm focus:border-brand focus:ring-1 focus:ring-ring focus:outline-none"
         />
-        {/* <p className="mt-3 text-xs leading-relaxed text-stone-500">
+        {/* <p className="mt-3 text-xs leading-relaxed text-muted-foreground">
           Catatan: Selisih hasil ukur tegangan antara LVMDP - MDP - SDP adalah
           meningkat 5% dan turun 10%.
         </p> */}
@@ -274,7 +274,7 @@ export function FrmTsm004Form({
         <Button
           type="submit"
           disabled={isPending}
-          className="h-12 w-full bg-ink text-white shadow-[0_8px_18px_rgba(17,17,17,0.18)] hover:bg-ink"
+          className="h-12 w-full bg-ink text-white hover:bg-ink"
         >
           {isPending ? (
             <Loader2 className="mr-2 h-4 w-4 animate-spin" />

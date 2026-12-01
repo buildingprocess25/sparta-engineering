@@ -17,7 +17,7 @@ export function NewReportFlow({ userNik, initialWorkPermitStatus }: NewReportFlo
   const hasWorkPermit = useClientWorkPermit(userNik, initialWorkPermitStatus, true)
 
   return (
-    <div className="flex flex-col gap-6 sm:gap-7 rounded-2xl md:rounded-3xl border border-border bg-white p-4 sm:p-6 md:p-8 shadow-sm">
+    <div className="flex flex-col gap-6 sm:gap-7 rounded-lg md:rounded-lg border border-border bg-white p-4 sm:p-6 md:p-8">
       {/* Step 1: Form Izin Kerja */}
       <section>
         <div className="flex items-start gap-3 sm:gap-4">
@@ -36,8 +36,8 @@ export function NewReportFlow({ userNik, initialWorkPermitStatus }: NewReportFlo
           <div
             className={
               hasWorkPermit
-                ? "flex flex-col sm:flex-row sm:items-center justify-between gap-3 sm:gap-4 rounded-xl md:rounded-2xl border border-emerald-300 bg-emerald-50/70 p-3.5 sm:p-4 md:p-5 text-left transition-colors"
-                : "flex flex-col sm:flex-row sm:items-center justify-between gap-3 sm:gap-4 rounded-xl md:rounded-2xl border border-brand bg-brand-soft p-3.5 sm:p-4 md:p-5 text-left transition-colors"
+                ? "flex flex-col sm:flex-row sm:items-center justify-between gap-3 sm:gap-4 rounded-lg md:rounded-lg border border-emerald-300 bg-emerald-50/70 p-3.5 sm:p-4 md:p-5 text-left transition-colors"
+                : "flex flex-col sm:flex-row sm:items-center justify-between gap-3 sm:gap-4 rounded-lg md:rounded-lg border border-brand bg-brand-soft p-3.5 sm:p-4 md:p-5 text-left transition-colors"
             }
           >
             <div className="min-w-0 pr-0 sm:pr-3">
@@ -65,8 +65,8 @@ export function NewReportFlow({ userNik, initialWorkPermitStatus }: NewReportFlo
               }
               className={
                 hasWorkPermit
-                  ? "shrink-0 inline-flex items-center justify-center rounded-xl bg-emerald-700 px-4 py-2 sm:px-5 sm:py-2.5 text-xs sm:text-sm font-semibold text-white hover:bg-emerald-800 transition-colors shadow-xs"
-                  : "shrink-0 inline-flex items-center justify-center rounded-xl bg-brand px-4 py-2 sm:px-5 sm:py-2.5 text-xs sm:text-sm font-semibold text-foreground hover:bg-brand-hover transition-colors shadow-xs"
+                  ? "shrink-0 inline-flex items-center justify-center rounded-lg bg-emerald-700 px-4 py-2 sm:px-5 sm:py-2.5 text-xs sm:text-sm font-semibold text-white hover:bg-emerald-800 transition-colors"
+                  : "shrink-0 inline-flex items-center justify-center rounded-lg bg-brand px-4 py-2 sm:px-5 sm:py-2.5 text-xs sm:text-sm font-semibold text-foreground hover:bg-brand-hover transition-colors"
               }
             >
               {hasWorkPermit ? "Lihat Izin Kerja" : "Buka Form"}
@@ -127,7 +127,7 @@ export function NewReportFlow({ userNik, initialWorkPermitStatus }: NewReportFlo
         </div>
       </section>
 
-      <div className="rounded-xl md:rounded-2xl bg-muted border border-border p-3.5 sm:p-4 text-xs sm:text-sm leading-5 sm:leading-6 text-muted-foreground flex items-start gap-2.5 sm:gap-3">
+      <div className="rounded-lg md:rounded-lg bg-muted border border-border p-3.5 sm:p-4 text-xs sm:text-sm leading-5 sm:leading-6 text-muted-foreground flex items-start gap-2.5 sm:gap-3">
         <ShieldAlert className="size-4 sm:size-5 text-amber-600 shrink-0 mt-0.5" />
         <div>
           <span className="font-semibold text-foreground">Kebijakan Keselamatan: </span>

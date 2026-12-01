@@ -61,7 +61,7 @@ function getStatus(task: UserTodoTaskItem) {
   if (task.status === "OVERDUE") {
     return { label: "Terlewat", pill: "border-red-200 bg-red-50 text-red-800", dot: "bg-red-500" }
   }
-  return { label: "Belum Preventif", pill: "border-orange-200 bg-orange-50 text-orange-800", dot: "bg-orange-500" }
+  return { label: "Belum Preventif", pill: "border-brand/40 bg-brand-soft text-brand-strong", dot: "bg-brand" }
 }
 
 
@@ -117,18 +117,18 @@ export function ChecklistRoutineView({ todoData, hasActivePermit, initialStatus 
   ]
 
   return (
-    <div className="mt-6 space-y-5 pb-10 text-stone-900">
+    <div className="mt-6 space-y-5 pb-10 text-foreground">
       <section className="flex flex-wrap items-start justify-between gap-4">
         <div className="max-w-xl">
-          <p className="text-[11px] font-bold uppercase tracking-[0.14em] text-orange-700">Pemeriksaan berkala</p>
-          <h2 className="mt-1 text-lg font-bold tracking-tight text-stone-900 sm:text-xl">Tugas preventif PIC</h2>
-          <p className="mt-1 text-sm leading-6 text-stone-600">
+          <p className="text-xs font-bold uppercase tracking-[0.14em] text-brand-strong">Pemeriksaan berkala</p>
+          <h2 className="mt-1 text-lg font-bold tracking-tight text-foreground sm:text-xl">Tugas preventif PIC</h2>
+          <p className="mt-1 text-sm leading-6 text-muted-foreground">
             Cari tugas yang dijadwalkan, kerjakan pemeriksaan, dan pantau yang sudah preventif.
           </p>
         </div>
         <Link
           href="/dashboard"
-          className="inline-flex h-9 items-center gap-2 rounded-lg border border-stone-200 bg-white px-3 text-xs font-semibold text-stone-700 transition hover:border-orange-300 hover:text-orange-800 focus-visible:outline-2 focus-visible:outline-orange-500"
+          className="inline-flex h-9 items-center gap-2 rounded-lg border border-border bg-white px-3 text-xs font-semibold text-muted-foreground transition hover:border-brand/40 hover:text-brand-strong focus-visible:outline-2 focus-visible:outline-ring"
         >
           <ArrowLeft className="size-4" aria-hidden="true" /> Kembali
         </Link>
@@ -148,49 +148,49 @@ export function ChecklistRoutineView({ todoData, hasActivePermit, initialStatus 
 
       <section aria-label="Ringkasan preventif" className="grid grid-cols-2 gap-3 sm:grid-cols-4">
         {[
-          { label: "Total tugas", count: counts.all, Icon: ClipboardList, mark: "bg-stone-300", iconClass: "bg-stone-100 text-stone-700" },
-          { label: "Belum Preventif", count: counts.pending, Icon: CalendarDays, mark: "bg-orange-400", iconClass: "bg-orange-50 text-orange-700" },
+          { label: "Total tugas", count: counts.all, Icon: ClipboardList, mark: "bg-input", iconClass: "bg-muted text-muted-foreground" },
+          { label: "Belum Preventif", count: counts.pending, Icon: CalendarDays, mark: "bg-brand", iconClass: "bg-brand-soft text-brand-strong" },
           { label: "Sudah Preventif", count: counts.completed, Icon: CheckCircle2, mark: "bg-emerald-500", iconClass: "bg-emerald-50 text-emerald-700" },
           { label: "Terlewat", count: counts.overdue, Icon: AlertTriangle, mark: "bg-red-500", iconClass: "bg-red-50 text-red-700" },
         ].map(({ label, count, Icon, mark, iconClass }) => (
-          <div key={label} className="relative overflow-hidden rounded-lg border border-stone-200 bg-white p-4">
+          <div key={label} className="relative overflow-hidden rounded-lg border border-border bg-white p-4">
             <span className={`absolute inset-x-0 top-0 h-1 ${mark}`} />
             <div className="flex items-start justify-between gap-2">
-              <span className="text-xs font-medium leading-5 text-stone-600">{label}</span>
+              <span className="text-xs font-medium leading-5 text-muted-foreground">{label}</span>
               <span className={`flex size-8 shrink-0 items-center justify-center rounded-lg ${iconClass}`}>
                 <Icon className="size-4" aria-hidden="true" />
               </span>
             </div>
-            <p className="mt-2 text-3xl font-bold tracking-tight text-stone-900 tabular-nums">{count}</p>
+            <p className="mt-2 text-3xl font-bold tracking-tight text-foreground tabular-nums">{count}</p>
           </div>
         ))}
       </section>
 
-      <section aria-labelledby="routine-filter-title" className="rounded-lg border border-stone-200 bg-white p-4 sm:p-5">
+      <section aria-labelledby="routine-filter-title" className="rounded-lg border border-border bg-white p-4 sm:p-5">
         <div className="mb-4 flex flex-wrap items-center justify-between gap-2">
           <div>
-            <h3 id="routine-filter-title" className="text-sm font-bold text-stone-900">Cari dan filter tugas</h3>
-            <p className="mt-0.5 text-xs text-stone-500">Pilih area, periode, atau jenis objek yang ingin diperiksa.</p>
+            <h3 id="routine-filter-title" className="text-sm font-bold text-foreground">Cari dan filter tugas</h3>
+            <p className="mt-0.5 text-xs text-muted-foreground">Pilih area, periode, atau jenis objek yang ingin diperiksa.</p>
           </div>
           {hasFilters && (
-            <Button variant="ghost" type="button" onClick={resetFilters} className="inline-flex items-center gap-1.5 rounded-lg px-2 py-1.5 text-xs font-semibold text-orange-800 transition hover:bg-orange-50">
+            <Button variant="ghost" type="button" onClick={resetFilters} className="inline-flex items-center gap-1.5 rounded-lg px-2 py-1.5 text-xs font-semibold text-brand-strong transition hover:bg-brand-soft">
               <RotateCcw className="size-3.5" aria-hidden="true" /> Reset filter
             </Button>
           )}
         </div>
         <div className="relative">
-          <Search className="pointer-events-none absolute left-3.5 top-1/2 size-4 -translate-y-1/2 text-stone-400" aria-hidden="true" />
+          <Search className="pointer-events-none absolute left-3.5 top-1/2 size-4 -translate-y-1/2 text-muted-foreground" aria-hidden="true" />
           <Input
             type="search" id="routine-task-search" aria-label="Cari tugas checklist" value={query}
             onChange={(event) => setQuery(event.target.value)}
             placeholder="Cari nama equipment, ruangan, atau kode form..."
-            className="h-11 w-full rounded-lg border border-stone-200 bg-white pl-10 pr-10 text-sm text-stone-900 outline-none placeholder:text-stone-400 focus:border-orange-500 focus:ring-2 focus:ring-orange-100"
+            className="h-11 w-full rounded-lg border border-border bg-white pl-10 pr-10 text-sm text-foreground outline-none placeholder:text-muted-foreground focus:border-ring focus:ring-2 focus:ring-brand-soft"
           />
-          {query && <Button variant="ghost" size="icon-sm" type="button" aria-label="Hapus pencarian" onClick={() => setQuery("")} className="absolute right-3 top-1/2 -translate-y-1/2 rounded-md p-1 text-stone-500 hover:bg-stone-100"><X className="size-4" /></Button>}
+          {query && <Button variant="ghost" size="icon-sm" type="button" aria-label="Hapus pencarian" onClick={() => setQuery("")} className="absolute right-3 top-1/2 -translate-y-1/2 rounded-md p-1 text-muted-foreground hover:bg-muted"><X className="size-4" /></Button>}
         </div>
         <div className="mt-4 grid grid-cols-1 gap-3 sm:grid-cols-3">
           <div className="space-y-1.5">
-            <span className="block text-xs font-semibold text-stone-600">Jenis objek</span>
+            <span className="block text-xs font-semibold text-muted-foreground">Jenis objek</span>
             <SpartaFilterSelect
               ariaLabel="Filter jenis objek"
               value={objectType}
@@ -205,7 +205,7 @@ export function ChecklistRoutineView({ todoData, hasActivePermit, initialStatus 
             />
           </div>
           <div className="space-y-1.5">
-            <span className="block text-xs font-semibold text-stone-600">Periode</span>
+            <span className="block text-xs font-semibold text-muted-foreground">Periode</span>
             <SpartaFilterSelect
               ariaLabel="Filter periode"
               value={period}
@@ -217,7 +217,7 @@ export function ChecklistRoutineView({ todoData, hasActivePermit, initialStatus 
             />
           </div>
           <div className="space-y-1.5">
-            <span className="block text-xs font-semibold text-stone-600">Area kerja</span>
+            <span className="block text-xs font-semibold text-muted-foreground">Area kerja</span>
             <SpartaFilterSelect
               ariaLabel="Filter area kerja"
               value={area}
@@ -234,32 +234,32 @@ export function ChecklistRoutineView({ todoData, hasActivePermit, initialStatus 
       <section aria-labelledby="routine-list-title" className="space-y-3">
         <div className="flex flex-wrap items-end justify-between gap-2">
           <div>
-            <h3 id="routine-list-title" className="text-base font-bold text-stone-900">Daftar tugas</h3>
-            <p className="mt-0.5 text-xs text-stone-500">Menampilkan {filtered.length} dari {counts.all} tugas terjadwal</p>
+            <h3 id="routine-list-title" className="text-base font-bold text-foreground">Daftar tugas</h3>
+            <p className="mt-0.5 text-xs text-muted-foreground">Menampilkan {filtered.length} dari {counts.all} tugas terjadwal</p>
           </div>
         </div>
         <div className="flex w-full gap-2 overflow-x-auto pb-1" role="group" aria-label="Filter status preventif">
           {statuses.map((item) => (
             <Button variant="ghost"
               key={item.key} type="button" onClick={() => setStatus(item.key)} aria-pressed={status === item.key}
-              className={`inline-flex min-h-9 shrink-0 items-center gap-2 rounded-full border px-3.5 text-xs font-semibold transition-colors focus-visible:outline-2 focus-visible:outline-orange-500 ${status === item.key
-                ? "border-orange-300 bg-orange-50 text-orange-800"
-                : "border-stone-200 bg-white text-stone-600 hover:border-stone-300 hover:bg-stone-50"}`}
+              className={`inline-flex min-h-9 shrink-0 items-center gap-2 rounded-full border px-3.5 text-xs font-semibold transition-colors focus-visible:outline-2 focus-visible:outline-ring ${status === item.key
+                ? "border-brand/40 bg-brand-soft text-brand-strong"
+                : "border-border bg-white text-muted-foreground hover:border-border hover:bg-muted"}`}
             >
               {item.label}
-              <span className={`rounded-full px-1.5 py-0.5 text-[11px] tabular-nums ${status === item.key ? "bg-orange-100 text-orange-900" : "bg-stone-100 text-stone-600"}`}>{item.count}</span>
+              <span className={`rounded-full px-1.5 py-0.5 text-xs tabular-nums ${status === item.key ? "bg-brand-soft text-accent-foreground" : "bg-muted text-muted-foreground"}`}>{item.count}</span>
             </Button>
           ))}
         </div>
 
         {filtered.length === 0 ? (
-          <div className="flex flex-col items-center rounded-lg border border-dashed border-stone-300 bg-white px-5 py-10 text-center">
-            <Search className="size-7 text-stone-400" aria-hidden="true" />
-            <h4 className="mt-3 text-sm font-bold text-stone-800">{tasks.length ? "Tidak ada tugas yang sesuai filter" : "Belum ada tugas PIC"}</h4>
-            <p className="mt-1 max-w-sm text-xs leading-5 text-stone-600">
+          <div className="flex flex-col items-center rounded-lg border border-dashed border-border bg-white px-5 py-10 text-center">
+            <Search className="size-7 text-muted-foreground" aria-hidden="true" />
+            <h4 className="mt-3 text-sm font-bold text-foreground">{tasks.length ? "Tidak ada tugas yang sesuai filter" : "Belum ada tugas PIC"}</h4>
+            <p className="mt-1 max-w-sm text-xs leading-5 text-muted-foreground">
               {tasks.length ? "Coba ubah pencarian atau filter. Ini tidak berarti seluruh pekerjaan preventif sudah dikerjakan." : "Tugas preventif akan muncul setelah PIC ditugaskan ke equipment atau ruangan."}
             </p>
-            {tasks.length > 0 && <Button variant="ghost" type="button" onClick={resetFilters} className="mt-3 rounded-lg border border-stone-200 bg-white px-3 py-2 text-xs font-semibold text-stone-800 hover:bg-stone-50">Tampilkan semua tugas</Button>}
+            {tasks.length > 0 && <Button variant="ghost" type="button" onClick={resetFilters} className="mt-3 rounded-lg border border-border bg-white px-3 py-2 text-xs font-semibold text-foreground hover:bg-muted">Tampilkan semua tugas</Button>}
           </div>
         ) : (
           <div className="grid grid-cols-1 gap-3 md:grid-cols-2">
@@ -272,32 +272,32 @@ export function ChecklistRoutineView({ todoData, hasActivePermit, initialStatus 
                 ? (href ? "Lihat hasil preventif" : "Hasil belum tersedia")
                 : (href ? "Kerjakan checklist" : !hasActivePermit ? "Menunggu izin MED/003" : "Form belum tersedia")
               const content = (
-                <div className="h-full rounded-lg border border-stone-200 bg-white p-4 transition-all sm:p-5 group-hover:border-orange-300">
+                <div className="h-full rounded-lg border border-border bg-white p-4 transition-all sm:p-5 group-hover:border-brand/40">
                   <div className="flex items-start justify-between gap-3">
-                    <span className="flex size-10 shrink-0 items-center justify-center rounded-lg bg-stone-100 text-stone-700">
+                    <span className="flex size-10 shrink-0 items-center justify-center rounded-lg bg-muted text-muted-foreground">
                       <Icon className="size-5" aria-hidden="true" />
                     </span>
-                    <span className={`inline-flex items-center gap-1.5 rounded-full border px-2.5 py-1 text-[11px] font-semibold ${statusInfo.pill}`}>
+                    <span className={`inline-flex items-center gap-1.5 rounded-full border px-2.5 py-1 text-xs font-semibold ${statusInfo.pill}`}>
                       <span className={`size-1.5 rounded-full ${statusInfo.dot}`} /> {statusInfo.label}
                     </span>
                   </div>
-                  <h4 className="mt-3 text-base font-bold leading-6 text-stone-900">{task.objectName}</h4>
-                  <p className="mt-1 text-xs font-medium text-stone-600">
-                    {task.areaName ?? task.branchName ?? "Area belum terdata"} <span className="px-1 text-stone-300">•</span> {PERIOD_LABEL[task.period] ?? task.period}
+                  <h4 className="mt-3 text-base font-bold leading-6 text-foreground">{task.objectName}</h4>
+                  <p className="mt-1 text-xs font-medium text-muted-foreground">
+                    {task.areaName ?? task.branchName ?? "Area belum terdata"} <span className="px-1 text-input">•</span> {PERIOD_LABEL[task.period] ?? task.period}
                   </p>
-                  <p className="mt-2 inline-flex rounded-md bg-stone-100 px-2 py-1 font-mono text-[11px] font-medium text-stone-700">{task.formCode}</p>
-                  <div className="mt-4 flex flex-wrap items-center justify-between gap-x-4 gap-y-2 border-t border-stone-100 pt-3">
-                    <span className="text-xs text-stone-500">
+                  <p className="mt-2 inline-flex rounded-md bg-muted px-2 py-1 font-mono text-xs font-medium text-muted-foreground">{task.formCode}</p>
+                  <div className="mt-4 flex flex-wrap items-center justify-between gap-x-4 gap-y-2 border-t border-border pt-3">
+                    <span className="text-xs text-muted-foreground">
                       {isCompleted ? `Preventif: ${dateLabel(task.completedAt)}` : `Batas: ${dateLabel(task.targetDate)}`}
                     </span>
-                    <span className={`inline-flex items-center gap-1.5 text-xs font-bold ${href ? "text-orange-800" : "text-stone-500"}`}>
+                    <span className={`inline-flex items-center gap-1.5 text-xs font-bold ${href ? "text-brand-strong" : "text-muted-foreground"}`}>
                       {actionLabel} {href && <ArrowRight className="size-4 transition-transform group-hover:translate-x-1" aria-hidden="true" />}
                     </span>
                   </div>
                 </div>
               )
               return href ? (
-                <Link key={task.id} href={href} className="group block rounded-lg outline-offset-2 focus-visible:outline-2 focus-visible:outline-orange-500" aria-label={`${actionLabel}: ${task.objectName}`}>
+                <Link key={task.id} href={href} className="group block rounded-lg outline-offset-2 focus-visible:outline-2 focus-visible:outline-ring" aria-label={`${actionLabel}: ${task.objectName}`}>
                   {content}
                 </Link>
               ) : (

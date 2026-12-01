@@ -105,16 +105,16 @@ export function TodoListPanel({ todoData, userNik, workPermitStatus }: TodoListP
   return (
     <section className="mt-8">
       {/* Panel Container */}
-      <div className="overflow-hidden rounded-lg border border-stone-200 bg-white transition-all">
+      <div className="overflow-hidden rounded-lg border border-border bg-white transition-all">
         {/* Header Section - light working surface */}
-        <div className="border-b border-stone-200 bg-white p-5 text-stone-900">
+        <div className="border-b border-border bg-white p-5 text-foreground">
           {/* Top Title */}
           <div>
             <div className="flex items-center gap-2.5">
               <span className="flex size-7 shrink-0 items-center justify-center rounded-lg bg-brand text-black">
                 <Clock className="size-4 stroke-[2.5]" />
               </span>
-              <h3 className="text-base font-bold tracking-tight text-stone-900">
+              <h3 className="text-base font-bold tracking-tight text-foreground">
                 Tugas Rutin PIC (To-Do List)
               </h3>
             </div>
@@ -123,39 +123,39 @@ export function TodoListPanel({ todoData, userNik, workPermitStatus }: TodoListP
           {/* Quick Metrics Cards */}
           <div className="mt-3.5 grid grid-cols-2 gap-2 sm:grid-cols-4">
             {/* Total */}
-            <div className="flex items-center gap-2.5 rounded-lg border border-stone-200 bg-stone-50 px-3 py-2 text-left">
-              <div className="flex size-7 shrink-0 items-center justify-center rounded-lg bg-stone-200 text-stone-600">
+            <div className="flex items-center gap-2.5 rounded-lg border border-border bg-muted px-3 py-2 text-left">
+              <div className="flex size-7 shrink-0 items-center justify-center rounded-lg bg-border text-muted-foreground">
                 <Layers className="size-3.5" />
               </div>
               <div className="min-w-0">
-                <p className="text-[10px] font-semibold text-stone-600 leading-tight">Total</p>
-                <p className="text-sm font-bold text-stone-900 font-mono leading-tight mt-0.5">{total}</p>
+                <p className="text-xs font-semibold text-muted-foreground leading-tight">Total</p>
+                <p className="text-sm font-bold text-foreground font-mono leading-tight mt-0.5">{total}</p>
               </div>
             </div>
 
             {/* Pending (Hero Focus Metric) */}
             <div className="flex items-center gap-2.5 rounded-lg border border-brand/60 bg-brand/10 px-3 py-2 text-left ring-1 ring-brand/30">
-              <div className="flex size-7 shrink-0 items-center justify-center rounded-lg bg-brand/20 text-orange-800">
+              <div className="flex size-7 shrink-0 items-center justify-center rounded-lg bg-brand/20 text-brand-strong">
                 <Clock className="size-3.5" />
               </div>
               <div className="min-w-0">
-                <p className="text-[10px] font-bold text-orange-800 leading-tight">Belum Preventif</p>
-                <p className="text-sm font-black text-orange-800 font-mono leading-tight mt-0.5">{pending}</p>
+                <p className="text-xs font-bold text-brand-strong leading-tight">Belum Preventif</p>
+                <p className="text-sm font-black text-brand-strong font-mono leading-tight mt-0.5">{pending}</p>
               </div>
             </div>
 
             {/* Terlewat (Link to Checklist Rutin) */}
             <Link
               href="/dashboard/checklists?status=OVERDUE"
-              className="group flex items-center gap-2.5 rounded-lg border border-stone-200 bg-stone-50 px-3 py-2 text-left transition-all hover:border-orange-300 hover:bg-orange-50"
+              className="group flex items-center gap-2.5 rounded-lg border border-border bg-muted px-3 py-2 text-left transition-all hover:border-brand/40 hover:bg-brand-soft"
             >
               <div className="flex size-7 shrink-0 items-center justify-center rounded-lg bg-red-500/15 text-red-700 group-hover:bg-red-500/25 transition-colors">
                 <AlertCircle className="size-3.5" />
               </div>
               <div className="min-w-0 flex-1">
                 <div className="flex items-center justify-between">
-                  <p className="text-[10px] font-semibold text-stone-600 leading-tight">Terlewat</p>
-                  <ChevronRight className="size-3 text-stone-500 transition-transform group-hover:translate-x-0.5 group-hover:text-stone-900" />
+                  <p className="text-xs font-semibold text-muted-foreground leading-tight">Terlewat</p>
+                  <ChevronRight className="size-3 text-muted-foreground transition-transform group-hover:translate-x-0.5 group-hover:text-foreground" />
                 </div>
                 <p className="text-sm font-bold text-red-700 font-mono leading-tight mt-0.5">{overdue}</p>
               </div>
@@ -164,15 +164,15 @@ export function TodoListPanel({ todoData, userNik, workPermitStatus }: TodoListP
             {/* Selesai (Link to Checklist Rutin) */}
             <Link
               href="/dashboard/checklists?status=COMPLETED"
-              className="group flex items-center gap-2.5 rounded-lg border border-stone-200 bg-stone-50 px-3 py-2 text-left transition-all hover:border-orange-300 hover:bg-orange-50"
+              className="group flex items-center gap-2.5 rounded-lg border border-border bg-muted px-3 py-2 text-left transition-all hover:border-brand/40 hover:bg-brand-soft"
             >
               <div className="flex size-7 shrink-0 items-center justify-center rounded-lg bg-emerald-500/15 text-emerald-700 group-hover:bg-emerald-500/25 transition-colors">
                 <CheckCircle2 className="size-3.5" />
               </div>
               <div className="min-w-0 flex-1">
                 <div className="flex items-center justify-between">
-                  <p className="text-[10px] font-semibold text-stone-600 leading-tight">Sudah Preventif</p>
-                  <ChevronRight className="size-3 text-stone-500 transition-transform group-hover:translate-x-0.5 group-hover:text-stone-900" />
+                  <p className="text-xs font-semibold text-muted-foreground leading-tight">Sudah Preventif</p>
+                  <ChevronRight className="size-3 text-muted-foreground transition-transform group-hover:translate-x-0.5 group-hover:text-foreground" />
                 </div>
                 <p className="text-sm font-bold text-emerald-700 font-mono leading-tight mt-0.5">{completed}</p>
               </div>
@@ -180,26 +180,26 @@ export function TodoListPanel({ todoData, userNik, workPermitStatus }: TodoListP
           </div>
 
           {/* Progress Bar */}
-          <div className="mt-3.5 rounded-lg border border-stone-200 bg-stone-50 p-3">
+          <div className="mt-3.5 rounded-lg border border-border bg-muted p-3">
             <div className="flex items-center justify-between text-xs">
-              <span className="font-medium text-stone-600">Progres Bulan Ini</span>
+              <span className="font-medium text-muted-foreground">Progres Bulan Ini</span>
               <div className="flex items-center gap-1.5 font-mono">
-                <span className="font-bold text-orange-800">{total ? `${completionPercentage}%` : "—"}</span>
-                <span className="text-[11px] text-stone-600">({completed}/{total} selesai)</span>
+                <span className="font-bold text-brand-strong">{total ? `${completionPercentage}%` : "—"}</span>
+                <span className="text-xs text-muted-foreground">({completed}/{total} selesai)</span>
               </div>
             </div>
-            <div className="mt-2 h-1.5 w-full overflow-hidden rounded-full bg-stone-200">
+            <div className="mt-2 h-1.5 w-full overflow-hidden rounded-full bg-border">
               <div
                 className="h-full rounded-full bg-brand transition-all duration-500"
                 style={{ width: `${completionPercentage}%` }}
               />
             </div>
           </div>
-          <Link href="/dashboard/preventive" className="mt-3 inline-flex min-h-9 items-center gap-1 text-xs font-semibold text-orange-800 hover:underline focus-visible:outline-2 focus-visible:outline-orange-500">Lihat analisis preventif <ChevronRight className="size-4" aria-hidden="true" /></Link>
+          <Link href="/dashboard/preventive" className="mt-3 inline-flex min-h-9 items-center gap-1 text-xs font-semibold text-brand-strong hover:underline focus-visible:outline-2 focus-visible:outline-ring">Lihat analisis preventif <ChevronRight className="size-4" aria-hidden="true" /></Link>
         </div>
 
         {/* Filter Tabs & Search Bar */}
-        <div className="border-b border-stone-100 bg-stone-50/50 p-4 space-y-3">
+        <div className="border-b border-border bg-muted/50 p-4 space-y-3">
           {/* Row 1: Filter Periode (Mingguan, Bulanan, 3 Bulanan, 6 Bulanan) */}
           {(weeklyCount > 0 || monthlyCount > 0 || quarterlyCount > 0 || semesterCount > 0) && (
             <div className="flex flex-wrap items-center gap-2">
@@ -214,8 +214,8 @@ export function TodoListPanel({ todoData, userNik, workPermitStatus }: TodoListP
                   className={cn(
                     "inline-flex items-center gap-1.5 rounded-lg px-3 py-1.5 text-xs transition-all",
                     selectedPeriod === "WEEKLY"
-                      ? "bg-stone-900 text-white font-bold"
-                      : "bg-white text-stone-600 hover:bg-stone-100 border border-stone-200 hover:text-stone-900 font-medium"
+                      ? "bg-ink text-white font-bold"
+                      : "bg-white text-muted-foreground hover:bg-muted border border-border hover:text-foreground font-medium"
                   )}
                 >
                   Mingguan ({weeklyCount})
@@ -233,8 +233,8 @@ export function TodoListPanel({ todoData, userNik, workPermitStatus }: TodoListP
                   className={cn(
                     "inline-flex items-center gap-1.5 rounded-lg px-3 py-1.5 text-xs transition-all",
                     selectedPeriod === "MONTHLY"
-                      ? "bg-stone-900 text-white font-bold"
-                      : "bg-white text-stone-600 hover:bg-stone-100 border border-stone-200 hover:text-stone-900 font-medium"
+                      ? "bg-ink text-white font-bold"
+                      : "bg-white text-muted-foreground hover:bg-muted border border-border hover:text-foreground font-medium"
                   )}
                 >
                   Bulanan ({monthlyCount})
@@ -252,8 +252,8 @@ export function TodoListPanel({ todoData, userNik, workPermitStatus }: TodoListP
                   className={cn(
                     "inline-flex items-center gap-1.5 rounded-lg px-3 py-1.5 text-xs transition-all",
                     selectedPeriod === "QUARTERLY"
-                      ? "bg-stone-900 text-white font-bold"
-                      : "bg-white text-stone-600 hover:bg-stone-100 border border-stone-200 hover:text-stone-900 font-medium"
+                      ? "bg-ink text-white font-bold"
+                      : "bg-white text-muted-foreground hover:bg-muted border border-border hover:text-foreground font-medium"
                   )}
                 >
                   3 Bulanan ({quarterlyCount})
@@ -271,8 +271,8 @@ export function TodoListPanel({ todoData, userNik, workPermitStatus }: TodoListP
                   className={cn(
                     "inline-flex items-center gap-1.5 rounded-lg px-3 py-1.5 text-xs transition-all",
                     selectedPeriod === "SEMESTER"
-                      ? "bg-stone-900 text-white font-bold"
-                      : "bg-white text-stone-600 hover:bg-stone-100 border border-stone-200 hover:text-stone-900 font-medium"
+                      ? "bg-ink text-white font-bold"
+                      : "bg-white text-muted-foreground hover:bg-muted border border-border hover:text-foreground font-medium"
                   )}
                 >
                   6 Bulanan ({semesterCount})
@@ -282,7 +282,7 @@ export function TodoListPanel({ todoData, userNik, workPermitStatus }: TodoListP
           )}
 
           {/* Row 2: Segmented Control (Equipment vs Ruangan) */}
-          <div className="flex rounded-lg bg-stone-200/70 p-1 border border-stone-200">
+          <div className="flex rounded-lg bg-border/70 p-1 border border-border">
             <Button variant="ghost"
               type="button"
               onClick={() => setSelectedObjectType("EQUIPMENT")}
@@ -290,7 +290,7 @@ export function TodoListPanel({ todoData, userNik, workPermitStatus }: TodoListP
                 "flex-1 inline-flex items-center justify-center gap-2 rounded-lg py-2 text-xs font-bold transition-all",
                 selectedObjectType === "EQUIPMENT"
                   ? "bg-brand text-black ring-1 ring-brand"
-                  : "text-stone-600 hover:text-stone-900 hover:bg-stone-100/60",
+                  : "text-muted-foreground hover:text-foreground hover:bg-muted/60",
               )}
             >
               <Wrench className="size-3.5" />
@@ -303,7 +303,7 @@ export function TodoListPanel({ todoData, userNik, workPermitStatus }: TodoListP
                 "flex-1 inline-flex items-center justify-center gap-2 rounded-lg py-2 text-xs font-bold transition-all",
                 selectedObjectType === "ROOM"
                   ? "bg-brand text-black ring-1 ring-brand"
-                  : "text-stone-600 hover:text-stone-900 hover:bg-stone-100/60",
+                  : "text-muted-foreground hover:text-foreground hover:bg-muted/60",
               )}
             >
               <Building2 className="size-3.5" />
@@ -313,19 +313,19 @@ export function TodoListPanel({ todoData, userNik, workPermitStatus }: TodoListP
 
           {/* Row 3: Search Input (Placed directly above task cards) */}
           <div className="relative w-full">
-            <Search className="pointer-events-none absolute left-3.5 top-1/2 size-4 -translate-y-1/2 text-stone-400" />
+            <Search className="pointer-events-none absolute left-3.5 top-1/2 size-4 -translate-y-1/2 text-muted-foreground" />
             <Input aria-label="Cari alat atau ruangan"
               type="text"
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
               placeholder="Cari alat atau ruangan..."
-              className="h-10 w-full rounded-lg border border-stone-200 bg-white pl-10 pr-9 text-xs text-stone-800 placeholder-stone-400 transition-colors focus:border-brand focus:outline-none focus:ring-1 focus:ring-brand"
+              className="h-10 w-full rounded-lg border border-border bg-white pl-10 pr-9 text-xs text-foreground placeholder-muted-foreground transition-colors focus:border-brand focus:outline-none focus:ring-1 focus:ring-brand"
             />
             {searchQuery && (
               <Button variant="ghost" size="icon-xs"
                 type="button"
                 onClick={() => setSearchQuery("")}
-                className="absolute right-3 top-1/2 -translate-y-1/2 rounded-full p-1 text-stone-400 hover:text-stone-600"
+                className="absolute right-3 top-1/2 -translate-y-1/2 rounded-full p-1 text-muted-foreground hover:text-muted-foreground"
                 aria-label="Bersihkan pencarian"
               >
                 <X className="size-3.5" />
@@ -398,14 +398,14 @@ export function TodoListPanel({ todoData, userNik, workPermitStatus }: TodoListP
           )}
 
           {filteredTasks.length === 0 ? (
-            <div className="flex flex-col items-center justify-center rounded-lg border border-dashed border-stone-200 py-12 text-center">
+            <div className="flex flex-col items-center justify-center rounded-lg border border-dashed border-border py-12 text-center">
               <CheckCircle2 className="size-10 text-emerald-500/50" />
-              <h4 className="mt-3 text-sm font-semibold text-stone-800">
+              <h4 className="mt-3 text-sm font-semibold text-foreground">
                 {searchQuery || selectedPeriod
                   ? "Tidak ada tugas checklist yang sesuai filter"
                   : "Semua Tugas Aktif Selesai!"}
               </h4>
-              <p className="mt-1 max-w-sm text-xs text-stone-500">
+              <p className="mt-1 max-w-sm text-xs text-muted-foreground">
                 {searchQuery || selectedPeriod
                   ? "Coba ubah kata kunci pencarian atau reset filter periode."
                   : "Kerja bagus! Tidak ada checklist pending yang perlu Anda kerjakan saat ini."}
@@ -413,7 +413,7 @@ export function TodoListPanel({ todoData, userNik, workPermitStatus }: TodoListP
               <div className="mt-4 flex items-center gap-2">
                 <Link
                   href="/dashboard/activity"
-                  className="rounded-lg bg-stone-900 px-3 py-1.5 text-xs font-semibold text-white hover:bg-stone-800 transition-colors"
+                  className="rounded-lg bg-ink px-3 py-1.5 text-xs font-semibold text-white hover:bg-ink/85 transition-colors"
                 >
                   Lihat Riwayat & Aktivitas
                 </Link>
@@ -441,16 +441,16 @@ export function TodoListPanel({ todoData, userNik, workPermitStatus }: TodoListP
                             {/* Period Pill */}
                             <span
                               className={cn(
-                                "inline-flex items-center rounded-md px-2 py-0.5 text-[10px] font-semibold",
+                                "inline-flex items-center rounded-md px-2 py-0.5 text-xs font-semibold",
                                 !hasWorkPermit
-                                  ? "bg-stone-100 text-stone-500 border border-stone-200"
+                                  ? "bg-muted text-muted-foreground border border-border"
                                   : task.period === "WEEKLY"
-                                  ? "bg-stone-100 text-stone-700 border border-stone-200"
+                                  ? "bg-muted text-muted-foreground border border-border"
                                   : task.period === "QUARTERLY"
                                   ? "bg-amber-50 text-amber-700 border border-amber-200"
                                   : task.period === "SEMESTER"
-                                  ? "bg-stone-100 text-stone-700 border border-stone-200"
-                                  : "bg-stone-100 text-stone-700 border border-stone-200"
+                                  ? "bg-muted text-muted-foreground border border-border"
+                                  : "bg-muted text-muted-foreground border border-border"
                               )}
                             >
                               {task.period === "WEEKLY"
@@ -463,7 +463,7 @@ export function TodoListPanel({ todoData, userNik, workPermitStatus }: TodoListP
                             </span>
 
                             {/* Form Code */}
-                            <span className="text-[10px] font-medium text-stone-400">
+                            <span className="text-xs font-medium text-muted-foreground">
                               {task.formSlug?.replaceAll("-", "_").toUpperCase() ?? task.formCode}
                             </span>
                           </div>
@@ -471,30 +471,30 @@ export function TodoListPanel({ todoData, userNik, workPermitStatus }: TodoListP
                           {/* Status Badge & Arrow / Lock */}
                           <div className="flex items-center gap-1.5 shrink-0">
                             {!hasWorkPermit ? (
-                              <span className="inline-flex items-center gap-1 rounded-full bg-stone-200/80 px-2 py-0.5 text-[10px] font-bold text-stone-600">
-                                <Lock className="size-3 text-stone-500" />
+                              <span className="inline-flex items-center gap-1 rounded-full bg-border/80 px-2 py-0.5 text-xs font-bold text-muted-foreground">
+                                <Lock className="size-3 text-muted-foreground" />
                                 Terkunci
                               </span>
                             ) : isCompleted ? (
-                              <span className="inline-flex items-center gap-1 rounded-full bg-emerald-100 px-2 py-0.5 text-[10px] font-bold text-emerald-800">
+                              <span className="inline-flex items-center gap-1 rounded-full bg-emerald-100 px-2 py-0.5 text-xs font-bold text-emerald-800">
                                 <CheckCircle2 className="size-3" />
                                 Selesai
                               </span>
                             ) : isOverdue ? (
-                              <span className="inline-flex items-center gap-1 rounded-full bg-red-100 px-2 py-0.5 text-[10px] font-bold text-red-800">
+                              <span className="inline-flex items-center gap-1 rounded-full bg-red-100 px-2 py-0.5 text-xs font-bold text-red-800">
                                 <AlertCircle className="size-3" />
                                 Terlewat
                               </span>
                             ) : (
-                              <span className="inline-flex items-center gap-1 rounded-full bg-amber-100 px-2 py-0.5 text-[10px] font-bold text-amber-800">
+                              <span className="inline-flex items-center gap-1 rounded-full bg-amber-100 px-2 py-0.5 text-xs font-bold text-amber-800">
                                 <Clock className="size-3" />
                                 Pending
                               </span>
                             )}
                             {canOpenTask ? (
-                              <ChevronRight className="size-4 text-stone-300 transition-transform group-hover:translate-x-0.5 group-hover:text-brand-strong" />
+                              <ChevronRight className="size-4 text-input transition-transform group-hover:translate-x-0.5 group-hover:text-brand-strong" />
                             ) : (
-                              <Lock className="size-3.5 text-stone-400" />
+                              <Lock className="size-3.5 text-muted-foreground" />
                             )}
                           </div>
                         </div>
@@ -505,14 +505,14 @@ export function TodoListPanel({ todoData, userNik, workPermitStatus }: TodoListP
                             className={cn(
                               "text-sm font-bold leading-snug transition-colors",
                               !hasWorkPermit
-                                ? "text-stone-500"
-                                : "text-stone-900 group-hover:text-brand-strong"
+                                ? "text-muted-foreground"
+                                : "text-foreground group-hover:text-brand-strong"
                             )}
                           >
                             {task.objectName}
                           </h4>
                           {!taskUrl && (
-                            <p className="mt-1 text-xs text-stone-600">Form belum terdaftar. Hubungi BEC.</p>
+                            <p className="mt-1 text-xs text-muted-foreground">Form belum terdaftar. Hubungi BEC.</p>
                           )}
                         </div>
                       </>
@@ -521,12 +521,12 @@ export function TodoListPanel({ todoData, userNik, workPermitStatus }: TodoListP
                     const cardClassName = cn(
                       "group relative flex flex-col justify-between rounded-lg border p-3 transition-all duration-200",
                       !hasWorkPermit
-                        ? "border-stone-200/80 bg-stone-50/60 opacity-60 cursor-not-allowed select-none"
+                        ? "border-border/80 bg-muted/60 opacity-60 cursor-not-allowed select-none"
                         : isCompleted
                         ? "border-emerald-200 bg-emerald-50/20 hover:border-emerald-300"
                         : isOverdue
                         ? "border-red-200 bg-red-50/20 hover:border-red-300"
-                        : "border-stone-200 bg-white hover:border-brand hover:bg-orange-50/10"
+                        : "border-border bg-white hover:border-brand hover:bg-brand-soft/10"
                     )
 
                     if (!canOpenTask) {
@@ -556,9 +556,9 @@ export function TodoListPanel({ todoData, userNik, workPermitStatus }: TodoListP
               </div>
 
               {/* Status bar indikator total tugas */}
-              <div className="mt-3 flex items-center justify-between border-t border-stone-100 pt-2.5 text-[11px] text-stone-500">
+              <div className="mt-3 flex items-center justify-between border-t border-border pt-2.5 text-xs text-muted-foreground">
                 <span>Total {filteredTasks.length} tugas</span>
-                <span className="text-stone-400">Gulir (scroll) untuk melihat seluruh daftar</span>
+                <span className="text-muted-foreground">Gulir (scroll) untuk melihat seluruh daftar</span>
               </div>
             </>
           )}

@@ -1708,7 +1708,7 @@ export function ReportDetailView({
 
               {totalPhotosCount === 0 ? (
                 <div className="mt-6 rounded-lg border border-dashed border-border p-8 text-center">
-                  <ImageIcon className="mx-auto size-8 text-stone-300" />
+                  <ImageIcon className="mx-auto size-8 text-input" />
                   <p className="mt-2 text-xs font-bold text-foreground">
                     Belum ada foto dokumentasi
                   </p>
@@ -1738,7 +1738,7 @@ export function ReportDetailView({
                         />
                         <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/80 via-black/40 to-transparent p-2 text-white">
                           <p className="line-clamp-1 text-xs font-bold">{it.label}</p>
-                          <p className="text-xs text-stone-300 font-mono">{photo.fileId?.slice(0, 8)}</p>
+                          <p className="text-xs text-input font-mono">{photo.fileId?.slice(0, 8)}</p>
                         </div>
                       </div>
                     ))
@@ -1790,7 +1790,7 @@ export function ReportDetailView({
                         />
                         <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/80 via-black/40 to-transparent p-2 text-white">
                           <p className="line-clamp-1 text-xs font-bold">{group.label}</p>
-                          <p className="text-xs text-stone-300 font-mono">{photo.fileId.slice(0, 8)}</p>
+                          <p className="text-xs text-input font-mono">{photo.fileId.slice(0, 8)}</p>
                         </div>
                       </div>
                     )),
@@ -1811,7 +1811,7 @@ export function ReportDetailView({
               </h3>
               <div className="mt-6 relative border-l border-border ml-4 space-y-6 pb-2">
                 <div className="relative pl-6">
-                  <div className="absolute -left-1.5 top-1 size-3 rounded-full border-2 border-white bg-stone-400" />
+                  <div className="absolute -left-1.5 top-1 size-3 rounded-full border-2 border-white bg-input" />
                   <p className="text-xs font-bold text-foreground">Laporan Dibuat (Draft)</p>
                   <p className="text-xs text-muted-foreground mt-0.5">
                     Oleh {report.author.name} ({report.author.NIK})
@@ -2046,7 +2046,7 @@ export function ReportDetailView({
                       type="button"
                       disabled={isReviewPending}
                       onClick={confirmReviewDecision}
-                      className="rounded-lg bg-stone-900 px-4 py-2 text-xs font-semibold text-white disabled:opacity-50"
+                      className="rounded-lg bg-ink px-4 py-2 text-xs font-semibold text-white disabled:opacity-50"
                     >
                       {isReviewPending ? "Memproses..." : "Konfirmasi"}
                     </Button>

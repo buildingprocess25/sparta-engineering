@@ -157,7 +157,7 @@ export default async function WorkPermitPage({
           </a>
         </div>
       )}
-      <Suspense fallback={<div className="p-4 text-center text-sm text-stone-500">Memuat formulir...</div>}>
+      <Suspense fallback={<div className="p-4 text-center text-sm text-muted-foreground">Memuat formulir...</div>}>
         <FrmMed003Form
           key={revision ? `revise-${fullPermit?.id}` : showReadOnlyView ? fullPermit?.id : "new"}
           userNik={userNik}

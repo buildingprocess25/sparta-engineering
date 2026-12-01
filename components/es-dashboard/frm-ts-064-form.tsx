@@ -5,29 +5,14 @@ import * as React from "react"
 import Image from "next/image"
 import { ReportPhotoPreview } from "@/components/reports/report-photo-preview"
 import {
-  Activity,
   AlertCircle,
-  Building2,
-  Calendar,
   Check,
-  CheckCircle2,
   ChevronDown,
   ChevronUp,
-  Droplet,
-  FileText,
-  Layers,
   Loader2,
-  MapPin,
-  Paintbrush,
-  PlayCircle,
-  Power,
   Search,
   Send,
-  Sparkles,
-  Tag,
   Trash2,
-  Wrench,
-  Zap,
 } from "lucide-react"
 
 import { CameraCaptureButton } from "@/components/es-dashboard/camera-capture-button"
@@ -61,7 +46,7 @@ import { cn } from "@/lib/utils"
 import { Label } from "@/components/ui/label"
 import { Textarea } from "@/components/ui/textarea"
 import { CHECKLIST_SUBMIT_MESSAGES, startActionToast } from "@/lib/ui/action-toast"
-import { readPhotoUploadResponse } from "@/lib/photos/photo-upload-client"
+import { uploadChecklistItemPhoto } from "@/lib/photos/photo-upload-client"
 
 export type FrmTs064FormProps = {
   reportCode: string
@@ -103,10 +88,10 @@ const FOLLOW_UP_OPTIONS = [
 ] as const
 
 const ACTION_LEGENDS = [
-  { code: "Ch", name: "Check", desc: "Pemeriksaan visual & fisik", color: "bg-stone-100 text-stone-700 border-stone-200" },
+  { code: "Ch", name: "Check", desc: "Pemeriksaan visual & fisik", color: "bg-muted text-muted-foreground border-border" },
   { code: "Cl", name: "Clean", desc: "Pembersihan dari kotoran/debu", color: "bg-emerald-50 text-emerald-700 border-emerald-200" },
   { code: "L", name: "Lubricant", desc: "Pelumasan komponen gerak/bearing", color: "bg-amber-50 text-amber-700 border-amber-200" },
-  { code: "Tr", name: "Test Running", desc: "Uji fungsi operasional beban", color: "bg-stone-100 text-stone-700 border-stone-200" },
+  { code: "Tr", name: "Test Running", desc: "Uji fungsi operasional beban", color: "bg-muted text-muted-foreground border-border" },
 ]
 
 export function FrmTs064Form({
@@ -205,24 +190,7 @@ export function FrmTs064Form({
     setErrors([])
 
     try {
-      const formData = new FormData()
-      formData.set("file", file)
-      formData.set(
-        "context",
-        JSON.stringify({
-          kind: "CHECKLIST_ITEM",
-          reportCode,
-          formCode,
-          itemId,
-          sequence: (items[itemId]?.photos?.length || 0) + 1,
-        })
-      )
-
-      const response = await fetch("/api/photos/upload", {
-        method: "POST",
-        body: formData,
-      })
-      const payload = await readPhotoUploadResponse(response)
+      const payload = await uploadChecklistItemPhoto(file, { reportCode, formCode, itemId, sequence: (items[itemId]?.photos?.length || 0) + 1 })
 
       setItems((prev) => ({
         ...prev,
@@ -399,9 +367,9 @@ export function FrmTs064Form({
     <form onSubmit={handleSubmit} className="mx-auto max-w-4xl space-y-6 pb-24">
       {/* Success Notification Alert */}
       {success && (
-        <div className="rounded-2xl border border-emerald-500/30 bg-emerald-50/90 p-4 shadow-sm backdrop-blur-sm">
+        <div className="rounded-lg border border-emerald-500/30 bg-emerald-50/90 p-4 backdrop-blur-sm">
           <div className="flex items-center gap-3">
-            <div className="grid size-8 place-items-center rounded-xl bg-emerald-500 text-white">
+            <div className="grid size-8 place-items-center rounded-lg bg-emerald-700 text-white">
               <Check className="size-5" />
             </div>
             <div>
@@ -416,9 +384,9 @@ export function FrmTs064Form({
 
       {/* Error Alert Box */}
       {errors.length > 0 && (
-        <div className="rounded-2xl border border-red-500/30 bg-red-50/90 p-4 shadow-sm backdrop-blur-sm">
+        <div className="rounded-lg border border-red-500/30 bg-red-50/90 p-4 backdrop-blur-sm">
           <div className="flex items-start gap-3">
-            <div className="grid size-8 shrink-0 place-items-center rounded-xl bg-red-500 text-white">
+            <div className="grid size-8 shrink-0 place-items-center rounded-lg bg-red-500 text-white">
               <AlertCircle className="size-5" />
             </div>
             <div className="space-y-1">
@@ -434,14 +402,14 @@ export function FrmTs064Form({
       )}
 
       {/* Header Document & Identity Card */}
-      <div className="rounded-2xl border border-border bg-white p-5 shadow-xs space-y-5">
+      <div className="rounded-lg border border-border bg-white p-5 space-y-5">
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-border pb-4">
           <div className="space-y-1">
             <div className="flex items-center gap-2">
-              <span className="rounded-md bg-brand-soft border border-brand/20 px-2 py-0.5 text-[11px] font-bold text-brand-strong">
+              <span className="rounded-md bg-brand-soft border border-brand/20 px-2 py-0.5 text-xs font-bold text-brand-strong">
                 {formCode}
               </span>
-              <span className="rounded-md bg-muted border border-border px-2 py-0.5 text-[11px] font-semibold text-muted-foreground">
+              <span className="rounded-md bg-muted border border-border px-2 py-0.5 text-xs font-semibold text-muted-foreground">
                 BULANAN
               </span>
             </div>
@@ -453,22 +421,22 @@ export function FrmTs064Form({
             </p>
           </div>
 
-          <div className="rounded-xl border border-border bg-background p-3 text-right sm:min-w-[200px]">
-            <span className="text-[10px] font-bold tracking-wider text-muted-foreground uppercase">
+          <div className="rounded-lg border border-border bg-background p-3 text-right sm:min-w-[200px]">
+            <span className="text-xs font-bold tracking-wider text-muted-foreground uppercase">
               Area / Lokasi
             </span>
             <p className="text-xs font-bold text-foreground truncate">{areaName}</p>
-            <span className="text-[11px] text-muted-foreground font-medium">{periodKey}</span>
+            <span className="text-xs text-muted-foreground font-medium">{periodKey}</span>
           </div>
         </div>
 
         {/* Action Codes Legend - Industrial Clean Style */}
-        <div className="rounded-xl border border-border bg-background p-3 space-y-2">
+        <div className="rounded-lg border border-border bg-background p-3 space-y-2">
           <div className="flex items-center justify-between">
-            <span className="text-[11px] font-bold text-foreground uppercase tracking-wider">
+            <span className="text-xs font-bold text-foreground uppercase tracking-wider">
               Keterangan Tindakan (Action Code):
             </span>
-            <span className="text-[10px] font-medium text-muted-foreground">
+            <span className="text-xs font-medium text-muted-foreground">
               Ref: {FRM_TS_064_REF_NRA.split(" ")[0]}
             </span>
           </div>
@@ -481,12 +449,12 @@ export function FrmTs064Form({
                   leg.color
                 )}
               >
-                <span className="font-black text-xs px-1.5 py-0.5 rounded bg-white/80 shadow-2xs">
+                <span className="font-black text-xs px-1.5 py-0.5 rounded bg-white/80">
                   {leg.code}
                 </span>
                 <div className="min-w-0">
-                  <p className="text-[11px] font-bold truncate leading-tight">{leg.name}</p>
-                  <p className="text-[9px] opacity-80 truncate leading-tight">{leg.desc}</p>
+                  <p className="text-xs font-bold truncate leading-tight">{leg.name}</p>
+                  <p className="text-xs opacity-80 truncate leading-tight">{leg.desc}</p>
                 </div>
               </div>
             ))}
@@ -503,7 +471,7 @@ export function FrmTs064Form({
               placeholder="Contoh: TL-01 / SN-2024-X"
               value={unitNo}
               onChange={(e) => setUnitNo(e.target.value)}
-              className="h-10 rounded-xl border-border bg-white text-xs text-foreground placeholder:text-muted-foreground focus-visible:ring-brand"
+              className="h-10 rounded-lg border-border bg-white text-xs text-foreground placeholder:text-muted-foreground focus-visible:ring-brand"
             />
           </div>
 
@@ -515,7 +483,7 @@ export function FrmTs064Form({
               placeholder="Contoh: Bishamon / Nanshin / Krisbow"
               value={unitBrand}
               onChange={(e) => setUnitBrand(e.target.value)}
-              className="h-10 rounded-xl border-border bg-white text-xs text-foreground placeholder:text-muted-foreground focus-visible:ring-brand"
+              className="h-10 rounded-lg border-border bg-white text-xs text-foreground placeholder:text-muted-foreground focus-visible:ring-brand"
             />
           </div>
 
@@ -540,13 +508,13 @@ export function FrmTs064Form({
             placeholder="Kondisi umum hidrolik, kebocoran oli, kebersihan pantograph, kestabilan meja saat beban..."
             value={generalNotes}
             onChange={(e) => setGeneralNotes(e.target.value)}
-            className="h-10 rounded-xl border-border bg-white text-xs text-foreground placeholder:text-muted-foreground focus-visible:ring-brand"
+            className="h-10 rounded-lg border-border bg-white text-xs text-foreground placeholder:text-muted-foreground focus-visible:ring-brand"
           />
         </div>
       </div>
 
       {/* Sticky Progress & Search Bar */}
-      <div className="sticky top-3 z-20 space-y-2.5 rounded-2xl border border-border bg-white/95 p-4 shadow-md backdrop-blur-md">
+      <div className="sticky top-3 z-20 space-y-2.5 rounded-lg border border-border bg-white/95 p-4 backdrop-blur-md">
         <div className="flex items-center justify-between text-xs">
           <div className="flex items-center gap-2">
             <span className="font-bold text-foreground">Kelengkapan Pemeriksaan:</span>
@@ -554,7 +522,7 @@ export function FrmTs064Form({
               {evaluatedCount} dari {totalItemsCount} item selesai
             </span>
             {damagedCount > 0 && (
-              <span className="rounded-md bg-red-100 px-1.5 py-0.5 text-[11px] font-bold text-red-700">
+              <span className="rounded-md bg-red-100 px-1.5 py-0.5 text-xs font-bold text-red-700">
                 {damagedCount} Nok
               </span>
             )}
@@ -577,7 +545,7 @@ export function FrmTs064Form({
             value={searchQuery}
             onChange={(e) => setSearchQuery(e.target.value)}
             placeholder="Cari item pemeriksaan table lifter (misal: pantograph, bearing, oli hidrolik, hose, panel)..."
-            className="h-10 w-full rounded-xl border-border bg-background pl-9 text-xs text-foreground placeholder:text-muted-foreground focus-visible:ring-brand"
+            className="h-10 w-full rounded-lg border-border bg-background pl-9 text-xs text-foreground placeholder:text-muted-foreground focus-visible:ring-brand"
           />
         </div>
       </div>
@@ -596,7 +564,7 @@ export function FrmTs064Form({
           return (
             <div
               key={category.id}
-              className="rounded-2xl border border-border bg-white shadow-xs overflow-hidden transition-all"
+              className="rounded-lg border border-border bg-white overflow-hidden transition-all"
             >
               {/* Category Header */}
               <div
@@ -604,12 +572,12 @@ export function FrmTs064Form({
                 className="flex items-center justify-between p-4 cursor-pointer select-none bg-background hover:bg-muted transition-colors border-b border-border"
               >
                 <div className="flex items-center gap-3">
-                  <div className="grid h-8 w-8 place-items-center rounded-xl bg-brand-soft text-brand-strong">
+                  <div className="grid h-8 w-8 place-items-center rounded-lg bg-brand-soft text-brand-strong">
                     <Icon className="h-4 w-4" />
                   </div>
                   <div>
                     <h2 className="text-xs font-bold text-foreground">{category.title}</h2>
-                    <span className="text-[11px] text-muted-foreground">
+                    <span className="text-xs text-muted-foreground">
                       {categoryEvaluated} dari {categoryItems.length} item diperiksa
                     </span>
                   </div>
@@ -624,7 +592,7 @@ export function FrmTs064Form({
                       e.stopPropagation()
                       markCategoryAllGood(category.id)
                     }}
-                    className="h-7 px-2.5 text-[11px] font-semibold text-emerald-700 bg-emerald-50 hover:bg-emerald-100 hover:text-emerald-800 rounded-lg"
+                    className="h-7 px-2.5 text-xs font-semibold text-emerald-700 bg-emerald-50 hover:bg-emerald-100 hover:text-emerald-800 rounded-lg"
                   >
                     Semua OK
                   </Button>
@@ -655,7 +623,7 @@ export function FrmTs064Form({
                       <div
                         key={item.id}
                         className={cn(
-                          "rounded-xl p-3 transition-colors",
+                          "rounded-lg p-3 transition-colors",
                           idx > 0 && "pt-4",
                           isDamaged && "bg-red-50/20"
                         )}
@@ -667,14 +635,14 @@ export function FrmTs064Form({
                               <span className="text-xs font-bold text-foreground">
                                 {item.label}
                               </span>
-                              <span className="rounded-md bg-brand-soft border border-brand/20 px-1.5 py-0.5 text-[10px] font-bold text-brand-strong">
+                              <span className="rounded-md bg-brand-soft border border-brand/20 px-1.5 py-0.5 text-xs font-bold text-brand-strong">
                                 {item.actionCode}
                               </span>
-                              <span className="text-[10px] text-muted-foreground font-medium">
+                              <span className="text-xs text-muted-foreground font-medium">
                                 ({item.actionName})
                               </span>
                             </div>
-                            <p className="text-[11px] text-muted-foreground">
+                            <p className="text-xs text-muted-foreground">
                               Standar Tindakan:{" "}
                               <span className="text-secondary-foreground font-semibold">
                                 {item.actionCode === "Ch&Cl"
@@ -732,7 +700,7 @@ export function FrmTs064Form({
                           <div className="mt-5 border-t border-border pt-4 flex flex-col gap-4">
                             {/* 1. AKAN DIHANDLE */}
                             <div>
-                              <p className="mb-2 text-[11px] font-bold text-muted-foreground tracking-wider uppercase">
+                              <p className="mb-2 text-xs font-bold text-muted-foreground tracking-wider uppercase">
                                 AKAN DIHANDLE <span className="text-red-500">*</span>
                               </p>
                               <SpartaChoiceGroup
@@ -786,7 +754,7 @@ export function FrmTs064Form({
                                             url: photo.url,
                                           })
                                         }
-                                        className="inline-block h-auto shrink gap-0 whitespace-normal rounded-none border-0 bg-transparent p-0 font-normal text-inherit shadow-none hover:bg-transparent hover:text-inherit group block overflow-hidden rounded-xl border border-border bg-ink text-left shadow-[0_4px_14px_rgba(17,17,17,0.08)]"
+                                        className="inline-block h-auto shrink gap-0 whitespace-normal rounded-none border-0 bg-transparent p-0 font-normal text-inherit shadow-none hover:bg-transparent hover:text-inherit group block overflow-hidden rounded-lg border border-border bg-ink text-left"
                                       >
                                         <Image
                                           src={photo.url}
@@ -800,10 +768,11 @@ export function FrmTs064Form({
                                       <Button variant="ghost"
                                         type="button"
                                         onClick={() => removePhoto(item.id, photo.fileId)}
-                                        className="inline-block h-auto shrink gap-0 whitespace-normal rounded-none border-0 bg-transparent p-0 font-normal text-inherit shadow-none hover:bg-transparent hover:text-inherit absolute -right-1 -top-1 grid size-5 place-items-center rounded-full bg-red-600 text-white shadow transition-transform hover:scale-110 active:scale-95"
+                                        className="absolute -right-2 -top-2 grid size-8 place-items-center rounded-full border-2 border-card bg-red-700 p-0 text-white hover:bg-red-800 hover:text-white focus-visible:outline-2 focus-visible:outline-ring"
                                         title="Hapus foto"
+                                        aria-label="Hapus foto"
                                       >
-                                        <Trash2 className="size-3" />
+                                        <Trash2 aria-hidden="true" className="size-4" />
                                       </Button>
                                     </div>
                                   ))}
@@ -823,7 +792,7 @@ export function FrmTs064Form({
 
                             {/* 3. TINDAK LANJUT */}
                             <div className="border-t border-border pt-4">
-                              <p className="mb-2 text-[11px] font-bold text-muted-foreground tracking-wider uppercase">
+                              <p className="mb-2 text-xs font-bold text-muted-foreground tracking-wider uppercase">
                                 TINDAK LANJUT <span className="text-red-500">*</span>
                               </p>
                               <Select
@@ -841,14 +810,14 @@ export function FrmTs064Form({
                                   })
                                 }
                               >
-                                <SelectTrigger className="w-full h-11 rounded-xl border-border bg-white text-[13px] text-foreground focus:ring-brand focus:ring-offset-0">
+                                <SelectTrigger className="w-full h-11 rounded-lg border-border bg-white text-[13px] text-foreground focus:ring-brand focus:ring-offset-0">
                                   <span className={cn("flex-1 text-left truncate", !itemState.repairForm && "text-muted-foreground")}>
                                     {itemState.repairForm
                                       ? FOLLOW_UP_OPTIONS.find((o) => o.id === itemState.repairForm)?.label || itemState.repairForm
                                       : "Pilih form tindak lanjut"}
                                   </span>
                                 </SelectTrigger>
-                                <SelectContent alignItemWithTrigger={false} className="rounded-xl border-border bg-white shadow-lg">
+                                <SelectContent alignItemWithTrigger={false} className="rounded-lg border-border bg-white">
                                   {FOLLOW_UP_OPTIONS.map((opt) => (
                                     <SelectItem
                                       key={opt.id}
@@ -864,14 +833,14 @@ export function FrmTs064Form({
 
                             {/* 4. KETERANGAN */}
                             <div className="border-t border-border pt-4">
-                              <p className="mb-2 text-[11px] font-bold text-muted-foreground tracking-wider uppercase">
+                              <p className="mb-2 text-xs font-bold text-muted-foreground tracking-wider uppercase">
                                 KETERANGAN <span className="text-red-500">*</span>
                               </p>
                               <Textarea
                                 value={itemState.notes}
                                 onChange={(e) => updateItem(item.id, { notes: e.target.value })}
                                 placeholder="Jelaskan kondisi kerusakan pada komponen table lifter secara rinci..."
-                                className="field-sizing-fixed min-h-0 w-full min-h-[80px] rounded-xl border border-border bg-white p-3 text-[13px] text-foreground shadow-[0_2px_8px_rgba(17,17,17,0.02)] outline-none placeholder:text-muted-foreground focus-visible:border-brand/50 focus-visible:ring-3 focus-visible:ring-brand/20 resize-y"
+                                className="field-sizing-fixed min-h-0 w-full min-h-[80px] rounded-lg border border-border bg-white p-3 text-[13px] text-foreground outline-none placeholder:text-muted-foreground focus-visible:border-brand/50 focus-visible:ring-3 focus-visible:ring-brand/20 resize-y"
                               />
                             </div>
                           </div>
@@ -887,7 +856,7 @@ export function FrmTs064Form({
       </div>
 
       {/* Sticky Bottom Actions Bar */}
-      <div className="fixed bottom-0 left-0 right-0 z-30 border-t border-border bg-white/95 p-4 shadow-lg backdrop-blur-md">
+      <div className="fixed bottom-0 left-0 right-0 z-30 border-t border-border bg-white/95 p-4 backdrop-blur-md">
         <div className="mx-auto flex max-w-4xl items-center justify-between gap-4">
           <div className="text-xs">
             <span className="font-semibold text-muted-foreground">Status Pemeriksaan: </span>
@@ -900,7 +869,7 @@ export function FrmTs064Form({
             <Button
               type="submit"
               disabled={submitting || (!isRepairMode && evaluatedCount < totalItemsCount)}
-              className="h-11 rounded-xl bg-brand px-6 text-xs font-bold text-foreground shadow-md hover:bg-brand-hover disabled:opacity-50"
+              className="h-11 rounded-lg bg-brand px-6 text-xs font-bold text-foreground hover:bg-brand-hover disabled:opacity-50"
             >
               {submitting ? (
                 <>

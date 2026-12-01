@@ -25,29 +25,29 @@ export function WelcomePanel({ user, todoData, hasActivePermit }: WelcomePanelPr
   return (
     <section aria-labelledby="welcome-heading" className="bg-hero flex flex-col gap-4 rounded-card p-5">
       <div className="flex flex-col gap-1">
-        <p className="text-xs font-medium text-white">Engineering Support · {areaLabel}</p>
-        <h2 id="welcome-heading" className="text-2xl font-semibold tracking-tight text-balance text-white">
+        <p className="text-xs font-medium text-ink">Engineering Support · {areaLabel}</p>
+        <h2 id="welcome-heading" className="text-2xl font-semibold tracking-tight text-balance text-ink">
           Selamat datang, {displayName}
         </h2>
       </div>
 
       <Link
         href="#work-permit-section"
-        className="flex min-h-11 items-center gap-3 rounded-xl bg-ink/30 px-3 py-2 text-white transition-colors hover:bg-ink/40 focus-visible:outline-2 focus-visible:outline-white"
+        className="flex min-h-11 items-center gap-3 rounded-xl bg-white/35 px-3 py-2 text-ink transition-colors hover:bg-white/50 focus-visible:outline-2 focus-visible:outline-ink"
       >
         <PermitIcon aria-hidden="true" className="size-5 shrink-0" />
         <span className="flex min-w-0 flex-col">
           <span className="text-sm font-semibold">
             {hasActivePermit ? "Izin kerja MED/003 aktif" : "Izin kerja MED/003 belum aktif"}
           </span>
-          <span className="text-xs text-white">
+          <span className="text-xs text-ink">
             {hasActivePermit ? "Tugas checklist bisa dikerjakan" : "Ajukan izin sebelum mengerjakan tugas"}
           </span>
         </span>
       </Link>
 
       <div className="flex flex-col gap-2">
-        <div className="flex items-baseline justify-between gap-2 text-white">
+        <div className="flex items-baseline justify-between gap-2 text-ink">
           <span className="text-xs">Progres tugas aktif</span>
           <span className="text-sm font-semibold tabular-nums">
             {percent === null ? "Belum ada target" : `${summary.completed}/${summary.total} selesai`}
@@ -55,7 +55,7 @@ export function WelcomePanel({ user, todoData, hasActivePermit }: WelcomePanelPr
         </div>
         <div className="flex items-center gap-3">
           <div
-            className="flex h-3 flex-1 overflow-hidden rounded-full border border-white/40"
+            className="flex h-3 flex-1 overflow-hidden rounded-full border border-ink/25"
             role="progressbar"
             aria-label="Progres tugas aktif"
             aria-valuemin={0}
@@ -63,10 +63,10 @@ export function WelcomePanel({ user, todoData, hasActivePermit }: WelcomePanelPr
             aria-valuenow={percent ?? undefined}
             aria-valuetext={percent === null ? "Belum ada target" : `${percent}%`}
           >
-            <div className="h-full rounded-full bg-white" style={{ width: `${percent ?? 0}%` }} />
-            <div className="h-full flex-1 bg-[repeating-linear-gradient(135deg,rgb(255_255_255/0.35)_0_2px,transparent_2px_8px)]" />
+            <div className="h-full rounded-full bg-ink" style={{ width: `${percent ?? 0}%` }} />
+            <div className="h-full flex-1 bg-[repeating-linear-gradient(135deg,rgb(17_17_17/0.18)_0_2px,transparent_2px_8px)]" />
           </div>
-          <span className="text-2xl font-semibold tracking-tight text-white tabular-nums">
+          <span className="text-2xl font-semibold tracking-tight text-ink tabular-nums">
             {percent === null ? "–" : `${percent}%`}
           </span>
         </div>

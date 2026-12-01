@@ -185,7 +185,7 @@ export function CameraCaptureButton({
           </div>
 
           {error ? (
-            <div className="absolute inset-x-4 top-24 rounded-xl bg-white p-4 text-sm leading-5 text-foreground shadow-xl">
+            <div className="absolute inset-x-4 top-24 rounded-lg bg-white p-4 text-sm leading-5 text-foreground">
               {error}
               <Button
                 type="button"

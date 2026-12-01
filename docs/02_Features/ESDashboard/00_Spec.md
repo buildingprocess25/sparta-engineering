@@ -27,6 +27,28 @@ Mengikuti Accent pass di DESIGN.md. Data dan alur tidak berubah.
    merah. Kotak ikon tugas memakai oranye lembut.
 4. Halaman form, detail, dan daftar tidak memakai hero (One-Hero Rule).
 
+### Aksen Warna tahap 2 (2026-12-01)
+
+Masukan product owner setelah tahap 1: oranye `#f2561d` terlalu gelap dan halaman Laporan,
+Aktivitas, Preventif masih polos.
+
+1. Brand menjadi `#ff7a2e` (teks ink, 7,3:1). Hero menjadi gradasi oranye terang dengan **teks ink**
+   (gradasi gelap ber-teks putih ditinggalkan); progres di hero berwarna ink.
+2. **Laporan:** lima kotak status diberi warna sesuai arti beserta ikon (Perlu Revisi amber, Menunggu
+   ACC abu, Menunggu Tindak Lanjut oranye lembut, Sedang Dikerjakan oranye, Selesai hijau); kotak
+   terpilih bercincin ink. Filter jenis memakai chip pill (terpilih ink). Ikon laporan oranye lembut,
+   kode laporan Geist Mono.
+3. **Aktivitas:** preset periode dan filter jenis memakai chip pill (filter berikon); header kartu dan
+   kelompok laporan berikon oranye lembut; ikon kejadian berwarna sesuai jenis (approval hijau,
+   revisi amber, lainnya oranye lembut); keadaan kosong berikon.
+4. **Preventif:** kartu Pencapaian Preventif menjadi hero (cincin ink, baris angka berlatar putih
+   transparan dengan titik warna). Batang tren nonaktif oranye muda, aktif oranye; kalender
+   "Terjadwal" oranye lembut; teks 10px menjadi 12px.
+5. Halaman Checklist Rutin, halaman sukses, dan riwayat izin kerja: warna literal orange/stone
+   diganti token, teks 9–11px menjadi 12px. Form checklist menunggu U5.
+6. `activity-history-view.tsx` dihapus karena tidak dipakai (halaman Aktivitas memakai
+   `es-activity-timeline.tsx`).
+
 ## U3 — Kerangka BES Adaptif dan Tampilan Flat (2026-12-01)
 
 Arah UI flat mengikuti SPARTA Maintenance (DESIGN.md). Alur bisnis, data, dan teks tidak berubah.

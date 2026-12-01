@@ -43,7 +43,7 @@ const selectedStyles: Record<ChoiceTone, string> = {
   danger:
     "border-red-400 text-red-800 aria-pressed:bg-red-50 data-[state=on]:bg-red-50 hover:bg-red-50",
   neutral:
-    "border-stone-400 text-stone-800 aria-pressed:bg-stone-100 data-[state=on]:bg-stone-100 hover:bg-stone-100",
+    "border-input text-foreground aria-pressed:bg-muted data-[state=on]:bg-muted hover:bg-muted",
 }
 
 export function SpartaChoiceGroup({

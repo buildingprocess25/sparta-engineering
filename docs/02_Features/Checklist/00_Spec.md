@@ -3,6 +3,39 @@
 > **Status**: `Active`  
 > **Terakhir diperbarui**: 2026-11-24
 
+## U5a — Tampilan Form Checklist (2026-12-01)
+
+Tahap visual U5, mengikuti DESIGN.md (aksen tahap 2). Logika form, validasi, payload, dan alur kirim tidak berubah.
+
+1. `ReportFlowShell` (pilih alur, pilih area, form checklist, form perbaikan, izin kerja MED/003,
+   tindak lanjut, riwayat izin kerja): kartu header hitam besar diganti bar atas terang yang menempel
+   (tombol kembali), lalu judul halaman biasa dengan chip kode form oranye lembut. Latar halaman `canvas`.
+   Form tidak memakai hero (One-Hero Rule).
+2. Seluruh 20 form, `shared-checklist-form`, pilihan kondisi, kamera, dan halaman alur: warna literal
+   orange/stone menjadi token, teks 9–11px menjadi 12px, sudut maksimal `rounded-lg`, tanpa bayangan dekoratif.
+3. Nomor langkah bagian form berupa lingkaran oranye dengan teks ink.
+4. Kontras: tombol/label putih di atas amber-600 atau emerald-500 dinaikkan ke amber-700 / emerald-700.
+5. Header modal review reviewer menjadi terang (kode laporan berupa chip oranye lembut).
+
+## U5b — Komponen Bersama Form Checklist (2026-12-01)
+
+Analisis 20 form: 16 form punya kode upload foto yang identik (FormData `CHECKLIST_ITEM` + `reportCode`,
+`formCode`, `itemId`, `sequence`, POST `/api/photos/upload`, `readPhotoUploadResponse`); hanya
+pembaruan state yang berbeda. Notifikasi upload melayang disalin di 11 form, dan notifikasi gagal
+memakai warna oranye (melanggar aturan "oranye bukan tanda masalah"). Tombol hapus foto 20px,
+terlalu kecil untuk sentuhan di lapangan. Kontrak API, payload, dan validasi tidak berubah.
+
+Tahapan (tiap tahap lolos typecheck, lint, tes, build sebelum lanjut):
+1. `uploadChecklistItemPhoto(file, { reportCode, formCode, itemId, sequence })` di
+   `lib/photos/photo-upload-client.ts` (dengan tes unit). Ke-16 form memanggil fungsi ini; state
+   tetap dikelola masing-masing form.
+2. `<ChecklistUploadNotice notice />` di `components/es-dashboard/checklist-upload-notice.tsx`
+   menggantikan salinan notifikasi melayang. Gagal = merah, berhasil = hijau, proses = netral.
+3. Tombol hapus foto pada thumbnail form: area sentuh minimal 32px (ikon tetap kecil), label
+   aksesibel "Hapus foto". Komponen bidang foto penuh (thumbnail + kamera) menyusul setelah
+   variasi tiap form ditinjau satu per satu.
+
+
 ## User Story
 
 - Sebagai **Engineering Support (ES)**, saya ingin dapat mengisi checklist rutin (bulanan/mingguan) secara digital melalui sistem web, agar tidak perlu lagi menggunakan kertas dan Google Forms.

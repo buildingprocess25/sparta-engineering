@@ -61,16 +61,16 @@ export function ReportCompletionSuccess({
 
   return (
     <div className="mx-auto w-full max-w-2xl px-2 py-4 sm:py-8">
-      <div className="overflow-hidden rounded-3xl border border-border bg-white shadow-[0_12px_36px_rgba(17,17,17,0.06)]">
+      <div className="overflow-hidden rounded-lg border border-border bg-white">
         {/* Top Header Card */}
         <div className="relative border-b border-border bg-gradient-to-b from-emerald-50 to-white px-6 pt-10 pb-8 text-center sm:px-10">
           {/* Success Badge Icon */}
-          <div className="relative mx-auto mb-5 flex size-20 items-center justify-center rounded-3xl bg-emerald-50 text-emerald-600 shadow-[0_8px_24px_rgba(16,185,129,0.18)] ring-8 ring-emerald-50/60">
+          <div className="relative mx-auto mb-5 flex size-20 items-center justify-center rounded-lg bg-emerald-50 text-emerald-600 ring-8 ring-emerald-50/60">
             <CheckCircle2 className="size-11 stroke-[2.2]" />
           </div>
 
           {/* Routine vs Non-Routine Tag */}
-          <div className="inline-flex items-center gap-1.5 rounded-full px-3 py-1 text-xs font-bold tracking-wide uppercase shadow-xs mb-3">
+          <div className="inline-flex items-center gap-1.5 rounded-full px-3 py-1 text-xs font-bold tracking-wide uppercase mb-3">
             {isRoutine ? (
               <span className="flex items-center gap-1.5 rounded-full bg-emerald-100/90 px-3 py-1 text-emerald-800">
                 <ShieldCheck className="size-3.5" />
@@ -101,12 +101,12 @@ export function ReportCompletionSuccess({
 
         {/* Report Summary Data Block */}
         <div className="p-6 sm:p-8">
-          <div className="rounded-2xl border border-border bg-background p-5 sm:p-6">
+          <div className="rounded-lg border border-border bg-background p-5 sm:p-6">
             <div className="mb-4 flex items-center justify-between border-b border-border pb-3">
               <span className="text-xs font-bold uppercase tracking-wider text-muted-foreground">
                 Ringkasan Laporan
               </span>
-              <span className="inline-flex items-center gap-1 rounded-full bg-amber-50 border border-amber-200 px-2.5 py-0.5 text-[11px] font-bold text-amber-800">
+              <span className="inline-flex items-center gap-1 rounded-full bg-amber-50 border border-amber-200 px-2.5 py-0.5 text-xs font-bold text-amber-800">
                 <Clock className="size-3" />
                 Menunggu Review Coord
               </span>
@@ -145,27 +145,27 @@ export function ReportCompletionSuccess({
                 <dt className="text-muted-foreground font-medium">Form Tindak Lanjut</dt>
                 <dd className="mt-1">
                   {followUpType === "014" ? (
-                    <div className="inline-flex flex-wrap items-center gap-2 rounded-xl bg-orange-50 border border-orange-200/80 px-3 py-1.5 text-xs text-orange-950 font-semibold">
-                      <Wrench className="size-3.5 text-orange-600" />
+                    <div className="inline-flex flex-wrap items-center gap-2 rounded-lg bg-brand-soft border border-brand/40 px-3 py-1.5 text-xs text-accent-foreground font-semibold">
+                      <Wrench className="size-3.5 text-brand-strong" />
                       <span>Form Estimasi Biaya Sipil & ME (014)</span>
                       {typeof followUpSummary?.totalCost014 === "number" && (
-                        <span className="rounded-md bg-orange-200/70 px-2 py-0.5 text-[11px] font-bold text-orange-900">
+                        <span className="rounded-md bg-brand-tint/70 px-2 py-0.5 text-xs font-bold text-accent-foreground">
                           Total: Rp {followUpSummary.totalCost014.toLocaleString("id-ID")}
                         </span>
                       )}
                     </div>
                   ) : followUpType === "065" ? (
-                    <div className="inline-flex flex-wrap items-center gap-2 rounded-xl bg-stone-100 border border-stone-200/80 px-3 py-1.5 text-xs text-stone-950 font-semibold">
-                      <Wrench className="size-3.5 text-stone-600" />
+                    <div className="inline-flex flex-wrap items-center gap-2 rounded-lg bg-muted border border-border/80 px-3 py-1.5 text-xs text-foreground font-semibold">
+                      <Wrench className="size-3.5 text-muted-foreground" />
                       <span>Form Penggantian Spare Part (065)</span>
                       {typeof followUpSummary?.itemsCount065 === "number" && (
-                        <span className="rounded-md bg-stone-200/70 px-2 py-0.5 text-[11px] font-bold text-stone-900">
+                        <span className="rounded-md bg-border/70 px-2 py-0.5 text-xs font-bold text-foreground">
                           {followUpSummary.itemsCount065} Item Part / Unit
                         </span>
                       )}
                     </div>
                   ) : (
-                    <div className="inline-flex items-center gap-2 rounded-xl bg-emerald-50 border border-emerald-200/80 px-3 py-1.5 text-xs text-emerald-900 font-semibold">
+                    <div className="inline-flex items-center gap-2 rounded-lg bg-emerald-50 border border-emerald-200/80 px-3 py-1.5 text-xs text-emerald-900 font-semibold">
                       <Check className="size-3.5 text-emerald-600" />
                       <span>Kondisi Baik / Selesai Tanpa Biaya (Tidak ada form lanjutan)</span>
                     </div>
@@ -181,7 +181,7 @@ export function ReportCompletionSuccess({
             <Button variant="ghost"
               type="button"
               onClick={() => router.push("/dashboard")}
-              className="inline-block h-auto shrink gap-0 whitespace-normal rounded-none border-0 bg-transparent p-0 font-normal text-inherit shadow-none hover:bg-transparent hover:text-inherit inline-flex h-12 w-full items-center justify-center gap-2 rounded-xl bg-brand px-6 text-sm font-bold text-foreground shadow-[0_4px_14px_rgba(255,138,42,0.35)] transition-all hover:bg-brand-hover active:scale-[0.99]"
+              className="inline-block h-auto shrink gap-0 whitespace-normal rounded-none border-0 bg-transparent p-0 font-normal text-inherit shadow-none hover:bg-transparent hover:text-inherit inline-flex h-12 w-full items-center justify-center gap-2 rounded-lg bg-brand px-6 text-sm font-bold text-foreground transition-all hover:bg-brand-hover active:scale-[0.99]"
             >
               <Home className="size-4 shrink-0" />
               <span>{isRoutine ? "Kembali ke To-Do List" : "Kembali ke Dashboard"}</span>

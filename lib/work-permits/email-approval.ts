@@ -221,7 +221,7 @@ export async function sendApprovalEmail(
       </div>
 
       <div style="text-align: center; margin: 32px 0 24px 0;">
-        <a href="${actionUrl}" style="background-color: #f2561d; color: #000000; font-weight: 700; text-decoration: none; padding: 14px 28px; border-radius: 10px; display: inline-block; font-size: 14px; box-shadow: 0 2px 4px rgba(0,0,0,0.1);">
+        <a href="${actionUrl}" style="background-color: #ff7a2e; color: #000000; font-weight: 700; text-decoration: none; padding: 14px 28px; border-radius: 10px; display: inline-block; font-size: 14px; box-shadow: 0 2px 4px rgba(0,0,0,0.1);">
           Buka Halaman Persetujuan
         </a>
       </div>

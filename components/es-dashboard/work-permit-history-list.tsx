@@ -15,8 +15,8 @@ type WorkPermitHistoryListProps = {
 
 const statuses = {
   PENDING_MANAGER: { label: "Menunggu Manager", color: "bg-amber-100 text-amber-900" },
-  PENDING_P2K3: { label: "Menunggu P2K3", color: "bg-orange-100 text-orange-900" },
-  PENDING_SECRETARY: { label: "Menunggu Sekretaris", color: "bg-stone-100 text-stone-900" },
+  PENDING_P2K3: { label: "Menunggu P2K3", color: "bg-brand-soft text-accent-foreground" },
+  PENDING_SECRETARY: { label: "Menunggu Sekretaris", color: "bg-muted text-foreground" },
   APPROVED: { label: "Disetujui", color: "bg-emerald-100 text-emerald-900" },
   NEEDS_REVISION: { label: "Perlu Revisi", color: "bg-amber-100 text-amber-900" },
   REJECTED: { label: "Ditolak Permanen", color: "bg-red-100 text-red-900" },
@@ -29,7 +29,7 @@ const submissionFormatter = new Intl.DateTimeFormat("id-ID", { dateStyle: "mediu
 export function WorkPermitHistoryList({ permits, page, pageCount }: WorkPermitHistoryListProps) {
   if (!permits.length) {
     return (
-      <section className="flex flex-col items-start gap-3 rounded-2xl border border-border bg-card p-5">
+      <section className="flex flex-col items-start gap-3 rounded-lg border border-border bg-card p-5">
         <h2 className="font-semibold text-card-foreground">Belum ada pengajuan</h2>
         <Link href="/dashboard/reports/new/work-permit?mode=new" className={buttonVariants({ variant: "outline", size: "lg" })}>
           Ajukan Izin Kerja
@@ -40,7 +40,7 @@ export function WorkPermitHistoryList({ permits, page, pageCount }: WorkPermitHi
 
   return (
     <div className="flex flex-col gap-4">
-      <ul aria-label="Daftar pengajuan" className="divide-y divide-border rounded-2xl border border-border bg-card">
+      <ul aria-label="Daftar pengajuan" className="divide-y divide-border rounded-lg border border-border bg-card">
         {permits.map((permit) => {
           const status = statuses[permit.status]
           const period = getWorkPermitPeriod(permit)
@@ -48,7 +48,7 @@ export function WorkPermitHistoryList({ permits, page, pageCount }: WorkPermitHi
           const periodLabel = Number.isNaN(periodDate.getTime()) ? period : periodFormatter.format(periodDate)
 
           return (
-            <li key={permit.permitCode} className="first:rounded-t-2xl last:rounded-b-2xl">
+            <li key={permit.permitCode} className="first:rounded-t-lg last:rounded-b-lg">
               <Link
                 href={{
                   pathname: "/dashboard/reports/new/work-permit",

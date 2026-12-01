@@ -4,16 +4,13 @@ import * as React from "react"
 import Image from "next/image"
 import { ReportPhotoPreview } from "@/components/reports/report-photo-preview"
 import {
-  Activity,
   AlertCircle,
-  Check,
   Clock,
   Gauge,
   Info,
   Loader2,
   Send,
   Trash2,
-  X,
   Zap,
 } from "lucide-react"
 
@@ -38,10 +35,11 @@ import {
 } from "@/lib/checklists/payload-001"
 import { buildChecklistPhotoWatermarkLines } from "@/lib/checklists/photo-watermark"
 import { cn } from "@/lib/utils"
+import { ChecklistUploadNotice } from "@/components/es-dashboard/checklist-upload-notice"
 import { Label } from "@/components/ui/label"
 import { Textarea } from "@/components/ui/textarea"
 import { CHECKLIST_SUBMIT_MESSAGES, startActionToast } from "@/lib/ui/action-toast"
-import { readPhotoUploadResponse } from "@/lib/photos/photo-upload-client"
+import { uploadChecklistItemPhoto } from "@/lib/photos/photo-upload-client"
 
 export type FrmTsm001FormProps = {
   reportCode: string
@@ -144,24 +142,7 @@ export function FrmTsm001Form({
     setErrors([])
 
     try {
-      const formData = new FormData()
-      formData.set("file", file)
-      formData.set(
-        "context",
-        JSON.stringify({
-          kind: "CHECKLIST_ITEM",
-          reportCode,
-          formCode,
-          itemId: "system_ats_test",
-          sequence: (atsTest.photos?.length || 0) + 1,
-        })
-      )
-
-      const response = await fetch("/api/photos/upload", {
-        method: "POST",
-        body: formData,
-      })
-      const payload = await readPhotoUploadResponse(response)
+      const payload = await uploadChecklistItemPhoto(file, { reportCode, formCode, itemId: "system_ats_test", sequence: (atsTest.photos?.length || 0) + 1 })
 
       setAtsTest((prev) => ({
         ...prev,
@@ -266,31 +247,12 @@ export function FrmTsm001Form({
   return (
     <div className="flex flex-col gap-5 pb-8">
       {/* Toast Notification */}
-      {uploadNotice ? (
-        <div
-          className={cn(
-            "fixed left-1/2 top-[max(1rem,env(safe-area-inset-top))] z-50 flex w-[min(24rem,calc(100vw-2rem))] -translate-x-1/2 items-center gap-2 rounded-2xl border bg-white px-4 py-3 text-sm font-semibold shadow-[0_12px_30px_rgba(17,17,17,0.16)]",
-            uploadNotice.tone === "loading" && "border-border text-foreground",
-            uploadNotice.tone === "success" && "border-emerald-200 bg-emerald-50 text-emerald-800",
-            uploadNotice.tone === "error" && "border-brand/40 bg-brand-soft text-accent-foreground"
-          )}
-          role="status"
-        >
-          {uploadNotice.tone === "loading" ? (
-            <Loader2 className="size-4 animate-spin text-brand-strong" />
-          ) : uploadNotice.tone === "success" ? (
-            <Check className="size-4 text-emerald-600" />
-          ) : (
-            <X className="size-4 text-red-600" />
-          )}
-          <span>{uploadNotice.message}</span>
-        </div>
-      ) : null}
+      <ChecklistUploadNotice notice={uploadNotice} />
 
       {/* CARD 1: Identitas Unit Genset */}
-      <section className="rounded-2xl border border-border bg-white p-4 shadow-[0_4px_16px_rgba(17,17,17,0.04)] sm:p-5">
+      <section className="rounded-lg border border-border bg-white p-4 sm:p-5">
         <div className="flex items-center gap-3 border-b border-border pb-3.5">
-          <span className="grid size-10 shrink-0 place-items-center rounded-xl bg-brand-soft text-brand-strong">
+          <span className="grid size-10 shrink-0 place-items-center rounded-lg bg-brand-soft text-brand-strong">
             <Gauge className="size-5" />
           </span>
           <div className="min-w-0">
@@ -340,9 +302,9 @@ export function FrmTsm001Form({
       </section>
 
       {/* CARD 2: Log Pengoperasian Genset (Running Log) */}
-      <section className="rounded-2xl border border-border bg-white p-4 shadow-[0_4px_16px_rgba(17,17,17,0.04)] sm:p-5">
+      <section className="rounded-lg border border-border bg-white p-4 sm:p-5">
         <div className="flex items-center gap-3 border-b border-border pb-3.5">
-          <span className="grid size-10 shrink-0 place-items-center rounded-xl bg-brand-soft text-brand-strong">
+          <span className="grid size-10 shrink-0 place-items-center rounded-lg bg-brand-soft text-brand-strong">
             <Clock className="size-5" />
           </span>
           <div className="min-w-0">
@@ -370,9 +332,9 @@ export function FrmTsm001Form({
                     setRunningLog((prev) => ({ ...prev, operationalType: t }))
                   }
                   className={["inline-block h-auto shrink gap-0 whitespace-normal rounded-none border-0 bg-transparent p-0 font-normal text-inherit shadow-none hover:bg-transparent hover:text-inherit", cn(
-                    "rounded-xl border py-2.5 text-xs font-bold transition-all",
+                    "rounded-lg border py-2.5 text-xs font-bold transition-all",
                     runningLog.operationalType === t
-                      ? "border-brand bg-brand-soft text-brand-strong shadow-sm"
+                      ? "border-brand bg-brand-soft text-brand-strong"
                       : "border-border bg-background text-muted-foreground hover:bg-muted"
                   )].filter(Boolean).join(" ")}
                 >
@@ -383,13 +345,13 @@ export function FrmTsm001Form({
           </div>
 
           {/* Waktu Mesin */}
-          <div className="rounded-xl border border-border bg-background p-3.5">
+          <div className="rounded-lg border border-border bg-background p-3.5">
             <span className="text-xs font-bold text-foreground">
               Waktu Mesin (Time Engine)
             </span>
             <div className="mt-2.5 grid grid-cols-2 gap-3">
               <div>
-                <Label htmlFor="tsm001-start" className="inline-block leading-normal gap-0 select-text mb-1 block text-[11px] font-medium text-muted-foreground">Jam Start</Label>
+                <Label htmlFor="tsm001-start" className="inline-block leading-normal gap-0 select-text mb-1 block text-xs font-medium text-muted-foreground">Jam Start</Label>
                 <SpartaTimePicker
                   id="tsm001-start"
                   value={runningLog.timeStart}
@@ -398,7 +360,7 @@ export function FrmTsm001Form({
                 />
               </div>
               <div>
-                <Label htmlFor="tsm001-off" className="inline-block leading-normal gap-0 select-text mb-1 block text-[11px] font-medium text-muted-foreground">Jam Off</Label>
+                <Label htmlFor="tsm001-off" className="inline-block leading-normal gap-0 select-text mb-1 block text-xs font-medium text-muted-foreground">Jam Off</Label>
                 <SpartaTimePicker
                   id="tsm001-off"
                   value={runningLog.timeOff}
@@ -410,13 +372,13 @@ export function FrmTsm001Form({
           </div>
 
           {/* Hour Meter */}
-          <div className="rounded-xl border border-border bg-background p-3.5">
+          <div className="rounded-lg border border-border bg-background p-3.5">
             <span className="text-xs font-bold text-foreground">
               Hour Meter (Jam Kerja)
             </span>
             <div className="mt-2.5 grid grid-cols-2 gap-3">
               <div>
-                <Label className="inline-block leading-normal gap-0 select-text mb-1 block text-[11px] font-medium text-muted-foreground">HM Start</Label>
+                <Label className="inline-block leading-normal gap-0 select-text mb-1 block text-xs font-medium text-muted-foreground">HM Start</Label>
                 <Input
                   placeholder="Contoh: 1520.4"
                   value={runningLog.hourMeterStart}
@@ -427,7 +389,7 @@ export function FrmTsm001Form({
                 />
               </div>
               <div>
-                <Label className="inline-block leading-normal gap-0 select-text mb-1 block text-[11px] font-medium text-muted-foreground">HM Off</Label>
+                <Label className="inline-block leading-normal gap-0 select-text mb-1 block text-xs font-medium text-muted-foreground">HM Off</Label>
                 <Input
                   placeholder="Contoh: 1520.9"
                   value={runningLog.hourMeterOff}
@@ -441,11 +403,11 @@ export function FrmTsm001Form({
           </div>
 
           {/* Parameter Mesin */}
-          <div className="rounded-xl border border-border bg-background p-3.5">
+          <div className="rounded-lg border border-border bg-background p-3.5">
             <span className="text-xs font-bold text-foreground">Parameter Mesin</span>
             <div className="mt-2.5 grid grid-cols-2 gap-3">
               <div>
-                <Label className="inline-block leading-normal gap-0 select-text mb-1 block text-[11px] font-medium text-muted-foreground">
+                <Label className="inline-block leading-normal gap-0 select-text mb-1 block text-xs font-medium text-muted-foreground">
                   Charger Alternator (Volt)
                 </Label>
                 <Input
@@ -461,7 +423,7 @@ export function FrmTsm001Form({
                 />
               </div>
               <div>
-                <Label className="inline-block leading-normal gap-0 select-text mb-1 block text-[11px] font-medium text-muted-foreground">
+                <Label className="inline-block leading-normal gap-0 select-text mb-1 block text-xs font-medium text-muted-foreground">
                   Frequency (Hz)
                 </Label>
                 <Input
@@ -474,7 +436,7 @@ export function FrmTsm001Form({
                 />
               </div>
               <div>
-                <Label className="inline-block leading-normal gap-0 select-text mb-1 block text-[11px] font-medium text-muted-foreground">
+                <Label className="inline-block leading-normal gap-0 select-text mb-1 block text-xs font-medium text-muted-foreground">
                   Oil Pressure (Kpa)
                 </Label>
                 <Input
@@ -490,7 +452,7 @@ export function FrmTsm001Form({
                 />
               </div>
               <div>
-                <Label className="inline-block leading-normal gap-0 select-text mb-1 block text-[11px] font-medium text-muted-foreground">
+                <Label className="inline-block leading-normal gap-0 select-text mb-1 block text-xs font-medium text-muted-foreground">
                   Fuel Consumption (Liter)
                 </Label>
                 <Input
@@ -511,13 +473,13 @@ export function FrmTsm001Form({
           {/* Voltage (Baris 1: 2 Card) */}
           <div className="grid grid-cols-2 gap-3">
             {/* Voltage 3 Phase */}
-            <div className="rounded-xl border border-border bg-background p-3">
+            <div className="rounded-lg border border-border bg-background p-3">
               <span className="text-xs font-bold text-foreground">
                 Voltage (3 Phase)
               </span>
               <div className="mt-2 space-y-2">
                 <div className="flex items-center gap-1.5 sm:gap-2">
-                  <span className="shrink-0 text-[11px] font-semibold text-muted-foreground whitespace-nowrap">
+                  <span className="shrink-0 text-xs font-semibold text-muted-foreground whitespace-nowrap">
                     R-S:
                   </span>
                   <Input
@@ -533,7 +495,7 @@ export function FrmTsm001Form({
                   />
                 </div>
                 <div className="flex items-center gap-1.5 sm:gap-2">
-                  <span className="shrink-0 text-[11px] font-semibold text-muted-foreground whitespace-nowrap">
+                  <span className="shrink-0 text-xs font-semibold text-muted-foreground whitespace-nowrap">
                     S-T:
                   </span>
                   <Input
@@ -549,7 +511,7 @@ export function FrmTsm001Form({
                   />
                 </div>
                 <div className="flex items-center gap-1.5 sm:gap-2">
-                  <span className="shrink-0 text-[11px] font-semibold text-muted-foreground whitespace-nowrap">
+                  <span className="shrink-0 text-xs font-semibold text-muted-foreground whitespace-nowrap">
                     T-R:
                   </span>
                   <Input
@@ -568,13 +530,13 @@ export function FrmTsm001Form({
             </div>
 
             {/* Voltage Single Phase */}
-            <div className="rounded-xl border border-border bg-background p-3">
+            <div className="rounded-lg border border-border bg-background p-3">
               <span className="text-xs font-bold text-foreground">
                 Voltage (Single Phase)
               </span>
               <div className="mt-2 space-y-2">
                 <div className="flex items-center gap-1.5 sm:gap-2">
-                  <span className="shrink-0 text-[11px] font-semibold text-muted-foreground whitespace-nowrap">
+                  <span className="shrink-0 text-xs font-semibold text-muted-foreground whitespace-nowrap">
                     R-N:
                   </span>
                   <Input
@@ -593,7 +555,7 @@ export function FrmTsm001Form({
                   />
                 </div>
                 <div className="flex items-center gap-1.5 sm:gap-2">
-                  <span className="shrink-0 text-[11px] font-semibold text-muted-foreground whitespace-nowrap">
+                  <span className="shrink-0 text-xs font-semibold text-muted-foreground whitespace-nowrap">
                     S-N:
                   </span>
                   <Input
@@ -612,7 +574,7 @@ export function FrmTsm001Form({
                   />
                 </div>
                 <div className="flex items-center gap-1.5 sm:gap-2">
-                  <span className="shrink-0 text-[11px] font-semibold text-muted-foreground whitespace-nowrap">
+                  <span className="shrink-0 text-xs font-semibold text-muted-foreground whitespace-nowrap">
                     T-N:
                   </span>
                   <Input
@@ -635,13 +597,13 @@ export function FrmTsm001Form({
           </div>
 
           {/* Load / Beban Arus (Baris 2: 1 Card Horizontal) */}
-          <div className="rounded-xl border border-border bg-background p-3.5">
+          <div className="rounded-lg border border-border bg-background p-3.5">
             <span className="text-xs font-bold text-foreground">
               Load / Beban Arus (Ampere)
             </span>
             <div className="mt-2.5 grid grid-cols-3 gap-2.5 sm:gap-3">
               <div>
-                <Label className="inline-block leading-normal gap-0 select-text mb-1 block text-center text-[11px] font-bold text-muted-foreground">
+                <Label className="inline-block leading-normal gap-0 select-text mb-1 block text-center text-xs font-bold text-muted-foreground">
                   R
                 </Label>
                 <Input
@@ -657,7 +619,7 @@ export function FrmTsm001Form({
                 />
               </div>
               <div>
-                <Label className="inline-block leading-normal gap-0 select-text mb-1 block text-center text-[11px] font-bold text-muted-foreground">
+                <Label className="inline-block leading-normal gap-0 select-text mb-1 block text-center text-xs font-bold text-muted-foreground">
                   S
                 </Label>
                 <Input
@@ -673,7 +635,7 @@ export function FrmTsm001Form({
                 />
               </div>
               <div>
-                <Label className="inline-block leading-normal gap-0 select-text mb-1 block text-center text-[11px] font-bold text-muted-foreground">
+                <Label className="inline-block leading-normal gap-0 select-text mb-1 block text-center text-xs font-bold text-muted-foreground">
                   T
                 </Label>
                 <Input
@@ -694,9 +656,9 @@ export function FrmTsm001Form({
       </section>
 
       {/* CARD 3: Pengujian Fungsi ATS (Automatic Transfer Switch) */}
-      <section className="rounded-2xl border border-border bg-white p-4 shadow-[0_4px_16px_rgba(17,17,17,0.04)] sm:p-5">
+      <section className="rounded-lg border border-border bg-white p-4 sm:p-5">
         <div className="flex items-center gap-3 border-b border-border pb-3.5">
-          <span className="grid size-10 shrink-0 place-items-center rounded-xl bg-brand-soft text-brand-strong">
+          <span className="grid size-10 shrink-0 place-items-center rounded-lg bg-brand-soft text-brand-strong">
             <Zap className="size-5" />
           </span>
           <div className="min-w-0">
@@ -728,9 +690,9 @@ export function FrmTsm001Form({
                   }))
                 }
                 className={["inline-block h-auto shrink gap-0 whitespace-normal rounded-none border-0 bg-transparent p-0 font-normal text-inherit shadow-none hover:bg-transparent hover:text-inherit", cn(
-                  "flex-1 rounded-xl border py-2.5 text-xs font-bold transition-all",
+                  "flex-1 rounded-lg border py-2.5 text-xs font-bold transition-all",
                   atsTest.systemAtsStatus === "OK"
-                    ? "border-emerald-500 bg-emerald-50 text-emerald-700 shadow-xs"
+                    ? "border-emerald-500 bg-emerald-50 text-emerald-700"
                     : "border-border bg-muted text-muted-foreground hover:bg-muted"
                 )].filter(Boolean).join(" ")}
               >
@@ -747,9 +709,9 @@ export function FrmTsm001Form({
                   }))
                 }
                 className={["inline-block h-auto shrink gap-0 whitespace-normal rounded-none border-0 bg-transparent p-0 font-normal text-inherit shadow-none hover:bg-transparent hover:text-inherit", cn(
-                  "flex-1 rounded-xl border py-2.5 text-xs font-bold transition-all",
+                  "flex-1 rounded-lg border py-2.5 text-xs font-bold transition-all",
                   atsTest.systemAtsStatus === "NOK"
-                    ? "border-red-500 bg-red-50 text-red-600 shadow-xs"
+                    ? "border-red-500 bg-red-50 text-red-600"
                     : "border-border bg-muted text-muted-foreground hover:bg-muted"
                 )].filter(Boolean).join(" ")}
               >
@@ -760,13 +722,13 @@ export function FrmTsm001Form({
 
           {/* IF ATS NOK: Follow-up controls */}
           {atsTest.systemAtsStatus === "NOK" ? (
-            <div className="rounded-xl border border-red-200 bg-white p-4 space-y-4 shadow-sm">
+            <div className="rounded-lg border border-red-200 bg-white p-4 space-y-4">
               {/* Akan Dihandle */}
               <div>
-                <p className="mb-2 text-[11px] font-bold text-muted-foreground tracking-wider uppercase">
+                <p className="mb-2 text-xs font-bold text-muted-foreground tracking-wider uppercase">
                   AKAN DIHANDLE <span className="text-red-500">*</span>
                 </p>
-                <div className="flex rounded-xl bg-muted p-1">
+                <div className="flex rounded-lg bg-muted p-1">
                   <Button variant="ghost"
                     type="button"
                     onClick={() => setAtsTest((prev) => ({ ...prev, handler: "BES" }))}
@@ -821,7 +783,7 @@ export function FrmTsm001Form({
                         <Button variant="ghost"
                           type="button"
                           onClick={() => setPreviewPhoto({ url: photo.url })}
-                          className="inline-block h-auto shrink gap-0 whitespace-normal rounded-none border-0 bg-transparent p-0 font-normal text-inherit shadow-none hover:bg-transparent hover:text-inherit group block overflow-hidden rounded-xl border border-border bg-ink"
+                          className="inline-block h-auto shrink gap-0 whitespace-normal rounded-none border-0 bg-transparent p-0 font-normal text-inherit shadow-none hover:bg-transparent hover:text-inherit group block overflow-hidden rounded-lg border border-border bg-ink"
                         >
                           <Image
                             src={photo.url}
@@ -834,10 +796,11 @@ export function FrmTsm001Form({
                         <Button variant="ghost"
                           type="button"
                           onClick={() => deletePhoto(photo.fileId)}
-                          className="inline-block h-auto shrink gap-0 whitespace-normal rounded-none border-0 bg-transparent p-0 font-normal text-inherit shadow-none hover:bg-transparent hover:text-inherit absolute -right-1 -top-1 grid size-5 place-items-center rounded-full bg-red-600 text-white shadow"
+                          className="absolute -right-2 -top-2 grid size-8 place-items-center rounded-full border-2 border-card bg-red-700 p-0 text-white hover:bg-red-800 hover:text-white focus-visible:outline-2 focus-visible:outline-ring"
                           title="Hapus foto"
+                                        aria-label="Hapus foto"
                         >
-                          <Trash2 className="size-3" />
+                          <Trash2 aria-hidden="true" className="size-4" />
                         </Button>
                       </div>
                     ))}
@@ -857,7 +820,7 @@ export function FrmTsm001Form({
 
               {/* Form Tindak Lanjut */}
               <div className="border-t border-border pt-4">
-                <p className="mb-2 text-[11px] font-bold text-muted-foreground tracking-wider uppercase">
+                <p className="mb-2 text-xs font-bold text-muted-foreground tracking-wider uppercase">
                   TINDAK LANJUT <span className="text-red-500">*</span>
                 </p>
                 <Select
@@ -869,10 +832,10 @@ export function FrmTsm001Form({
                     }))
                   }
                 >
-                  <SelectTrigger className="w-full h-11 rounded-xl border-border bg-white text-[13px] text-foreground focus:ring-brand focus:ring-offset-0">
+                  <SelectTrigger className="w-full h-11 rounded-lg border-border bg-white text-[13px] text-foreground focus:ring-brand focus:ring-offset-0">
                     <SelectValue placeholder="Pilih form tindak lanjut" />
                   </SelectTrigger>
-                  <SelectContent alignItemWithTrigger={false} className="rounded-xl border-border bg-white shadow-lg">
+                  <SelectContent alignItemWithTrigger={false} className="rounded-lg border-border bg-white">
                     {FOLLOW_UP_OPTIONS.map((opt) => (
                       <SelectItem
                         key={opt.id}
@@ -947,12 +910,12 @@ export function FrmTsm001Form({
                 />
                 <span className="pointer-events-none absolute right-3 top-1/2 -translate-y-1/2 text-xs text-muted-foreground">menit</span>
               </div>
-              <p id="ats-transfer-hint" className="mt-1 text-[11px] text-muted-foreground">30 detik = 0,5 menit</p>
+              <p id="ats-transfer-hint" className="mt-1 text-xs text-muted-foreground">30 detik = 0,5 menit</p>
             </div>
           </div>
 
           {transferExceedsSop ? (
-            <div role="alert" className="rounded-xl border border-red-200 bg-red-50 p-3 text-xs text-red-800 flex items-start gap-2">
+            <div role="alert" className="rounded-lg border border-red-200 bg-red-50 p-3 text-xs text-red-800 flex items-start gap-2">
               <Info className="size-4 shrink-0 text-red-600 mt-0.5" />
               <span>
                 <strong>Melebihi batas SOP {ATS_TRANSFER_MAX_MINUTES} menit.</strong> Tulis penyebab atau
@@ -961,7 +924,7 @@ export function FrmTsm001Form({
             </div>
           ) : null}
 
-          <div className="rounded-xl border border-amber-200 bg-amber-50/70 p-3 text-xs text-amber-900 flex items-start gap-2">
+          <div className="rounded-lg border border-amber-200 bg-amber-50/70 p-3 text-xs text-amber-900 flex items-start gap-2">
             <Info className="size-4 shrink-0 text-amber-600 mt-0.5" />
             <span>
               <strong>Catatan SOP:</strong> Durasi waktu perpindahan beban PLN ke Genset
@@ -972,7 +935,7 @@ export function FrmTsm001Form({
       </section>
 
       {/* CARD 4: Catatan dan Keterangan */}
-      <section className="rounded-2xl border border-border bg-white p-4 shadow-[0_4px_16px_rgba(17,17,17,0.04)] sm:p-5">
+      <section className="rounded-lg border border-border bg-white p-4 sm:p-5">
         <Label className="inline-block leading-normal gap-0 select-text mb-1.5 block text-xs font-bold text-foreground">
           Catatan dan Keterangan Pelaksanaan
         </Label>
@@ -981,13 +944,13 @@ export function FrmTsm001Form({
           placeholder="Tuliskan catatan kondisi pengoperasian genset dan hasil pengetesan ATS..."
           value={catatanKeterangan}
           onChange={(e) => setCatatanKeterangan(e.target.value)}
-          className="field-sizing-fixed min-h-0 w-full rounded-xl border border-border bg-background p-3 text-xs leading-5 focus-visible:border-brand focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand/20"
+          className="field-sizing-fixed min-h-0 w-full rounded-lg border border-border bg-background p-3 text-xs leading-5 focus-visible:border-brand focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand/20"
         />
       </section>
 
       {/* Error Notification */}
       {errors.length > 0 ? (
-        <div className="rounded-2xl border border-red-200 bg-red-50 p-4 text-xs font-medium text-red-800">
+        <div className="rounded-lg border border-red-200 bg-red-50 p-4 text-xs font-medium text-red-800">
           <div className="flex items-center gap-2 font-bold text-red-900">
             <AlertCircle className="size-4 shrink-0" />
             <span>Mohon lengkapi data berikut sebelum submit:</span>
@@ -1001,15 +964,15 @@ export function FrmTsm001Form({
       ) : null}
 
       {/* Approver & Footer Information */}
-      <section className="rounded-2xl border border-border bg-background p-4 text-xs text-muted-foreground space-y-2">
+      <section className="rounded-lg border border-border bg-background p-4 text-xs text-muted-foreground space-y-2">
         <div className="flex flex-wrap items-center justify-between gap-2 border-b border-border pb-2 font-semibold text-foreground">
           <span>NRA: SAT/FRM/TSM/001_Rev_000_211022</span>
           <span>INTERNAL USE ONLY</span>
         </div>
-        <p className="text-[11px] leading-relaxed text-muted-foreground">
+        <p className="text-xs leading-relaxed text-muted-foreground">
           Reff NRA : SAT/KEB/TSM/001_Kebijakan Tes Genset dan Fungsi Automatic Transfer System Genset Branch/Depo/Bulky
         </p>
-        <div className="grid grid-cols-1 gap-2 pt-2 sm:grid-cols-2 text-[11px]">
+        <div className="grid grid-cols-1 gap-2 pt-2 sm:grid-cols-2 text-xs">
           <div>
             <span className="text-muted-foreground">Diperiksa oleh:</span>
             <p className="font-semibold text-foreground">Branch Engineering Coordinator</p>
@@ -1027,7 +990,7 @@ export function FrmTsm001Form({
           type="button"
           onClick={handleSubmit}
           disabled={isPending}
-          className="h-12 w-full rounded-xl bg-brand text-sm font-bold text-foreground shadow-lg shadow-brand/20 hover:bg-brand-hover disabled:opacity-50"
+          className="h-12 w-full rounded-lg bg-brand text-sm font-bold text-foreground hover:bg-brand-hover disabled:opacity-50"
         >
           {isPending ? (
             <div className="flex items-center gap-2">

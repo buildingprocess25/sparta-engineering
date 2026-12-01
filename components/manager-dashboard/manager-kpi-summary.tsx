@@ -74,28 +74,28 @@ export function ManagerKpiSummary({ data, selectedPeriod, onPeriodChange }: Mana
         <article className="bg-hero relative flex flex-col gap-4 overflow-hidden rounded-card p-5 md:col-span-2 xl:col-span-1">
           <div className="flex items-start justify-between gap-3">
             <div>
-              <h2 className="text-sm font-medium text-white">Laporan Selesai</h2>
-              <p className="mt-1 text-xs text-white">{overview.completionSubDescription}</p>
+              <h2 className="text-sm font-medium text-ink">Laporan Selesai</h2>
+              <p className="mt-1 text-xs text-ink">{overview.completionSubDescription}</p>
             </div>
-            <span className="shrink-0 rounded-full bg-ink/30 px-2.5 py-1 text-xs font-medium text-white">
+            <span className="shrink-0 rounded-full bg-white/35 px-2.5 py-1 text-xs font-medium text-ink">
               {formatNumber(overview.reportsSubMetrics.completed)} dari {formatNumber(overview.totalReports)}
             </span>
           </div>
           <div className="flex items-center gap-3">
             <div
-              className="flex h-3 flex-1 overflow-hidden rounded-full border border-white/40"
+              className="flex h-3 flex-1 overflow-hidden rounded-full border border-ink/25"
               role="progressbar"
               aria-label="Persentase laporan selesai"
               aria-valuemin={0}
               aria-valuemax={100}
               aria-valuenow={percent}
             >
-              <div className="h-full rounded-full bg-white" style={{ width: `${percent}%` }} />
-              <div className="h-full flex-1 bg-[repeating-linear-gradient(135deg,rgb(255_255_255/0.35)_0_2px,transparent_2px_8px)]" />
+              <div className="h-full rounded-full bg-ink" style={{ width: `${percent}%` }} />
+              <div className="h-full flex-1 bg-[repeating-linear-gradient(135deg,rgb(17_17_17/0.18)_0_2px,transparent_2px_8px)]" />
             </div>
             <span className="text-3xl font-semibold tracking-tight tabular-nums">{percent}%</span>
           </div>
-          <dl className="grid grid-cols-3 gap-3 border-t border-white/20 pt-3">
+          <dl className="grid grid-cols-3 gap-3 border-t border-ink/15 pt-3">
             <HeroMetric label="Checklist" value={overview.completionSubMetrics.checklistCompleted} />
             <HeroMetric label="Perbaikan" value={overview.completionSubMetrics.repairCompleted} />
             <HeroMetric label="Menunggu kerja" value={overview.completionSubMetrics.awaitingWork} />
@@ -153,7 +153,7 @@ export function ManagerKpiSummary({ data, selectedPeriod, onPeriodChange }: Mana
 function HeroMetric({ label, value }: { label: string; value: number }) {
   return (
     <div className="min-w-0">
-      <dt className="truncate text-xs text-white">{label}</dt>
+      <dt className="truncate text-xs text-ink">{label}</dt>
       <dd className="text-base font-semibold tabular-nums">{formatNumber(value)}</dd>
     </div>
   )

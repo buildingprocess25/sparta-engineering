@@ -4,17 +4,20 @@ import Link from "next/link"
 import { useRouter } from "next/navigation"
 import { ArrowLeft } from "lucide-react"
 import { Button, buttonVariants } from "@/components/ui/button"
+import { cn } from "@/lib/utils"
 
 type ReportBackButtonProps = {
   fallbackHref?: string
   label?: string
   href?: string
+  className?: string
 }
 
 export function ReportBackButton({
   fallbackHref = "/dashboard",
   label = "Kembali",
   href,
+  className,
 }: ReportBackButtonProps) {
   const router = useRouter()
 
@@ -30,7 +33,7 @@ export function ReportBackButton({
   const controlClass = "min-h-11 w-fit justify-start text-muted-foreground hover:text-foreground"
 
   return (
-    <div className="mb-5 flex items-center">
+    <div className={cn("mb-5 flex items-center", className)}>
       {href ? (
         <Link
           href={href}

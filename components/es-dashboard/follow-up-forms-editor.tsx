@@ -553,33 +553,33 @@ export function FollowUpFormsEditor({
   return (
     <div className="flex flex-col gap-5 pb-32">
       {/* Context Bar */}
-      <div className="rounded-xl border border-border bg-white p-3.5 shadow-xs">
+      <div className="rounded-lg border border-border bg-white p-3.5">
         <div className="grid grid-cols-2 gap-x-4 gap-y-3.5 text-xs">
           <div className="flex items-center gap-2">
             <Building2 className="size-4 shrink-0 text-muted-foreground" />
             <div className="min-w-0">
-              <p className="text-[10px] text-muted-foreground font-medium">Branch / Depo</p>
+              <p className="text-xs text-muted-foreground font-medium">Branch / Depo</p>
               <p className="font-semibold text-foreground truncate">{context.branchName}</p>
             </div>
           </div>
           <div className="flex items-center gap-2">
             <FileText className="size-4 shrink-0 text-muted-foreground" />
             <div className="min-w-0">
-              <p className="text-[10px] text-muted-foreground font-medium">Lokasi Pekerjaan</p>
+              <p className="text-xs text-muted-foreground font-medium">Lokasi Pekerjaan</p>
               <p className="font-semibold text-foreground truncate">{context.areaName}</p>
             </div>
           </div>
           <div className="flex items-center gap-2">
             <Calendar className="size-4 shrink-0 text-muted-foreground" />
             <div className="min-w-0">
-              <p className="text-[10px] text-muted-foreground font-medium">Tanggal</p>
+              <p className="text-xs text-muted-foreground font-medium">Tanggal</p>
               <p className="font-semibold text-foreground truncate">{formattedDate}</p>
             </div>
           </div>
           <div className="flex items-center gap-2">
             <User className="size-4 shrink-0 text-muted-foreground" />
             <div className="min-w-0">
-              <p className="text-[10px] text-muted-foreground font-medium">Pelapor</p>
+              <p className="text-xs text-muted-foreground font-medium">Pelapor</p>
               <p className="font-semibold text-foreground truncate">{context.authorName}</p>
             </div>
           </div>
@@ -587,7 +587,7 @@ export function FollowUpFormsEditor({
       </div>
 
       {/* Wizard Progress Card */}
-      <div className="rounded-2xl border border-border bg-white p-4 shadow-xs">
+      <div className="rounded-lg border border-border bg-white p-4">
         <div className="flex items-center justify-between gap-2 mb-2.5">
           <div className="flex items-center gap-2">
             <span className="grid size-6 place-items-center rounded-full bg-ink text-xs font-bold text-white">
@@ -597,7 +597,7 @@ export function FollowUpFormsEditor({
               Langkah {currentStep + 1} dari {totalSteps}
             </span>
           </div>
-          <span className="text-[11px] font-semibold text-muted-foreground">
+          <span className="text-xs font-semibold text-muted-foreground">
             {Math.round(((currentStep + 1) / totalSteps) * 100)}% Selesai
           </span>
         </div>
@@ -613,13 +613,13 @@ export function FollowUpFormsEditor({
         {/* Current Unit Badge Header */}
         <div className="mt-3.5 flex flex-wrap items-center justify-between gap-2 border-t border-border pt-3">
           <div>
-            <p className="text-[11px] font-semibold text-muted-foreground uppercase tracking-wider">
+            <p className="text-xs font-semibold text-muted-foreground uppercase tracking-wider">
               Item Sedang Diisi:
             </p>
             <h2 className="text-base font-bold text-foreground flex items-center gap-2 mt-0.5">
               <span>{activeUnit.label}</span>
               {activeUnit.totalUnitsOfThisItem > 1 && (
-                <span className="rounded-md bg-stone-100 px-2 py-0.5 text-xs font-semibold text-stone-600">
+                <span className="rounded-md bg-muted px-2 py-0.5 text-xs font-semibold text-muted-foreground">
                   Unit {activeUnit.unitNumber} dari {activeUnit.totalUnitsOfThisItem}
                 </span>
               )}
@@ -648,11 +648,11 @@ export function FollowUpFormsEditor({
 
         return (
           <div className="flex flex-col gap-4">
-            <div className="rounded-xl border border-brand/40 bg-brand-soft p-4 text-xs">
+            <div className="rounded-lg border border-brand/40 bg-brand-soft p-4 text-xs">
               <div className="flex items-center justify-between gap-2">
                 <span className="font-bold text-brand-strong">Form Estimasi Biaya Sipil & ME (014)</span>
                 {activeUnit.notes && (
-                  <span className="text-[11px] text-brand-strong italic truncate max-w-[200px]">
+                  <span className="text-xs text-brand-strong italic truncate max-w-[200px]">
                     Catatan: {activeUnit.notes}
                   </span>
                 )}
@@ -667,7 +667,7 @@ export function FollowUpFormsEditor({
               {itemData.materials.map((m, mIdx) => (
                 <div
                   key={m.id}
-                  className="rounded-2xl border border-border bg-white p-4 shadow-xs flex flex-col gap-3.5"
+                  className="rounded-lg border border-border bg-white p-4 flex flex-col gap-3.5"
                 >
                   <div className="flex items-center justify-between border-b border-border pb-2.5">
                     <div className="flex items-center gap-2">
@@ -682,7 +682,7 @@ export function FollowUpFormsEditor({
                       <Button variant="ghost" size="icon-sm"
                         type="button"
                         onClick={() => removeMaterialRow(activeUnit.key, m.id)}
-                        className="rounded-lg p-1 text-stone-400 hover:bg-red-50 hover:text-red-600 transition-colors"
+                        className="rounded-lg p-1 text-muted-foreground hover:bg-red-50 hover:text-red-600 transition-colors"
                         title="Hapus baris ini"
                       >
                         <Trash2 className="size-4" />
@@ -693,7 +693,7 @@ export function FollowUpFormsEditor({
                   {/* Baris 1: Nama Barang / Material / Pekerjaan & Satuan */}
                   <div className="grid grid-cols-2 gap-3">
                     <div>
-                      <Label className="text-xs font-semibold text-stone-700 mb-1 block">
+                      <Label className="text-xs font-semibold text-muted-foreground mb-1 block">
                         Nama Barang / Material / Pekerjaan <span className="text-red-500">*</span>
                       </Label>
                       <Input aria-label="Nama barang atau material"
@@ -703,11 +703,11 @@ export function FollowUpFormsEditor({
                         onChange={(e) =>
                           updateMaterialField(activeUnit.key, m.id, "namaBarang", e.target.value)
                         }
-                        className="h-11 w-full rounded-xl border border-border bg-stone-50/50 px-3 text-sm focus:border-brand focus:bg-white focus:ring-2 focus:ring-brand/20 outline-none transition-all"
+                        className="h-11 w-full rounded-lg border border-border bg-muted/50 px-3 text-sm focus:border-brand focus:bg-white focus:ring-2 focus:ring-brand/20 outline-none transition-all"
                       />
                     </div>
                     <div>
-                      <Label className="text-xs font-semibold text-stone-700 mb-1 block">
+                      <Label className="text-xs font-semibold text-muted-foreground mb-1 block">
                         Satuan
                       </Label>
                       <Input aria-label="Satuan material"
@@ -717,7 +717,7 @@ export function FollowUpFormsEditor({
                         onChange={(e) =>
                           updateMaterialField(activeUnit.key, m.id, "satuan", e.target.value)
                         }
-                        className="h-11 w-full rounded-xl border border-border bg-stone-50/50 px-3 text-sm focus:border-brand focus:bg-white focus:ring-2 focus:ring-brand/20 outline-none transition-all"
+                        className="h-11 w-full rounded-lg border border-border bg-muted/50 px-3 text-sm focus:border-brand focus:bg-white focus:ring-2 focus:ring-brand/20 outline-none transition-all"
                       />
                     </div>
                   </div>
@@ -725,7 +725,7 @@ export function FollowUpFormsEditor({
                   {/* Baris 2: Jumlah (Qty) & Harga Satuan (Rp) */}
                   <div className="grid grid-cols-2 gap-3">
                     <div>
-                      <Label className="text-xs font-semibold text-stone-700 mb-1 block">
+                      <Label className="text-xs font-semibold text-muted-foreground mb-1 block">
                         Jumlah (Qty)
                       </Label>
                       <Input aria-label="Jumlah material"
@@ -735,15 +735,15 @@ export function FollowUpFormsEditor({
                         onChange={(e) =>
                           updateMaterialField(activeUnit.key, m.id, "jumlah", e.target.value)
                         }
-                        className="h-11 w-full rounded-xl border border-border bg-stone-50/50 px-3 text-sm focus:border-brand focus:bg-white focus:ring-2 focus:ring-brand/20 outline-none transition-all"
+                        className="h-11 w-full rounded-lg border border-border bg-muted/50 px-3 text-sm focus:border-brand focus:bg-white focus:ring-2 focus:ring-brand/20 outline-none transition-all"
                       />
                     </div>
                     <div>
-                      <Label className="text-xs font-semibold text-stone-700 mb-1 block">
+                      <Label className="text-xs font-semibold text-muted-foreground mb-1 block">
                         Harga Satuan (Rp)
                       </Label>
                       <div className="relative">
-                        <span className="absolute left-3.5 top-1/2 -translate-y-1/2 text-xs font-bold text-stone-400">
+                        <span className="absolute left-3.5 top-1/2 -translate-y-1/2 text-xs font-bold text-muted-foreground">
                           Rp
                         </span>
                         <Input aria-label="Harga satuan material"
@@ -754,14 +754,14 @@ export function FollowUpFormsEditor({
                           onChange={(e) =>
                             updateMaterialField(activeUnit.key, m.id, "hargaUnit", e.target.value)
                           }
-                          className="h-11 w-full rounded-xl border border-border bg-stone-50/50 pl-10 pr-3 text-sm font-semibold focus:border-brand focus:bg-white focus:ring-2 focus:ring-brand/20 outline-none transition-all"
+                          className="h-11 w-full rounded-lg border border-border bg-muted/50 pl-10 pr-3 text-sm font-semibold focus:border-brand focus:bg-white focus:ring-2 focus:ring-brand/20 outline-none transition-all"
                         />
                       </div>
                     </div>
                   </div>
 
                   <div className="flex items-center justify-between border-t border-dashed border-border pt-2.5">
-                    <span className="text-xs text-stone-500 font-medium">Subtotal Barang Ini:</span>
+                    <span className="text-xs text-muted-foreground font-medium">Subtotal Barang Ini:</span>
                     <span className="text-sm font-bold text-foreground">
                       Rp {(m.total || 0).toLocaleString("id-ID")}
                     </span>
@@ -774,14 +774,14 @@ export function FollowUpFormsEditor({
             <Button variant="outline"
               type="button"
               onClick={() => addMaterialRow(activeUnit.key)}
-              className="inline-flex h-11 w-full items-center justify-center gap-2 rounded-xl border border-dashed border-brand bg-brand-soft text-xs font-bold text-brand-strong transition-colors hover:bg-brand-soft"
+              className="inline-flex h-11 w-full items-center justify-center gap-2 rounded-lg border border-dashed border-brand bg-brand-soft text-xs font-bold text-brand-strong transition-colors hover:bg-brand-soft"
             >
               <Plus className="size-4" />
               Tambah Rincian Material Lainnya
             </Button>
 
             {/* Subtotal Card for this unit */}
-            <div className="rounded-xl border border-brand/40 bg-brand-soft p-3.5 flex items-center justify-between">
+            <div className="rounded-lg border border-brand/40 bg-brand-soft p-3.5 flex items-center justify-between">
               <span className="text-xs font-bold text-accent-foreground">
                 Subtotal Estimasi Unit Ini:
               </span>
@@ -808,13 +808,13 @@ export function FollowUpFormsEditor({
 
         return (
           <div className="flex flex-col gap-4">
-            <div className="rounded-xl border border-brand/40 bg-brand-soft p-4 text-xs">
+            <div className="rounded-lg border border-brand/40 bg-brand-soft p-4 text-xs">
               <div className="flex items-center justify-between gap-2">
                 <span className="font-bold text-brand-strong">
                   Form Perbaikan / Penggantian Spare Part Equipment (065)
                 </span>
                 {activeUnit.notes && (
-                  <span className="text-[11px] text-brand-strong italic truncate max-w-[200px]">
+                  <span className="text-xs text-brand-strong italic truncate max-w-[200px]">
                     Catatan: {activeUnit.notes}
                   </span>
                 )}
@@ -825,18 +825,18 @@ export function FollowUpFormsEditor({
             </div>
 
             {/* Segmented Control for Jenis Pekerjaan */}
-            <div className="rounded-2xl border border-border bg-white p-4 shadow-xs">
-              <Label className="text-xs font-bold text-stone-700 mb-2 block">
+            <div className="rounded-lg border border-border bg-white p-4">
+              <Label className="text-xs font-bold text-muted-foreground mb-2 block">
                 Jenis Pekerjaan
               </Label>
-              <div className="grid grid-cols-2 gap-2 rounded-xl bg-stone-100 p-1">
+              <div className="grid grid-cols-2 gap-2 rounded-lg bg-muted p-1">
                 <Button variant="ghost"
                   type="button"
                   onClick={() => updateField065(activeUnit.key, "jenis", "PERBAIKAN")}
                   className={`h-10 rounded-lg text-xs font-bold transition-all ${
                     itemData.jenis === "PERBAIKAN"
-                      ? "bg-brand text-foreground shadow-sm"
-                      : "text-stone-600 hover:text-stone-900"
+                      ? "bg-brand text-foreground"
+                      : "text-muted-foreground hover:text-foreground"
                   }`}
                 >
                   Perbaikan
@@ -846,8 +846,8 @@ export function FollowUpFormsEditor({
                   onClick={() => updateField065(activeUnit.key, "jenis", "PENGGANTIAN_SPARE_PART")}
                   className={`h-10 rounded-lg text-xs font-bold transition-all ${
                     itemData.jenis === "PENGGANTIAN_SPARE_PART"
-                      ? "bg-brand text-foreground shadow-sm"
-                      : "text-stone-600 hover:text-stone-900"
+                      ? "bg-brand text-foreground"
+                      : "text-muted-foreground hover:text-foreground"
                   }`}
                 >
                   Penggantian Spare Part
@@ -856,7 +856,7 @@ export function FollowUpFormsEditor({
             </div>
 
             {/* Unit Identity Card */}
-            <div className="rounded-2xl border border-border bg-white p-4 shadow-xs flex flex-col gap-3.5">
+            <div className="rounded-lg border border-border bg-white p-4 flex flex-col gap-3.5">
               <h3 className="text-xs font-bold text-foreground uppercase tracking-wider">
                 Identitas Unit Equipment
               </h3>
@@ -864,18 +864,18 @@ export function FollowUpFormsEditor({
               {/* Baris 1: Nama Unit / Equipment & Merk / Brand */}
               <div className="grid grid-cols-2 gap-3">
                 <div>
-                  <Label className="text-xs font-semibold text-stone-700 mb-1 block">
+                  <Label className="text-xs font-semibold text-muted-foreground mb-1 block">
                     Nama Unit / Equipment
                   </Label>
                   <Input aria-label="Nama unit equipment"
                     type="text"
                     value={itemData.namaUnit}
                     onChange={(e) => updateField065(activeUnit.key, "namaUnit", e.target.value)}
-                    className="h-11 w-full rounded-xl border border-border bg-stone-50/50 px-3 text-sm focus:border-brand focus:bg-white focus:ring-2 focus:ring-brand/20 outline-none transition-all"
+                    className="h-11 w-full rounded-lg border border-border bg-muted/50 px-3 text-sm focus:border-brand focus:bg-white focus:ring-2 focus:ring-brand/20 outline-none transition-all"
                   />
                 </div>
                 <div>
-                  <Label className="text-xs font-semibold text-stone-700 mb-1 block">
+                  <Label className="text-xs font-semibold text-muted-foreground mb-1 block">
                     Merk / Brand
                   </Label>
                   <Input aria-label="Merk equipment"
@@ -883,7 +883,7 @@ export function FollowUpFormsEditor({
                     placeholder="mis. Daikin, Mitsubishi"
                     value={itemData.merk}
                     onChange={(e) => updateField065(activeUnit.key, "merk", e.target.value)}
-                    className="h-11 w-full rounded-xl border border-border bg-stone-50/50 px-3 text-sm focus:border-brand focus:bg-white focus:ring-2 focus:ring-brand/20 outline-none transition-all"
+                    className="h-11 w-full rounded-lg border border-border bg-muted/50 px-3 text-sm focus:border-brand focus:bg-white focus:ring-2 focus:ring-brand/20 outline-none transition-all"
                   />
                 </div>
               </div>
@@ -891,7 +891,7 @@ export function FollowUpFormsEditor({
               {/* Baris 2: No. Unit / Asset & No. Tiket Problem (Opsional) */}
               <div className="grid grid-cols-2 gap-3">
                 <div>
-                  <Label className="text-xs font-semibold text-stone-700 mb-1 block">
+                  <Label className="text-xs font-semibold text-muted-foreground mb-1 block">
                     No. Unit / Asset
                   </Label>
                   <Input aria-label="Nomor unit atau aset"
@@ -899,11 +899,11 @@ export function FollowUpFormsEditor({
                     placeholder="mis. AC-01, P-02"
                     value={itemData.nomorUnit}
                     onChange={(e) => updateField065(activeUnit.key, "nomorUnit", e.target.value)}
-                    className="h-11 w-full rounded-xl border border-border bg-stone-50/50 px-3 text-sm focus:border-brand focus:bg-white focus:ring-2 focus:ring-brand/20 outline-none transition-all"
+                    className="h-11 w-full rounded-lg border border-border bg-muted/50 px-3 text-sm focus:border-brand focus:bg-white focus:ring-2 focus:ring-brand/20 outline-none transition-all"
                   />
                 </div>
                 <div>
-                  <Label className="text-xs font-semibold text-stone-700 mb-1 block">
+                  <Label className="text-xs font-semibold text-muted-foreground mb-1 block">
                     No. Tiket Problem (Opsional)
                   </Label>
                   <Input aria-label="Nomor tiket problem"
@@ -911,20 +911,20 @@ export function FollowUpFormsEditor({
                     placeholder="mis. TKT-2026-0901"
                     value={itemData.nomorTiketProblem}
                     onChange={(e) => updateField065(activeUnit.key, "nomorTiketProblem", e.target.value)}
-                    className="h-11 w-full rounded-xl border border-border bg-stone-50/50 px-3 text-sm focus:border-brand focus:bg-white focus:ring-2 focus:ring-brand/20 outline-none transition-all"
+                    className="h-11 w-full rounded-lg border border-border bg-muted/50 px-3 text-sm focus:border-brand focus:bg-white focus:ring-2 focus:ring-brand/20 outline-none transition-all"
                   />
                 </div>
               </div>
             </div>
 
             {/* Analisa & Tindakan Card */}
-            <div className="rounded-2xl border border-border bg-white p-4 shadow-xs flex flex-col gap-3.5">
+            <div className="rounded-lg border border-border bg-white p-4 flex flex-col gap-3.5">
               <h3 className="text-xs font-bold text-foreground uppercase tracking-wider">
                 Analisa & Tindakan
               </h3>
 
               <div>
-                <Label className="text-xs font-semibold text-stone-700 mb-1 block">
+                <Label className="text-xs font-semibold text-muted-foreground mb-1 block">
                   Analisa Kerusakan <span className="text-red-500">*</span>
                 </Label>
                 <Textarea aria-label="Analisa kerusakan"
@@ -932,12 +932,12 @@ export function FollowUpFormsEditor({
                   value={itemData.analisa}
                   onChange={(e) => updateField065(activeUnit.key, "analisa", e.target.value)}
                   placeholder="Uraikan analisa penyebab kerusakan..."
-                  className="w-full rounded-xl border border-border bg-stone-50/50 p-3 text-sm focus:border-brand focus:bg-white focus:ring-2 focus:ring-brand/20 outline-none transition-all resize-y"
+                  className="w-full rounded-lg border border-border bg-muted/50 p-3 text-sm focus:border-brand focus:bg-white focus:ring-2 focus:ring-brand/20 outline-none transition-all resize-y"
                 />
               </div>
 
               <div>
-                <Label className="text-xs font-semibold text-stone-700 mb-1 block">
+                <Label className="text-xs font-semibold text-muted-foreground mb-1 block">
                   Tindakan Perbaikan
                 </Label>
                 <Textarea aria-label="Tindakan perbaikan"
@@ -945,7 +945,7 @@ export function FollowUpFormsEditor({
                   value={itemData.tindakan}
                   onChange={(e) => updateField065(activeUnit.key, "tindakan", e.target.value)}
                   placeholder="Langkah atau tindakan perbaikan yang diambil..."
-                  className="w-full rounded-xl border border-border bg-stone-50/50 p-3 text-sm focus:border-brand focus:bg-white focus:ring-2 focus:ring-brand/20 outline-none transition-all resize-y"
+                  className="w-full rounded-lg border border-border bg-muted/50 p-3 text-sm focus:border-brand focus:bg-white focus:ring-2 focus:ring-brand/20 outline-none transition-all resize-y"
                 />
               </div>
             </div>
@@ -962,7 +962,7 @@ export function FollowUpFormsEditor({
               {itemData.parts.map((p, pIdx) => (
                 <div
                   key={p.id}
-                  className="rounded-2xl border border-brand/40 bg-white p-4 shadow-xs flex flex-col gap-3.5"
+                  className="rounded-lg border border-brand/40 bg-white p-4 flex flex-col gap-3.5"
                 >
                   <div className="flex items-center justify-between border-b border-brand/40 pb-2.5">
                     <div className="flex items-center gap-2">
@@ -977,7 +977,7 @@ export function FollowUpFormsEditor({
                       <Button variant="ghost" size="icon-sm"
                         type="button"
                         onClick={() => removeSparePartRow(activeUnit.key, p.id)}
-                        className="rounded-lg p-1 text-stone-400 hover:bg-red-50 hover:text-red-600 transition-colors"
+                        className="rounded-lg p-1 text-muted-foreground hover:bg-red-50 hover:text-red-600 transition-colors"
                         title="Hapus part ini"
                       >
                         <Trash2 className="size-4" />
@@ -988,7 +988,7 @@ export function FollowUpFormsEditor({
                   {/* Baris 1: Nama Part & Nomor Part / Seri */}
                   <div className="grid grid-cols-2 gap-3">
                     <div>
-                      <Label className="text-xs font-semibold text-stone-700 mb-1 block">
+                      <Label className="text-xs font-semibold text-muted-foreground mb-1 block">
                         Nama Part <span className="text-red-500">*</span>
                       </Label>
                       <Input aria-label="Nama spare part"
@@ -998,11 +998,11 @@ export function FollowUpFormsEditor({
                         onChange={(e) =>
                           updateSparePartField(activeUnit.key, p.id, "namaPart", e.target.value)
                         }
-                        className="h-11 w-full rounded-xl border border-border bg-stone-50/50 px-3 text-sm focus:border-brand focus:bg-white focus:ring-2 focus:ring-brand/20 outline-none transition-all"
+                        className="h-11 w-full rounded-lg border border-border bg-muted/50 px-3 text-sm focus:border-brand focus:bg-white focus:ring-2 focus:ring-brand/20 outline-none transition-all"
                       />
                     </div>
                     <div>
-                      <Label className="text-xs font-semibold text-stone-700 mb-1 block">
+                      <Label className="text-xs font-semibold text-muted-foreground mb-1 block">
                         Nomor Part / Seri
                       </Label>
                       <Input aria-label="Nomor part atau seri"
@@ -1012,7 +1012,7 @@ export function FollowUpFormsEditor({
                         onChange={(e) =>
                           updateSparePartField(activeUnit.key, p.id, "nomorPart", e.target.value)
                         }
-                        className="h-11 w-full rounded-xl border border-border bg-stone-50/50 px-3 text-sm focus:border-brand focus:bg-white focus:ring-2 focus:ring-brand/20 outline-none transition-all"
+                        className="h-11 w-full rounded-lg border border-border bg-muted/50 px-3 text-sm focus:border-brand focus:bg-white focus:ring-2 focus:ring-brand/20 outline-none transition-all"
                       />
                     </div>
                   </div>
@@ -1020,7 +1020,7 @@ export function FollowUpFormsEditor({
                   {/* Baris 2: Asal Part & Jumlah Part */}
                   <div className="grid grid-cols-2 gap-3">
                     <div>
-                      <Label className="text-xs font-semibold text-stone-700 mb-1 block">
+                      <Label className="text-xs font-semibold text-muted-foreground mb-1 block">
                         Asal Part
                       </Label>
                       <Select
@@ -1029,12 +1029,12 @@ export function FollowUpFormsEditor({
                           updateSparePartField(activeUnit.key, p.id, "asalPart", val as "STOCK" | "PB")
                         }
                       >
-                        <SelectTrigger className="w-full !h-11 h-11 rounded-xl border border-border bg-stone-50/50 px-3 text-sm font-medium text-foreground shadow-[0_2px_8px_rgba(17,17,17,0.02)] outline-none focus:border-brand/50 focus:ring-3 focus:ring-brand/20 focus-visible:border-brand/50 focus-visible:ring-3 focus-visible:ring-brand/20 focus-visible:ring-offset-0 transition-all">
+                        <SelectTrigger className="w-full !h-11 h-11 rounded-lg border border-border bg-muted/50 px-3 text-sm font-medium text-foreground outline-none focus:border-brand/50 focus:ring-3 focus:ring-brand/20 focus-visible:border-brand/50 focus-visible:ring-3 focus-visible:ring-brand/20 focus-visible:ring-offset-0 transition-all">
                           <span className="flex-1 text-left truncate">
                             {p.asalPart === "STOCK" ? "Stock Gudang" : "PB (Pengadaan Baru)"}
                           </span>
                         </SelectTrigger>
-                        <SelectContent alignItemWithTrigger={false} className="rounded-xl border-border bg-white shadow-lg">
+                        <SelectContent alignItemWithTrigger={false} className="rounded-lg border-border bg-white">
                           <SelectItem
                             value="STOCK"
                             className="text-foreground hover:bg-brand-soft focus:bg-brand-soft focus:text-brand-strong data-[state=checked]:bg-brand-soft data-[state=checked]:text-brand-strong font-medium py-2.5 cursor-pointer"
@@ -1051,7 +1051,7 @@ export function FollowUpFormsEditor({
                       </Select>
                     </div>
                     <div>
-                      <Label className="text-xs font-semibold text-stone-700 mb-1 block">
+                      <Label className="text-xs font-semibold text-muted-foreground mb-1 block">
                         Jumlah Part
                       </Label>
                       <Input aria-label="Jumlah spare part"
@@ -1066,7 +1066,7 @@ export function FollowUpFormsEditor({
                             Number(e.target.value) || 1
                           )
                         }
-                        className="h-11 w-full rounded-xl border border-border bg-stone-50/50 px-3 text-sm font-semibold focus:border-brand focus:bg-white focus:ring-2 focus:ring-brand/20 outline-none transition-all"
+                        className="h-11 w-full rounded-lg border border-border bg-muted/50 px-3 text-sm font-semibold focus:border-brand focus:bg-white focus:ring-2 focus:ring-brand/20 outline-none transition-all"
                       />
                     </div>
                   </div>
@@ -1076,14 +1076,14 @@ export function FollowUpFormsEditor({
               <Button variant="outline"
                 type="button"
                 onClick={() => addSparePartRow(activeUnit.key)}
-                className="inline-flex h-11 w-full items-center justify-center gap-2 rounded-xl border border-dashed border-brand bg-brand-soft text-xs font-bold text-brand-strong transition-colors hover:bg-brand-soft"
+                className="inline-flex h-11 w-full items-center justify-center gap-2 rounded-lg border border-dashed border-brand bg-brand-soft text-xs font-bold text-brand-strong transition-colors hover:bg-brand-soft"
               >
                 <Plus className="size-4" />
                 Tambah Baris Spare Part
               </Button>
               </div>
             ) : (
-              <div className="rounded-xl border border-border bg-background p-4 text-xs text-muted-foreground">
+              <div className="rounded-lg border border-border bg-background p-4 text-xs text-muted-foreground">
                 Jenis pekerjaan <strong>Perbaikan</strong> dipilih. Tidak memerlukan daftar rincian spare part baru; laporan tetap melalui persetujuan BEC, Manager, dan Requester.
               </div>
             )}
@@ -1092,21 +1092,21 @@ export function FollowUpFormsEditor({
       })()}
 
       {errorMessage && (
-        <div className="flex items-center gap-2 rounded-xl border border-red-200 bg-red-50 p-4 text-xs font-medium text-red-700">
+        <div className="flex items-center gap-2 rounded-lg border border-red-200 bg-red-50 p-4 text-xs font-medium text-red-700">
           <AlertCircle className="size-4 shrink-0" />
           <span>{errorMessage}</span>
         </div>
       )}
 
       {/* Inline Navigation Controls directly below content */}
-      <div className="rounded-2xl border border-border bg-white p-4 shadow-xs mt-2">
+      <div className="rounded-lg border border-border bg-white p-4 mt-2">
         <div className="flex items-center justify-between gap-3">
           {/* Left Navigation Control */}
           {currentStep > 0 ? (
             <Button variant="outline"
               type="button"
               onClick={handlePrev}
-              className="inline-flex h-11 items-center justify-center gap-1.5 rounded-xl border border-border bg-white px-4 text-xs font-bold text-stone-700 hover:bg-stone-50 transition-colors"
+              className="inline-flex h-11 items-center justify-center gap-1.5 rounded-lg border border-border bg-white px-4 text-xs font-bold text-muted-foreground hover:bg-muted transition-colors"
             >
               <ChevronLeft className="size-4" />
               Sebelumnya
@@ -1115,7 +1115,7 @@ export function FollowUpFormsEditor({
             <Button variant="outline"
               type="button"
               onClick={() => router.push("/dashboard")}
-              className="inline-flex h-11 items-center justify-center rounded-xl border border-border bg-white px-3.5 text-xs font-bold text-stone-500 hover:bg-stone-50 transition-colors"
+              className="inline-flex h-11 items-center justify-center rounded-lg border border-border bg-white px-3.5 text-xs font-bold text-muted-foreground hover:bg-muted transition-colors"
             >
               Nanti Saja
             </Button>
@@ -1123,10 +1123,10 @@ export function FollowUpFormsEditor({
 
           {/* Center Info Indicator */}
           <div className="flex flex-col items-center justify-center text-center">
-            <span className="text-[11px] font-bold text-stone-900">
+            <span className="text-xs font-bold text-foreground">
               Unit {currentStep + 1} dari {totalSteps}
             </span>
-            <span className="text-[10px] text-stone-500 max-w-[130px] truncate">
+            <span className="text-xs text-muted-foreground max-w-[130px] truncate">
               {activeUnit.label}
             </span>
           </div>
@@ -1136,7 +1136,7 @@ export function FollowUpFormsEditor({
             <Button variant="default"
               type="button"
               onClick={handleNext}
-              className="inline-flex h-11 items-center justify-center gap-1.5 rounded-xl bg-brand px-5 text-xs font-bold text-foreground shadow-sm hover:bg-brand-hover transition-all active:scale-95"
+              className="inline-flex h-11 items-center justify-center gap-1.5 rounded-lg bg-brand px-5 text-xs font-bold text-foreground hover:bg-brand-hover transition-all active:scale-95"
             >
               Selanjutnya
               <ChevronRight className="size-4" />
@@ -1146,7 +1146,7 @@ export function FollowUpFormsEditor({
               type="button"
               onClick={handleSubmit}
               disabled={isSubmitting}
-              className="inline-flex h-11 items-center justify-center gap-2 rounded-xl bg-brand px-5 text-xs font-bold text-foreground shadow-[0_4px_14px_rgba(255,138,42,0.35)] hover:bg-brand-hover transition-all disabled:opacity-50 active:scale-95"
+              className="inline-flex h-11 items-center justify-center gap-2 rounded-lg bg-brand px-5 text-xs font-bold text-foreground hover:bg-brand-hover transition-all disabled:opacity-50 active:scale-95"
             >
               {isSubmitting ? (
                 <>

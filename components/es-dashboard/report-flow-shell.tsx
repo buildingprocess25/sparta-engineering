@@ -13,6 +13,10 @@ type ReportFlowShellProps = {
   backLabel?: string
 }
 
+/**
+ * U5a: light form frame (DESIGN.md). Sticky back bar instead of the old ink hero card; forms never get a hero
+ * (One-Hero Rule). The eyebrow (form code / flow step) is a brand-soft chip, the title a plain page heading.
+ */
 export function ReportFlowShell({
   eyebrow,
   title,
@@ -22,26 +26,26 @@ export function ReportFlowShell({
   backHref,
   backLabel,
 }: ReportFlowShellProps) {
-  return (
-    <main
-      id="main-content"
-      className="min-h-svh overflow-x-hidden bg-muted pb-24 text-foreground"
-    >
-      <div
-        className={cn(
-          "mx-auto flex min-h-svh w-full flex-col px-4 sm:px-6 md:px-8 pb-8 pt-[max(1.25rem,env(safe-area-inset-top))]",
-          maxWidth
-        )}
-      >
-        <ReportBackButton href={backHref} label={backLabel} />
+  const width = cn("mx-auto w-full px-4 sm:px-6 md:px-8", maxWidth)
 
-        <header className="rounded-2xl md:rounded-3xl bg-ink p-5 sm:p-6 md:p-8 text-white shadow-xl shadow-black/15">
-          <p className="text-xs md:text-sm font-semibold text-brand-soft">{eyebrow}</p>
-          <h1 className="mt-2 text-2xl sm:text-3xl md:text-4xl font-semibold leading-tight">{title}</h1>
-          <p className="mt-2 text-sm md:text-base leading-6 text-border max-w-2xl">{description}</p>
+  return (
+    <main id="main-content" className="min-h-svh overflow-x-hidden bg-canvas pb-24 text-foreground">
+      <div className="sticky top-0 z-20 border-b border-border bg-card/95 pt-[env(safe-area-inset-top)] backdrop-blur">
+        <div className={cn(width, "flex min-h-14 items-center")}>
+          <ReportBackButton href={backHref} label={backLabel} className="mb-0 -ml-3" />
+        </div>
+      </div>
+
+      <div className={cn(width, "flex flex-col pt-5 pb-8 sm:pt-6")}>
+        <header className="flex flex-col gap-2">
+          <p className="w-fit rounded-full border border-brand-tint bg-brand-soft px-2.5 py-0.5 text-xs font-medium text-brand-strong">
+            {eyebrow}
+          </p>
+          <h1 className="text-2xl font-semibold tracking-tight text-balance sm:text-3xl">{title}</h1>
+          <p className="max-w-2xl text-sm leading-6 text-muted-foreground">{description}</p>
         </header>
 
-        <div className="mt-5 sm:mt-6">{children}</div>
+        <div className="mt-6">{children}</div>
       </div>
     </main>
   )

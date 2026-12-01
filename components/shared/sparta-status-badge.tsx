@@ -18,15 +18,15 @@ export type SpartaStatusTone =
 // V14.6L: brand palette only. Waiting stages are neutral (the label names who), the active/in-progress
 // state is brand orange, and only three semantic hues remain: green done, amber needs attention, red rejected.
 const toneClasses: Record<SpartaStatusTone, string> = {
-  neutral: "border-stone-200 bg-stone-100 text-stone-700",
+  neutral: "border-border bg-muted text-muted-foreground",
   success: "border-emerald-200 bg-emerald-50 text-emerald-800",
   danger: "border-red-200 bg-red-50 text-red-800",
   warning: "border-amber-200 bg-amber-50 text-amber-900",
-  info: "border-orange-200 bg-brand-soft text-brand-strong",
+  info: "border-brand/40 bg-brand-soft text-brand-strong",
   revision: "border-amber-300 bg-amber-50 text-amber-900",
-  coordinator: "border-stone-200 bg-stone-100 text-stone-800",
-  manager: "border-stone-200 bg-stone-100 text-stone-800",
-  requester: "border-stone-200 bg-stone-100 text-stone-800",
+  coordinator: "border-border bg-muted text-foreground",
+  manager: "border-border bg-muted text-foreground",
+  requester: "border-border bg-muted text-foreground",
 }
 
 type SpartaStatusBadgeProps = {

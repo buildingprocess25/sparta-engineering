@@ -50,3 +50,36 @@ export async function readPhotoUploadResponse(
     ? { fileId: data.fileId, url: data.url, reportVersion }
     : { fileId: data.fileId, url: data.url }
 }
+
+export type ChecklistItemPhotoContext = {
+  reportCode?: string | null
+  formCode: string
+  itemId: string
+  /** 1-based position of this photo for the item (existing photo count + 1). */
+  sequence: number
+}
+
+/**
+ * U5b: the single upload request used by every checklist form (previously copied into 16 forms).
+ * The form keeps its own state; this only builds the CHECKLIST_ITEM request and validates the reply.
+ */
+export async function uploadChecklistItemPhoto(
+  file: File,
+  context: ChecklistItemPhotoContext,
+  fetchImpl: typeof fetch = fetch,
+): Promise<UploadedChecklistPhoto> {
+  const formData = new FormData()
+  formData.set("file", file)
+  formData.set(
+    "context",
+    JSON.stringify({
+      kind: "CHECKLIST_ITEM",
+      reportCode: context.reportCode,
+      formCode: context.formCode,
+      itemId: context.itemId,
+      sequence: context.sequence,
+    }),
+  )
+  const response = await fetchImpl("/api/photos/upload", { method: "POST", body: formData })
+  return readPhotoUploadResponse(response)
+}
