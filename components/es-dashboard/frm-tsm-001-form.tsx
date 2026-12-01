@@ -280,11 +280,11 @@ export function FrmTsm001Form({
           role="status"
         >
           {uploadNotice.tone === "loading" ? (
-            <Loader2 className="size-4 animate-spin text-[#ff8a2a]" />
+            <Loader2 className="size-4 animate-spin text-brand-strong" />
           ) : uploadNotice.tone === "success" ? (
             <Check className="size-4 text-emerald-600" />
           ) : (
-            <X className="size-4 text-rose-600" />
+            <X className="size-4 text-red-600" />
           )}
           <span>{uploadNotice.message}</span>
         </div>
@@ -293,14 +293,14 @@ export function FrmTsm001Form({
       {/* CARD 1: Identitas Unit Genset */}
       <section className="rounded-2xl border border-[#e6e2de] bg-white p-4 shadow-[0_4px_16px_rgba(17,17,17,0.04)] sm:p-5">
         <div className="flex items-center gap-3 border-b border-[#f0eee9] pb-3.5">
-          <span className="grid size-10 shrink-0 place-items-center rounded-xl bg-[#fff0e3] text-[#ff8a2a]">
+          <span className="grid size-10 shrink-0 place-items-center rounded-xl bg-[#fff0e3] text-brand-strong">
             <Gauge className="size-5" />
           </span>
           <div className="min-w-0">
             <h2 className="text-base font-bold text-[#111111] sm:text-lg">
               Identitas Unit Genset & Lokasi
             </h2>
-            <p className="text-xs text-[#707784]">
+            <p className="text-xs text-[#78716c]">
               {areaName} • SAT/FRM/TSM/001_Rev_000_211022
             </p>
           </div>
@@ -309,7 +309,7 @@ export function FrmTsm001Form({
         <div className="mt-4 grid grid-cols-1 gap-4 sm:grid-cols-3">
           <div>
             <Label className="inline-block leading-normal gap-0 select-text mb-1.5 block text-xs font-bold text-[#111111]">
-              Merk Genset <span className="text-[#ff8a2a]">*</span>
+              Merk Genset <span className="text-brand-strong">*</span>
             </Label>
             <Input
               placeholder="Contoh: Perkins / Cummins / Yanmar"
@@ -321,7 +321,7 @@ export function FrmTsm001Form({
 
           <div>
             <Label className="inline-block leading-normal gap-0 select-text mb-1.5 block text-xs font-bold text-[#111111]">
-              Kapasitas (KVA) <span className="text-[#ff8a2a]">*</span>
+              Kapasitas (KVA) <span className="text-brand-strong">*</span>
             </Label>
             <Input
               placeholder="Contoh: 250 KVA"
@@ -345,14 +345,14 @@ export function FrmTsm001Form({
       {/* CARD 2: Log Pengoperasian Genset (Running Log) */}
       <section className="rounded-2xl border border-[#e6e2de] bg-white p-4 shadow-[0_4px_16px_rgba(17,17,17,0.04)] sm:p-5">
         <div className="flex items-center gap-3 border-b border-[#f0eee9] pb-3.5">
-          <span className="grid size-10 shrink-0 place-items-center rounded-xl bg-[#fff0e3] text-[#ff8a2a]">
+          <span className="grid size-10 shrink-0 place-items-center rounded-xl bg-[#fff0e3] text-brand-strong">
             <Clock className="size-5" />
           </span>
           <div className="min-w-0">
             <h3 className="text-base font-bold text-[#111111]">
               Log Pengoperasian Mesin (Running Log)
             </h3>
-            <p className="text-xs text-[#707784]">
+            <p className="text-xs text-[#78716c]">
               Pencatatan waktu running, hour meter, dan parameter beban listrik
             </p>
           </div>
@@ -362,7 +362,7 @@ export function FrmTsm001Form({
           {/* Tipe Operasional */}
           <div>
             <Label className="inline-block leading-normal gap-0 select-text mb-1.5 block text-xs font-bold text-[#111111]">
-              Tipe Operasional <span className="text-[#ff8a2a]">*</span>
+              Tipe Operasional <span className="text-brand-strong">*</span>
             </Label>
             <div className="grid grid-cols-3 gap-2">
               {OPERATIONAL_TYPES.map((t) => (
@@ -376,7 +376,7 @@ export function FrmTsm001Form({
                     "rounded-xl border py-2.5 text-xs font-bold transition-all",
                     runningLog.operationalType === t
                       ? "border-[#ff8a2a] bg-[#fff0e3] text-[#c75f00] shadow-sm"
-                      : "border-[#e6e2de] bg-[#fbfbfa] text-[#707784] hover:bg-[#f5f5f3]"
+                      : "border-[#e6e2de] bg-[#fbfbfa] text-[#78716c] hover:bg-[#f5f5f3]"
                   )].filter(Boolean).join(" ")}
                 >
                   {t}
@@ -392,7 +392,7 @@ export function FrmTsm001Form({
             </span>
             <div className="mt-2.5 grid grid-cols-2 gap-3">
               <div>
-                <Label htmlFor="tsm001-start" className="inline-block leading-normal gap-0 select-text mb-1 block text-[11px] font-medium text-[#707784]">Jam Start</Label>
+                <Label htmlFor="tsm001-start" className="inline-block leading-normal gap-0 select-text mb-1 block text-[11px] font-medium text-[#78716c]">Jam Start</Label>
                 <SpartaTimePicker
                   id="tsm001-start"
                   value={runningLog.timeStart}
@@ -401,7 +401,7 @@ export function FrmTsm001Form({
                 />
               </div>
               <div>
-                <Label htmlFor="tsm001-off" className="inline-block leading-normal gap-0 select-text mb-1 block text-[11px] font-medium text-[#707784]">Jam Off</Label>
+                <Label htmlFor="tsm001-off" className="inline-block leading-normal gap-0 select-text mb-1 block text-[11px] font-medium text-[#78716c]">Jam Off</Label>
                 <SpartaTimePicker
                   id="tsm001-off"
                   value={runningLog.timeOff}
@@ -419,7 +419,7 @@ export function FrmTsm001Form({
             </span>
             <div className="mt-2.5 grid grid-cols-2 gap-3">
               <div>
-                <Label className="inline-block leading-normal gap-0 select-text mb-1 block text-[11px] font-medium text-[#707784]">HM Start</Label>
+                <Label className="inline-block leading-normal gap-0 select-text mb-1 block text-[11px] font-medium text-[#78716c]">HM Start</Label>
                 <Input
                   placeholder="Contoh: 1520.4"
                   value={runningLog.hourMeterStart}
@@ -430,7 +430,7 @@ export function FrmTsm001Form({
                 />
               </div>
               <div>
-                <Label className="inline-block leading-normal gap-0 select-text mb-1 block text-[11px] font-medium text-[#707784]">HM Off</Label>
+                <Label className="inline-block leading-normal gap-0 select-text mb-1 block text-[11px] font-medium text-[#78716c]">HM Off</Label>
                 <Input
                   placeholder="Contoh: 1520.9"
                   value={runningLog.hourMeterOff}
@@ -448,7 +448,7 @@ export function FrmTsm001Form({
             <span className="text-xs font-bold text-[#111111]">Parameter Mesin</span>
             <div className="mt-2.5 grid grid-cols-2 gap-3">
               <div>
-                <Label className="inline-block leading-normal gap-0 select-text mb-1 block text-[11px] font-medium text-[#707784]">
+                <Label className="inline-block leading-normal gap-0 select-text mb-1 block text-[11px] font-medium text-[#78716c]">
                   Charger Alternator (Volt)
                 </Label>
                 <Input
@@ -464,7 +464,7 @@ export function FrmTsm001Form({
                 />
               </div>
               <div>
-                <Label className="inline-block leading-normal gap-0 select-text mb-1 block text-[11px] font-medium text-[#707784]">
+                <Label className="inline-block leading-normal gap-0 select-text mb-1 block text-[11px] font-medium text-[#78716c]">
                   Frequency (Hz)
                 </Label>
                 <Input
@@ -477,7 +477,7 @@ export function FrmTsm001Form({
                 />
               </div>
               <div>
-                <Label className="inline-block leading-normal gap-0 select-text mb-1 block text-[11px] font-medium text-[#707784]">
+                <Label className="inline-block leading-normal gap-0 select-text mb-1 block text-[11px] font-medium text-[#78716c]">
                   Oil Pressure (Kpa)
                 </Label>
                 <Input
@@ -493,7 +493,7 @@ export function FrmTsm001Form({
                 />
               </div>
               <div>
-                <Label className="inline-block leading-normal gap-0 select-text mb-1 block text-[11px] font-medium text-[#707784]">
+                <Label className="inline-block leading-normal gap-0 select-text mb-1 block text-[11px] font-medium text-[#78716c]">
                   Fuel Consumption (Liter)
                 </Label>
                 <Input
@@ -520,7 +520,7 @@ export function FrmTsm001Form({
               </span>
               <div className="mt-2 space-y-2">
                 <div className="flex items-center gap-1.5 sm:gap-2">
-                  <span className="shrink-0 text-[11px] font-semibold text-[#707784] whitespace-nowrap">
+                  <span className="shrink-0 text-[11px] font-semibold text-[#78716c] whitespace-nowrap">
                     R-S:
                   </span>
                   <Input
@@ -536,7 +536,7 @@ export function FrmTsm001Form({
                   />
                 </div>
                 <div className="flex items-center gap-1.5 sm:gap-2">
-                  <span className="shrink-0 text-[11px] font-semibold text-[#707784] whitespace-nowrap">
+                  <span className="shrink-0 text-[11px] font-semibold text-[#78716c] whitespace-nowrap">
                     S-T:
                   </span>
                   <Input
@@ -552,7 +552,7 @@ export function FrmTsm001Form({
                   />
                 </div>
                 <div className="flex items-center gap-1.5 sm:gap-2">
-                  <span className="shrink-0 text-[11px] font-semibold text-[#707784] whitespace-nowrap">
+                  <span className="shrink-0 text-[11px] font-semibold text-[#78716c] whitespace-nowrap">
                     T-R:
                   </span>
                   <Input
@@ -577,7 +577,7 @@ export function FrmTsm001Form({
               </span>
               <div className="mt-2 space-y-2">
                 <div className="flex items-center gap-1.5 sm:gap-2">
-                  <span className="shrink-0 text-[11px] font-semibold text-[#707784] whitespace-nowrap">
+                  <span className="shrink-0 text-[11px] font-semibold text-[#78716c] whitespace-nowrap">
                     R-N:
                   </span>
                   <Input
@@ -596,7 +596,7 @@ export function FrmTsm001Form({
                   />
                 </div>
                 <div className="flex items-center gap-1.5 sm:gap-2">
-                  <span className="shrink-0 text-[11px] font-semibold text-[#707784] whitespace-nowrap">
+                  <span className="shrink-0 text-[11px] font-semibold text-[#78716c] whitespace-nowrap">
                     S-N:
                   </span>
                   <Input
@@ -615,7 +615,7 @@ export function FrmTsm001Form({
                   />
                 </div>
                 <div className="flex items-center gap-1.5 sm:gap-2">
-                  <span className="shrink-0 text-[11px] font-semibold text-[#707784] whitespace-nowrap">
+                  <span className="shrink-0 text-[11px] font-semibold text-[#78716c] whitespace-nowrap">
                     T-N:
                   </span>
                   <Input
@@ -644,7 +644,7 @@ export function FrmTsm001Form({
             </span>
             <div className="mt-2.5 grid grid-cols-3 gap-2.5 sm:gap-3">
               <div>
-                <Label className="inline-block leading-normal gap-0 select-text mb-1 block text-center text-[11px] font-bold text-[#707784]">
+                <Label className="inline-block leading-normal gap-0 select-text mb-1 block text-center text-[11px] font-bold text-[#78716c]">
                   R
                 </Label>
                 <Input
@@ -660,7 +660,7 @@ export function FrmTsm001Form({
                 />
               </div>
               <div>
-                <Label className="inline-block leading-normal gap-0 select-text mb-1 block text-center text-[11px] font-bold text-[#707784]">
+                <Label className="inline-block leading-normal gap-0 select-text mb-1 block text-center text-[11px] font-bold text-[#78716c]">
                   S
                 </Label>
                 <Input
@@ -676,7 +676,7 @@ export function FrmTsm001Form({
                 />
               </div>
               <div>
-                <Label className="inline-block leading-normal gap-0 select-text mb-1 block text-center text-[11px] font-bold text-[#707784]">
+                <Label className="inline-block leading-normal gap-0 select-text mb-1 block text-center text-[11px] font-bold text-[#78716c]">
                   T
                 </Label>
                 <Input
@@ -699,14 +699,14 @@ export function FrmTsm001Form({
       {/* CARD 3: Pengujian Fungsi ATS (Automatic Transfer Switch) */}
       <section className="rounded-2xl border border-[#e6e2de] bg-white p-4 shadow-[0_4px_16px_rgba(17,17,17,0.04)] sm:p-5">
         <div className="flex items-center gap-3 border-b border-[#f0eee9] pb-3.5">
-          <span className="grid size-10 shrink-0 place-items-center rounded-xl bg-[#fff0e3] text-[#ff8a2a]">
+          <span className="grid size-10 shrink-0 place-items-center rounded-xl bg-[#fff0e3] text-brand-strong">
             <Zap className="size-5" />
           </span>
           <div className="min-w-0">
             <h3 className="text-base font-bold text-[#111111]">
               Pengujian Fungsi Sistem ATS
             </h3>
-            <p className="text-xs text-[#707784]">
+            <p className="text-xs text-[#78716c]">
               Simulasi dan pengujian transfer switch otomatis beban PLN ke Genset
             </p>
           </div>
@@ -716,7 +716,7 @@ export function FrmTsm001Form({
           {/* Status Sistem ATS */}
           <div>
             <Label className="inline-block leading-normal gap-0 select-text mb-1.5 block text-xs font-bold text-[#111111]">
-              Status Sistem ATS <span className="text-[#ff8a2a]">*</span>
+              Status Sistem ATS <span className="text-brand-strong">*</span>
             </Label>
             <div className="flex gap-2">
               <Button variant="ghost"
@@ -734,7 +734,7 @@ export function FrmTsm001Form({
                   "flex-1 rounded-xl border py-2.5 text-xs font-bold transition-all",
                   atsTest.systemAtsStatus === "OK"
                     ? "border-emerald-500 bg-emerald-50 text-emerald-700 shadow-xs"
-                    : "border-[#e8e8e6] bg-[#f5f5f3] text-[#707784] hover:bg-[#f0f0ee]"
+                    : "border-[#e8e8e6] bg-[#f5f5f3] text-[#78716c] hover:bg-[#f0f0ee]"
                 )].filter(Boolean).join(" ")}
               >
                 ✓ System ATS (OK)
@@ -753,7 +753,7 @@ export function FrmTsm001Form({
                   "flex-1 rounded-xl border py-2.5 text-xs font-bold transition-all",
                   atsTest.systemAtsStatus === "NOK"
                     ? "border-red-500 bg-red-50 text-red-600 shadow-xs"
-                    : "border-[#e8e8e6] bg-[#f5f5f3] text-[#707784] hover:bg-[#f0f0ee]"
+                    : "border-[#e8e8e6] bg-[#f5f5f3] text-[#78716c] hover:bg-[#f0f0ee]"
                 )].filter(Boolean).join(" ")}
               >
                 ✕ System ATS (NOK)
@@ -763,10 +763,10 @@ export function FrmTsm001Form({
 
           {/* IF ATS NOK: Follow-up controls */}
           {atsTest.systemAtsStatus === "NOK" ? (
-            <div className="rounded-xl border border-rose-200 bg-white p-4 space-y-4 shadow-sm">
+            <div className="rounded-xl border border-red-200 bg-white p-4 space-y-4 shadow-sm">
               {/* Akan Dihandle */}
               <div>
-                <p className="mb-2 text-[11px] font-bold text-[#707784] tracking-wider uppercase">
+                <p className="mb-2 text-[11px] font-bold text-[#78716c] tracking-wider uppercase">
                   AKAN DIHANDLE <span className="text-red-500">*</span>
                 </p>
                 <div className="flex rounded-xl bg-[#f5f5f3] p-1">
@@ -777,7 +777,7 @@ export function FrmTsm001Form({
                       "flex-1 rounded-lg py-2 text-xs font-semibold transition-all",
                       atsTest.handler === "BES"
                         ? "bg-[#ff8a2a] text-[#111111] shadow"
-                        : "text-[#707784] hover:text-[#111111]"
+                        : "text-[#78716c] hover:text-[#111111]"
                     )].filter(Boolean).join(" ")}
                   >
                     BES
@@ -791,7 +791,7 @@ export function FrmTsm001Form({
                       "flex-1 rounded-lg py-2 text-xs font-semibold transition-all",
                       atsTest.handler === "EKSTERNAL"
                         ? "bg-[#ff8a2a] text-[#111111] shadow"
-                        : "text-[#707784] hover:text-[#111111]"
+                        : "text-[#78716c] hover:text-[#111111]"
                     )].filter(Boolean).join(" ")}
                   >
                     Eksternal
@@ -801,7 +801,7 @@ export function FrmTsm001Form({
 
               {/* Foto Bukti */}
               <div className="border-t border-[#eeeeec] pt-4">
-                <p className="mb-2 text-xs font-bold text-[#707784]">
+                <p className="mb-2 text-xs font-bold text-[#78716c]">
                   Foto bukti temuan ATS <span className="text-red-500">*</span>
                 </p>
                 {(!atsTest.photos || atsTest.photos.length === 0) ? (
@@ -837,7 +837,7 @@ export function FrmTsm001Form({
                         <Button variant="ghost"
                           type="button"
                           onClick={() => deletePhoto(photo.fileId)}
-                          className="inline-block h-auto shrink gap-0 whitespace-normal rounded-none border-0 bg-transparent p-0 font-normal text-inherit shadow-none hover:bg-transparent hover:text-inherit absolute -right-1 -top-1 grid size-5 place-items-center rounded-full bg-rose-600 text-white shadow"
+                          className="inline-block h-auto shrink gap-0 whitespace-normal rounded-none border-0 bg-transparent p-0 font-normal text-inherit shadow-none hover:bg-transparent hover:text-inherit absolute -right-1 -top-1 grid size-5 place-items-center rounded-full bg-red-600 text-white shadow"
                           title="Hapus foto"
                         >
                           <Trash2 className="size-3" />
@@ -860,7 +860,7 @@ export function FrmTsm001Form({
 
               {/* Form Tindak Lanjut */}
               <div className="border-t border-[#eeeeec] pt-4">
-                <p className="mb-2 text-[11px] font-bold text-[#707784] tracking-wider uppercase">
+                <p className="mb-2 text-[11px] font-bold text-[#78716c] tracking-wider uppercase">
                   TINDAK LANJUT <span className="text-red-500">*</span>
                 </p>
                 <Select
@@ -948,9 +948,9 @@ export function FrmTsm001Form({
                     transferExceedsSop && "border-red-400 focus-visible:ring-red-300",
                   )}
                 />
-                <span className="pointer-events-none absolute right-3 top-1/2 -translate-y-1/2 text-xs text-[#686868]">menit</span>
+                <span className="pointer-events-none absolute right-3 top-1/2 -translate-y-1/2 text-xs text-[#57534e]">menit</span>
               </div>
-              <p id="ats-transfer-hint" className="mt-1 text-[11px] text-[#686868]">30 detik = 0,5 menit</p>
+              <p id="ats-transfer-hint" className="mt-1 text-[11px] text-[#57534e]">30 detik = 0,5 menit</p>
             </div>
           </div>
 
@@ -990,8 +990,8 @@ export function FrmTsm001Form({
 
       {/* Error Notification */}
       {errors.length > 0 ? (
-        <div className="rounded-2xl border border-rose-200 bg-rose-50 p-4 text-xs font-medium text-rose-800">
-          <div className="flex items-center gap-2 font-bold text-rose-900">
+        <div className="rounded-2xl border border-red-200 bg-red-50 p-4 text-xs font-medium text-red-800">
+          <div className="flex items-center gap-2 font-bold text-red-900">
             <AlertCircle className="size-4 shrink-0" />
             <span>Mohon lengkapi data berikut sebelum submit:</span>
           </div>
@@ -1004,12 +1004,12 @@ export function FrmTsm001Form({
       ) : null}
 
       {/* Approver & Footer Information */}
-      <section className="rounded-2xl border border-[#f0eee9] bg-[#fbfbfa] p-4 text-xs text-[#707784] space-y-2">
+      <section className="rounded-2xl border border-[#f0eee9] bg-[#fbfbfa] p-4 text-xs text-[#78716c] space-y-2">
         <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[#eceae5] pb-2 font-semibold text-[#111111]">
           <span>NRA: SAT/FRM/TSM/001_Rev_000_211022</span>
           <span>INTERNAL USE ONLY</span>
         </div>
-        <p className="text-[11px] leading-relaxed text-[#707784]">
+        <p className="text-[11px] leading-relaxed text-[#78716c]">
           Reff NRA : SAT/KEB/TSM/001_Kebijakan Tes Genset dan Fungsi Automatic Transfer System Genset Branch/Depo/Bulky
         </p>
         <div className="grid grid-cols-1 gap-2 pt-2 sm:grid-cols-2 text-[11px]">

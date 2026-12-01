@@ -24,7 +24,7 @@ export default async function LoginPage({
       <header className="mx-auto flex h-16 w-full max-w-5xl items-center justify-between px-4 sm:px-6">
         <Link
           href="/"
-          className="inline-flex items-center gap-2 rounded-lg border border-white/10 bg-white/5 px-3 py-2 text-sm font-medium text-zinc-100 transition hover:bg-white/10"
+          className="inline-flex items-center gap-2 rounded-lg border border-white/10 bg-white/5 px-3 py-2 text-sm font-medium text-stone-100 transition hover:bg-white/10"
         >
           <ArrowLeft className="size-4" />
           Kembali
@@ -52,7 +52,7 @@ export default async function LoginPage({
             />
             <div className="flex flex-col leading-tight">
               <span className="text-sm font-bold tracking-wide text-white">SPARTA</span>
-              <span className="text-[10px] font-medium text-zinc-400">Engineering</span>
+              <span className="text-[10px] font-medium text-stone-400">Engineering</span>
             </div>
           </div>
         </div>
@@ -63,11 +63,11 @@ export default async function LoginPage({
           <h1 className="max-w-xl text-4xl font-semibold text-balance text-white sm:text-5xl">
             Masuk ke SPARTA Engineering
           </h1>
-          <p className="mt-4 max-w-xl text-base leading-7 text-zinc-300">
+          <p className="mt-4 max-w-xl text-base leading-7 text-stone-300">
             Akses checklist, laporan temuan, dan proses approval dari satu
             dashboard kerja Engineering.
           </p>
-          <div className="mt-8 grid gap-3 text-sm text-zinc-300 sm:grid-cols-2">
+          <div className="mt-8 grid gap-3 text-sm text-stone-300 sm:grid-cols-2">
             <div className="flex items-center gap-2">
               <BadgeCheck className="size-4 text-orange-400" />
               Akses sesuai peran
@@ -79,15 +79,15 @@ export default async function LoginPage({
           </div>
         </section>
 
-        <section className={`sparta-light-panel rounded-xl border border-white/15 bg-white p-5 text-zinc-950 shadow-2xl shadow-black/30 ${mode === "demo" ? "border-t-4 border-t-[#ff7826]" : ""}`}>
+        <section className={`sparta-light-panel rounded-xl border border-white/15 bg-white p-5 text-stone-950 shadow-2xl shadow-black/30 ${mode === "demo" ? "border-t-4 border-t-[#ff7826]" : ""}`}>
           <div className="mb-6">
-            <p className="text-sm font-semibold text-orange-600">
+            <p className="text-sm font-semibold text-brand-strong">
               AKSES MODUL
             </p>
             <h2 className="mt-2 text-2xl font-black text-black">
               {mode === "demo" ? "Pilih akun demo" : "Login SPARTA Engineering"}
             </h2>
-            <p className="mt-2 text-sm leading-6 text-zinc-600">
+            <p className="mt-2 text-sm leading-6 text-stone-600">
               {mode === "demo" && "Pilih peran untuk melanjutkan simulasi WH Parung."}
               {mode === "production" && "Masuk dengan akun SPARTA Anda."}
               {mode === "local" && "Gunakan email dan password akun Engineering Anda."}
@@ -111,7 +111,7 @@ export default async function LoginPage({
                     value={key}
                     variant="outline"
                     size="lg"
-                    className="min-h-11 justify-between border-zinc-300 bg-white text-zinc-950 hover:bg-orange-50 hover:text-zinc-950"
+                    className="min-h-11 justify-between border-stone-300 bg-white text-stone-950 hover:bg-orange-50 hover:text-stone-950"
                   >
                     {label}
                     <ArrowRight aria-hidden="true" data-icon="inline-end" className="text-orange-700" />
@@ -123,7 +123,7 @@ export default async function LoginPage({
                 className={buttonVariants({
                   variant: "outline",
                   size: "lg",
-                  className: "min-h-11 justify-start border-zinc-200 bg-zinc-100 text-black hover:bg-zinc-200 hover:text-black",
+                  className: "min-h-11 justify-start border-stone-200 bg-stone-100 text-black hover:bg-stone-200 hover:text-black",
                 })}
               >
                 <Mail aria-hidden="true" data-icon="inline-start" />
@@ -144,7 +144,7 @@ export default async function LoginPage({
                 </a>
               </div>
             ) : (
-              <p role="alert" className="text-sm text-zinc-700">
+              <p role="alert" className="text-sm text-stone-700">
                 Portal SPARTA belum dikonfigurasi. Hubungi administrator.
               </p>
             ))}
@@ -152,7 +152,7 @@ export default async function LoginPage({
         </section>
       </main>
 
-      <footer className="px-4 pb-6 text-center text-xs text-zinc-500">
+      <footer className="px-4 pb-6 text-center text-xs text-stone-500">
         © 2026 SPARTA Engineering. Operational access only.
       </footer>
     </div>

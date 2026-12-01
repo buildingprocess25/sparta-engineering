@@ -35,14 +35,14 @@ function getTriggerStyle(value?: ChecklistCondition | "") {
     case "BAIK":
       return "border-emerald-300 bg-emerald-50/70 text-emerald-800"
     case "RUSAK":
-      return "border-rose-300 bg-rose-50/70 text-rose-800"
+      return "border-red-300 bg-red-50/70 text-red-800"
     case "URGENT":
       return "border-red-400 bg-red-50 text-red-900"
     case "ADJUST_OR_ADD":
     case "REPAIR":
       return "border-amber-300 bg-amber-50/80 text-amber-900"
     case "TIDAK_ADA":
-      return "border-slate-300 bg-slate-100 text-slate-700"
+      return "border-stone-300 bg-stone-100 text-stone-700"
     default:
       return "border-[#e6e2de] bg-white text-[#111111]"
   }
@@ -83,7 +83,7 @@ export function ChecklistConditionSelect({
           className,
         )}
       >
-        <span className={cn("flex-1 truncate text-left", !selected && "font-medium text-[#707784]")}>
+        <span className={cn("flex-1 truncate text-left", !selected && "font-medium text-[#78716c]")}>
           {selected ? selected.label : placeholder}
         </span>
       </SelectTrigger>
@@ -96,7 +96,7 @@ export function ChecklistConditionSelect({
           {allowClear && value ? (
             <SelectItem
               value={CLEAR_VALUE}
-              className="cursor-pointer rounded-lg px-3 py-2 text-xs font-medium text-[#707784] hover:bg-slate-100 focus:bg-slate-100"
+              className="cursor-pointer rounded-lg px-3 py-2 text-xs font-medium text-[#78716c] hover:bg-stone-100 focus:bg-stone-100"
             >
               {clearLabel}
             </SelectItem>

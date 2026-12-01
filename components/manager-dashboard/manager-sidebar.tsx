@@ -94,9 +94,9 @@ export function ManagerSidebar({
   }, [userRole])
 
   const sidebarContent = (
-    <div className="flex h-full flex-col justify-between bg-[#0b1728] text-slate-300">
+    <div className="flex h-full flex-col justify-between bg-[#111111] text-stone-300">
       {/* Brand Header */}
-      <div className="border-b border-slate-800/80 px-3.5 py-3.5">
+      <div className="border-b border-stone-800/80 px-3.5 py-3.5">
         <div className="flex items-center gap-2">
           {/* Alfamart Emblem (direct without wrapper shape) */}
           <Image
@@ -123,7 +123,7 @@ export function ManagerSidebar({
                 <span className="block text-xs font-black tracking-wider text-white">
                   SPARTA
                 </span>
-                <span className="block text-[9px] font-medium text-slate-400">
+                <span className="block text-[9px] font-medium text-stone-400">
                   Engineering
                 </span>
               </div>
@@ -135,7 +135,7 @@ export function ManagerSidebar({
             <Button variant="ghost"
               type="button"
               onClick={onCloseMobile}
-              className="inline-block h-auto shrink gap-0 whitespace-normal rounded-none border-0 bg-transparent p-0 font-normal text-inherit shadow-none hover:bg-transparent hover:text-inherit ml-auto rounded-lg p-1 text-slate-400 hover:bg-slate-800 hover:text-white lg:hidden"
+              className="inline-block h-auto shrink gap-0 whitespace-normal rounded-none border-0 bg-transparent p-0 font-normal text-inherit shadow-none hover:bg-transparent hover:text-inherit ml-auto rounded-lg p-1 text-stone-400 hover:bg-stone-800 hover:text-white lg:hidden"
               aria-label="Tutup navigasi"
             >
               <X className="size-5" />
@@ -149,7 +149,7 @@ export function ManagerSidebar({
         {NAV_SECTIONS.map((section, idx) => (
           <div key={idx} className="space-y-1">
             {section.title && !isCollapsed && (
-              <p className="px-3 text-[10px] font-bold uppercase tracking-wider text-slate-400">
+              <p className="px-3 text-[10px] font-bold uppercase tracking-wider text-stone-400">
                 {section.title}
               </p>
             )}
@@ -170,8 +170,8 @@ export function ManagerSidebar({
                   className={cn(
                     "group flex items-center gap-3 rounded-xl px-3 py-2 text-xs transition-all duration-150",
                     isActive
-                      ? "bg-[#ff8a2a] text-slate-950 shadow-xs font-black"
-                      : "text-slate-300 hover:bg-slate-800/70 hover:text-white font-medium",
+                      ? "bg-[#ff8a2a] text-stone-950 shadow-xs font-black"
+                      : "text-stone-300 hover:bg-stone-800/70 hover:text-white font-medium",
                     isCollapsed && "justify-center px-2"
                   )}
                   title={isCollapsed ? item.label : undefined}
@@ -179,7 +179,7 @@ export function ManagerSidebar({
                   <Icon
                     className={cn(
                       "size-4 shrink-0 transition-transform",
-                      isActive ? "text-slate-950" : "text-slate-400 group-hover:text-slate-200"
+                      isActive ? "text-stone-950" : "text-stone-400 group-hover:text-stone-200"
                     )}
                   />
                   {!isCollapsed && (
@@ -190,8 +190,8 @@ export function ManagerSidebar({
                       className={cn(
                         "rounded-full px-2 py-0.5 text-[10px] font-bold",
                         isActive
-                          ? "bg-slate-950 text-[#ff8a2a]"
-                          : "bg-rose-500/20 text-rose-300 border border-rose-500/30"
+                          ? "bg-stone-950 text-[#ff8a2a]"
+                          : "bg-red-500/20 text-red-300 border border-red-500/30"
                       )}
                     >
                       {item.badge}
@@ -205,15 +205,15 @@ export function ManagerSidebar({
       </nav>
 
       {/* User Footer Profile Card */}
-      <div className="border-t border-slate-800/80 p-3">
+      <div className="border-t border-stone-800/80 p-3">
         <div
           className={cn(
-            "flex items-center gap-3 rounded-xl bg-slate-900/60 p-2.5 transition-colors hover:bg-slate-800/60",
+            "flex items-center gap-3 rounded-xl bg-stone-900/60 p-2.5 transition-colors hover:bg-stone-800/60",
             isCollapsed && "justify-center p-2"
           )}
         >
           {/* Avatar Initials */}
-          <div className="flex size-9 shrink-0 items-center justify-center rounded-full bg-slate-800 text-xs font-bold text-white border border-slate-700">
+          <div className="flex size-9 shrink-0 items-center justify-center rounded-full bg-stone-800 text-xs font-bold text-white border border-stone-700">
             {initials}
           </div>
 
@@ -223,7 +223,7 @@ export function ManagerSidebar({
                 <span className="block truncate text-xs font-bold text-white">
                   {userRole}
                 </span>
-                <span className="block truncate text-[11px] text-slate-400">
+                <span className="block truncate text-[11px] text-stone-400">
                   {userEmail}
                 </span>
               </div>
@@ -232,7 +232,7 @@ export function ManagerSidebar({
                   type="submit"
                   title={logoutLabel}
                   aria-label={logoutLabel}
-                  className="inline-block h-auto shrink gap-0 whitespace-normal rounded-none border-0 bg-transparent p-0 font-normal text-inherit shadow-none hover:bg-transparent hover:text-inherit flex min-h-11 min-w-11 items-center justify-center gap-1.5 rounded-lg px-1.5 text-slate-400 hover:bg-rose-500/20 hover:text-rose-400 transition-colors"
+                  className="inline-block h-auto shrink gap-0 whitespace-normal rounded-none border-0 bg-transparent p-0 font-normal text-inherit shadow-none hover:bg-transparent hover:text-inherit flex min-h-11 min-w-11 items-center justify-center gap-1.5 rounded-lg px-1.5 text-stone-400 hover:bg-red-500/20 hover:text-red-400 transition-colors"
                 >
                   <LogOut className="size-4" />
                   {demoMode && <span className="text-xs">Ganti Pengguna</span>}
@@ -245,7 +245,7 @@ export function ManagerSidebar({
                 type="submit"
                 title={logoutLabel}
                 aria-label={logoutLabel}
-                className="inline-block h-auto shrink gap-0 whitespace-normal rounded-none border-0 bg-transparent p-0 font-normal text-inherit shadow-none hover:bg-transparent hover:text-inherit flex size-11 items-center justify-center rounded-lg text-slate-400 hover:bg-rose-500/20 hover:text-rose-400 transition-colors"
+                className="inline-block h-auto shrink gap-0 whitespace-normal rounded-none border-0 bg-transparent p-0 font-normal text-inherit shadow-none hover:bg-transparent hover:text-inherit flex size-11 items-center justify-center rounded-lg text-stone-400 hover:bg-red-500/20 hover:text-red-400 transition-colors"
               >
                 <LogOut className="size-4" />
               </Button>
@@ -261,7 +261,7 @@ export function ManagerSidebar({
       {/* Desktop Sidebar (Fixed Left) */}
       <aside
         className={cn(
-          "hidden lg:flex fixed inset-y-0 left-0 z-30 flex-col border-r border-slate-800/80 transition-all duration-200",
+          "hidden lg:flex fixed inset-y-0 left-0 z-30 flex-col border-r border-stone-800/80 transition-all duration-200",
           isCollapsed ? "w-18" : "w-60"
         )}
       >
@@ -272,7 +272,7 @@ export function ManagerSidebar({
       {isOpenMobile && (
         <div className="fixed inset-0 z-50 flex lg:hidden">
           <div
-            className="fixed inset-0 bg-slate-950/70 backdrop-blur-xs transition-opacity"
+            className="fixed inset-0 bg-stone-950/70 backdrop-blur-xs transition-opacity"
             onClick={onCloseMobile}
           />
           <div className="relative flex w-64 max-w-[85vw] flex-col shadow-2xl">

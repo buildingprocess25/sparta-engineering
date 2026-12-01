@@ -37,7 +37,7 @@ export default async function ReportsPage({ searchParams }: { searchParams?: Pro
   const userRole = session.role as string || "MANAGER"
 
   return (
-    <div className="min-h-screen bg-[#f8fafc] text-slate-900 font-sans antialiased selection:bg-[#ff8a2a]/20 selection:text-slate-950">
+    <div className="min-h-screen bg-[#fafaf9] text-stone-900 font-sans antialiased selection:bg-[#ff8a2a]/20 selection:text-stone-950">
       {/* Sidebar Navigation */}
       <ManagerSidebar
         userEmail={userEmail}

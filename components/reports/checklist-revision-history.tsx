@@ -22,30 +22,30 @@ export function RevisionHistory({ revisions }: { revisions: ChecklistRevisionHis
 
   return (
     <section className="space-y-3" aria-labelledby="revision-history-title">
-      <h3 id="revision-history-title" className="text-sm font-bold text-slate-900">Riwayat Revisi</h3>
+      <h3 id="revision-history-title" className="text-sm font-bold text-stone-900">Riwayat Revisi</h3>
       {revisions.map((revision) => (
-        <article key={revision.id} className="space-y-2 rounded-xl border border-slate-200 bg-white p-4 text-sm">
-          <p className="font-semibold text-slate-900">
+        <article key={revision.id} className="space-y-2 rounded-xl border border-stone-200 bg-white p-4 text-sm">
+          <p className="font-semibold text-stone-900">
             {revision.reviewerName ? `${revision.reviewerName} (${revision.reviewerId})` : "Reviewer tidak tercatat"}
             {revision.reviewStage && ` · ${STAGE_LABELS[revision.reviewStage] ?? revision.reviewStage}`}
             {revision.requestedAt && ` · ${formatDate(revision.requestedAt)}`}
           </p>
-          <p className="whitespace-pre-wrap break-words text-slate-700">{revision.reason ?? "Alasan revisi sebelumnya tidak tersimpan."}</p>
+          <p className="whitespace-pre-wrap break-words text-stone-700">{revision.reason ?? "Alasan revisi sebelumnya tidak tersimpan."}</p>
           {workScopeLabel(revision.workScope) && (
-            <p className="text-xs font-medium text-slate-700">{workScopeLabel(revision.workScope)}</p>
+            <p className="text-xs font-medium text-stone-700">{workScopeLabel(revision.workScope)}</p>
           )}
           {revision.resubmittedAt && (
             <details>
-              <summary className="cursor-pointer font-semibold text-slate-800">
+              <summary className="cursor-pointer font-semibold text-stone-800">
                 Dikirim ulang {formatDate(revision.resubmittedAt)} · {revision.changes.length} perubahan
               </summary>
               {revision.changes.length > 0 && (
-                <dl className="mt-2 divide-y divide-slate-100">
+                <dl className="mt-2 divide-y divide-stone-100">
                   {revision.changes.map((change, index) => (
                     <div key={`${change.field}-${index}`} className="grid gap-1 py-2 sm:grid-cols-3">
-                      <dt className="font-medium text-slate-900">{change.field}</dt>
-                      <dd className="break-words text-slate-600">Sebelum {change.before}</dd>
-                      <dd className="break-words text-slate-800">Sesudah {change.after}</dd>
+                      <dt className="font-medium text-stone-900">{change.field}</dt>
+                      <dd className="break-words text-stone-600">Sebelum {change.before}</dd>
+                      <dd className="break-words text-stone-800">Sesudah {change.after}</dd>
                     </div>
                   ))}
                 </dl>

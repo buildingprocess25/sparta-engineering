@@ -23,7 +23,7 @@ export function ReportDecisionReason({
       className={
         isRevision
           ? "rounded-lg border border-orange-200 bg-orange-50 p-2.5 text-xs text-orange-950"
-          : "rounded-lg border border-rose-200 bg-rose-50 p-2.5 text-xs text-rose-950"
+          : "rounded-lg border border-red-200 bg-red-50 p-2.5 text-xs text-red-950"
       }
     >
       <p className="font-semibold">

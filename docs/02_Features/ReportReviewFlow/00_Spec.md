@@ -375,7 +375,7 @@ dan memakai pesan hasil miliknya sendiri. Tidak ada perubahan server atau data.
 | V14.6I | End-to-end seluruh role | TODO |
 | V14.6J | Kesesuaian template PLTS, ATS, Bangunan | DONE |
 | V14.6K | Notifikasi proses seragam untuk semua tindakan penting | DONE |
-| V14.6L | Palet warna: token brand/ink/stone, badge status tanpa warna peran, teks gelap di tombol oranye (tahap 1–2; Manager & form menyusul) | IN PROGRESS |
+| V14.6L | Palet warna: token brand/ink/stone, badge status tanpa warna peran, teks gelap di tombol oranye; dashboard Manager, 20 form, detail laporan memakai satu abu hangat (stone), satu merah, teks oranye `brand-strong` (lihat DESIGN.md) | DONE |
 
 ## Verifikasi V14.6A
 

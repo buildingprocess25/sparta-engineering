@@ -471,11 +471,11 @@ export function FrmTs063Form({
           role="status"
         >
           {uploadNotice.tone === "loading" ? (
-            <Loader2 className="size-4 animate-spin text-[#ff8a2a]" />
+            <Loader2 className="size-4 animate-spin text-brand-strong" />
           ) : uploadNotice.tone === "success" ? (
             <Check className="size-4 text-emerald-600" />
           ) : (
-            <X className="size-4 text-rose-600" />
+            <X className="size-4 text-red-600" />
           )}
           <span>{uploadNotice.message}</span>
         </div>
@@ -495,14 +495,14 @@ export function FrmTs063Form({
       {/* TOP CARD: Identitas Exhaust Fan */}
       <section className="rounded-2xl border border-[#e6e2de] bg-white p-4 shadow-[0_4px_16px_rgba(17,17,17,0.04)] sm:p-5">
         <div className="flex items-center gap-3 border-b border-[#f0eee9] pb-3.5">
-          <span className="grid size-10 shrink-0 place-items-center rounded-xl bg-[#fff0e3] text-[#ff8a2a]">
+          <span className="grid size-10 shrink-0 place-items-center rounded-xl bg-[#fff0e3] text-brand-strong">
             <Fan className="size-5" />
           </span>
           <div className="min-w-0">
             <h2 className="text-base font-bold text-[#111111] sm:text-lg">
               FORM MONTHLY CHECKLIST EXHAUST FAN
             </h2>
-            <p className="text-xs text-[#707784]">
+            <p className="text-xs text-[#78716c]">
               PT Sumber Alfaria Trijaya Tbk • Property & Development • {FRM_TS_063_NRA}
             </p>
           </div>
@@ -512,7 +512,7 @@ export function FrmTs063Form({
           {/* Baris 1: Lokasi (Full-width agar nama ruangan panjang tidak terpotong) */}
           <div>
             <Label className="inline-block leading-normal gap-0 select-text mb-1.5 block text-xs font-bold text-[#111111]">
-              Lokasi <span className="text-[#ff8a2a]">*</span>
+              Lokasi <span className="text-brand-strong">*</span>
             </Label>
             <Input
               placeholder="Contoh: Warehouse / Depo / Bulky / Lantai 2"
@@ -526,7 +526,7 @@ export function FrmTs063Form({
           <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
             <div>
               <Label className="inline-block leading-normal gap-0 select-text mb-1.5 block text-xs font-bold text-[#111111]">
-                No. Unit / Serial <span className="text-[#ff8a2a]">*</span>
+                No. Unit / Serial <span className="text-brand-strong">*</span>
               </Label>
               <Input
                 placeholder="Contoh: EF-01 / SN-8821"
@@ -552,7 +552,7 @@ export function FrmTs063Form({
 
         {/* Periode Inspeksi Text Ringkas */}
         <div className="mt-3.5 flex items-center justify-between border-t border-[#f0eee9] pt-3 text-xs">
-          <span className="text-[#707784]">
+          <span className="text-[#78716c]">
             Periode: <strong className="font-semibold text-[#111111]">Bulanan (Jan - Des)</strong>
           </span>
           <span className="rounded-md bg-[#fff0e3] border border-[#ffc9a3] px-2.5 py-0.5 text-xs font-bold text-[#c75f00]">
@@ -565,19 +565,19 @@ export function FrmTs063Form({
       <section className="rounded-2xl border border-[#e6e2de] bg-white p-4 shadow-[0_4px_16px_rgba(17,17,17,0.04)]">
         <div className="flex items-center justify-between gap-4">
           <div className="flex min-w-0 items-center gap-3">
-            <span className="grid size-11 shrink-0 place-items-center rounded-2xl bg-[#fff0e3] text-[#ff8a2a]">
+            <span className="grid size-11 shrink-0 place-items-center rounded-2xl bg-[#fff0e3] text-brand-strong">
               <ClipboardCheck className="size-5" />
             </span>
             <div className="min-w-0">
               <h3 className="truncate text-base font-bold text-[#111111]">
                 Inspeksi Bulanan Exhaust Fan
               </h3>
-              <p className="mt-0.5 text-xs text-[#707784]">
+              <p className="mt-0.5 text-xs text-[#78716c]">
                 {evaluatedCount} dari {totalCount} item diperiksa •{" "}
                 <span
                   className={
                     damagedCount > 0
-                      ? "font-bold text-rose-600"
+                      ? "font-bold text-red-600"
                       : "text-emerald-600"
                   }
                 >
@@ -600,7 +600,7 @@ export function FrmTs063Form({
 
         <div className="mt-4 flex flex-col gap-2.5 sm:flex-row sm:items-center sm:justify-between">
           <div className="relative flex-1">
-            <Search className="pointer-events-none absolute left-3 top-1/2 size-4 -translate-y-1/2 text-[#707784]" />
+            <Search className="pointer-events-none absolute left-3 top-1/2 size-4 -translate-y-1/2 text-[#78716c]" />
             <Input
               placeholder="Cari komponen inspeksi (contoh: motor, fan blade, bearing)..."
               value={searchQuery}
@@ -612,7 +612,7 @@ export function FrmTs063Form({
       </section>
 
       {/* Legend / Petunjuk Cara Tindakan Sesuai Form Asli FRM_TS_063 */}
-      <section className="rounded-xl border border-[#f0eee9] bg-[#fbfbfa] p-3 text-xs text-[#707784]">
+      <section className="rounded-xl border border-[#f0eee9] bg-[#fbfbfa] p-3 text-xs text-[#78716c]">
         <div className="flex flex-wrap items-center gap-y-1">
           <span className="font-bold text-[#111111] mr-1">Petunjuk Cara Tindakan:</span>
           <span className="inline-block mx-1 font-semibold text-[#111111]">Ch</span>=Check •
@@ -621,16 +621,16 @@ export function FrmTs063Form({
           <span className="inline-block mx-1 font-semibold text-[#111111]">Adj</span>=Adjust •
           <span className="inline-block mx-1 font-semibold text-[#111111]">Tr</span>=Test Runing
         </div>
-        <div className="mt-1 text-[11px] text-[#9ca3af]">
+        <div className="mt-1 text-[11px] text-[#78716c]">
           Kondisi: <strong className="text-emerald-700">Baik (V = OK)</strong> atau{" "}
-          <strong className="text-rose-600">Rusak (X = NOK)</strong>
+          <strong className="text-red-600">Rusak (X = NOK)</strong>
         </div>
       </section>
 
       {/* ERROR BANNER */}
       {errors.length > 0 ? (
-        <div className="rounded-2xl border border-rose-200 bg-rose-50 p-4 text-xs text-rose-800">
-          <div className="flex items-center gap-2 font-bold text-rose-900">
+        <div className="rounded-2xl border border-red-200 bg-red-50 p-4 text-xs text-red-800">
+          <div className="flex items-center gap-2 font-bold text-red-900">
             <AlertCircle className="size-4" />
             <span>Mohon lengkapi data berikut sebelum submit:</span>
           </div>
@@ -669,17 +669,17 @@ export function FrmTs063Form({
                   onClick={() => toggleCategory(category.id)}
                   className="inline-block h-auto shrink gap-0 whitespace-normal rounded-none border-0 bg-transparent p-0 font-normal text-inherit shadow-none hover:bg-transparent hover:text-inherit flex min-w-0 flex-1 items-center gap-3 text-left"
                 >
-                  <span className="grid size-9 shrink-0 place-items-center rounded-xl bg-[#fff0e3] text-[#ff8a2a]">
+                  <span className="grid size-9 shrink-0 place-items-center rounded-xl bg-[#fff0e3] text-brand-strong">
                     <Icon className="size-4.5" />
                   </span>
                   <div className="min-w-0">
                     <h4 className="truncate text-sm font-bold text-[#111111]">
                       {category.title}
                     </h4>
-                    <p className="mt-0.5 text-xs text-[#707784]">
+                    <p className="mt-0.5 text-xs text-[#78716c]">
                       {catEvaluated}/{catTotal} terisi
                       {catDamaged > 0 ? (
-                        <span className="ml-1.5 font-bold text-rose-600">
+                        <span className="ml-1.5 font-bold text-red-600">
                           ({catDamaged} Rusak)
                         </span>
                       ) : isComplete ? (
@@ -707,7 +707,7 @@ export function FrmTs063Form({
                   <Button variant="ghost"
                     type="button"
                     onClick={() => toggleCategory(category.id)}
-                    className="inline-block h-auto shrink gap-0 whitespace-normal rounded-none border-0 bg-transparent p-0 font-normal text-inherit shadow-none hover:bg-transparent hover:text-inherit grid size-8 place-items-center rounded-lg text-[#707784] hover:bg-[#f5f5f3]"
+                    className="inline-block h-auto shrink gap-0 whitespace-normal rounded-none border-0 bg-transparent p-0 font-normal text-inherit shadow-none hover:bg-transparent hover:text-inherit grid size-8 place-items-center rounded-lg text-[#78716c] hover:bg-[#f5f5f3]"
                   >
                     {isOpen ? (
                       <ChevronUp className="size-4" />
@@ -749,7 +749,7 @@ export function FrmTs063Form({
                                 {item.label}
                               </span>
                             </div>
-                            <p className="mt-1 text-[11px] text-[#707784]">
+                            <p className="mt-1 text-[11px] text-[#78716c]">
                               Tindakan:{" "}
                               <span className="font-medium text-[#111111]">
                                 {item.actionName}
@@ -774,7 +774,7 @@ export function FrmTs063Form({
                                 "flex-1 rounded-xl border px-3 py-2 text-xs font-bold transition-all sm:flex-none",
                                 state.condition === "BAIK"
                                   ? "border-emerald-500 bg-emerald-50 text-emerald-700 shadow-xs"
-                                  : "border-[#e8e8e6] bg-[#f5f5f3] text-[#707784] hover:border-[#d0d0d0] hover:text-[#111111]"
+                                  : "border-[#e8e8e6] bg-[#f5f5f3] text-[#78716c] hover:border-[#d0d0d0] hover:text-[#111111]"
                               )].filter(Boolean).join(" ")}
                             >
                               Baik (V)
@@ -795,7 +795,7 @@ export function FrmTs063Form({
                                 "flex-1 rounded-xl border px-3 py-2 text-xs font-bold transition-all sm:flex-none",
                                 isDamaged
                                   ? "border-red-500 bg-red-50 text-red-600 shadow-xs"
-                                  : "border-[#e8e8e6] bg-[#f5f5f3] text-[#707784] hover:border-[#d0d0d0] hover:text-[#111111]"
+                                  : "border-[#e8e8e6] bg-[#f5f5f3] text-[#78716c] hover:border-[#d0d0d0] hover:text-[#111111]"
                               )].filter(Boolean).join(" ")}
                             >
                               Rusak (X)
@@ -808,7 +808,7 @@ export function FrmTs063Form({
                           <div className="mt-4 border-t border-[#eeeeec] pt-4 flex flex-col gap-4">
                             {/* 1. AKAN DIHANDLE */}
                             <div>
-                              <p className="mb-2 text-[11px] font-bold text-[#707784] tracking-wider uppercase">
+                              <p className="mb-2 text-[11px] font-bold text-[#78716c] tracking-wider uppercase">
                                 AKAN DIHANDLE <span className="text-red-500">*</span>
                               </p>
                               <div className="flex rounded-xl bg-[#f5f5f3] p-1">
@@ -821,7 +821,7 @@ export function FrmTs063Form({
                                     "flex-1 rounded-lg py-2.5 text-[13px] font-semibold transition-all",
                                     state.handler === "BES"
                                       ? "bg-[#ff8a2a] text-[#111111] shadow"
-                                      : "text-[#707784] hover:text-[#111111]"
+                                      : "text-[#78716c] hover:text-[#111111]"
                                   )].filter(Boolean).join(" ")}
                                 >
                                   BES
@@ -835,7 +835,7 @@ export function FrmTs063Form({
                                     "flex-1 rounded-lg py-2.5 text-[13px] font-semibold transition-all",
                                     state.handler === "EKSTERNAL"
                                       ? "bg-[#ff8a2a] text-[#111111] shadow"
-                                      : "text-[#707784] hover:text-[#111111]"
+                                      : "text-[#78716c] hover:text-[#111111]"
                                   )].filter(Boolean).join(" ")}
                                 >
                                   Eksternal
@@ -845,7 +845,7 @@ export function FrmTs063Form({
 
                             {/* 2. Foto bukti */}
                             <div className="border-t border-[#eeeeec] pt-4">
-                              <p className="mb-2 text-xs font-bold text-[#707784]">
+                              <p className="mb-2 text-xs font-bold text-[#78716c]">
                                 Foto bukti <span className="text-red-500">*</span>
                               </p>
                               {state.photos.length === 0 ? (
@@ -893,7 +893,7 @@ export function FrmTs063Form({
                                         onClick={() =>
                                           removePhoto(item.id, photo.fileId)
                                         }
-                                        className="inline-block h-auto shrink gap-0 whitespace-normal rounded-none border-0 bg-transparent p-0 font-normal text-inherit shadow-none hover:bg-transparent hover:text-inherit absolute -right-1 -top-1 grid size-5 place-items-center rounded-full bg-rose-600 text-white shadow"
+                                        className="inline-block h-auto shrink gap-0 whitespace-normal rounded-none border-0 bg-transparent p-0 font-normal text-inherit shadow-none hover:bg-transparent hover:text-inherit absolute -right-1 -top-1 grid size-5 place-items-center rounded-full bg-red-600 text-white shadow"
                                         title="Hapus foto"
                                       >
                                         <Trash2 className="size-3" />
@@ -918,7 +918,7 @@ export function FrmTs063Form({
 
                             {/* 3. TINDAK LANJUT (Dropdown Form Tindak Lanjut) */}
                             <div className="border-t border-[#eeeeec] pt-4">
-                              <p className="mb-2 text-[11px] font-bold text-[#707784] tracking-wider uppercase">
+                              <p className="mb-2 text-[11px] font-bold text-[#78716c] tracking-wider uppercase">
                                 TINDAK LANJUT <span className="text-red-500">*</span>
                               </p>
                               <Select
@@ -936,7 +936,7 @@ export function FrmTs063Form({
                                   <span
                                     className={cn(
                                       "flex-1 text-left truncate text-[#111111]",
-                                      !state.repairForm && "text-[#707784]"
+                                      !state.repairForm && "text-[#78716c]"
                                     )}
                                   >
                                     {state.repairForm
@@ -965,7 +965,7 @@ export function FrmTs063Form({
 
                             {/* 4. Catatan Keterangan Kerusakan (Optional) */}
                             <div>
-                              <p className="mb-1 text-xs font-bold text-[#707784]">
+                              <p className="mb-1 text-xs font-bold text-[#78716c]">
                                 Keterangan Kerusakan (Opsional)
                               </p>
                               <Input
@@ -1006,9 +1006,9 @@ export function FrmTs063Form({
       {/* FOOTER SUBMISSION BAR */}
       <div className="sticky bottom-4 z-20 rounded-2xl border border-[#e6e2de] bg-white/95 p-4 shadow-[0_8px_30px_rgba(17,17,17,0.12)] backdrop-blur-md">
         <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
-          <div className="text-xs text-[#707784]">
+          <div className="text-xs text-[#78716c]">
             {evaluatedCount < totalCount ? (
-              <span className="font-semibold text-rose-600">
+              <span className="font-semibold text-red-600">
                 Lengkapi seluruh item ({evaluatedCount}/{totalCount}) sebelum submit.
               </span>
             ) : damagedCount > 0 ? (

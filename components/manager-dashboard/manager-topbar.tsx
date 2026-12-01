@@ -56,14 +56,14 @@ export function ManagerTopbar({
   }, [userRole])
 
   return (
-    <header className="sticky top-0 z-20 flex h-16 w-full items-center justify-between border-b border-slate-200 bg-white/95 px-4 sm:px-6 backdrop-blur-xs">
+    <header className="sticky top-0 z-20 flex h-16 w-full items-center justify-between border-b border-stone-200 bg-white/95 px-4 sm:px-6 backdrop-blur-xs">
       {/* Left: Sidebar Toggle & Breadcrumb */}
       <div className="flex items-center gap-3">
         {/* Desktop Toggle */}
         <Button variant="ghost"
           type="button"
           onClick={onToggleSidebar}
-          className="inline-block h-auto shrink gap-0 whitespace-normal rounded-none border-0 bg-transparent p-0 font-normal text-inherit shadow-none hover:bg-transparent hover:text-inherit hidden lg:flex size-9 items-center justify-center rounded-lg border border-slate-200 text-slate-600 hover:bg-slate-100 hover:text-slate-900 transition-colors"
+          className="inline-block h-auto shrink gap-0 whitespace-normal rounded-none border-0 bg-transparent p-0 font-normal text-inherit shadow-none hover:bg-transparent hover:text-inherit hidden lg:flex size-9 items-center justify-center rounded-lg border border-stone-200 text-stone-600 hover:bg-stone-100 hover:text-stone-900 transition-colors"
           aria-label="Toggle sidebar"
         >
           <PanelLeft className="size-4" />
@@ -73,7 +73,7 @@ export function ManagerTopbar({
         <Button variant="ghost"
           type="button"
           onClick={onOpenMobileSidebar}
-          className="inline-block h-auto shrink gap-0 whitespace-normal rounded-none border-0 bg-transparent p-0 font-normal text-inherit shadow-none hover:bg-transparent hover:text-inherit flex lg:hidden size-9 items-center justify-center rounded-lg border border-slate-200 text-slate-600 hover:bg-slate-100 hover:text-slate-900 transition-colors"
+          className="inline-block h-auto shrink gap-0 whitespace-normal rounded-none border-0 bg-transparent p-0 font-normal text-inherit shadow-none hover:bg-transparent hover:text-inherit flex lg:hidden size-9 items-center justify-center rounded-lg border border-stone-200 text-stone-600 hover:bg-stone-100 hover:text-stone-900 transition-colors"
           aria-label="Buka menu"
         >
           <Menu className="size-4" />
@@ -81,7 +81,7 @@ export function ManagerTopbar({
 
         {/* Breadcrumb */}
         <div className="flex items-center gap-2 text-sm">
-          <span className="font-bold text-slate-900">Dashboard</span>
+          <span className="font-bold text-stone-900">Dashboard</span>
         </div>
       </div>
 
@@ -92,14 +92,14 @@ export function ManagerTopbar({
           <Button variant="ghost"
             type="button"
             onClick={() => setIsAreaDropdownOpen((prev) => !prev)}
-            className="inline-block h-auto shrink gap-0 whitespace-normal rounded-none border-0 bg-transparent p-0 font-normal text-inherit shadow-none hover:bg-transparent hover:text-inherit flex items-center gap-2 rounded-xl border border-slate-200 bg-white px-3 py-1.5 text-xs font-semibold text-slate-800 shadow-2xs hover:bg-slate-50 transition-colors"
+            className="inline-block h-auto shrink gap-0 whitespace-normal rounded-none border-0 bg-transparent p-0 font-normal text-inherit shadow-none hover:bg-transparent hover:text-inherit flex items-center gap-2 rounded-xl border border-stone-200 bg-white px-3 py-1.5 text-xs font-semibold text-stone-800 shadow-2xs hover:bg-stone-50 transition-colors"
           >
             <span>{areaLabelMap[selectedArea]}</span>
-            <ChevronDown className="size-3.5 text-slate-400" />
+            <ChevronDown className="size-3.5 text-stone-400" />
           </Button>
 
           {isAreaDropdownOpen && (
-            <div className="absolute right-0 mt-1.5 w-44 rounded-xl border border-slate-200 bg-white p-1 shadow-lg ring-1 ring-black/5 z-50">
+            <div className="absolute right-0 mt-1.5 w-44 rounded-xl border border-stone-200 bg-white p-1 shadow-lg ring-1 ring-black/5 z-50">
               {(["ALL", "OFFICE", "WAREHOUSE"] as AreaFilter[]).map((area) => (
                 <Button variant="ghost"
                   key={area}
@@ -111,8 +111,8 @@ export function ManagerTopbar({
                   className={["inline-block h-auto shrink gap-0 whitespace-normal rounded-none border-0 bg-transparent p-0 font-normal text-inherit shadow-none hover:bg-transparent hover:text-inherit", (cn(
                     "flex w-full items-center justify-between rounded-lg px-3 py-2 text-xs font-medium transition-colors",
                     selectedArea === area
-                      ? "bg-slate-100 text-slate-900 font-bold"
-                      : "text-slate-600 hover:bg-slate-50 hover:text-slate-900"
+                      ? "bg-stone-100 text-stone-900 font-bold"
+                      : "text-stone-600 hover:bg-stone-50 hover:text-stone-900"
                   ))].filter(Boolean).join(" ")}
                 >
                   <span>{areaLabelMap[area]}</span>

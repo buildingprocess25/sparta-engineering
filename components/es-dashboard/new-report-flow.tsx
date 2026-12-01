@@ -26,7 +26,7 @@ export function NewReportFlow({ userNik, initialWorkPermitStatus }: NewReportFlo
           </span>
           <div className="min-w-0 flex-1">
             <h2 className="font-semibold text-base sm:text-lg text-[#111111]">Form Izin Kerja</h2>
-            <p className="mt-1 text-sm sm:text-base leading-5 sm:leading-6 text-[#686868]">
+            <p className="mt-1 text-sm sm:text-base leading-5 sm:leading-6 text-[#57534e]">
               Lengkapi form izin kerja (SAT/FRM/MED/003) sesuai klausul keselamatan kerja (SMK3) sebelum melaksanakan inspeksi atau perbaikan non-rutin.
             </p>
           </div>
@@ -83,7 +83,7 @@ export function NewReportFlow({ userNik, initialWorkPermitStatus }: NewReportFlo
           </span>
           <div>
             <h2 className="font-semibold text-base sm:text-lg text-[#111111]">Pilih Aktivitas</h2>
-            <p className="mt-1 text-sm sm:text-base leading-5 sm:leading-6 text-[#686868]">
+            <p className="mt-1 text-sm sm:text-base leading-5 sm:leading-6 text-[#57534e]">
               {hasWorkPermit
                 ? "Cari tugas preventif rutin atau catat temuan di luar jadwal."
                 : "Izin kerja aktif diperlukan untuk mulai mengerjakan checklist atau perbaikan."}
@@ -127,7 +127,7 @@ export function NewReportFlow({ userNik, initialWorkPermitStatus }: NewReportFlo
         </div>
       </section>
 
-      <div className="rounded-xl md:rounded-2xl bg-[#f8f8f8] border border-[#eeeeee] p-3.5 sm:p-4 text-xs sm:text-sm leading-5 sm:leading-6 text-[#686868] flex items-start gap-2.5 sm:gap-3">
+      <div className="rounded-xl md:rounded-2xl bg-[#f8f8f8] border border-[#eeeeee] p-3.5 sm:p-4 text-xs sm:text-sm leading-5 sm:leading-6 text-[#57534e] flex items-start gap-2.5 sm:gap-3">
         <ShieldAlert className="size-4 sm:size-5 text-amber-600 shrink-0 mt-0.5" />
         <div>
           <span className="font-semibold text-[#222]">Kebijakan Keselamatan: </span>

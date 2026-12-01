@@ -131,7 +131,7 @@ export function ReportAreaPicker({
           </span>
           <div>
             <h2 className="font-semibold text-[#111111]">Pilih Area</h2>
-            <p className="mt-1 text-sm leading-5 text-[#686868]">
+            <p className="mt-1 text-sm leading-5 text-[#57534e]">
               Pilih area laporan untuk melanjutkan.
             </p>
           </div>
@@ -153,7 +153,7 @@ export function ReportAreaPicker({
                     "relative min-h-24 rounded-xl border p-3 text-left transition-colors overflow-hidden",
                     isSelected
                       ? "border-[#ff8a2a] bg-[#fff0e3]"
-                      : "border-[#dedede] bg-[#fbfbfb] hover:border-gray-300",
+                      : "border-[#dedede] bg-[#fbfbfb] hover:border-stone-300",
                   ))].filter(Boolean).join(" ")}
                 >
                   <div className="flex items-start justify-between">
@@ -162,7 +162,7 @@ export function ReportAreaPicker({
                   <span className="mt-3 block font-semibold text-[#111111]">
                     {getAreaDisplayName(area)}
                   </span>
-                  <span className="mt-1 block text-xs text-[#686868]">
+                  <span className="mt-1 block text-xs text-[#57534e]">
                     {area.rooms ? `${area.rooms.length} Ruangan` : area.type}
                   </span>
                 </Button>
@@ -170,7 +170,7 @@ export function ReportAreaPicker({
             })}
           </div>
         ) : (
-          <p className="mt-3 rounded-xl border border-[#dedede] bg-[#fbfbfb] p-3 text-sm leading-5 text-[#686868]">
+          <p className="mt-3 rounded-xl border border-[#dedede] bg-[#fbfbfb] p-3 text-sm leading-5 text-[#57534e]">
             <span className="block font-semibold text-[#111111]">
               {areaIssue?.title ?? "Data area belum tersedia"}
             </span>
@@ -190,7 +190,7 @@ export function ReportAreaPicker({
             </span>
             <div>
               <h2 className="font-semibold text-[#111111]">Periode Checklist</h2>
-              <p className="mt-1 text-sm leading-5 text-[#686868]">
+              <p className="mt-1 text-sm leading-5 text-[#57534e]">
                 Pilih periode yang tersedia di {getAreaDisplayName(selectedArea)}.
               </p>
             </div>
@@ -224,7 +224,7 @@ export function ReportAreaPicker({
             <div className="flex flex-1 items-center justify-between">
               <div>
                 <h2 className="font-semibold text-[#111111]">Pilih Ruangan</h2>
-                <p className="mt-0.5 text-sm leading-5 text-[#686868]">
+                <p className="mt-0.5 text-sm leading-5 text-[#57534e]">
                   Pilih ruangan di {getAreaDisplayName(selectedArea)} ({rooms.length} ruangan tersedia).
                 </p>
               </div>
@@ -270,7 +270,7 @@ export function ReportAreaPicker({
             </span>
             <div>
               <h2 className="font-semibold text-[#111111]">Pilih Form Checklist</h2>
-              <p className="mt-1 text-sm leading-5 text-[#686868]">
+              <p className="mt-1 text-sm leading-5 text-[#57534e]">
                 Form yang berlaku di {selectedRoom.name} untuk periode {periodLabels[period]}.
               </p>
             </div>

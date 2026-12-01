@@ -207,7 +207,7 @@ export function DashboardNotifications({ workPermitSnapshotAt }: { workPermitSna
             </span>
             <div className="min-w-0">
               <PopoverTitle className="text-lg font-semibold tracking-tight">Notifikasi</PopoverTitle>
-              <PopoverDescription className="text-zinc-300">
+              <PopoverDescription className="text-stone-300">
                 Izin kerja dan laporan maintenance
               </PopoverDescription>
             </div>

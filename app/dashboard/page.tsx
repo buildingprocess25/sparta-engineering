@@ -100,17 +100,17 @@ export default async function DashboardPage(props: DashboardPageProps) {
         />
       </header>
       <main className="flex flex-1 flex-col items-center justify-center p-6 text-center">
-        <h1 className="mb-2 text-3xl font-bold text-gray-900">
+        <h1 className="mb-2 text-3xl font-bold text-stone-900">
           Dashboard {role}
         </h1>
-        <p className="mb-8 max-w-md text-gray-500">
+        <p className="mb-8 max-w-md text-stone-500">
           Selamat datang, {session?.email as string}. Saat ini Anda login
           dengan role{" "}
           <span className="font-bold text-[#111111]">{role}</span>. Halaman
           khusus untuk role Anda sedang dalam tahap pengembangan.
         </p>
-        <div className="w-full max-w-sm rounded-xl border border-gray-200 bg-white p-6 shadow-sm">
-          <p className="text-sm text-gray-600">
+        <div className="w-full max-w-sm rounded-xl border border-stone-200 bg-white p-6 shadow-sm">
+          <p className="text-sm text-stone-600">
             Fitur pelaporan pekerjaan khusus {role} akan segera hadir di modul
             SPARTA Engineering.
           </p>

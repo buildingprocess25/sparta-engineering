@@ -429,10 +429,10 @@ export function FrmTsm013Form({
       <div className="rounded-2xl border border-[#dedede] bg-white p-5 shadow-sm space-y-4">
         <div className="border-b border-[#f0f0f0] pb-3">
           <div className="flex items-center gap-2">
-            <span className="rounded-md bg-[#fff5eb] px-2 py-0.5 text-[11px] font-bold text-[#ff8a2a] border border-[#ff8a2a]/20">
+            <span className="rounded-md bg-[#fff5eb] px-2 py-0.5 text-[11px] font-bold text-brand-strong border border-[#ff8a2a]/20">
               FRM_TSM_013
             </span>
-            <span className="text-[11px] font-medium text-[#707784]">
+            <span className="text-[11px] font-medium text-[#78716c]">
               {FRM_TSM_013_NRA}
             </span>
           </div>
@@ -443,7 +443,7 @@ export function FrmTsm013Form({
 
         {/* Chemical Dosage Standard Card */}
         <div className="rounded-xl border border-[#e8e8e6] bg-[#fbfbfa] p-3.5 flex items-start gap-3">
-          <div className="grid size-7 place-items-center rounded-lg bg-[#fff5eb] text-[#ff8a2a] shrink-0 mt-0.5">
+          <div className="grid size-7 place-items-center rounded-lg bg-[#fff5eb] text-brand-strong shrink-0 mt-0.5">
             <Beaker className="size-3.5" />
           </div>
           <div className="text-xs text-[#2e333d] leading-relaxed">
@@ -453,7 +453,7 @@ export function FrmTsm013Form({
                 • Pemakaian Tawas: <b className="text-[#111111] font-semibold">1 kg / 1 m³</b>
               </span>
               <span className="inline-flex items-center gap-1">
-                • Pemakaian Kaporit: <b className="text-[#111111] font-semibold">1 kg / 1 m³</b> <span className="text-[#707784] font-normal">(Rasio 1:1)</span>
+                • Pemakaian Kaporit: <b className="text-[#111111] font-semibold">1 kg / 1 m³</b> <span className="text-[#78716c] font-normal">(Rasio 1:1)</span>
               </span>
             </div>
           </div>
@@ -463,8 +463,8 @@ export function FrmTsm013Form({
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
           {/* Baris 1: Lokasi & Tanggal Pengecekan */}
           <div className="space-y-1.5">
-            <Label className="inline-block leading-normal gap-0 select-text flex items-center gap-1.5 text-xs font-semibold text-[#374151]">
-              <Building2 className="size-3.5 text-[#ff8a2a]" />
+            <Label className="inline-block leading-normal gap-0 select-text flex items-center gap-1.5 text-xs font-semibold text-[#44403c]">
+              <Building2 className="size-3.5 text-brand-strong" />
               Lokasi (Branch / Depo / Bulky) <span className="text-red-500">*</span>
             </Label>
             <Input
@@ -475,8 +475,8 @@ export function FrmTsm013Form({
           </div>
 
           <div className="space-y-1.5">
-            <Label htmlFor="tsm013-date" className="inline-block leading-normal gap-0 select-text flex items-center gap-1.5 text-xs font-semibold text-[#374151]">
-              <Calendar className="size-3.5 text-[#ff8a2a]" />
+            <Label htmlFor="tsm013-date" className="inline-block leading-normal gap-0 select-text flex items-center gap-1.5 text-xs font-semibold text-[#44403c]">
+              <Calendar className="size-3.5 text-brand-strong" />
               Tanggal Pengecekan <span className="text-red-500">*</span>
             </Label>
             <SpartaDatePicker
@@ -488,21 +488,21 @@ export function FrmTsm013Form({
 
           {/* Baris 2: Kode Lokasi & Periode */}
           <div className="space-y-1.5">
-            <Label className="inline-block leading-normal gap-0 select-text flex items-center gap-1.5 text-xs font-semibold text-[#374151]">
-              <MapPin className="size-3.5 text-[#ff8a2a]" />
+            <Label className="inline-block leading-normal gap-0 select-text flex items-center gap-1.5 text-xs font-semibold text-[#44403c]">
+              <MapPin className="size-3.5 text-brand-strong" />
               Kode Lokasi (Misal: JZ01)
             </Label>
             <Input
               placeholder="Contoh: JZ01 / WH01"
               value={locationCode}
               onChange={(e) => setLocationCode(e.target.value)}
-              className="h-10 rounded-xl border-[#e5e5e5] bg-white text-xs text-[#111111] placeholder:text-[#9ca3af] focus-visible:ring-[#ff8a2a]"
+              className="h-10 rounded-xl border-[#e5e5e5] bg-white text-xs text-[#111111] placeholder:text-[#78716c] focus-visible:ring-[#ff8a2a]"
             />
           </div>
 
           <div className="space-y-1.5">
-            <Label className="inline-block leading-normal gap-0 select-text flex items-center gap-1.5 text-xs font-semibold text-[#374151]">
-              <Activity className="size-3.5 text-[#ff8a2a]" />
+            <Label className="inline-block leading-normal gap-0 select-text flex items-center gap-1.5 text-xs font-semibold text-[#44403c]">
+              <Activity className="size-3.5 text-brand-strong" />
               Periode Inspeksi
             </Label>
             <Input
@@ -515,15 +515,15 @@ export function FrmTsm013Form({
 
         {/* Baris 3: Catatan Umum Kondisi Water Recycle - 1 Baris Full */}
         <div className="space-y-1.5 pt-1">
-          <Label className="inline-block leading-normal gap-0 select-text flex items-center gap-1.5 text-xs font-semibold text-[#374151]">
-            <FileText className="size-3.5 text-[#ff8a2a]" />
+          <Label className="inline-block leading-normal gap-0 select-text flex items-center gap-1.5 text-xs font-semibold text-[#44403c]">
+            <FileText className="size-3.5 text-brand-strong" />
             Catatan Umum Kondisi Water Recycle
           </Label>
           <Input
             placeholder="Kondisi umum kejernihan air, pompa, ketersediaan tawas/kaporit..."
             value={generalNotes}
             onChange={(e) => setGeneralNotes(e.target.value)}
-            className="h-10 rounded-xl border-[#e5e5e5] bg-white text-xs text-[#111111] placeholder:text-[#9ca3af] focus-visible:ring-[#ff8a2a]"
+            className="h-10 rounded-xl border-[#e5e5e5] bg-white text-xs text-[#111111] placeholder:text-[#78716c] focus-visible:ring-[#ff8a2a]"
           />
         </div>
       </div>
@@ -533,7 +533,7 @@ export function FrmTsm013Form({
         <div className="flex items-center justify-between text-xs">
           <div className="flex items-center gap-2">
             <span className="font-bold text-[#111111]">Kelengkapan Pemeriksaan:</span>
-            <span className="font-medium text-[#707784]">
+            <span className="font-medium text-[#78716c]">
               {evaluatedCount} dari {totalItemsCount} item selesai
             </span>
             {damagedCount > 0 && (
@@ -542,7 +542,7 @@ export function FrmTsm013Form({
               </span>
             )}
           </div>
-          <span className="font-bold text-[#ff8a2a]">{progressPercent}%</span>
+          <span className="font-bold text-brand-strong">{progressPercent}%</span>
         </div>
 
         {/* Progress Bar Line (Solid Orange) */}
@@ -555,12 +555,12 @@ export function FrmTsm013Form({
 
         {/* Full-width Instant Search Input */}
         <div className="relative pt-1">
-          <Search className="absolute left-3 top-3.5 h-4 w-4 text-[#9ca3af]" />
+          <Search className="absolute left-3 top-3.5 h-4 w-4 text-[#78716c]" />
           <Input
             value={searchQuery}
             onChange={(e) => setSearchQuery(e.target.value)}
             placeholder="Cari item pemeriksaan water recycle (misal: ruang filter, pompa, kaporit, pipa)..."
-            className="h-10 w-full rounded-xl border-[#e5e5e5] bg-[#fafafa] pl-9 text-xs text-[#111111] placeholder:text-[#9ca3af] focus-visible:ring-[#ff8a2a]"
+            className="h-10 w-full rounded-xl border-[#e5e5e5] bg-[#fafafa] pl-9 text-xs text-[#111111] placeholder:text-[#78716c] focus-visible:ring-[#ff8a2a]"
           />
         </div>
       </div>
@@ -589,12 +589,12 @@ export function FrmTsm013Form({
                 className="flex items-center justify-between p-4 cursor-pointer select-none bg-[#fafafa] hover:bg-[#f5f5f5] transition-colors border-b border-[#f0f0f0]"
               >
                 <div className="flex items-center gap-3">
-                  <div className="grid h-8 w-8 place-items-center rounded-xl bg-[#fff5eb] text-[#ff8a2a]">
+                  <div className="grid h-8 w-8 place-items-center rounded-xl bg-[#fff5eb] text-brand-strong">
                     <Icon className="h-4 w-4" />
                   </div>
                   <div>
                     <h2 className="text-xs font-bold text-[#111111]">{category.title}</h2>
-                    <span className="text-[11px] text-[#707784]">
+                    <span className="text-[11px] text-[#78716c]">
                       {categoryEvaluated} dari {categoryItems.length} item diperiksa
                     </span>
                   </div>
@@ -614,7 +614,7 @@ export function FrmTsm013Form({
                     Semua OK
                   </Button>
 
-                  <div className="grid h-7 w-7 place-items-center rounded-lg text-[#707784]">
+                  <div className="grid h-7 w-7 place-items-center rounded-lg text-[#78716c]">
                     {isOpen ? (
                       <ChevronUp className="h-4 w-4" />
                     ) : (
@@ -656,8 +656,8 @@ export function FrmTsm013Form({
                                 {item.activity}
                               </span>
                             </div>
-                            <p className="text-[11px] text-[#707784]">
-                              Standar: <span className="text-[#374151] font-medium">{item.conditionDesc}</span>
+                            <p className="text-[11px] text-[#78716c]">
+                              Standar: <span className="text-[#44403c] font-medium">{item.conditionDesc}</span>
                             </p>
                           </div>
 
@@ -680,7 +680,7 @@ export function FrmTsm013Form({
                                 "flex-1 sm:flex-initial rounded-xl border px-3.5 py-1.5 text-xs font-bold transition-all whitespace-nowrap text-center",
                                 itemState.condition === "BAIK" && itemState.actionTaken !== "Tes"
                                   ? "border-emerald-500 bg-emerald-50 text-emerald-700 shadow-xs"
-                                  : "border-[#e8e8e6] bg-[#f5f5f3] text-[#707784] hover:border-[#d0d0d0] hover:text-[#111111]"
+                                  : "border-[#e8e8e6] bg-[#f5f5f3] text-[#78716c] hover:border-[#d0d0d0] hover:text-[#111111]"
                               )].filter(Boolean).join(" ")}
                             >
                               OK (V)
@@ -703,8 +703,8 @@ export function FrmTsm013Form({
                                 className={["inline-block h-auto shrink gap-0 whitespace-normal rounded-none border-0 bg-transparent p-0 font-normal text-inherit shadow-none hover:bg-transparent hover:text-inherit", cn(
                                   "flex-1 sm:flex-initial rounded-xl border px-3.5 py-1.5 text-xs font-bold transition-all whitespace-nowrap text-center",
                                   itemState.condition === "CLEAN"
-                                    ? "border-blue-500 bg-blue-50 text-blue-700 shadow-xs"
-                                    : "border-[#e8e8e6] bg-[#f5f5f3] text-[#707784] hover:border-[#d0d0d0] hover:text-[#111111]"
+                                    ? "border-[#ff8a2a] bg-brand-soft text-brand-strong shadow-xs"
+                                    : "border-[#e8e8e6] bg-[#f5f5f3] text-[#78716c] hover:border-[#d0d0d0] hover:text-[#111111]"
                                 )].filter(Boolean).join(" ")}
                               >
                                 Kuras
@@ -731,7 +731,7 @@ export function FrmTsm013Form({
                                   "flex-1 sm:flex-initial rounded-xl border px-3.5 py-1.5 text-xs font-bold transition-all whitespace-nowrap text-center",
                                   itemState.condition === "ADJUST_OR_ADD"
                                     ? "border-amber-500 bg-amber-50 text-amber-700 shadow-xs"
-                                    : "border-[#e8e8e6] bg-[#f5f5f3] text-[#707784] hover:border-[#d0d0d0] hover:text-[#111111]"
+                                    : "border-[#e8e8e6] bg-[#f5f5f3] text-[#78716c] hover:border-[#d0d0d0] hover:text-[#111111]"
                                 )].filter(Boolean).join(" ")}
                               >
                                 {item.isChemical ? "Tambah" : "Ganti"}
@@ -755,8 +755,8 @@ export function FrmTsm013Form({
                                 className={["inline-block h-auto shrink gap-0 whitespace-normal rounded-none border-0 bg-transparent p-0 font-normal text-inherit shadow-none hover:bg-transparent hover:text-inherit", cn(
                                   "flex-1 sm:flex-initial rounded-xl border px-3.5 py-1.5 text-xs font-bold transition-all whitespace-nowrap text-center",
                                   itemState.condition === "BAIK" && itemState.actionTaken === "Tes"
-                                    ? "border-purple-500 bg-purple-50 text-purple-700 shadow-xs"
-                                    : "border-[#e8e8e6] bg-[#f5f5f3] text-[#707784] hover:border-[#d0d0d0] hover:text-[#111111]"
+                                    ? "border-[#ff8a2a] bg-brand-soft text-brand-strong shadow-xs"
+                                    : "border-[#e8e8e6] bg-[#f5f5f3] text-[#78716c] hover:border-[#d0d0d0] hover:text-[#111111]"
                                 )].filter(Boolean).join(" ")}
                               >
                                 Tes OK
@@ -779,7 +779,7 @@ export function FrmTsm013Form({
                                 "flex-1 sm:flex-initial rounded-xl border px-3.5 py-1.5 text-xs font-bold transition-all whitespace-nowrap text-center",
                                 isDamaged
                                   ? "border-red-500 bg-red-50 text-red-600 shadow-xs"
-                                  : "border-[#e8e8e6] bg-[#f5f5f3] text-[#707784] hover:border-[#d0d0d0] hover:text-[#111111]"
+                                  : "border-[#e8e8e6] bg-[#f5f5f3] text-[#78716c] hover:border-[#d0d0d0] hover:text-[#111111]"
                               )].filter(Boolean).join(" ")}
                             >
                               Nok (X)
@@ -791,7 +791,7 @@ export function FrmTsm013Form({
                         {item.isMeterInput && (
                           <div className="mt-2 rounded-xl border border-[#e8e8e6] bg-[#fafaf9] p-3">
                             <Label className="inline-block leading-normal gap-0 select-text mb-1.5 flex items-center gap-1.5 text-xs font-bold text-[#111111]">
-                              <Gauge className="size-3.5 text-[#ff8a2a]" />
+                              <Gauge className="size-3.5 text-brand-strong" />
                               Angka Meteran Air Terbaca (m³) <span className="text-red-500">*</span>
                             </Label>
                             <Input
@@ -806,7 +806,7 @@ export function FrmTsm013Form({
                                   notes: `Angka Meteran: ${val} m³`,
                                 })
                               }}
-                              className="h-10 rounded-xl border-[#dedede] bg-white text-xs font-semibold text-[#111111] placeholder:text-[#9ca3af] focus-visible:ring-[#ff8a2a]"
+                              className="h-10 rounded-xl border-[#dedede] bg-white text-xs font-semibold text-[#111111] placeholder:text-[#78716c] focus-visible:ring-[#ff8a2a]"
                             />
                           </div>
                         )}
@@ -816,7 +816,7 @@ export function FrmTsm013Form({
                           <div className="mt-5 border-t border-[#eeeeec] pt-4 flex flex-col gap-4">
                             {/* 1. AKAN DIHANDLE */}
                             <div>
-                              <p className="mb-2 text-[11px] font-bold text-[#707784] tracking-wider uppercase">
+                              <p className="mb-2 text-[11px] font-bold text-[#78716c] tracking-wider uppercase">
                                 AKAN DIHANDLE <span className="text-red-500">*</span>
                               </p>
                               <div className="flex rounded-xl bg-[#f5f5f3] p-1">
@@ -827,7 +827,7 @@ export function FrmTsm013Form({
                                     "flex-1 rounded-lg py-2.5 text-[13px] font-semibold transition-all",
                                     itemState.handler === "BES"
                                       ? "bg-[#ff8a2a] text-[#111111] shadow"
-                                      : "text-[#707784] hover:text-[#111111]"
+                                      : "text-[#78716c] hover:text-[#111111]"
                                   )].filter(Boolean).join(" ")}
                                 >
                                   BES
@@ -839,7 +839,7 @@ export function FrmTsm013Form({
                                     "flex-1 rounded-lg py-2.5 text-[13px] font-semibold transition-all",
                                     itemState.handler === "EKSTERNAL"
                                       ? "bg-[#ff8a2a] text-[#111111] shadow"
-                                      : "text-[#707784] hover:text-[#111111]"
+                                      : "text-[#78716c] hover:text-[#111111]"
                                   )].filter(Boolean).join(" ")}
                                 >
                                   Eksternal
@@ -849,7 +849,7 @@ export function FrmTsm013Form({
 
                             {/* 2. Foto bukti */}
                             <div className="border-t border-[#eeeeec] pt-4">
-                              <p className="mb-2 text-xs font-bold text-[#707784]">
+                              <p className="mb-2 text-xs font-bold text-[#78716c]">
                                 Foto bukti <span className="text-red-500">*</span>
                               </p>
                               {itemState.photos.length === 0 ? (
@@ -891,7 +891,7 @@ export function FrmTsm013Form({
                                       <Button variant="ghost"
                                         type="button"
                                         onClick={() => removePhoto(item.id, photo.fileId)}
-                                        className="inline-block h-auto shrink gap-0 whitespace-normal rounded-none border-0 bg-transparent p-0 font-normal text-inherit shadow-none hover:bg-transparent hover:text-inherit absolute -right-1 -top-1 grid size-5 place-items-center rounded-full bg-rose-600 text-white shadow transition-transform hover:scale-110 active:scale-95"
+                                        className="inline-block h-auto shrink gap-0 whitespace-normal rounded-none border-0 bg-transparent p-0 font-normal text-inherit shadow-none hover:bg-transparent hover:text-inherit absolute -right-1 -top-1 grid size-5 place-items-center rounded-full bg-red-600 text-white shadow transition-transform hover:scale-110 active:scale-95"
                                         title="Hapus foto"
                                       >
                                         <Trash2 className="size-3" />
@@ -914,7 +914,7 @@ export function FrmTsm013Form({
 
                             {/* 3. TINDAK LANJUT */}
                             <div className="border-t border-[#eeeeec] pt-4">
-                              <p className="mb-2 text-[11px] font-bold text-[#707784] tracking-wider uppercase">
+                              <p className="mb-2 text-[11px] font-bold text-[#78716c] tracking-wider uppercase">
                                 TINDAK LANJUT <span className="text-red-500">*</span>
                               </p>
                               <Select
@@ -933,7 +933,7 @@ export function FrmTsm013Form({
                                 }
                               >
                                 <SelectTrigger className="w-full h-11 rounded-xl border-[#e8e8e6] bg-white text-[13px] text-[#111111] focus:ring-[#ff8a2a] focus:ring-offset-0">
-                                  <span className={cn("flex-1 text-left truncate", !itemState.repairForm && "text-[#707784]")}>
+                                  <span className={cn("flex-1 text-left truncate", !itemState.repairForm && "text-[#78716c]")}>
                                     {itemState.repairForm
                                       ? FOLLOW_UP_OPTIONS.find((o) => o.id === itemState.repairForm)?.label || itemState.repairForm
                                       : "Pilih form tindak lanjut"}
@@ -955,14 +955,14 @@ export function FrmTsm013Form({
 
                             {/* 4. KETERANGAN */}
                             <div className="border-t border-[#eeeeec] pt-4">
-                              <p className="mb-2 text-[11px] font-bold text-[#707784] tracking-wider uppercase">
+                              <p className="mb-2 text-[11px] font-bold text-[#78716c] tracking-wider uppercase">
                                 KETERANGAN <span className="text-red-500">*</span>
                               </p>
                               <Textarea
                                 value={itemState.notes}
                                 onChange={(e) => updateItem(item.id, { notes: e.target.value })}
                                 placeholder="Jelaskan kondisi kerusakan atau temuan water recycle secara detail..."
-                                className="field-sizing-fixed min-h-0 w-full min-h-[80px] rounded-xl border border-[#e8e8e6] bg-white p-3 text-[13px] text-[#111111] shadow-[0_2px_8px_rgba(17,17,17,0.02)] outline-none placeholder:text-[#a0a5ad] focus-visible:border-[#ff8a2a]/50 focus-visible:ring-3 focus-visible:ring-[#ff8a2a]/20 resize-y"
+                                className="field-sizing-fixed min-h-0 w-full min-h-[80px] rounded-xl border border-[#e8e8e6] bg-white p-3 text-[13px] text-[#111111] shadow-[0_2px_8px_rgba(17,17,17,0.02)] outline-none placeholder:text-[#78716c] focus-visible:border-[#ff8a2a]/50 focus-visible:ring-3 focus-visible:ring-[#ff8a2a]/20 resize-y"
                               />
                             </div>
                           </div>
@@ -979,7 +979,7 @@ export function FrmTsm013Form({
 
       {/* Bottom Submit Actions */}
       <div className="flex flex-col sm:flex-row items-center justify-between gap-3 rounded-2xl border border-[#dedede] bg-white p-4 shadow-sm">
-        <div className="text-xs text-[#707784] text-center sm:text-left">
+        <div className="text-xs text-[#78716c] text-center sm:text-left">
           {evaluatedCount === totalItemsCount ? (
             <span className="flex items-center gap-1.5 text-emerald-600 font-semibold">
               <Check className="h-4 w-4" />

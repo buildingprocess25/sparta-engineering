@@ -227,7 +227,7 @@ export function ActivityHistoryView({
                         </Card>
                       </Link>
                     )) : (
-                      <p className="rounded-xl border border-slate-200 bg-white p-4 text-sm text-slate-700">
+                      <p className="rounded-xl border border-stone-200 bg-white p-4 text-sm text-stone-700">
                         {query || (!isRevisionTab && objectFilter !== "ALL")
                           ? "Laporan tidak ditemukan."
                           : isRevisionTab ? "Tidak ada laporan perlu revisi." : "Belum ada laporan terkirim."}
@@ -239,16 +239,16 @@ export function ActivityHistoryView({
                 {/* Looping dari shape history (List of history cards matching mobile invoice reference) */}
                 <div hidden={isReportTab} className="space-y-3 pt-1">
                   {filteredTasks.length === 0 ? (
-                    <div className="flex flex-col items-center justify-center rounded-xl border border-dashed border-slate-200 bg-white p-7 text-center shadow-2xs">
+                    <div className="flex flex-col items-center justify-center rounded-xl border border-dashed border-stone-200 bg-white p-7 text-center shadow-2xs">
                       {activeTab === "COMPLETED" ? (
                         <>
-                          <div className="flex size-11 items-center justify-center rounded-xl bg-slate-100 text-slate-400">
+                          <div className="flex size-11 items-center justify-center rounded-xl bg-stone-100 text-stone-400">
                             <FileText className="size-5" />
                           </div>
-                          <h4 className="mt-2.5 text-sm font-bold text-slate-800">
+                          <h4 className="mt-2.5 text-sm font-bold text-stone-800">
                             Belum Ada Hasil Preventif
                           </h4>
-                          <p className="mt-1 max-w-xs text-xs text-slate-500">
+                          <p className="mt-1 max-w-xs text-xs text-stone-500">
                             {searchQuery
                               ? "Tidak ada hasil preventif yang sesuai dengan kata kunci pencarian Anda."
                               : "Tugas checklist yang sudah Anda kirim bulan ini akan tercatat di sini."}
@@ -259,10 +259,10 @@ export function ActivityHistoryView({
                           <div className="flex size-11 items-center justify-center rounded-xl bg-emerald-50 text-emerald-600">
                             <Sparkles className="size-5" />
                           </div>
-                          <h4 className="mt-2.5 text-sm font-bold text-slate-800">
+                          <h4 className="mt-2.5 text-sm font-bold text-stone-800">
                             Tidak Ada Tugas Terlewat!
                           </h4>
-                          <p className="mt-1 max-w-xs text-xs text-slate-500">
+                          <p className="mt-1 max-w-xs text-xs text-stone-500">
                             {searchQuery
                               ? "Tidak ada riwayat terlewat yang sesuai dengan pencarian Anda."
                               : "Luar biasa! Seluruh jadwal checklist Anda tertib sesuai batas waktu."}
@@ -282,18 +282,18 @@ export function ActivityHistoryView({
                         const cardInner = (
                           <div className="flex items-center justify-between gap-3 p-3">
                             {/* Left Icon */}
-                            <div className="flex size-10 shrink-0 items-center justify-center rounded-lg bg-slate-100 text-slate-700">
+                            <div className="flex size-10 shrink-0 items-center justify-center rounded-lg bg-stone-100 text-stone-700">
                               {task.objectType === "EQUIPMENT" ? (
-                                <Wrench className="size-4.5 text-slate-700" />
+                                <Wrench className="size-4.5 text-stone-700" />
                               ) : (
-                                <Building2 className="size-4.5 text-slate-700" />
+                                <Building2 className="size-4.5 text-stone-700" />
                               )}
                             </div>
 
                             {/* Middle Details */}
                             <div className="min-w-0 flex-1">
                               <div className="flex items-center justify-between gap-2">
-                                <h4 className="text-sm font-bold text-slate-900 truncate">
+                                <h4 className="text-sm font-bold text-stone-900 truncate">
                                   {task.objectName}
                                 </h4>
                                 <Badge variant="outline">
@@ -302,7 +302,7 @@ export function ActivityHistoryView({
                               </div>
 
                               {/* Subtitle with form code & branch */}
-                              <p className="text-[11px] text-slate-500 truncate mt-0.5">
+                              <p className="text-[11px] text-stone-500 truncate mt-0.5">
                                 {task.formCode.split("_")[0]}
                                 {task.branchName ? ` · ${task.branchName}` : ""}
                               </p>
@@ -317,16 +317,16 @@ export function ActivityHistoryView({
                                   )}
                                 </div>
 
-                                <div className="text-[11px] text-slate-500">
+                                <div className="text-[11px] text-stone-500">
                                   {isCompleted ? (
                                     <span>
                                       Preventif:{" "}
-                                      <span className="font-semibold text-slate-700">
+                                      <span className="font-semibold text-stone-700">
                                         {formatDateTime(task.completedAt)}
                                       </span>
                                     </span>
                                   ) : (
-                                    <span className="text-rose-600 font-medium">
+                                    <span className="text-red-600 font-medium">
                                       Batas: {formatDate(task.targetDate)}
                                     </span>
                                   )}
@@ -335,19 +335,19 @@ export function ActivityHistoryView({
                             </div>
 
                             {/* Right Chevron */}
-                            <div className="shrink-0 pl-1 text-slate-300">
+                            <div className="shrink-0 pl-1 text-stone-300">
                               {hasLink ? (
-                                <ChevronRight className="size-4 text-slate-400 transition-transform group-hover:translate-x-0.5 group-hover:text-[#ff8a2a]" />
+                                <ChevronRight className="size-4 text-stone-400 transition-transform group-hover:translate-x-0.5 group-hover:text-brand-strong" />
                               ) : null}
                             </div>
                           </div>
                         )
 
                         const containerClass = cn(
-                          "group relative overflow-hidden rounded-xl border border-slate-200/80 bg-white shadow-2xs transition-all duration-200",
+                          "group relative overflow-hidden rounded-xl border border-stone-200/80 bg-white shadow-2xs transition-all duration-200",
                           hasLink
                             ? "hover:border-[#ff8a2a]/60 hover:shadow-xs cursor-pointer"
-                            : "hover:border-slate-300"
+                            : "hover:border-stone-300"
                         )
 
                         if (hasLink && taskHref) {
@@ -369,7 +369,7 @@ export function ActivityHistoryView({
 
                   {/* Total Footer */}
                   {filteredTasks.length > 0 && (
-                    <div className="flex items-center justify-between pt-2 text-[11px] sm:text-xs text-slate-400">
+                    <div className="flex items-center justify-between pt-2 text-[11px] sm:text-xs text-stone-400">
                       <span>
                         Menampilkan {filteredTasks.length} riwayat {activeTab === "COMPLETED" ? "preventif" : "terlewat"}
                       </span>

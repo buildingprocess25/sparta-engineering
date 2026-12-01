@@ -117,7 +117,7 @@ export default async function ReportDetailPage({
   }
 
   return (
-    <div className="min-h-screen bg-[#f8fafc] text-slate-900 font-sans antialiased selection:bg-[#ff8a2a]/20 selection:text-black">
+    <div className="min-h-screen bg-[#fafaf9] text-stone-900 font-sans antialiased selection:bg-[#ff8a2a]/20 selection:text-black">
       <ManagerSidebar userEmail={userEmail} userRole={userRole} />
 
       <div className="flex min-h-screen flex-col lg:pl-60 transition-all duration-200">

@@ -29,7 +29,7 @@ export function DashboardHeader({
             {title}
           </h1>
           {countBadge !== undefined && (
-            <span className="rounded-md bg-slate-200/80 px-1.5 py-0.5 text-xs font-semibold text-slate-700">
+            <span className="rounded-md bg-stone-200/80 px-1.5 py-0.5 text-xs font-semibold text-stone-700">
               {countBadge}
             </span>
           )}

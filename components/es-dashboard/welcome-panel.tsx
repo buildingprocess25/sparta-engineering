@@ -16,7 +16,7 @@ export function WelcomePanel({ user }: WelcomePanelProps) {
           <h2 className="text-balance text-2xl font-semibold leading-tight text-[#111111] md:text-3xl">
             Selamat datang, {displayName}
           </h2>
-          <p className="mt-2 max-w-48 sm:max-w-md md:max-w-lg text-sm leading-6 text-slate-600 md:text-base">
+          <p className="mt-2 max-w-48 sm:max-w-md md:max-w-lg text-sm leading-6 text-stone-600 md:text-base">
             Pilih alur kerja untuk {areaLabel}.
           </p>
           <div className="mt-5 inline-flex rounded-full border border-[#ff8a2a]/20 bg-[#ff8a2a]/10 px-4 py-2 text-xs font-semibold text-orange-800">

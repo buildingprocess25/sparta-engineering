@@ -28,7 +28,7 @@ export function PlaceholderScreen({
             {title}
           </h2>
 
-          <p className="max-w-xs text-sm text-zinc-400">
+          <p className="max-w-xs text-sm text-stone-400">
             Halaman ini sedang dalam tahap pengembangan (Under Construction).
             Fitur akan segera tersedia.
           </p>

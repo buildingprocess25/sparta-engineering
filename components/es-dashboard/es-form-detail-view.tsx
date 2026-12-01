@@ -441,7 +441,7 @@ export function EsFormDetailView({
         </Link>
 
         <div className="flex flex-col items-center text-center">
-          <span className="text-[10px] font-bold uppercase tracking-wider text-[#707784]">
+          <span className="text-[10px] font-bold uppercase tracking-wider text-[#78716c]">
             Detail Laporan
           </span>
           <span className="font-mono text-xs font-bold text-[#111111]">
@@ -466,18 +466,18 @@ export function EsFormDetailView({
           </div>
         )}
         {isRejected && (
-          <section className="space-y-2 rounded-xl border border-rose-200 bg-rose-50 p-4">
-            <h2 className="text-sm font-bold text-rose-900">Ditolak Permanen</h2>
+          <section className="space-y-2 rounded-xl border border-red-200 bg-red-50 p-4">
+            <h2 className="text-sm font-bold text-red-900">Ditolak Permanen</h2>
             {latestRejection && (
-              <p className="text-xs font-medium text-rose-950">
+              <p className="text-xs font-medium text-red-950">
                 Oleh {REVIEW_ROLE_LABELS[latestRejection.role] ?? (latestRejection.role || "Reviewer")} · {latestRejection.actorName}
                 {latestRejection.decidedAt ? ` · ${formatIndoWib(latestRejection.decidedAt)}` : ""}
               </p>
             )}
-            <p className="whitespace-pre-wrap break-words text-sm text-slate-800">
+            <p className="whitespace-pre-wrap break-words text-sm text-stone-800">
               {latestRejection?.notes || "Alasan penolakan tidak tersimpan."}
             </p>
-            <p className="text-xs text-slate-700">
+            <p className="text-xs text-stone-700">
               Laporan ini ditutup dan tidak dapat diedit atau dikirim ulang. Riwayat tetap tersimpan.
             </p>
           </section>
@@ -492,10 +492,10 @@ export function EsFormDetailView({
                 {activeRevision.requestedAt ? ` · ${formatIndoWib(activeRevision.requestedAt)}` : ""}
               </p>
             )}
-            <p className="whitespace-pre-wrap break-words text-sm text-slate-800">
+            <p className="whitespace-pre-wrap break-words text-sm text-stone-800">
               {activeRevision?.reason ?? "Alasan revisi sebelumnya tidak tersimpan."}
             </p>
-            <p className="text-xs text-slate-700">
+            <p className="text-xs text-stone-700">
               Setelah diperbaiki, laporan kembali ke reviewer yang meminta revisi dengan nomor laporan yang sama.
             </p>
             {revisionUrl && canEditRevision && (
@@ -516,13 +516,13 @@ export function EsFormDetailView({
               </div>
             )}
             {followUpRevisionUrl && canEditRevision && (
-              <p className="text-xs text-slate-600">
+              <p className="text-xs text-stone-600">
                 Pilih &quot;Perbaiki Form 014/065 Saja&quot; bila revisi hanya menyangkut estimasi atau rincian spare part. Hasil checklist dan foto tidak berubah.
               </p>
             )}
             {revisionUrl && !canEditRevision && (
               <div className="space-y-2">
-                <p className="text-sm text-slate-700">Revisi ini mencakup pemeriksaan ulang atau pekerjaan fisik di lapangan. Aktifkan Izin Kerja bulan ini untuk memperbaiki laporan.</p>
+                <p className="text-sm text-stone-700">Revisi ini mencakup pemeriksaan ulang atau pekerjaan fisik di lapangan. Aktifkan Izin Kerja bulan ini untuk memperbaiki laporan.</p>
                 <Button nativeButton={false} size="lg" variant="outline" render={<Link href="/dashboard/reports/new/work-permit" />}>
                   Buka Izin Kerja
                 </Button>
@@ -662,7 +662,7 @@ export function EsFormDetailView({
                   role={executionFeedback.isError ? "alert" : "status"}
                   className={cn(
                     "text-xs font-semibold",
-                    executionFeedback.isError ? "text-rose-700" : "text-emerald-700",
+                    executionFeedback.isError ? "text-red-700" : "text-emerald-700",
                   )}
                 >
                   {executionFeedback.message}
@@ -675,19 +675,19 @@ export function EsFormDetailView({
         <div className="overflow-hidden rounded-2xl border border-[#dedede] bg-white p-4 shadow-xs">
           <div className="flex items-start justify-between gap-3 border-b border-[#f0f0f0] pb-3">
             <div>
-              <span className="inline-block rounded bg-[#fff0e3] px-2 py-0.5 text-[10px] font-bold uppercase text-[#ff8a2a]">
+              <span className="inline-block rounded bg-[#fff0e3] px-2 py-0.5 text-[10px] font-bold uppercase text-brand-strong">
                 {formCode}
               </span>
               <h1 className="mt-1 text-base font-extrabold text-[#111111] leading-snug">
                 {formTitle}
               </h1>
-              <p className="mt-0.5 text-xs text-[#707784]">
+              <p className="mt-0.5 text-xs text-[#78716c]">
                 Target: <span className="font-semibold text-[#111111]">{targetName}</span>
               </p>
             </div>
             <div className="flex flex-col items-end shrink-0">
               <span className="inline-flex items-center gap-1 rounded-md bg-[#f5f5f3] border border-[#e8e8e6] px-2 py-1 text-[11px] font-bold text-[#111111]">
-                <Calendar className="size-3 text-[#ff8a2a]" />
+                <Calendar className="size-3 text-brand-strong" />
                 {periodLabel}
               </span>
             </div>
@@ -696,39 +696,39 @@ export function EsFormDetailView({
           {/* Metadata Grid (Read-Only) */}
           <div className="mt-3 grid grid-cols-2 gap-2 text-xs">
             <div className="rounded-xl bg-[#faf9f8] border border-[#eae8e4] p-2.5">
-              <span className="text-[10px] font-medium text-[#888888]">Waktu Submit</span>
+              <span className="text-[10px] font-medium text-[#78716c]">Waktu Submit</span>
               <p className="mt-0.5 font-semibold text-[#111111]">{formattedDate} WIB</p>
             </div>
             <div className="rounded-xl bg-[#faf9f8] border border-[#eae8e4] p-2.5">
-              <span className="text-[10px] font-medium text-[#888888]">Teknisi / PIC</span>
+              <span className="text-[10px] font-medium text-[#78716c]">Teknisi / PIC</span>
               <p className="mt-0.5 font-semibold text-[#111111] truncate">{report.author.name}</p>
             </div>
             {payload.unitNo && (
               <div className="rounded-xl bg-[#faf9f8] border border-[#eae8e4] p-2.5">
-                <span className="text-[10px] font-medium text-[#888888]">Nomor Unit</span>
+                <span className="text-[10px] font-medium text-[#78716c]">Nomor Unit</span>
                 <p className="mt-0.5 font-semibold text-[#111111]">{payload.unitNo}</p>
               </div>
             )}
             {payload.unitBrand && (
               <div className="rounded-xl bg-[#faf9f8] border border-[#eae8e4] p-2.5">
-                <span className="text-[10px] font-medium text-[#888888]">Merk / Model</span>
+                <span className="text-[10px] font-medium text-[#78716c]">Merk / Model</span>
                 <p className="mt-0.5 font-semibold text-[#111111]">{payload.unitBrand}</p>
               </div>
             )}
             {payload.hourMeter && (
               <div className="rounded-xl bg-[#faf9f8] border border-[#eae8e4] p-2.5">
-                <span className="text-[10px] font-medium text-[#888888]">Hour Meter</span>
+                <span className="text-[10px] font-medium text-[#78716c]">Hour Meter</span>
                 <p className="mt-0.5 font-semibold text-[#111111]">{payload.hourMeter}</p>
               </div>
             )}
             {report.finalPdfDriveUrl && (
               <div className="rounded-xl bg-[#faf9f8] border border-[#eae8e4] p-2.5">
-                <span className="text-[10px] font-medium text-[#888888]">Dokumen PDF</span>
+                <span className="text-[10px] font-medium text-[#78716c]">Dokumen PDF</span>
                 <a
                   href={report.finalPdfDriveUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="mt-0.5 inline-flex items-center gap-1 font-semibold text-[#ff8a2a] hover:underline"
+                  className="mt-0.5 inline-flex items-center gap-1 font-semibold text-brand-strong hover:underline"
                 >
                   <span>Buka di Drive</span>
                   <ExternalLink className="size-2.5" />
@@ -775,7 +775,7 @@ export function EsFormDetailView({
           <div className="flex items-center justify-between">
             <div>
               <span className="font-bold text-[#111111]">Total Titik Periksa</span>
-              <p className="text-[11px] text-[#707784]">
+              <p className="text-[11px] text-[#78716c]">
                 {completeness.filledItems}
                 {completeness.expectedItems ? ` / ${completeness.expectedItems}` : ""} item checklist
               </p>
@@ -785,7 +785,7 @@ export function EsFormDetailView({
                 {conditionStats.baik} Baik
               </span>
               {conditionStats.rusak > 0 && (
-                <span className="rounded-md bg-rose-100 px-2 py-0.5 font-bold text-rose-800 text-[11px]">
+                <span className="rounded-md bg-red-100 px-2 py-0.5 font-bold text-red-800 text-[11px]">
                   {conditionStats.rusak} Bermasalah
                 </span>
               )}
@@ -817,13 +817,13 @@ export function EsFormDetailView({
 
         {/* Search Bar */}
         <div className="relative">
-          <Search className="absolute left-3 top-1/2 -translate-y-1/2 size-4 text-[#888888]" />
+          <Search className="absolute left-3 top-1/2 -translate-y-1/2 size-4 text-[#78716c]" />
           <Input
             type="text"
             value={searchQuery}
             onChange={(e) => setSearchQuery(e.target.value)}
             placeholder="Cari item checklist..."
-            className="h-10 w-full rounded-xl border border-[#e8e8e6] bg-white pl-9 pr-3 text-xs text-[#111111] shadow-2xs outline-none placeholder:text-[#a0a5ad] focus:border-[#ff8a2a]/50 focus:ring-2 focus:ring-[#ff8a2a]/20"
+            className="h-10 w-full rounded-xl border border-[#e8e8e6] bg-white pl-9 pr-3 text-xs text-[#111111] shadow-2xs outline-none placeholder:text-[#78716c] focus:border-[#ff8a2a]/50 focus:ring-2 focus:ring-[#ff8a2a]/20"
           />
         </div>
 
@@ -843,25 +843,25 @@ export function EsFormDetailView({
                 <Button variant="ghost"
                   type="button"
                   onClick={() => toggleCategory(cat.id)}
-                  className="inline-block h-auto shrink gap-0 whitespace-normal rounded-none border-0 bg-transparent p-0 font-normal text-inherit shadow-none hover:bg-transparent hover:text-inherit flex w-full items-center justify-between border-b border-[#f0f0f0] bg-white p-3.5 text-left transition-colors hover:bg-gray-50/80"
+                  className="inline-block h-auto shrink gap-0 whitespace-normal rounded-none border-0 bg-transparent p-0 font-normal text-inherit shadow-none hover:bg-transparent hover:text-inherit flex w-full items-center justify-between border-b border-[#f0f0f0] bg-white p-3.5 text-left transition-colors hover:bg-stone-50/80"
                 >
                   <div className="flex items-center gap-2.5">
-                    <div className="flex size-8 items-center justify-center rounded-lg bg-[#fff0e3] text-[#ff8a2a]">
+                    <div className="flex size-8 items-center justify-center rounded-lg bg-[#fff0e3] text-brand-strong">
                       <Icon className="size-4" />
                     </div>
                     <div>
                       <h2 className="text-xs font-bold text-[#111111]">{cat.title}</h2>
-                      <p className="text-[11px] text-[#707784]">{catItems.length} item periksa</p>
+                      <p className="text-[11px] text-[#78716c]">{catItems.length} item periksa</p>
                     </div>
                   </div>
                   <div className="flex items-center gap-2">
-                    <span className="rounded-md border border-[#dedede] bg-[#fbfbfb] px-2 py-0.5 text-[10px] font-bold text-[#707784]">
+                    <span className="rounded-md border border-[#dedede] bg-[#fbfbfb] px-2 py-0.5 text-[10px] font-bold text-[#78716c]">
                       {cat.badge}
                     </span>
                     {isOpen ? (
-                      <ChevronUp className="size-4 text-[#888888]" />
+                      <ChevronUp className="size-4 text-[#78716c]" />
                     ) : (
-                      <ChevronDown className="size-4 text-[#888888]" />
+                      <ChevronDown className="size-4 text-[#78716c]" />
                     )}
                   </div>
                 </Button>
@@ -875,11 +875,11 @@ export function EsFormDetailView({
                       const photos = Array.isArray(item.photos) ? item.photos : []
                       const pillClasses: Record<typeof display.tone, string> = {
                         ok: "border-emerald-200 bg-emerald-50 text-emerald-700",
-                        danger: "border-rose-200 bg-rose-50 text-rose-700",
+                        danger: "border-red-200 bg-red-50 text-red-700",
                         urgent: "border-red-300 bg-red-100 text-red-900",
                         warning: "border-amber-200 bg-amber-50 text-amber-800",
-                        info: "border-sky-200 bg-sky-50 text-sky-800",
-                        neutral: "border-slate-200 bg-slate-100 text-slate-700",
+                        info: "border-orange-200 bg-brand-soft text-brand-strong",
+                        neutral: "border-stone-200 bg-stone-100 text-stone-700",
                       }
 
                       return (
@@ -889,7 +889,7 @@ export function EsFormDetailView({
                             <div>
                               <p className="text-xs font-bold text-[#111111]">{item.label}</p>
                               {item.id && (
-                                <p className="text-[10px] text-[#888888] font-mono">
+                                <p className="text-[10px] text-[#78716c] font-mono">
                                   ID: {item.id}
                                 </p>
                               )}
@@ -909,10 +909,10 @@ export function EsFormDetailView({
 
                           {/* Damage & Action Details (if not good) */}
                           {isAction && (
-                            <div className="rounded-xl border border-rose-100 bg-rose-50/30 p-3 space-y-3">
+                            <div className="rounded-xl border border-red-100 bg-red-50/30 p-3 space-y-3">
                               {/* AKAN DIHANDLE */}
                               <div>
-                                <span className="text-[10px] font-bold uppercase tracking-wider text-[#707784]">
+                                <span className="text-[10px] font-bold uppercase tracking-wider text-[#78716c]">
                                   Akan Dihandle
                                 </span>
                                 <div className="mt-1 flex gap-2">
@@ -920,7 +920,7 @@ export function EsFormDetailView({
                                     className={cn(
                                       "inline-block rounded-lg px-3 py-1 text-xs font-bold",
                                       item.handler === "EKSTERNAL"
-                                        ? "bg-gray-100 text-gray-400"
+                                        ? "bg-stone-100 text-stone-400"
                                         : "bg-[#ff8a2a] text-[#111111] shadow-xs"
                                     )}
                                   >
@@ -936,7 +936,7 @@ export function EsFormDetailView({
 
                               {/* FOTO BUKTI */}
                               <div>
-                                <span className="text-[10px] font-bold uppercase tracking-wider text-[#707784]">
+                                <span className="text-[10px] font-bold uppercase tracking-wider text-[#78716c]">
                                   Foto Bukti Kerusakan ({photos.length})
                                 </span>
                                 {photos.length > 0 ? (
@@ -972,7 +972,7 @@ export function EsFormDetailView({
                                     ))}
                                   </div>
                                 ) : (
-                                  <p className="mt-1 text-xs text-slate-500 italic">
+                                  <p className="mt-1 text-xs text-stone-500 italic">
                                     Tidak ada foto bukti.
                                   </p>
                                 )}
@@ -981,7 +981,7 @@ export function EsFormDetailView({
                               {/* KETERANGAN */}
                               {item.notes && (
                                 <div>
-                                  <span className="text-[10px] font-bold uppercase tracking-wider text-[#707784]">
+                                  <span className="text-[10px] font-bold uppercase tracking-wider text-[#78716c]">
                                     Keterangan
                                   </span>
                                   <div className="mt-1 rounded-lg border border-[#e8e8e6] bg-white p-2.5 text-xs text-[#111111] leading-relaxed">
@@ -1051,10 +1051,10 @@ export function EsFormDetailView({
                           onClick={() => setPreviewPhoto({ itemLabel: `${group.label} (${idx + 1})`, url: photo.url })}
                           className="inline-block h-auto shrink gap-0 whitespace-normal rounded-none border-0 bg-transparent p-0 font-normal text-inherit shadow-none hover:bg-transparent hover:text-inherit flex min-w-0 flex-col gap-1 text-left cursor-zoom-in"
                         >
-                          <span className="relative block aspect-square w-full overflow-hidden rounded-lg border border-slate-200 bg-white">
+                          <span className="relative block aspect-square w-full overflow-hidden rounded-lg border border-stone-200 bg-white">
                             <Image unoptimized src={photo.url} alt={group.label} fill sizes="120px" className="object-cover" />
                           </span>
-                          <span className="break-words text-[10px] font-medium text-slate-700">{group.label} ({idx + 1})</span>
+                          <span className="break-words text-[10px] font-medium text-stone-700">{group.label} ({idx + 1})</span>
                         </Button>
                       )),
                     )}
@@ -1062,12 +1062,12 @@ export function EsFormDetailView({
                 </div>
               )}
               {storedEvidence.form065 && (
-                <div className="rounded-xl border border-indigo-200 bg-indigo-50/50 p-3 flex flex-col gap-2">
-                  <p className="font-bold text-indigo-950">
+                <div className="rounded-xl border border-stone-200 bg-stone-100/50 p-3 flex flex-col gap-2">
+                  <p className="font-bold text-stone-950">
                     Serah Terima Unit (Form 065): {storedEvidence.form065.handoverRecipient}
                   </p>
                   {storedEvidence.form065.handoverNotes && (
-                    <p className="text-slate-700">{storedEvidence.form065.handoverNotes}</p>
+                    <p className="text-stone-700">{storedEvidence.form065.handoverNotes}</p>
                   )}
                   <div className="grid grid-cols-3 gap-2">
                     {[
@@ -1081,10 +1081,10 @@ export function EsFormDetailView({
                           onClick={() => setPreviewPhoto({ itemLabel: `${group.label} (${idx + 1})`, url: photo.url })}
                           className="inline-block h-auto shrink gap-0 whitespace-normal rounded-none border-0 bg-transparent p-0 font-normal text-inherit shadow-none hover:bg-transparent hover:text-inherit flex min-w-0 flex-col gap-1 text-left cursor-zoom-in"
                         >
-                          <span className="relative block aspect-square w-full overflow-hidden rounded-lg border border-slate-200 bg-white">
+                          <span className="relative block aspect-square w-full overflow-hidden rounded-lg border border-stone-200 bg-white">
                             <Image unoptimized src={photo.url} alt={group.label} fill sizes="120px" className="object-cover" />
                           </span>
-                          <span className="break-words text-[10px] font-medium text-slate-700">{group.label} ({idx + 1})</span>
+                          <span className="break-words text-[10px] font-medium text-stone-700">{group.label} ({idx + 1})</span>
                         </Button>
                       )),
                     )}
@@ -1107,14 +1107,14 @@ export function EsFormDetailView({
                   const entry = event.entry
                   return (
                     <div key={`app-${idx}`} className="flex flex-col gap-0.5 border-l-2 border-emerald-400 pl-3">
-                      <span className="font-bold text-slate-900">
+                      <span className="font-bold text-stone-900">
                         {entry.decision === "approve"
                           ? `Disetujui ${entry.role} (${entry.actorName})`
                           : entry.decision === "reject_revision"
                             ? `Minta Revisi ${entry.role} (${entry.actorName})`
                             : `Ditolak permanen ${entry.role} (${entry.actorName})`}
                       </span>
-                      <span className="text-[11px] text-slate-500">
+                      <span className="text-[11px] text-stone-500">
                         {formatIndoWib(entry.decidedAt)}
                         {entry.reportVersion ? ` · Versi laporan ${entry.reportVersion}` : ""}
                         {entry.notes ? ` · "${entry.notes}"` : ""}
@@ -1124,11 +1124,11 @@ export function EsFormDetailView({
                 }
                 const entry = event.entry
                 return (
-                  <div key={`exec-${idx}`} className="flex flex-col gap-0.5 border-l-2 border-blue-400 pl-3">
-                    <span className="font-bold text-slate-900">
+                  <div key={`exec-${idx}`} className="flex flex-col gap-0.5 border-l border-stone-300 pl-3">
+                    <span className="font-bold text-stone-900">
                       {entry.actionLabel} · {entry.actorName} ({entry.actorNik})
                     </span>
-                    <span className="text-[11px] text-slate-500">
+                    <span className="text-[11px] text-stone-500">
                       {formatIndoWib(entry.performedAt)}
                       {entry.referenceNo ? ` · Ref: ${entry.referenceNo}` : ""}
                       {entry.notes ? ` · ${entry.notes}` : ""}

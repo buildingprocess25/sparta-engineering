@@ -36,16 +36,16 @@ export function ReportChoiceCard({
         {active ? (
           <Check className="size-5 shrink-0 text-[#a64f00]" aria-hidden="true" />
         ) : (
-          <ArrowRight className="size-5 shrink-0 text-[#b2b2b2] transition-transform group-hover:translate-x-1 group-hover:text-[#ff8a2a]" aria-hidden="true" />
+          <ArrowRight className="size-5 shrink-0 text-[#b2b2b2] transition-transform group-hover:translate-x-1 group-hover:text-brand-strong" aria-hidden="true" />
         )}
       </div>
 
       {/* Title & Description */}
       <div className="min-w-0 flex-1 md:mt-4 md:w-full">
-        <span className="block font-semibold text-[#111111] text-sm md:text-base transition-colors group-hover:text-[#ff8a2a]">
+        <span className="block font-semibold text-[#111111] text-sm md:text-base transition-colors group-hover:text-brand-strong">
           {title}
         </span>
-        <span className="mt-1 block text-xs md:text-sm leading-5 text-[#686868]">
+        <span className="mt-1 block text-xs md:text-sm leading-5 text-[#57534e]">
           {description}
         </span>
       </div>

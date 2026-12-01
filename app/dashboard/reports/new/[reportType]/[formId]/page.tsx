@@ -168,7 +168,7 @@ function unavailable(
       title={title}
       description={description}
     >
-      <div className="rounded-2xl border border-[#dedede] bg-white p-4 text-sm leading-6 text-[#686868] shadow-sm">
+      <div className="rounded-2xl border border-[#dedede] bg-white p-4 text-sm leading-6 text-[#57534e] shadow-sm">
         {existingReportCode ? (
           <div className="flex flex-wrap items-center gap-3">
             <Link
@@ -420,13 +420,13 @@ export default async function DynamicFormPage({
       description={isRepair && formId !== "frm-tsm-004" ? "Pilih item yang rusak dan wajib sertakan foto." : meta.description}
     >
       {revision && (
-        <div className="mb-4 space-y-1 rounded-xl border border-orange-200 bg-orange-50 p-4 text-sm text-slate-800">
+        <div className="mb-4 space-y-1 rounded-xl border border-orange-200 bg-orange-50 p-4 text-sm text-stone-800">
           <p className="font-semibold">{roomName || area.name} · {periodKey}</p>
           <p className="whitespace-pre-wrap break-words">{revision.revisions[0]?.reason ?? "Alasan revisi sebelumnya tidak tersimpan."}</p>
         </div>
       )}
       {revision && (
-        <div className="mb-4 space-y-2 rounded-xl border border-slate-200 bg-white p-4 text-sm text-slate-800">
+        <div className="mb-4 space-y-2 rounded-xl border border-stone-200 bg-white p-4 text-sm text-stone-800">
           {reviewerFieldWork ? (
             <p>
               <span className="font-semibold">Reviewer meminta pemeriksaan ulang atau pekerjaan fisik di lapangan.</span>{" "}
@@ -450,7 +450,7 @@ export default async function DynamicFormPage({
                 <span className="font-semibold">Revisi administratif.</span>{" "}
                 Koreksi catatan, kesalahan input, estimasi, atau penambahan foto bukti pekerjaan yang sudah dilakukan tidak memerlukan izin kerja baru.
               </p>
-              <p className="text-slate-600">
+              <p className="text-stone-600">
                 Jika Anda melakukan pemeriksaan ulang, pengukuran baru, atau pekerjaan fisik, pilih opsi di bawah sebelum mengubah isian. Izin kerja aktif wajib.
               </p>
               {activePermit ? (
@@ -469,7 +469,7 @@ export default async function DynamicFormPage({
       {activePermit && (!revision || fieldWorkRevision) && (
         <div className="mb-4 flex flex-col sm:flex-row sm:items-center justify-between gap-2 rounded-xl border border-emerald-200 bg-emerald-50/90 px-4 py-2.5 text-xs text-emerald-900 shadow-2xs">
           <div className="flex items-center gap-2">
-            <span className="font-semibold text-slate-700">Nomor Izin Kerja K3 (MED/003):</span>
+            <span className="font-semibold text-stone-700">Nomor Izin Kerja K3 (MED/003):</span>
             <span className="font-mono font-bold text-emerald-950 bg-emerald-100/90 px-2 py-0.5 rounded border border-emerald-300">
               {activePermit.permitCode}
             </span>

@@ -114,35 +114,35 @@ export function ReportCompletionSuccess({
 
             <dl className="grid grid-cols-1 gap-y-3.5 sm:grid-cols-2 sm:gap-x-6 sm:gap-y-4 text-xs">
               <div>
-                <dt className="text-[#888888] font-medium">Nomor Laporan</dt>
+                <dt className="text-[#78716c] font-medium">Nomor Laporan</dt>
                 <dd className="mt-1 font-mono text-sm font-bold text-[#111111]">
                   {reportCode}
                 </dd>
               </div>
 
               <div>
-                <dt className="text-[#888888] font-medium">Target / Objek</dt>
+                <dt className="text-[#78716c] font-medium">Target / Objek</dt>
                 <dd className="mt-1 font-semibold text-[#111111] truncate">
                   {targetName}
                 </dd>
               </div>
 
               <div>
-                <dt className="text-[#888888] font-medium">Cabang & Teknisi</dt>
+                <dt className="text-[#78716c] font-medium">Cabang & Teknisi</dt>
                 <dd className="mt-1 font-semibold text-[#111111]">
                   {branchName} • {authorName}
                 </dd>
               </div>
 
               <div>
-                <dt className="text-[#888888] font-medium">Waktu Submit</dt>
+                <dt className="text-[#78716c] font-medium">Waktu Submit</dt>
                 <dd className="mt-1 font-semibold text-[#111111]">
                   {formattedDate} WIB
                 </dd>
               </div>
 
               <div className="sm:col-span-2 border-t border-[#eae8e4] pt-3">
-                <dt className="text-[#888888] font-medium">Form Tindak Lanjut</dt>
+                <dt className="text-[#78716c] font-medium">Form Tindak Lanjut</dt>
                 <dd className="mt-1">
                   {followUpType === "014" ? (
                     <div className="inline-flex flex-wrap items-center gap-2 rounded-xl bg-orange-50 border border-orange-200/80 px-3 py-1.5 text-xs text-orange-950 font-semibold">
@@ -155,11 +155,11 @@ export function ReportCompletionSuccess({
                       )}
                     </div>
                   ) : followUpType === "065" ? (
-                    <div className="inline-flex flex-wrap items-center gap-2 rounded-xl bg-blue-50 border border-blue-200/80 px-3 py-1.5 text-xs text-blue-950 font-semibold">
-                      <Wrench className="size-3.5 text-blue-600" />
+                    <div className="inline-flex flex-wrap items-center gap-2 rounded-xl bg-stone-100 border border-stone-200/80 px-3 py-1.5 text-xs text-stone-950 font-semibold">
+                      <Wrench className="size-3.5 text-stone-600" />
                       <span>Form Penggantian Spare Part (065)</span>
                       {typeof followUpSummary?.itemsCount065 === "number" && (
-                        <span className="rounded-md bg-blue-200/70 px-2 py-0.5 text-[11px] font-bold text-blue-900">
+                        <span className="rounded-md bg-stone-200/70 px-2 py-0.5 text-[11px] font-bold text-stone-900">
                           {followUpSummary.itemsCount065} Item Part / Unit
                         </span>
                       )}

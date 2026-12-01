@@ -30,7 +30,7 @@ export default function Home() {
             />
             <div className="flex flex-col leading-tight">
               <span className="text-sm font-bold tracking-wide text-white">SPARTA</span>
-              <span className="text-[10px] font-medium text-zinc-400">Engineering</span>
+              <span className="text-[10px] font-medium text-stone-400">Engineering</span>
             </div>
           </div>
         </div>
@@ -48,7 +48,7 @@ export default function Home() {
             Pusat Pelaporan Engineering
           </h1>
 
-          <p className="mt-5 max-w-2xl text-base leading-7 text-zinc-300 sm:text-lg">
+          <p className="mt-5 max-w-2xl text-base leading-7 text-stone-300 sm:text-lg">
             Kelola checklist, temuan perbaikan, dan approval pekerjaan
             engineering dalam satu alur kerja yang rapi dan mudah ditelusuri.
           </p>
@@ -56,12 +56,12 @@ export default function Home() {
           <div className="mt-8 flex flex-col gap-3 sm:flex-row">
             <Link
               href="/login"
-              className="inline-flex h-12 items-center justify-center gap-2 rounded-lg bg-orange-500 px-6 text-sm font-bold text-zinc-950 shadow-lg shadow-orange-950/25 transition hover:bg-orange-400"
+              className="inline-flex h-12 items-center justify-center gap-2 rounded-lg bg-orange-500 px-6 text-sm font-bold text-stone-950 shadow-lg shadow-orange-950/25 transition hover:bg-orange-400"
             >
               Login
               <ArrowRight className="size-4" />
             </Link>
-            <Button variant="ghost" className="inline-block h-auto shrink gap-0 whitespace-normal rounded-none border-0 bg-transparent p-0 font-normal text-inherit shadow-none hover:bg-transparent hover:text-inherit inline-flex h-12 items-center justify-center gap-2 rounded-lg border border-white/15 bg-white/5 px-6 text-sm font-semibold text-zinc-100 transition hover:bg-white/10">
+            <Button variant="ghost" className="inline-block h-auto shrink gap-0 whitespace-normal rounded-none border-0 bg-transparent p-0 font-normal text-inherit shadow-none hover:bg-transparent hover:text-inherit inline-flex h-12 items-center justify-center gap-2 rounded-lg border border-white/15 bg-white/5 px-6 text-sm font-semibold text-stone-100 transition hover:bg-white/10">
               <BookOpen className="size-4" />
               User Manual
             </Button>
@@ -82,7 +82,7 @@ export default function Home() {
         </section>
       </main>
 
-      <footer className="px-4 pb-6 text-center text-xs text-zinc-500">
+      <footer className="px-4 pb-6 text-center text-xs text-stone-500">
         © 2026 Building Maintenance & Energy System
       </footer>
     </div>
