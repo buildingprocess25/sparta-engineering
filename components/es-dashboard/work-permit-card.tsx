@@ -231,6 +231,23 @@ export function WorkPermitCard({
                   Ajukan Lebih Awal <ArrowRight data-icon="inline-end" />
                 </Link>
               )}
+              {/* V14.6G.3: next-month permit returned for revision or rejected permanently. */}
+              {permit.nextMonthPermit?.status === "NEEDS_REVISION" && (
+                <Link
+                  href={`/dashboard/reports/new/work-permit?mode=revise&permitCode=${encodeURIComponent(permit.nextMonthPermit.permitCode)}&source=todo&next=dashboard`}
+                  className={buttonVariants({ variant: "outline" })}
+                >
+                  Revisi Izin Kerja <ArrowRight data-icon="inline-end" />
+                </Link>
+              )}
+              {permit.nextMonthPermit?.status === "REJECTED" && (
+                <Link
+                  href={`${permitFormHref}&mode=new&period=${encodeURIComponent(permit.nextMonthPeriod || "")}`}
+                  className={buttonVariants({ variant: "outline" })}
+                >
+                  Ajukan Izin Baru <ArrowRight data-icon="inline-end" />
+                </Link>
+              )}
             </div>
           </CardFooter>
         )}

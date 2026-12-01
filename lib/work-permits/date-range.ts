@@ -10,6 +10,13 @@ function toDate(value: Date | string | null | undefined) {
   return Number.isFinite(date.getTime()) ? date : null
 }
 
+/** Last calendar day of a `YYYY-MM` period, as `YYYY-MM-DD` (default end date of a monthly permit). */
+export function lastDayOfWorkPermitPeriod(period: string) {
+  const [year, month] = period.split("-").map(Number)
+  if (!year || !month) return ""
+  return new Date(Date.UTC(year, month, 0)).toISOString().slice(0, 10)
+}
+
 /** "1 Desember 2026" or "1 Desember 2026 – 5 Desember 2026"; legacy permits show one date. */
 export function formatWorkPermitDateRange(start: Date | string, end?: Date | string | null) {
   const from = toDate(start)

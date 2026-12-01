@@ -124,6 +124,11 @@ dan **Tanggal Selesai**, berdampingan dengan Jam Mulai/Jam Selesai.
 - Server: tanggal selesai wajib format `YYYY-MM-DD`, tidak boleh sebelum tanggal
   mulai, dan harus berada di bulan periode izin (izin berlaku satu bulan
   kalender). Klien lama tanpa tanggal selesai → disimpan sama dengan tanggal mulai.
+- Nilai awal form mengikuti masa berlaku izin (satu bulan kalender): Tanggal
+  Mulai = hari ini untuk Bulan Berjalan atau tanggal 1 untuk Bulan Depan, Tanggal
+  Selesai = **hari terakhir bulan periode**. Keduanya tetap dapat diubah bila
+  pekerjaan hanya beberapa hari; menggeser Tanggal Mulai melewati Tanggal Selesai
+  ikut menggeser Tanggal Selesai. Form revisi memuat tanggal yang tersimpan.
 - Izin lama (`workEndDate` kosong) ditampilkan sebagai satu tanggal.
 - Tampilan rentang (`formatWorkPermitDateRange`): form baca, antrean dan detail
   Manager, ekspor Excel, halaman tautan P2K3/Sekretaris, email, dan PDF
@@ -153,6 +158,11 @@ persyaratan keselamatan sebelum bekerja.
   putaran lama tidak dapat dipakai walaupun izin kembali ke tahap yang sama.
 - Alasan revisi/penolakan dari Manager, P2K3/Delegate, maupun Sekretaris tampil
   di kartu izin BES dan banner form revisi (entri keputusan terakhir).
+- Bagian "Izin bulan depan" pada kartu izin BES menyediakan tombol yang sama:
+  **Revisi Izin Kerja** untuk izin bulan depan berstatus `NEEDS_REVISION`, dan
+  **Ajukan Izin Baru** bila izin bulan depan `REJECTED` (selain **Ajukan Lebih
+  Awal** bila belum ada izin bulan depan). Semua alur dapat dijalankan dari kartu
+  dan lonceng notifikasi tanpa mengetik alamat halaman.
 - **Satu izin per periode**: pengajuan baru ditolak server bila pemohon sudah
   memiliki izin periode yang sama berstatus `PENDING_*`, `NEEDS_REVISION`, atau
   `APPROVED`. Izin `REJECTED` tidak menghalangi pengajuan baru.

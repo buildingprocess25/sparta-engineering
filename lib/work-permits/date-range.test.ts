@@ -1,6 +1,6 @@
 import assert from "node:assert/strict"
 import { test } from "node:test"
-import { formatWorkPermitDateRange, resolveWorkPermitEndDate } from "./date-range"
+import { formatWorkPermitDateRange, lastDayOfWorkPermitPeriod, resolveWorkPermitEndDate } from "./date-range"
 
 const start = new Date("2026-12-01T00:00:00.000Z")
 
@@ -16,6 +16,13 @@ test("work permit end date: missing means one day, otherwise not before start an
   assert.equal(resolveWorkPermitEndDate(start, "2027-01-02", "2026-12").ok, false) // outside the permit month
   assert.equal(resolveWorkPermitEndDate(start, "2026-02-30", "2026-02").ok, false) // not a calendar date
   assert.equal(resolveWorkPermitEndDate(start, "5-12-2026", "2026-12").ok, false)
+})
+
+test("a monthly permit defaults to the last day of its period", () => {
+  assert.equal(lastDayOfWorkPermitPeriod("2026-12"), "2026-12-31")
+  assert.equal(lastDayOfWorkPermitPeriod("2027-02"), "2027-02-28")
+  assert.equal(lastDayOfWorkPermitPeriod("2028-02"), "2028-02-29")
+  assert.equal(lastDayOfWorkPermitPeriod("invalid"), "")
 })
 
 test("work permit dates display as a range, legacy permits as one date", () => {
