@@ -23,7 +23,8 @@ import {
   SelectTrigger,
 } from "@/components/ui/select"
 import { cn } from "@/lib/utils"
-import { submitWorkPermitAction } from "@/lib/actions/work-permit"
+import { toast } from "sonner"
+import { resubmitWorkPermitAction, submitWorkPermitAction } from "@/lib/actions/work-permit"
 import { getWorkPermitPeriod } from "@/lib/work-permits/active-period"
 import {
   getNextWorkPermitPeriod,
@@ -47,17 +48,19 @@ export type WorkPermitFullData = {
   picSat: string
   kontraktor: string | null
   workDate: string
+  workEndDate?: string | null
   duration: string
   workers: Prisma.JsonValue
   safetyPayload: Prisma.JsonValue
   catatanPasca: string | null
-  status: "PENDING_MANAGER" | "PENDING_P2K3" | "PENDING_SECRETARY" | "APPROVED" | "REJECTED" | "COMPLETED"
+  status: "PENDING_MANAGER" | "PENDING_P2K3" | "PENDING_SECRETARY" | "APPROVED" | "NEEDS_REVISION" | "REJECTED" | "COMPLETED"
   applicantNik: string
   applicantSignedAt: string
   managerNik: string | null
   managerSignedAt: string | null
   managerNotes: string | null
   approvalHistory?: Prisma.JsonValue
+  updatedAt?: string
   applicant?: {
     name: string
     NIK: string
@@ -82,6 +85,8 @@ type FrmMed003FormProps = {
   isReadOnly?: boolean
   initialData?: WorkPermitFullData | null
   historyHref?: string
+  /** V14.6G.3: resubmit a permit returned with "Minta Revisi" (same number, period locked). */
+  revision?: { id: string; version: string; reason: string; actorLabel: string }
 }
 
 function parseBooleanMap(raw: unknown, defaults: Record<string, boolean> = {}): Record<string, boolean> {
@@ -111,6 +116,7 @@ export function FrmMed003Form({
   isReadOnly = false,
   initialData,
   historyHref,
+  revision,
 }: FrmMed003FormProps) {
   const router = useRouter()
   const searchParams = useSearchParams()
@@ -196,6 +202,20 @@ export function FrmMed003Form({
     }
     return today
   })
+
+  // Tanggal selesai pekerjaan (izin lama tanpa tanggal selesai = satu hari)
+  const [tanggalSelesai, setTanggalSelesai] = React.useState(() => {
+    if (initialData?.workEndDate) {
+      try {
+        return new Date(initialData.workEndDate).toISOString().split("T")[0]
+      } catch {}
+    }
+    return tanggal
+  })
+  const changeTanggalMulai = (value: string) => {
+    setTanggal(value)
+    if (!tanggalSelesai || tanggalSelesai < value) setTanggalSelesai(value)
+  }
 
   // Format jam: Jam Mulai & Jam Selesai
   const [jamMulai, setJamMulai] = React.useState(parsedJamMulai)
@@ -337,13 +357,14 @@ export function FrmMed003Form({
     const durationText =
       jamMulai && jamSelesai ? `${jamMulai} - ${jamSelesai}` : jamMulai || jamSelesai || "1 Hari"
 
-    // Save permit to database
-    const result = await submitWorkPermitAction({
+    // Save permit to database (V14.6G.3: a revision updates the same permit)
+    const input = {
       kegiatan,
       lokasi,
       picSat,
       kontraktor,
       workDate: tanggal,
+      workEndDate: tanggalSelesai,
       duration: durationText,
       targetPeriod,
       workers: workers.filter((w) => w.trim().length > 0),
@@ -356,12 +377,21 @@ export function FrmMed003Form({
       apd: { items: apdItems, lainnya: apdLainnya },
       fireProtection: { items: fireProtectionItems, lainnya: fireLainnya },
       catatanPasca,
-    })
+    }
+    const result = revision
+      ? await resubmitWorkPermitAction(revision.id, revision.version, input)
+      : await submitWorkPermitAction(input)
+    if (!result.ok) {
+      toast.error(result.error || "Izin kerja belum dapat disimpan.")
+      setIsSubmitting(false)
+      return
+    }
+    if (revision) toast.success("Revisi izin kerja dikirim. Persetujuan dimulai lagi dari Manager.")
 
     // Also sync permit to sessionStorage for immediate client availability
     const permitData = {
       userNik,
-      permitCode: result.ok ? result.workPermit?.permitCode : undefined,
+      permitCode: "workPermit" in result ? result.workPermit?.permitCode : undefined,
       formNo: "SAT/FRM/MED/003_Rev:000_180225",
       kegiatan,
       lokasi,
@@ -374,7 +404,7 @@ export function FrmMed003Form({
       jamMulai,
       jamSelesai,
       workers: workers.filter((w) => w.trim().length > 0),
-      status: result.ok ? result.workPermit?.status : "PENDING_MANAGER",
+      status: "workPermit" in result ? result.workPermit?.status : "PENDING_MANAGER",
       submittedAt: new Date().toISOString(),
     }
 
@@ -445,6 +475,8 @@ export function FrmMed003Form({
                       ? "bg-orange-100 text-orange-900 border-orange-200"
                       : initialData.status === "PENDING_SECRETARY"
                       ? "bg-purple-100 text-purple-900 border-purple-200"
+                      : initialData.status === "NEEDS_REVISION"
+                      ? "bg-amber-100 text-amber-900 border-amber-200"
                       : initialData.status === "REJECTED"
                       ? "bg-rose-100 text-rose-900 border-rose-200"
                       : "bg-slate-100 text-slate-800 border-slate-200"
@@ -458,8 +490,10 @@ export function FrmMed003Form({
                     ? "Menunggu Approval P2K3 / Delegate"
                     : initialData.status === "PENDING_SECRETARY"
                     ? "Menunggu Approval Sekretaris P2K3"
+                    : initialData.status === "NEEDS_REVISION"
+                    ? "Perlu Revisi"
                     : initialData.status === "REJECTED"
-                    ? "Ditolak / Perlu Revisi"
+                    ? "Ditolak Permanen"
                     : "Selesai"}
                 </span>
                 <span className="font-mono text-xs font-semibold text-slate-500">
@@ -477,6 +511,23 @@ export function FrmMed003Form({
                         : ""
                     }. Tampilan ini berstatus Read-Only.`
                   : "Dokumen formulir izin kerja K3 tersimpan (Mode Read-Only)."}
+              </p>
+            </div>
+          </div>
+        </div>
+      ) : revision ? (
+        <div role="status" className="rounded-2xl border border-amber-300 bg-amber-50 p-4 text-amber-950 shadow-xs">
+          <div className="flex items-start gap-3">
+            <ShieldCheck className="size-5 shrink-0 text-amber-600 mt-0.5" />
+            <div className="text-sm">
+              <span className="font-semibold block">
+                Revisi Izin Kerja {initialData?.permitCode}
+              </span>
+              <p className="mt-1 text-xs leading-relaxed">
+                <strong>Diminta revisi oleh {revision.actorLabel}:</strong> {revision.reason || "-"}
+              </p>
+              <p className="mt-1 text-xs leading-relaxed text-amber-800">
+                Nomor izin dan periode tetap. Setelah dikirim ulang, persetujuan dimulai lagi dari Manager, lalu P2K3/Delegate dan Sekretaris P2K3.
               </p>
             </div>
           </div>
@@ -530,7 +581,7 @@ export function FrmMed003Form({
             </span>
           </div>
 
-          {!isReadOnly && (
+          {!isReadOnly && !revision && (
             <div className="mt-3 flex items-center gap-2 pt-2.5 border-t border-amber-200/60 flex-wrap">
               <span className="text-[11px] sm:text-xs font-semibold text-slate-700">Pilihan Periode:</span>
               <Button variant="ghost"
@@ -538,6 +589,7 @@ export function FrmMed003Form({
                 onClick={() => {
                   setTargetPeriod(currentPeriod)
                   setTanggal(today)
+                  setTanggalSelesai(today)
                 }}
                 className={["inline-block h-auto shrink gap-0 whitespace-normal rounded-none border-0 bg-transparent p-0 font-normal text-inherit shadow-none hover:bg-transparent hover:text-inherit", cn(
                   "rounded-lg px-2.5 py-1 text-xs font-bold transition-all border cursor-pointer",
@@ -560,6 +612,7 @@ export function FrmMed003Form({
                 onClick={() => {
                   setTargetPeriod(nextPeriod)
                   setTanggal(`${nextPeriod}-01`)
+                  setTanggalSelesai(`${nextPeriod}-01`)
                 }}
                 className={["inline-block h-auto shrink gap-0 whitespace-normal rounded-none border-0 bg-transparent p-0 font-normal text-inherit shadow-none hover:bg-transparent hover:text-inherit", cn(
                   "rounded-lg px-2.5 py-1 text-xs font-bold transition-all border cursor-pointer",
@@ -666,21 +719,41 @@ export function FrmMed003Form({
             </Select>
           </div>
 
-          <Field className="gap-2">
-            <FieldLabel htmlFor="med003-work-date">
+          <fieldset className="min-w-0 space-y-2">
+            <legend className="text-sm font-medium">
               Tanggal Pekerjaan
-              <span className="text-destructive">*</span>
-            </FieldLabel>
+              <span className="text-destructive"> *</span>
+            </legend>
 
-            <SpartaDatePicker
-              id="med003-work-date"
-              value={tanggal}
-              onChange={setTanggal}
-              required
-              disabled={isReadOnly}
-              readOnly={isReadOnly}
-            />
-          </Field>
+            <div className="grid grid-cols-2 gap-2">
+              <Field className="min-w-0 gap-1.5">
+                <FieldLabel htmlFor="med003-work-date" className="text-xs text-muted-foreground">
+                  Tanggal Mulai
+                </FieldLabel>
+                <SpartaDatePicker
+                  id="med003-work-date"
+                  value={tanggal}
+                  onChange={changeTanggalMulai}
+                  required
+                  disabled={isReadOnly}
+                  readOnly={isReadOnly}
+                />
+              </Field>
+              <Field className="min-w-0 gap-1.5">
+                <FieldLabel htmlFor="med003-work-end-date" className="text-xs text-muted-foreground">
+                  Tanggal Selesai
+                </FieldLabel>
+                <SpartaDatePicker
+                  id="med003-work-end-date"
+                  value={tanggalSelesai}
+                  onChange={setTanggalSelesai}
+                  required
+                  disabled={isReadOnly}
+                  readOnly={isReadOnly}
+                />
+              </Field>
+            </div>
+          </fieldset>
 
           <fieldset className="min-w-0 space-y-2">
             <legend className="text-sm font-medium">
@@ -1375,6 +1448,10 @@ export function FrmMed003Form({
           >
             {isSubmitting ? (
               "Menyimpan Izin Kerja..."
+            ) : revision ? (
+              <>
+                Kirim Ulang Izin Kerja <ArrowRight className="size-4" />
+              </>
             ) : (
               <>
                 Simpan & Lanjut ke Pilih Area <ArrowRight className="size-4" />

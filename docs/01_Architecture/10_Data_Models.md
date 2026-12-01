@@ -226,9 +226,16 @@ Relasi:
 Manager → P2K3 atau Delegate → Sekretaris P2K3 → APPROVED. `APPROVED` saja tanpa
 bukti ketiga tahap tidak cukup untuk menjadi izin aktif.
 
+V14.6G.3 menambahkan `NEEDS_REVISION` (migration `20261201000100_work_permit_needs_revision`,
+hanya `ALTER TYPE ... ADD VALUE`, tanpa perubahan data). Izin `NEEDS_REVISION` dapat
+diedit pemohon dan dikirim ulang dengan `permitCode` yang sama; `approvalHistory`
+mencatat keputusan `NEEDS_REVISION` dan entri `RESUBMITTED`. Persetujuan hanya
+dihitung dari putaran setelah `RESUBMITTED` terakhir. `REJECTED` = tolak permanen.
+
 | Field WorkPermit | Tipe | Keterangan |
 |---|---|---|
 | applicantName | String? | Snapshot nama akun saat pengajuan; nullable untuk data lama |
+| workEndDate | DateTime? (@db.Date) | Tanggal selesai pekerjaan; `workDate` = tanggal mulai. Null pada izin lama (= satu hari). Harus ≥ tanggal mulai dan di bulan periode izin |
 | approvalHistory | Json, default [] | Audit server: stage, actorNik, actorName, accountRole, approvalRole, decision, notes, decidedAt |
 | applicantNotificationReadAt | DateTime? (@db.Timestamptz(3)) | Waktu BES menandai notifikasi persetujuan akhir sebagai dibaca. Null berarti belum dibaca untuk izin yang telah mendapat persetujuan lengkap. |
 
@@ -270,7 +277,7 @@ manual di kertas tidak diisi atau dipalsukan oleh aplikasi.
 | targetStage | WorkPermitStatus | PENDING_P2K3 atau PENDING_SECRETARY |
 | expiresAt | DateTime | Batas waktu kedaluwarsa tautan |
 | usedAt | DateTime? | Timestamp saat token digunakan (menjamin single-use) |
-| decision | String? | Keputusan yang diambil (APPROVED / REJECTED) |
+| decision | String? | Keputusan yang diambil (APPROVED / NEEDS_REVISION / REJECTED) |
 | notes | String? | Catatan saat pengambilan keputusan |
 | createdAt | DateTime | Waktu pembuatan token |
 

@@ -63,6 +63,7 @@ const permitTones: Record<string, SpartaStatusTone> = {
   PENDING_SECRETARY: "coordinator",
   APPROVED: "success",
   COMPLETED: "success",
+  NEEDS_REVISION: "warning",
   REJECTED: "danger",
   EXPIRED: "danger",
 }

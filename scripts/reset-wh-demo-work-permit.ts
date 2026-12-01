@@ -15,7 +15,7 @@ config({
 const pendingDemoPermits = {
   applicantNik: DEMO_ACCOUNTS.find((account) => account.key === "bes")!.nik,
   applicant: { branchName: DEMO_BRANCH },
-  status: { in: ["PENDING_MANAGER", "PENDING_P2K3", "PENDING_SECRETARY"] },
+  status: { in: ["PENDING_MANAGER", "PENDING_P2K3", "PENDING_SECRETARY", "NEEDS_REVISION"] },
   reports: { none: {} },
 } satisfies Prisma.WorkPermitWhereInput
 

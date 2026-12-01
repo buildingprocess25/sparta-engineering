@@ -36,11 +36,14 @@ export type WorkPermitStatusData = {
     | "PENDING_P2K3"
     | "PENDING_SECRETARY"
     | "APPROVED"
+    | "NEEDS_REVISION"
     | "REJECTED"
     | "COMPLETED"
     | "EXPIRED"
     | null
   pdfAvailable?: boolean
+  /** V14.6G.3: latest "Minta Revisi" / "Tolak Permanen" decision. */
+  returnReason?: { decision: string; notes: string; actor: string } | null
   kegiatan: string
   lokasi: string
   managerNotes?: string | null
@@ -59,6 +62,7 @@ export type WorkPermitStatusData = {
       | "PENDING_P2K3"
       | "PENDING_SECRETARY"
       | "APPROVED"
+      | "NEEDS_REVISION"
       | "REJECTED"
       | "COMPLETED"
     targetPeriod: string
@@ -85,7 +89,7 @@ export function WorkPermitCard({
   const nextPeriod = formatWorkPermitMonth(permit?.nextMonthPeriod)
   const Icon = isFinal
     ? CheckCircle2
-    : status === "REJECTED"
+    : status === "REJECTED" || status === "NEEDS_REVISION"
       ? XCircle
       : isPending || status === "EXPIRED"
         ? Clock
@@ -101,11 +105,20 @@ export function WorkPermitCard({
     description = isPending
       ? "Checklist dapat dimulai setelah seluruh persetujuan lengkap dan periode izin berlaku."
       : "Gunakan izin ini untuk checklist dan perbaikan pada periode yang tercantum."
-  } else if (status === "REJECTED") {
+  } else if (status === "NEEDS_REVISION" && permit?.permitCode) {
+    // V14.6G.3: same permit number, opened for editing and resubmitted.
     action = "Revisi Izin Kerja"
-    description =
-      permit?.managerNotes ||
-      "Periksa kembali isian izin sebelum mengajukan ulang."
+    href = `/dashboard/reports/new/work-permit?mode=revise&permitCode=${encodeURIComponent(permit.permitCode)}&source=todo&next=dashboard`
+    description = `Diminta revisi${permit.returnReason?.actor ? ` oleh ${permit.returnReason.actor}` : ""}: ${
+      permit.returnReason?.notes || permit.managerNotes || "periksa kembali isian izin."
+    }`
+  } else if (status === "REJECTED") {
+    // Tolak Permanen closes this permit; a new permit (new number) is needed.
+    action = "Ajukan Izin Baru"
+    href = `${permitFormHref}&mode=new&period=${encodeURIComponent(permit?.targetPeriod || "")}`
+    description = `Ditolak permanen${permit?.returnReason?.actor ? ` oleh ${permit.returnReason.actor}` : ""}: ${
+      permit?.returnReason?.notes || permit?.managerNotes || "-"
+    }. Ajukan izin baru untuk periode ini.`
   } else if (status === "EXPIRED") {
     action = "Ajukan Izin Baru"
     href = `${permitFormHref}&mode=new&period=${encodeURIComponent(permit?.targetPeriod || "")}`

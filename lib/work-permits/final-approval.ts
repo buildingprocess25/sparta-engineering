@@ -1,4 +1,5 @@
 import type { Prisma } from "@/generated/prisma"
+import { currentApprovalRound } from "./revision"
 
 export const finalizedPermitStatuses = ["APPROVED", "COMPLETED"] as const
 
@@ -28,9 +29,11 @@ export function getFinalWorkPermitApproval(permit: {
   )
     return null
 
+  // V14.6G.3: approvals from a round that ended in "Minta Revisi" are not printed.
+  const round = currentApprovalRound(permit.approvalHistory)
   const approvals: Approval[] = []
   for (const stage of stages) {
-    const entry = permit.approvalHistory.findLast(
+    const entry = round.findLast(
       (item) =>
         item !== null &&
         typeof item === "object" &&

@@ -1,6 +1,7 @@
 import { PDFDocument, PageSizes, StandardFonts, rgb } from "pdf-lib"
 import type { WorkPermit } from "@/generated/prisma"
 import { getWorkPermitPeriod } from "./active-period"
+import { formatWorkPermitDateRange } from "./date-range"
 import type { getFinalWorkPermitApproval } from "./final-approval"
 
 type Approval = NonNullable<ReturnType<typeof getFinalWorkPermitApproval>>
@@ -8,10 +9,6 @@ type PdfPermit = WorkPermit & {
   applicant: { name: string; branchName: string }
 }
 
-const workDate = new Intl.DateTimeFormat("id-ID", {
-  dateStyle: "long",
-  timeZone: "UTC",
-})
 const approvalDate = new Intl.DateTimeFormat("id-ID", {
   dateStyle: "long",
   timeStyle: "short",
@@ -231,7 +228,7 @@ export async function generateWorkPermitPdf(
   field("Kegiatan", permit.kegiatan)
   field(
     "Tanggal pelaksanaan dan durasi",
-    `${workDate.format(permit.workDate)} / ${permit.duration}`
+    `${formatWorkPermitDateRange(permit.workDate, permit.workEndDate)} / ${permit.duration}`
   )
   field(
     "PIC SAT dan kontraktor",

@@ -1,4 +1,5 @@
 import type { Prisma, WorkPermit } from "@/generated/prisma"
+import { currentApprovalRound } from "./revision"
 
 type PermitPeriodFields = Pick<WorkPermit, "safetyPayload" | "workDate">
 
@@ -31,12 +32,8 @@ export function hasRequiredApprovals(permit: {
   managerSignedAt?: Date | null
 }): boolean {
   if (permit.status !== "APPROVED") return false
-  const history = Array.isArray(permit.approvalHistory)
-    ? permit.approvalHistory.filter(
-        (item): item is Record<string, unknown> =>
-          item !== null && typeof item === "object" && !Array.isArray(item)
-      )
-    : []
+  // V14.6G.3: only the current round (after the last resubmission) counts.
+  const history = currentApprovalRound(permit.approvalHistory)
 
   if (history.length > 0) {
     const hasMgr =

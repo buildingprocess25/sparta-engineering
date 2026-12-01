@@ -299,6 +299,7 @@ model WorkPermit {
   picSat            String
   kontraktor        String?
   workDate          DateTime          @db.Date
+  workEndDate       DateTime?         @db.Date
   duration          String
   workers           Json              @default("[]")
   safetyPayload     Json              @default("{}")
@@ -387,6 +388,7 @@ enum WorkPermitStatus {
   APPROVED
   REJECTED
   COMPLETED
+  NEEDS_REVISION
 }
 
 enum WorkPermitApprovalRole {

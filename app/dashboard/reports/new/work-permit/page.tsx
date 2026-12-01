@@ -10,6 +10,7 @@ import { getWorkPermitUser } from "@/lib/work-permits/current-user"
 import { getFinalWorkPermitApproval } from "@/lib/work-permits/final-approval"
 import { getWorkPermitPdfHref } from "@/lib/work-permits/links"
 import { getWorkPermitHistoryHref } from "@/lib/work-permits/history"
+import { latestWorkPermitReturn, WORK_PERMIT_APPROVER_LABELS } from "@/lib/work-permits/revision"
 
 export const dynamic = "force-dynamic"
 
@@ -122,13 +123,24 @@ export default async function WorkPermitPage({
   const isExplicitReadonly = params.view === "readonly"
   const isExplicitNew = params.mode === "new"
 
-  const showReadOnlyView = Boolean(params.permitCode) ||
-    (!isExplicitNew && (isExplicitReadonly || fullPermit?.status === "APPROVED"))
+  // V14.6G.3: "Minta Revisi" reopens the same permit for its applicant only (server re-checks on submit).
+  const returned = fullPermit ? latestWorkPermitReturn(fullPermit.approvalHistory) : null
+  const revision = params.mode === "revise" && fullPermit?.status === "NEEDS_REVISION" && fullPermit.applicantNik === userNik
+    ? {
+        id: fullPermit.id,
+        version: fullPermit.updatedAt,
+        reason: returned?.notes || fullPermit.managerNotes || "",
+        actorLabel: [WORK_PERMIT_APPROVER_LABELS[returned?.approvalRole ?? ""] ?? "Reviewer", returned?.actorName].filter(Boolean).join(" "),
+      }
+    : undefined
+
+  const showReadOnlyView = !revision && (Boolean(params.permitCode) ||
+    (!isExplicitNew && (isExplicitReadonly || fullPermit?.status === "APPROVED")))
 
   return (
     <ReportFlowShell
       eyebrow="SAT/FRM/MED/003"
-      title={showReadOnlyView ? "Detail Izin Kerja (Read-Only)" : "Form Izin Kerja"}
+      title={revision ? "Revisi Izin Kerja" : showReadOnlyView ? "Detail Izin Kerja (Read-Only)" : "Form Izin Kerja"}
       description={
         showReadOnlyView
           ? "Dokumen izin kerja K3 yang tersimpan beserta status pengajuannya."
@@ -147,7 +159,7 @@ export default async function WorkPermitPage({
       )}
       <Suspense fallback={<div className="p-4 text-center text-sm text-gray-500">Memuat formulir...</div>}>
         <FrmMed003Form
-          key={showReadOnlyView ? fullPermit?.id : "new"}
+          key={revision ? `revise-${fullPermit?.id}` : showReadOnlyView ? fullPermit?.id : "new"}
           userNik={userNik}
           defaultUserName={userName}
           defaultUserBranch={branchName}
@@ -157,6 +169,7 @@ export default async function WorkPermitPage({
           isReadOnly={showReadOnlyView}
           initialData={fullPermit}
           historyHref={historyHref}
+          revision={revision}
         />
       </Suspense>
     </ReportFlowShell>

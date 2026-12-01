@@ -345,7 +345,7 @@ Tidak ada migration; laporan lama tetap terbaca.
 | V14.6F | Izin kerja administratif vs fisik, referensi izin asli | DONE |
 | V14.6G.1 | Pertahankan alur 014/065 existing | DONE (tanpa perubahan) |
 | V14.6G.2 | Revisi langsung Form 014/065 | DONE |
-| V14.6G.3 | Revisi MED/003 (analisis routing & migration dahulu) | TODO |
+| V14.6G.3 | Revisi MED/003: Minta Revisi nomor sama, approval ulang dari Manager, satu izin per periode (lihat WorkPermit spec) | DONE (migration menunggu persetujuan) |
 | V14.6G.4 | Laporan pengganti setelah Tolak Permanen (analisis migration) | TODO |
 | V14.6H | Sinkronisasi status, filter, antrean, notifikasi, KPI, PDF | DONE |
 | V14.6I | End-to-end seluruh role | TODO |

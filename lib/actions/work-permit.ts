@@ -15,6 +15,17 @@ import { getWorkPermitUser } from "@/lib/work-permits/current-user"
 import { getFinalWorkPermitApproval } from "@/lib/work-permits/final-approval"
 import { getWorkPermitHistoryHref } from "@/lib/work-permits/history"
 import { sendApprovalEmail } from "@/lib/work-permits/email-approval"
+import {
+  latestWorkPermitReturn,
+  nextWorkPermitStatus,
+  WORK_PERMIT_APPROVER_LABELS,
+  PERIOD_BLOCKING_PERMIT_STATUSES,
+  WORK_PERMIT_RESUBMITTED,
+  workPermitDecisionNotesError,
+  type WorkPermitDecision,
+} from "@/lib/work-permits/revision"
+import { WORK_PERMIT_STATUS_LABELS } from "@/lib/work-permits/status-labels"
+import { resolveWorkPermitEndDate } from "@/lib/work-permits/date-range"
 
 export type WorkPermitInput = {
   kegiatan: string
@@ -22,6 +33,8 @@ export type WorkPermitInput = {
   picSat: string
   kontraktor?: string
   workDate?: string
+  /** Tanggal selesai pekerjaan (YYYY-MM-DD); missing = same as workDate. */
+  workEndDate?: string
   duration?: string
   targetPeriod?: string
   workers: string[]
@@ -58,16 +71,20 @@ export async function submitWorkPermitAction(data: WorkPermitInput) {
   const randomSuffix = Math.floor(1000 + Math.random() * 9000)
   const permitCode = `WP-${branchCode}-${codeDate}-${randomSuffix}`
 
-  const safetyPayload = {
-    targetPeriod,
-    adminReqs: data.adminReqs || [],
-    adminLainnyaText: data.adminLainnyaText || "",
-    hotWork: data.hotWork || { active: false, items: [] },
-    workHeight: data.workHeight || { active: false, items: [] },
-    confinedSpace: data.confinedSpace || { active: false, items: [] },
-    electrical: data.electrical || { active: false, items: [] },
-    apd: data.apd || { items: [] },
-    fireProtection: data.fireProtection || { items: [] },
+  const safetyPayload = buildSafetyPayload(data, targetPeriod)
+  const endDate = resolveWorkPermitEndDate(workDateToSave, data.workEndDate, targetPeriod)
+  if (!endDate.ok) return { ok: false, error: endDate.error }
+
+  // V14.6G.3: one permit per applicant per period. A permanently rejected permit does not block.
+  const existing = await findPeriodBlockingPermit(user.NIK, targetPeriod)
+  if (existing) {
+    const label = WORK_PERMIT_STATUS_LABELS[existing.status as keyof typeof WORK_PERMIT_STATUS_LABELS] ?? existing.status
+    return {
+      ok: false,
+      error: existing.status === "NEEDS_REVISION"
+        ? `Izin ${existing.permitCode} untuk periode ini sedang diminta revisi. Buka izin tersebut dan kirim ulang, bukan mengajukan izin baru.`
+        : `Sudah ada izin ${existing.permitCode} untuk periode ini (${label}). Satu periode hanya boleh memiliki satu izin kerja.`,
+    }
   }
 
   try {
@@ -80,6 +97,7 @@ export async function submitWorkPermitAction(data: WorkPermitInput) {
         picSat: data.picSat || user.NIK,
         kontraktor: data.kontraktor || "INTERNAL",
         workDate: workDateToSave,
+        workEndDate: endDate.date,
         duration: data.duration || "1 Hari",
         workers: data.workers || [],
         safetyPayload,
@@ -109,15 +127,137 @@ export async function submitWorkPermitAction(data: WorkPermitInput) {
   }
 }
 
+function buildSafetyPayload(data: WorkPermitInput, targetPeriod: string) {
+  return {
+    targetPeriod,
+    adminReqs: data.adminReqs || [],
+    adminLainnyaText: data.adminLainnyaText || "",
+    hotWork: data.hotWork || { active: false, items: [] },
+    workHeight: data.workHeight || { active: false, items: [] },
+    confinedSpace: data.confinedSpace || { active: false, items: [] },
+    electrical: data.electrical || { active: false, items: [] },
+    apd: data.apd || { items: [] },
+    fireProtection: data.fireProtection || { items: [] },
+  }
+}
+
+async function findPeriodBlockingPermit(applicantNik: string, period: string) {
+  const candidates = await getPrisma().workPermit.findMany({
+    where: { applicantNik, status: { in: [...PERIOD_BLOCKING_PERMIT_STATUSES] } },
+    select: { id: true, permitCode: true, status: true, safetyPayload: true, workDate: true },
+    orderBy: { createdAt: "desc" },
+  })
+  return candidates.find((permit) => getWorkPermitPeriod(permit) === period) ?? null
+}
+
+/**
+ * V14.6G.3: the applicant resubmits a permit returned with "Minta Revisi".
+ * Same permit number, same period; approval restarts from the Manager.
+ */
+export async function resubmitWorkPermitAction(permitId: string, version: string, data: WorkPermitInput) {
+  const user = await getWorkPermitUser()
+  if (!user) return { ok: false, error: "Sesi tidak valid. Silakan login kembali." }
+  if (user.role !== "ES") return { ok: false, error: "Hanya teknisi ES yang dapat mengirim ulang izin kerja." }
+  if (typeof permitId !== "string" || !permitId || typeof version !== "string" || !version) {
+    return { ok: false, error: "Data revisi izin kerja tidak valid." }
+  }
+
+  const prisma = getPrisma()
+  try {
+    const result = await prisma.$transaction(async (tx) => {
+      const permit = await tx.workPermit.findUnique({ where: { id: permitId } })
+      if (!permit || permit.applicantNik !== user.NIK) {
+        return { ok: false as const, error: "Izin kerja tidak ditemukan." }
+      }
+      if (permit.status !== "NEEDS_REVISION") {
+        return { ok: false as const, error: "Izin kerja ini tidak sedang diminta revisi." }
+      }
+      if (permit.updatedAt.toISOString() !== version) {
+        return { ok: false as const, error: "Izin kerja sudah berubah. Muat ulang halaman lalu coba lagi." }
+      }
+
+      // The period is fixed: a revision corrects the content, it does not move the permit to another month.
+      const period = getWorkPermitPeriod(permit)
+      const requested = resolveRequestedWorkPermitDate(data.workDate, period)
+      if (!requested || (data.targetPeriod && data.targetPeriod !== period)) {
+        return { ok: false as const, error: "Periode izin kerja tidak dapat diubah saat revisi." }
+      }
+      const endDate = resolveWorkPermitEndDate(requested.date, data.workEndDate, period)
+      if (!endDate.ok) return { ok: false as const, error: endDate.error }
+
+      const now = new Date()
+      const history = Array.isArray(permit.approvalHistory)
+        ? (permit.approvalHistory as Array<Record<string, unknown>>)
+        : []
+      const resubmitEntry = {
+        actorNik: user.NIK,
+        actorName: user.name,
+        accountRole: user.role,
+        approvalRole: "APPLICANT",
+        stage: "NEEDS_REVISION",
+        decision: WORK_PERMIT_RESUBMITTED,
+        notes: "",
+        decidedAt: now.toISOString(),
+      }
+
+      const { count } = await tx.workPermit.updateMany({
+        where: { id: permit.id, status: "NEEDS_REVISION", updatedAt: permit.updatedAt },
+        data: {
+          kegiatan: data.kegiatan || permit.kegiatan,
+          lokasi: data.lokasi || permit.lokasi,
+          picSat: data.picSat || permit.picSat,
+          kontraktor: data.kontraktor || permit.kontraktor,
+          workDate: requested.date,
+          workEndDate: endDate.date,
+          duration: data.duration || permit.duration,
+          workers: data.workers || [],
+          safetyPayload: buildSafetyPayload(data, period),
+          catatanPasca: data.catatanPasca || null,
+          status: "PENDING_MANAGER",
+          managerNik: null,
+          managerSignedAt: null,
+          managerNotes: null,
+          applicantNotificationReadAt: null,
+          approvalHistory: [...history, resubmitEntry] as Prisma.InputJsonValue,
+          updatedAt: now,
+        },
+      })
+      if (!count) return { ok: false as const, error: "Izin kerja sudah berubah. Muat ulang halaman lalu coba lagi." }
+
+      // Links from the previous round must never be reusable, even when the permit reaches that stage again.
+      await tx.workPermitApprovalToken.updateMany({
+        where: { permitId: permit.id, usedAt: null },
+        data: { expiresAt: now },
+      })
+
+      return { ok: true as const, workPermit: { id: permit.id, permitCode: permit.permitCode, status: "PENDING_MANAGER" as const } }
+    })
+
+    revalidatePath("/dashboard")
+    revalidatePath("/dashboard/work-permits")
+    revalidatePath(getWorkPermitHistoryHref())
+    return result
+  } catch (err) {
+    console.error("Failed to resubmit work permit:", err)
+    return { ok: false, error: "Gagal mengirim ulang izin kerja." }
+  }
+}
+
 export async function approveWorkPermitAction(permitId: string, managerNotes?: string) {
   return decideWorkPermit(permitId, "APPROVED", managerNotes)
 }
 
+/** V14.6G.3: "Minta Revisi" keeps the permit number and returns it to the applicant. */
+export async function requestWorkPermitRevisionAction(permitId: string, reason: string) {
+  return decideWorkPermit(permitId, "NEEDS_REVISION", reason)
+}
+
+/** "Tolak Permanen" closes the permit. */
 export async function rejectWorkPermitAction(permitId: string, reason: string) {
   return decideWorkPermit(permitId, "REJECTED", reason)
 }
 
-async function decideWorkPermit(permitId: string, decision: "APPROVED" | "REJECTED", notes?: string) {
+async function decideWorkPermit(permitId: string, decision: WorkPermitDecision, notes?: string) {
   const user = await getWorkPermitUser()
   if (!user) {
     return { ok: false, error: "Sesi tidak valid." }
@@ -128,9 +268,8 @@ async function decideWorkPermit(permitId: string, decision: "APPROVED" | "REJECT
   }
 
   const decisionNotes = typeof notes === "string" ? notes.trim() : ""
-  if (decision === "REJECTED" && !decisionNotes) {
-    return { ok: false, error: "Alasan penolakan izin kerja wajib diisi." }
-  }
+  const notesError = workPermitDecisionNotesError(decision, decisionNotes)
+  if (notesError) return { ok: false, error: notesError }
 
   const prisma = getPrisma()
   try {
@@ -164,7 +303,7 @@ async function decideWorkPermit(permitId: string, decision: "APPROVED" | "REJECT
         return { ok: false as const, error: "Izin kerja tidak sedang menunggu persetujuan Manager." }
       }
 
-      const nextStatus = decision === "APPROVED" ? "PENDING_P2K3" : "REJECTED"
+      const nextStatus = nextWorkPermitStatus(permit.status, decision)
 
       const now = new Date()
       const currentHistory = Array.isArray(permit.approvalHistory)
@@ -195,6 +334,9 @@ async function decideWorkPermit(permitId: string, decision: "APPROVED" | "REJECT
         where: { id: permitId, status: permit.status },
         data: updateData,
       })
+      if (decision !== "APPROVED") {
+        await tx.workPermitApprovalToken.updateMany({ where: { permitId, usedAt: null }, data: { expiresAt: now } })
+      }
 
       return { ok: true as const, permit: updated }
     })
@@ -218,6 +360,14 @@ async function decideWorkPermit(permitId: string, decision: "APPROVED" | "REJECT
     console.error("Failed to record work permit decision:", err)
     return { ok: false, error: "Gagal menyimpan keputusan izin kerja." }
   }
+}
+
+/** V14.6G.3: who returned/rejected the permit and why, for the applicant's card. */
+function describeWorkPermitReturn(history: unknown) {
+  const entry = latestWorkPermitReturn(history)
+  if (!entry) return null
+  const role = WORK_PERMIT_APPROVER_LABELS[entry.approvalRole] ?? "Reviewer"
+  return { decision: entry.decision, notes: entry.notes, actor: [role, entry.actorName].filter(Boolean).join(" ") }
 }
 
 export async function getTodayWorkPermitStatus(userNik?: string) {
@@ -310,6 +460,7 @@ export async function getTodayWorkPermitStatus(userNik?: string) {
         kegiatan: latestCurrent.kegiatan,
         lokasi: latestCurrent.lokasi,
         managerNotes: latestCurrent.managerNotes,
+        returnReason: describeWorkPermitReturn(latestCurrent.approvalHistory),
         managerName: latestCurrent.manager?.name,
         createdAt: latestCurrent.createdAt.toISOString(),
         managerSignedAt: latestCurrent.managerSignedAt?.toISOString() || null,
@@ -352,6 +503,7 @@ export async function getTodayWorkPermitStatus(userNik?: string) {
       kegiatan: fallbackLatest.kegiatan,
       lokasi: fallbackLatest.lokasi,
       managerNotes: fallbackLatest.managerNotes,
+      returnReason: describeWorkPermitReturn(fallbackLatest.approvalHistory),
       managerName: fallbackLatest.manager?.name,
       createdAt: fallbackLatest.createdAt.toISOString(),
       managerSignedAt: fallbackLatest.managerSignedAt?.toISOString() || null,
@@ -410,6 +562,7 @@ export async function getUserFullWorkPermit(userNik?: string, permitCode?: strin
       createdAt: permit.createdAt.toISOString(),
       updatedAt: permit.updatedAt.toISOString(),
       workDate: permit.workDate.toISOString(),
+      workEndDate: permit.workEndDate?.toISOString() || null,
       applicantSignedAt: permit.applicantSignedAt.toISOString(),
       managerSignedAt: permit.managerSignedAt?.toISOString() || null,
     }

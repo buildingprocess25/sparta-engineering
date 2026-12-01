@@ -28,7 +28,8 @@ const besReportTitles = {
 } as const
 const permitTitles: Record<string, string> = {
   PENDING_MANAGER: "Izin kerja menunggu persetujuan Manager",
-  REJECTED: "Izin kerja ditolak",
+  NEEDS_REVISION: "Izin kerja perlu direvisi",
+  REJECTED: "Izin kerja ditolak permanen",
 }
 export const approvedPermitPrefix = "permit-approved:"
 
@@ -93,7 +94,7 @@ async function getPermitNotices(user: NotificationUser, unreadOnly: boolean): Pr
   const [permits, approved] = await Promise.all([
     prisma.workPermit.findMany({
       where: isBes
-        ? { applicantNik: user.NIK, status: "REJECTED", updatedAt: { gte: new Date(Date.now() - 30 * 86_400_000) } }
+        ? { applicantNik: user.NIK, status: { in: ["NEEDS_REVISION", "REJECTED"] }, updatedAt: { gte: new Date(Date.now() - 30 * 86_400_000) } }
         : { status: "PENDING_MANAGER", applicantNik: { not: user.NIK }, applicant: { branchName: { equals: branch, mode: "insensitive" } } },
       select: { id: true, permitCode: true, status: true, updatedAt: true },
     }),
@@ -105,8 +106,13 @@ async function getPermitNotices(user: NotificationUser, unreadOnly: boolean): Pr
       kind: "permit",
       title: permitTitles[permit.status],
       reference: permit.permitCode,
-      href: isBes ? getWorkPermitDetailHref(permit.permitCode) : `/dashboard/work-permits?permitCode=${encodeURIComponent(permit.permitCode)}`,
-      actionLabel: isBes ? "Lihat izin" : "Review izin",
+      // V14.6G.3: a permit returned for revision opens straight in revision mode.
+      href: isBes
+        ? permit.status === "NEEDS_REVISION"
+          ? `/dashboard/reports/new/work-permit?mode=revise&permitCode=${encodeURIComponent(permit.permitCode)}`
+          : getWorkPermitDetailHref(permit.permitCode)
+        : `/dashboard/work-permits?permitCode=${encodeURIComponent(permit.permitCode)}`,
+      actionLabel: isBes ? (permit.status === "NEEDS_REVISION" ? "Revisi izin" : "Lihat izin") : "Review izin",
       occurredAt: permit.updatedAt.toISOString(),
       readAt: null,
     })),

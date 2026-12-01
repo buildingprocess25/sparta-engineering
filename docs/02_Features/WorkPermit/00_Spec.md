@@ -11,8 +11,10 @@ lebih awal tidak membuka pekerjaan sebelum periode mulai.
 
 Alur wajib: `PENDING_MANAGER` → `PENDING_P2K3` → `PENDING_SECRETARY` → `APPROVED`.
 Tahap kedua dapat diputuskan **P2K3 atau Delegate** yang ditugaskan, bukan keduanya.
-Semua tahap dapat menolak dengan alasan wajib dan mengakhiri pengajuan sebagai
-`REJECTED`. Penolakan tidak menghapus keputusan sebelumnya.
+Setiap tahap (Manager, P2K3/Delegate, Sekretaris) memiliki tiga keputusan:
+**Setujui**, **Minta Revisi** (`NEEDS_REVISION`), dan **Tolak Permanen**
+(`REJECTED`). Alasan wajib untuk Minta Revisi dan Tolak Permanen. Keputusan
+sebelumnya tidak dihapus. Detail pada bagian V14.6G.3.
 
 Catatan sumber: P2K3/Delegate diisi apabila pekerjaan dilakukan di Branch
 (Office, Warehouse, Depo, Bulky). Izin bulanan BES meliputi pekerjaan Branch
@@ -111,6 +113,52 @@ Keputusan P1 MED/003:
    - Hubungan laporan dengan izin kerja tersimpan persisten melalui `ChecklistReport.workPermitId` sehingga tetap terlihat saat detail laporan dibuka kembali.
    - Pemeriksaan keabsahan izin aktif tetap diwajibkan untuk pekerjaan rutin maupun non-rutin (perbaikan by AHO / Temuan ES).
    - V14.6F: revisi laporan yang bersifat administratif (koreksi input, catatan, estimasi, foto bukti pekerjaan yang sudah dilakukan) tidak memerlukan izin aktif. Pemeriksaan ulang, pengukuran baru, dan pekerjaan fisik pada revisi tetap memerlukan izin aktif dan dicatat sebagai izin tambahan. Checklist baru, Mulai Pekerjaan, dan Selesai Pekerjaan tidak berubah.
+
+## Tanggal Mulai dan Tanggal Selesai Pekerjaan
+
+Keputusan 2026-12-01: tanggal pekerjaan diisi sebagai rentang, **Tanggal Mulai**
+dan **Tanggal Selesai**, berdampingan dengan Jam Mulai/Jam Selesai.
+
+- `workDate` tetap = tanggal mulai (dipakai nomor izin dan periode seperti
+  sebelumnya). Kolom baru `workEndDate` (DATE, nullable) = tanggal selesai.
+- Server: tanggal selesai wajib format `YYYY-MM-DD`, tidak boleh sebelum tanggal
+  mulai, dan harus berada di bulan periode izin (izin berlaku satu bulan
+  kalender). Klien lama tanpa tanggal selesai → disimpan sama dengan tanggal mulai.
+- Izin lama (`workEndDate` kosong) ditampilkan sebagai satu tanggal.
+- Tampilan rentang (`formatWorkPermitDateRange`): form baca, antrean dan detail
+  Manager, ekspor Excel, halaman tautan P2K3/Sekretaris, email, dan PDF
+  ("Tanggal pelaksanaan dan durasi").
+- Migration `20261201000200_work_permit_end_date`: `ADD COLUMN "workEndDate" DATE`,
+  tanpa mengubah data lama.
+
+## V14.6G.3 — Minta Revisi vs Tolak Permanen
+
+Keputusan 2026-12-01 (pilihan A): izin yang direvisi selalu disetujui ulang
+dari awal, Manager → P2K3/Delegate → Sekretaris, karena isi izin adalah
+persyaratan keselamatan sebelum bekerja.
+
+- **Minta Revisi** (`NEEDS_REVISION`): izin dikembalikan ke pemohon dengan nomor
+  yang sama. BES membuka **Revisi Izin Kerja**, isian lama dimuat ulang, periode
+  (bulan target) terkunci, lalu dikirim ulang. Server: hanya pemohon, hanya status
+  `NEEDS_REVISION`, versi `updatedAt` harus cocok. Status kembali ke
+  `PENDING_MANAGER`; `managerNik`, `managerSignedAt`, `managerNotes` dikosongkan;
+  `approvalHistory` mendapat entri `RESUBMITTED` (aktor ES, waktu server).
+- **Tolak Permanen** (`REJECTED`): pengajuan ditutup dan tidak dapat diedit.
+  BES mengajukan izin baru (nomor baru) bila masih membutuhkan izin periode itu.
+- Persetujuan dihitung per **putaran**: hanya entri setelah `RESUBMITTED`
+  terakhir. Persetujuan putaran sebelumnya tetap tampil di riwayat tetapi tidak
+  membuat izin aktif dan tidak tercetak di PDF.
+- Token email yang belum dipakai dibatalkan (`expiresAt` = waktu keputusan) saat
+  izin diminta revisi, ditolak permanen, atau dikirim ulang, sehingga tautan
+  putaran lama tidak dapat dipakai walaupun izin kembali ke tahap yang sama.
+- Alasan revisi/penolakan dari Manager, P2K3/Delegate, maupun Sekretaris tampil
+  di kartu izin BES dan banner form revisi (entri keputusan terakhir).
+- **Satu izin per periode**: pengajuan baru ditolak server bila pemohon sudah
+  memiliki izin periode yang sama berstatus `PENDING_*`, `NEEDS_REVISION`, atau
+  `APPROVED`. Izin `REJECTED` tidak menghalangi pengajuan baru.
+- Data lama: izin `REJECTED` sebelum V14.6G.3 tetap dianggap Tolak Permanen.
+- Migration: `ALTER TYPE "WorkPermitStatus" ADD VALUE 'NEEDS_REVISION'`. File
+  dibuat, penerapan ke database menunggu persetujuan environment.
 
 ## Validasi
 

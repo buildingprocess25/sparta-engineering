@@ -24,7 +24,7 @@ import { Separator } from "@/components/ui/separator"
 import { Textarea } from "@/components/ui/textarea"
 import { Label } from "@/components/ui/label"
 
-type Decision = "APPROVED" | "REJECTED"
+type Decision = "APPROVED" | "NEEDS_REVISION" | "REJECTED"
 
 type TokenApprovalInteractiveViewProps = {
   token: string
@@ -117,8 +117,10 @@ export function TokenApprovalInteractiveView(
 
   async function handleDecision(decision: Decision) {
     const trimmedNotes = notes.trim()
-    if (decision === "REJECTED" && !trimmedNotes) {
-      setErrorMessage("Isi alasan penolakan pada kolom catatan.")
+    if (decision !== "APPROVED" && !trimmedNotes) {
+      setErrorMessage(decision === "NEEDS_REVISION"
+        ? "Isi alasan revisi pada kolom catatan."
+        : "Isi alasan penolakan pada kolom catatan.")
       document.getElementById("approval-notes")?.focus()
       return
     }
@@ -154,7 +156,7 @@ export function TokenApprovalInteractiveView(
             <XCircle className="mb-2 size-7 text-destructive" />
           )}
           <h1 className="text-2xl font-semibold">
-            {approved ? "Persetujuan tersimpan" : "Penolakan tersimpan"}
+            {approved ? "Persetujuan tersimpan" : result.decision === "NEEDS_REVISION" ? "Permintaan revisi tersimpan" : "Penolakan permanen tersimpan"}
           </h1>
           <CardDescription>
             {permitCode} · {roleLabel} · {decisionDate.format(result.date)}
@@ -167,7 +169,9 @@ export function TokenApprovalInteractiveView(
                 ? "Pengajuan diteruskan ke Sekretaris P2K3."
                 : approved
                   ? "Izin kerja telah mendapat persetujuan akhir."
-                  : "Pengajuan izin kerja telah ditolak."}
+                  : result.decision === "NEEDS_REVISION"
+                    ? "Izin dikembalikan ke pemohon dengan nomor yang sama. Setelah dikirim ulang, persetujuan dimulai lagi dari Manager."
+                    : "Pengajuan izin kerja ditolak permanen."}
             </p>
             {result.notes && (
               <p className="break-words whitespace-pre-wrap">
@@ -363,9 +367,19 @@ export function TokenApprovalInteractiveView(
                               Disetujui
                             </span>
                           )}
+                          {item.decision === "NEEDS_REVISION" && (
+                            <span className="font-medium text-amber-700">
+                              Minta Revisi
+                            </span>
+                          )}
+                          {item.decision === "RESUBMITTED" && (
+                            <span className="font-medium text-muted-foreground">
+                              Dikirim ulang
+                            </span>
+                          )}
                           {item.decision === "REJECTED" && (
                             <span className="font-medium text-destructive">
-                              Ditolak
+                              Tolak Permanen
                             </span>
                           )}
                         </li>
@@ -402,7 +416,7 @@ export function TokenApprovalInteractiveView(
                   onChange={(event) => setNotes(event.target.value)}
                 />
                 <p id="approval-notes-hint" className="text-muted-foreground">
-                  Wajib diisi jika Anda menolak izin kerja.
+                  Wajib diisi jika Anda meminta revisi atau menolak permanen.
                 </p>
               </div>
               {errorMessage && (
@@ -431,6 +445,22 @@ export function TokenApprovalInteractiveView(
                 </Button>
                 <Button
                   size="lg"
+                  variant="outline"
+                  disabled={pendingDecision !== null}
+                  onClick={() => handleDecision("NEEDS_REVISION")}
+                >
+                  {pendingDecision === "NEEDS_REVISION" && (
+                    <Loader2
+                      data-icon="inline-start"
+                      className="animate-spin"
+                    />
+                  )}
+                  {pendingDecision === "NEEDS_REVISION"
+                    ? "Menyimpan…"
+                    : "Minta revisi"}
+                </Button>
+                <Button
+                  size="lg"
                   variant="destructive"
                   disabled={pendingDecision !== null}
                   onClick={() => handleDecision("REJECTED")}
@@ -445,7 +475,7 @@ export function TokenApprovalInteractiveView(
                   )}
                   {pendingDecision === "REJECTED"
                     ? "Menyimpan…"
-                    : "Tolak izin kerja"}
+                    : "Tolak permanen"}
                 </Button>
               </div>
               <p className="text-muted-foreground">

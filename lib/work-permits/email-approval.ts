@@ -1,6 +1,8 @@
 import crypto from "crypto"
 import { getPrisma } from "@/lib/prisma"
 import { getSpartaAppMode } from "@/lib/sparta-app-mode"
+import { formatWorkPermitDateRange } from "./date-range"
+import { isWorkPermitDecision, nextWorkPermitStatus, workPermitDecisionNotesError, type WorkPermitDecision } from "./revision"
 import type { Prisma, WorkPermit, WorkPermitApprovalRole, WorkPermitStatus } from "@/generated/prisma"
 
 const DEFAULT_BASE_URL = "http://localhost:3000"
@@ -159,13 +161,7 @@ export async function sendApprovalEmail(
 
   const safetyPayload = (permit.safetyPayload || {}) as Record<string, unknown>
   const targetPeriod = String(safetyPayload.targetPeriod || "-")
-  const formattedWorkDate = permit.workDate
-    ? new Date(permit.workDate).toLocaleDateString("id-ID", {
-        day: "numeric",
-        month: "long",
-        year: "numeric",
-      })
-    : "-"
+  const formattedWorkDate = permit.workDate ? formatWorkPermitDateRange(permit.workDate, permit.workEndDate) : "-"
 
   const subject = `[Persetujuan Izin Kerja K3] ${permit.permitCode} - Menunggu ACC ${stageLabel}`
 
@@ -341,7 +337,7 @@ export type SubmitTokenDecisionResult =
       ok: true
       permit: WorkPermit
       stage: WorkPermitStatus
-      decision: "APPROVED" | "REJECTED"
+      decision: WorkPermitDecision
       approverName: string
       approvalRole: WorkPermitApprovalRole
       nextStageTrigger?: { permitId: string; stage: "PENDING_SECRETARY" } | null
@@ -353,20 +349,19 @@ export type SubmitTokenDecisionResult =
 
 export async function submitTokenDecision(input: {
   token: string
-  decision: "APPROVED" | "REJECTED"
+  decision: WorkPermitDecision
   notes?: string
 }): Promise<SubmitTokenDecisionResult> {
   const { token, decision, notes } = input
   const prisma = getPrisma()
 
-  if (decision !== "APPROVED" && decision !== "REJECTED") {
+  if (!isWorkPermitDecision(decision)) {
     return { ok: false, error: "Keputusan persetujuan tidak valid." }
   }
 
   const decisionNotes = typeof notes === "string" ? notes.trim() : ""
-  if (decision === "REJECTED" && !decisionNotes) {
-    return { ok: false, error: "Alasan penolakan izin kerja wajib diisi." }
-  }
+  const notesError = workPermitDecisionNotesError(decision, decisionNotes)
+  if (notesError) return { ok: false, error: notesError }
 
   const now = new Date()
 
@@ -433,17 +428,8 @@ export async function submitTokenDecision(input: {
         }
       }
 
-      // Tentukan status berikutnya
-      let nextStatus: WorkPermitStatus
-      if (decision === "REJECTED") {
-        nextStatus = "REJECTED"
-      } else if (tokenRecord.targetStage === "PENDING_P2K3") {
-        nextStatus = "PENDING_SECRETARY"
-      } else if (tokenRecord.targetStage === "PENDING_SECRETARY") {
-        nextStatus = "APPROVED"
-      } else {
-        nextStatus = "APPROVED"
-      }
+      // V14.6G.3: Setujui advances; Minta Revisi returns to the applicant; Tolak Permanen closes.
+      const nextStatus: WorkPermitStatus = nextWorkPermitStatus(tokenRecord.targetStage, decision)
 
       const currentHistory = Array.isArray(tokenRecord.permit.approvalHistory)
         ? (tokenRecord.permit.approvalHistory as Array<Record<string, unknown>>)
@@ -460,7 +446,9 @@ export async function submitTokenDecision(input: {
           decisionNotes ||
           (decision === "APPROVED"
             ? `Disetujui via tautan email oleh ${tokenRecord.approvalRole}`
-            : "Ditolak via tautan email"),
+            : decision === "NEEDS_REVISION"
+              ? "Diminta revisi via tautan email"
+              : "Ditolak via tautan email"),
         decidedAt: now.toISOString(),
         via: "EMAIL_LINK",
         tokenId: tokenRecord.id,
@@ -474,6 +462,13 @@ export async function submitTokenDecision(input: {
           approvalHistory: [...currentHistory, auditEntry] as Prisma.InputJsonValue,
         },
       })
+      if (decision !== "APPROVED") {
+        // Any other open link for this permit belongs to a closed round.
+        await tx.workPermitApprovalToken.updateMany({
+          where: { permitId: tokenRecord.permitId, usedAt: null },
+          data: { expiresAt: now },
+        })
+      }
 
       const nextStageTrigger =
         decision === "APPROVED" && nextStatus === "PENDING_SECRETARY"

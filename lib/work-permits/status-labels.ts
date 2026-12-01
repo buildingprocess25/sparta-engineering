@@ -4,6 +4,7 @@ export const WORK_PERMIT_STATUS_LABELS = {
   PENDING_SECRETARY: "Menunggu Sekretaris P2K3",
   APPROVED: "Disetujui lengkap",
   COMPLETED: "Selesai",
-  REJECTED: "Perlu revisi",
+  NEEDS_REVISION: "Perlu revisi",
+  REJECTED: "Ditolak permanen",
   EXPIRED: "Kedaluwarsa",
 } as const

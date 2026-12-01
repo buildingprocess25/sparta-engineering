@@ -6,6 +6,7 @@ import * as React from "react"
 import { toast } from "sonner"
 import { Button } from "@/components/ui/button"
 import { WorkPermitStatusBadge } from "@/components/shared/sparta-status-badge"
+import { formatWorkPermitDateRange } from "@/lib/work-permits/date-range"
 import { Input } from "@/components/ui/input"
 import { Textarea } from "@/components/ui/textarea"
 import { Label } from "@/components/ui/label"
@@ -51,7 +52,7 @@ import {
 } from "lucide-react"
 import * as XLSX from "xlsx"
 
-import { approveWorkPermitAction, rejectWorkPermitAction } from "@/lib/actions/work-permit"
+import { approveWorkPermitAction, rejectWorkPermitAction, requestWorkPermitRevisionAction } from "@/lib/actions/work-permit"
 import { cn } from "@/lib/utils"
 import type { Prisma } from "@/generated/prisma"
 import type { WorkPermitSafetyPayload, WorkPermitApprovalHistoryEntry } from "@/lib/work-permits/ui-payload"
@@ -65,11 +66,12 @@ export type WorkPermitItem = {
   picSat: string
   kontraktor: string | null
   workDate: string | Date
+  workEndDate?: string | Date | null
   duration: string
   workers: Prisma.JsonValue
   safetyPayload: Prisma.JsonValue
   catatanPasca: string | null
-  status: "PENDING_MANAGER" | "PENDING_P2K3" | "PENDING_SECRETARY" | "APPROVED" | "REJECTED" | "COMPLETED"
+  status: "PENDING_MANAGER" | "PENDING_P2K3" | "PENDING_SECRETARY" | "APPROVED" | "NEEDS_REVISION" | "REJECTED" | "COMPLETED"
   applicantNik: string
   applicantSignedAt: string | Date
   managerNik: string | null
@@ -128,7 +130,7 @@ export function WorkPermitsView({
   const selectedSafety = (selectedPermit?.safetyPayload || {}) as WorkPermitSafetyPayload
   const [actionLoading, setActionLoading] = React.useState(false)
   const [managerNoteInput, setManagerNoteInput] = React.useState("")
-  const [pendingDecision, setPendingDecision] = React.useState<"approve" | "reject" | null>(null)
+  const [pendingDecision, setPendingDecision] = React.useState<"approve" | "revise" | "reject" | null>(null)
   const decisionLock = React.useRef(false)
 
   const [previousPermits, setPreviousPermits] = React.useState(initialPermits)
@@ -146,7 +148,7 @@ export function WorkPermitsView({
     [permits]
   )
   const rejectedCount = React.useMemo(
-    () => permits.filter((p) => p.status === "REJECTED").length,
+    () => permits.filter((p) => p.status === "REJECTED" || p.status === "NEEDS_REVISION").length,
     [permits]
   )
 
@@ -154,7 +156,7 @@ export function WorkPermitsView({
     return permits.filter((p) => {
       if (filter === "PENDING" && !p.status.startsWith("PENDING_")) return false
       if (filter === "APPROVED" && p.status !== "APPROVED") return false
-      if (filter === "REJECTED" && p.status !== "REJECTED") return false
+      if (filter === "REJECTED" && p.status !== "REJECTED" && p.status !== "NEEDS_REVISION") return false
       if (search.trim()) {
         const q = search.toLowerCase().trim()
         const matchCode = p.permitCode.toLowerCase().includes(q)
@@ -180,7 +182,7 @@ export function WorkPermitsView({
   const handleExportXLSX = () => {
     const exportRows = filteredPermits.map((p) => ({
       "No. Izin Kerja": p.permitCode,
-      "Tanggal": new Date(p.workDate).toLocaleDateString("id-ID"),
+      "Tanggal": formatWorkPermitDateRange(p.workDate, p.workEndDate),
       "Durasi": p.duration,
       "Pemohon": p.applicant?.name || p.applicantNik,
       "Pekerjaan": p.kegiatan,
@@ -232,23 +234,26 @@ export function WorkPermitsView({
     }
   }
 
-  const handleReject = async () => {
+  // V14.6G.3: "Minta Revisi" (same permit number, back to the BES) vs "Tolak Permanen".
+  const handleReturn = async (decision: "revise" | "reject") => {
     if (!selectedPermit) return
     if (!managerNoteInput.trim()) {
-      toast.warning("Harap masukkan alasan penolakan / catatan revisi untuk teknisi.")
+      toast.warning(decision === "revise" ? "Harap isi alasan revisi untuk teknisi." : "Harap isi alasan penolakan permanen.")
       return
     }
     setActionLoading(true)
-    const toastId = toast.loading("Memproses penolakan izin kerja...")
+    const toastId = toast.loading(decision === "revise" ? "Memproses permintaan revisi..." : "Memproses penolakan permanen...")
     try {
-      const res = await rejectWorkPermitAction(selectedPermit.id, managerNoteInput)
+      const res = decision === "revise"
+        ? await requestWorkPermitRevisionAction(selectedPermit.id, managerNoteInput)
+        : await rejectWorkPermitAction(selectedPermit.id, managerNoteInput)
       if (res.ok) {
         setPermits((prev) =>
           prev.map((item) =>
             item.id === selectedPermit.id
               ? {
                   ...item,
-                  status: "REJECTED",
+                  status: decision === "revise" ? "NEEDS_REVISION" : "REJECTED",
                   managerNotes: managerNoteInput,
                   managerSignedAt: new Date(),
                 }
@@ -257,7 +262,7 @@ export function WorkPermitsView({
         )
         setSelectedPermit(null)
         setManagerNoteInput("")
-        toast.success("Penolakan izin kerja berhasil direkam.", { id: toastId })
+        toast.success(decision === "revise" ? "Izin kerja dikembalikan ke BES untuk revisi." : "Izin kerja ditolak permanen.", { id: toastId })
         router.refresh()
       } else {
         toast.error(res.error || "Gagal menolak izin kerja.", { id: toastId })
@@ -278,11 +283,11 @@ export function WorkPermitsView({
     setSelectedPermit(null)
   }
 
-  const requestDecision = (decision: "approve" | "reject") => {
+  const requestDecision = (decision: "approve" | "revise" | "reject") => {
     if (!selectedPermit || actionLoading || decisionLock.current) return
 
-    if (decision === "reject" && !managerNoteInput.trim()) {
-      toast.warning("Harap masukkan alasan penolakan / catatan revisi untuk teknisi.")
+    if (decision !== "approve" && !managerNoteInput.trim()) {
+      toast.warning(decision === "revise" ? "Harap isi alasan revisi untuk teknisi." : "Harap isi alasan penolakan permanen.")
       return
     }
 
@@ -306,7 +311,7 @@ export function WorkPermitsView({
       if (decision === "approve") {
         await handleApprove()
       } else {
-        await handleReject()
+        await handleReturn(decision)
       }
     } finally {
       decisionLock.current = false
@@ -464,7 +469,7 @@ export function WorkPermitsView({
               { key: "ALL", label: "Semua" },
               { key: "PENDING", label: `Menunggu Review (${pendingCount})` },
               { key: "APPROVED", label: `Disetujui (${approvedCount})` },
-              { key: "REJECTED", label: `Ditolak (${rejectedCount})` },
+              { key: "REJECTED", label: `Revisi / Ditolak (${rejectedCount})` },
             ] as const
           ).map((item) => (
             <Button variant="ghost" size="sm" type="button"
@@ -520,11 +525,7 @@ export function WorkPermitsView({
                       </TableCell>
                       <TableCell className="whitespace-normal px-4 py-3.5 text-slate-600">
                         <div>
-                          {new Date(p.workDate).toLocaleDateString("id-ID", {
-                            day: "2-digit",
-                            month: "short",
-                            year: "numeric",
-                          })}
+                          {formatWorkPermitDateRange(p.workDate, p.workEndDate)}
                         </div>
                         <div className="text-[10px] text-slate-400">{p.duration}</div>
                       </TableCell>
@@ -665,11 +666,7 @@ export function WorkPermitsView({
                     Tanggal Berlaku
                   </span>
                   <p className="mt-0.5 font-bold text-slate-900">
-                    {new Date(selectedPermit.workDate).toLocaleDateString("id-ID", {
-                      day: "2-digit",
-                      month: "long",
-                      year: "numeric",
-                    })}
+                    {formatWorkPermitDateRange(selectedPermit.workDate, selectedPermit.workEndDate)}
                   </p>
                 </div>
                 <div>
@@ -825,7 +822,7 @@ export function WorkPermitsView({
               {/* Catatan / Alasan Penyetuju */}
               <div>
                 <Label htmlFor="work-permit-manager-note" className="block font-bold text-slate-900 mb-1.5">
-                  Catatan Pengesahan / Arahan (Opsional jika setuju, Wajib jika ditolak)
+                  Catatan / Alasan (Opsional jika setuju, wajib untuk Minta Revisi atau Tolak Permanen)
                 </Label>
                 <Textarea id="work-permit-manager-note"
                   rows={2}
@@ -859,7 +856,16 @@ export function WorkPermitsView({
                       className="inline-flex items-center gap-1.5 rounded-xl border border-rose-200 bg-rose-50 px-4 py-2.5 text-xs font-bold text-rose-700 hover:bg-rose-100 disabled:opacity-50"
                     >
                       <XCircle className="size-4" />
-                      <span>Tolak / Minta Revisi</span>
+                      <span>Tolak Permanen</span>
+                    </Button>
+
+                    <Button variant="outline"
+                      type="button"
+                      disabled={actionLoading}
+                      onClick={() => requestDecision("revise")}
+                      className="inline-flex items-center gap-1.5 rounded-xl px-4 py-2.5 text-xs font-bold disabled:opacity-50"
+                    >
+                      <span>Minta Revisi</span>
                     </Button>
 
                     <Button variant="default"
@@ -884,14 +890,18 @@ export function WorkPermitsView({
       >
         <AlertDialogTitle className="text-center font-bold">
           {pendingDecision === "reject"
-            ? "Tolak izin kerja?"
-            : "Setujui izin kerja?"}
+            ? "Tolak permanen izin kerja?"
+            : pendingDecision === "revise"
+              ? "Minta revisi izin kerja?"
+              : "Setujui izin kerja?"}
         </AlertDialogTitle>
 
         <AlertDialogDescription className="text-center">
           {pendingDecision === "reject"
-            ? "Keputusan penolakan akan direkam bersama catatan yang telah diisi."
-            : "Pastikan data pekerjaan dan persyaratan keselamatan telah diperiksa. Keputusan akan mengikuti tahapan persetujuan yang berlaku."}
+            ? "Izin ditutup dan tidak dapat diedit. BES harus mengajukan izin baru dengan nomor baru."
+            : pendingDecision === "revise"
+              ? "Izin dikembalikan ke BES dengan nomor yang sama. Setelah dikirim ulang, persetujuan dimulai lagi dari Manager."
+              : "Pastikan data pekerjaan dan persyaratan keselamatan telah diperiksa. Keputusan akan mengikuti tahapan persetujuan yang berlaku."}
         </AlertDialogDescription>
 
         <AlertDialogFooter>
@@ -906,7 +916,7 @@ export function WorkPermitsView({
               ? "bg-[#ff8a2a] text-slate-950 hover:bg-[#e0751d]"
               : undefined}
           >
-            {pendingDecision === "reject" ? "Tolak" : "Setujui"}
+            {pendingDecision === "reject" ? "Tolak Permanen" : pendingDecision === "revise" ? "Minta Revisi" : "Setujui"}
           </AlertDialogAction>
         </AlertDialogFooter>
       </SpartaAlertDialog>

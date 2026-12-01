@@ -5,6 +5,7 @@ import { Card, CardContent, CardHeader } from "@/components/ui/card"
 import { PermitPublicLayout } from "@/components/work-permits/permit-public-layout"
 import { TokenApprovalInteractiveView } from "@/components/work-permits/token-approval-interactive-view"
 import { getApprovalTokenDetails } from "@/lib/work-permits/email-approval"
+import { formatWorkPermitDateRange } from "@/lib/work-permits/date-range"
 
 type WorkPermitsApprovePageProps = {
   searchParams: Promise<{ token?: string }>
@@ -192,10 +193,7 @@ export default async function WorkPermitsApprovePage({
         branchName={permit.applicant.branchName}
         lokasi={permit.lokasi}
         kegiatan={permit.kegiatan}
-        workDate={permit.workDate.toLocaleDateString("id-ID", {
-          dateStyle: "long",
-          timeZone: "Asia/Jakarta",
-        })}
+        workDate={formatWorkPermitDateRange(permit.workDate, permit.workEndDate)}
         targetPeriod={
           typeof safety.targetPeriod === "string"
             ? safety.targetPeriod
