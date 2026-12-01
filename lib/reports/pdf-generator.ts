@@ -22,6 +22,7 @@ import {
   hasForm065FollowUp,
   hasRepairWithoutCost,
   REPAIR_TANPA_BIAYA,
+  isForm065WithoutParts,
   requiresRequesterReview,
 } from "@/lib/reports/checklist-follow-up"
 import {
@@ -149,7 +150,8 @@ export function isReportFinal(data: {
   return hasCoord && hasManager
 }
 
-export function getStatusLabel(status?: string | null): string {
+export function getStatusLabel(status?: string | null, payload?: unknown): string {
+  if (status === "WAITING_PARTS" && payload !== undefined && isForm065WithoutParts(payload)) return "Siap Dikerjakan"
   switch (status) {
     case "COMPLETED":
       return "Selesai"
@@ -379,7 +381,7 @@ export async function generateReportPdfBuffer(data: PdfReportData): Promise<Buff
     // Title Center - Diberi jarak yang lebih lega (agak ke bawah)
     const isFinal = isReportFinal(data)
     const docTypeLabel = isFinal ? "Laporan Final" : "Laporan Pemeriksaan"
-    const statusText = getStatusLabel(data.status)
+    const statusText = getStatusLabel(data.status, data.checklistPayload)
     const statusLine = `${docTypeLabel} · Status: ${statusText}`
     const statusLineWidth = fontBold.widthOfTextAtSize(statusLine, 7.5)
     p.drawText(statusLine, {

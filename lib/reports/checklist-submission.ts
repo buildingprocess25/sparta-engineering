@@ -33,8 +33,6 @@ export function nextChecklistVersion(previous: Date) {
 export const REVISION_ROUTE_ERRORS = {
   INVALID_REVISION_HISTORY:
     "Tujuan pengajuan ulang tidak dapat ditentukan karena histori revisi laporan ini tidak valid. Laporan tidak dikirim; hubungi admin untuk pemeriksaan data.",
-  REQUESTER_NOT_REQUIRED:
-    "Revisi ini diminta oleh Requester, tetapi laporan tidak lagi memuat Form 014/065 yang memerlukan persetujuan Requester. Pertahankan form tindak lanjut atau hubungi reviewer.",
 } as const
 export type RevisionRouteError = keyof typeof REVISION_ROUTE_ERRORS
 
@@ -70,8 +68,13 @@ export async function resolveRevisionReturn(
   return stage ? { ok: true, revisionId: open[0].id, stage } : invalid
 }
 
-function checkRequesterReturn(route: RevisionRoute & { ok: true }, payload: unknown): RevisionRouteError | null {
-  return route.stage === "PENDING_REQUESTER" && !requiresRequesterReview(payload) ? "REQUESTER_NOT_REQUIRED" : null
+/**
+ * V14.6N (flowchart): the Requester exists only on the Form 014/065 branch. When a revision requested
+ * by the Requester comes back without 014/065, the report follows its new branch from the start:
+ * Coord → Manager → Selesai.
+ */
+function returnStage(route: RevisionRoute & { ok: true }, payload: unknown): ReviewStage {
+  return route.stage === "PENDING_REQUESTER" && !requiresRequesterReview(payload) ? "PENDING_COORD" : route.stage
 }
 
 /** Build this revision round's audit entry; the permit is recorded only for field work. */
@@ -155,8 +158,6 @@ export async function saveChecklistSubmission(prisma: PrismaClient, input: {
 
     const answers = withoutRevisionWorkLog({ ...input.payload, period: report.period ?? input.payload.period })
     const answersRetained = retainChecklistFollowUp(isRevision ? report.checklistPayload : null, answers)
-    const requesterError = route?.ok ? checkRequesterReturn(route, answersRetained) : null
-    if (requesterError) return { error: REVISION_ROUTE_ERRORS[requesterError] }
 
     const pendingFollowUp = needsChecklistFollowUp(answersRetained)
     const mergedPhotoIds = [...new Set([...storedDriveIds, ...input.photoFileIds])]
@@ -168,7 +169,7 @@ export async function saveChecklistSubmission(prisma: PrismaClient, input: {
         }))
       : answersRetained
     const payload = asChecklistJson(withReviewSubmittedAt(retained, report.checklistPayload, !isRevision && !pendingFollowUp ? now : null))
-    const nextStatus = !route?.ok ? "PENDING_COORD" : pendingFollowUp ? "NEEDS_REVISION" : route.stage
+    const nextStatus = !route?.ok ? "PENDING_COORD" : pendingFollowUp ? "NEEDS_REVISION" : returnStage(route, answersRetained)
     const updated = await tx.checklistReport.updateMany({
       where: { id: report.id, status, updatedAt: report.updatedAt, ...owner },
       data: {
@@ -218,8 +219,6 @@ export async function saveChecklistFollowUp(prisma: PrismaClient, input: {
     if (!isRevision && !input.permitId) return "PERMIT_REQUIRED"
     const route = isRevision ? await resolveRevisionReturn(tx, report) : null
     if (route && !route.ok) return route.error
-    const requesterError = route?.ok ? checkRequesterReturn(route, followUp) : null
-    if (requesterError) return requesterError
 
     // V14.6F: completing Form 014/065 for an administrative revision needs no permit;
     // field work (reviewer-required or declared by BES on the checklist step) does.
@@ -239,7 +238,7 @@ export async function saveChecklistFollowUp(prisma: PrismaClient, input: {
       data: {
         checklistPayload: payload,
         updatedAt: now,
-        ...(route?.ok && { status: route.stage, workPermitId: report.workPermitId ?? input.permitId }),
+        ...(route?.ok && { status: returnStage(route, followUp), workPermitId: report.workPermitId ?? input.permitId }),
       },
     })
     if (!updated.count) return "CONFLICT"

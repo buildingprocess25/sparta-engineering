@@ -50,6 +50,7 @@ import {
   getReportItems,
   REPAIR_TANPA_BIAYA,
   REPAIR_TANPA_BIAYA_LABEL,
+  needsStockPickup,
 } from "@/lib/reports/checklist-follow-up"
 import {
   COMPLETION_EVIDENCE_LABELS,
@@ -291,6 +292,8 @@ export function EsFormDetailView({
   )
   const pjuRecorded = hasExecutionAction(report.executionHistory, "PROCESS_PJU")
   const stockPickedUp = hasExecutionAction(report.executionHistory, "PICKUP_STOCK")
+  // V14.6N: stock parts must be picked up before work; a repair without parts starts right away.
+  const stockRequired = needsStockPickup(report.checklistPayload)
 
   // Count conditions
   const conditionStats = React.useMemo(() => {
@@ -449,7 +452,7 @@ export function EsFormDetailView({
           </span>
         </div>
 
-        <ChecklistStatusBadge status={report.status} />
+        <ChecklistStatusBadge status={report.status} payload={report.checklistPayload} />
       </header>
 
       {/* 2. Main Form Content Wrapper */}
@@ -612,7 +615,7 @@ export function EsFormDetailView({
                     )}
                     {report.status === "WAITING_PARTS" && (
                       <>
-                        <Button
+                        {stockRequired && <Button
                           disabled={isExecutionPending}
                           variant={stockPickedUp ? "outline" : "secondary"}
                           onClick={() => handleExecuteAction("PICKUP_STOCK")}
@@ -621,9 +624,9 @@ export function EsFormDetailView({
                           {stockPickedUp
                             ? "Catat Ulang Pengambilan Stock"
                             : "Catat Pengambilan Stock Barang"}
-                        </Button>
+                        </Button>}
                         <Button
-                          disabled={isExecutionPending}
+                          disabled={isExecutionPending || (stockRequired && !stockPickedUp)}
                           onClick={() => handleExecuteAction("START_WORK")}
                           size="lg"
                         >

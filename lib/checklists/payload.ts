@@ -71,6 +71,28 @@ const ACTION_REQUIRED_CONDITIONS = new Set<ChecklistCondition>([
 ])
 
 const V7_TARGET_BASE_FORMS = new Set(["FRM_TS_041", "FRM_TS_028"])
+
+/**
+ * V14.6N: the follow-up form follows the checklist category, as in the paper templates:
+ * Form 014 "Estimasi Biaya Perbaikan Sipil & ME" for room/building checklists,
+ * Form 065 "Perbaikan / Penggantian Spare Part Equipment" for equipment checklists.
+ */
+export const FOLLOW_UP_FORM_014 = "SAT/FRM/TSM/014_REV:000_060423"
+export const FOLLOW_UP_FORM_065 = "SAT/FRM/TS/065_REV:00_161020"
+const BUILDING_CHECKLISTS = new Set(["FRM_TSM_002", "FRM_TSM_003", "FRM_TSM_005"])
+
+export function allowedFollowUpForm(formCode: string) {
+  return BUILDING_CHECKLISTS.has(formCode.replace(/_REPAIR$/, "")) ? FOLLOW_UP_FORM_014 : FOLLOW_UP_FORM_065
+}
+
+function followUpFormError(formCode: string, repairForm: unknown) {
+  if (typeof repairForm !== "string" || !repairForm || repairForm === "REPAIR_TANPA_BIAYA") return null
+  const allowed = allowedFollowUpForm(formCode)
+  if (repairForm === allowed) return null
+  return allowed === FOLLOW_UP_FORM_014
+    ? "checklist ruangan/bangunan memakai Form 014 (Estimasi Biaya Sipil & ME) atau Repair Tanpa Biaya."
+    : "checklist peralatan memakai Form 065 (Perbaikan / Penggantian Spare Part) atau Repair Tanpa Biaya."
+}
 const FRM_TS_041_ALLOWED = new Set<ChecklistCondition>([
   "BAIK",
   "RUSAK",
@@ -218,6 +240,9 @@ export function validateChecklistPayload(
         errors.push(`${item.label} wajib mengisi keterangan.`)
       }
     }
+
+    const followUpError = followUpFormError(payload.formCode, item.repairForm)
+    if (followUpError) errors.push(`${item.label}: ${followUpError}`)
   }
 
   return { valid: errors.length === 0, errors }

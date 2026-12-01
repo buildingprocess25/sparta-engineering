@@ -49,6 +49,7 @@ import {
   REPAIR_TANPA_BIAYA,
   REPAIR_TANPA_BIAYA_LABEL,
   requiresRequesterReview,
+  needsStockPickup,
 } from "@/lib/reports/checklist-follow-up"
 import {
   COMPLETION_EVIDENCE_LABELS,
@@ -692,6 +693,8 @@ export function ReportDetailView({
     totalEstimasi !== null && actualCost !== null ? totalEstimasi - actualCost : null
   const pjuRecorded = hasExecutionAction(report.executionHistory, "PROCESS_PJU")
   const stockPickedUp = hasExecutionAction(report.executionHistory, "PICKUP_STOCK")
+  // V14.6N: stock parts must be picked up before work; a repair without parts starts right away.
+  const stockRequired = needsStockPickup(report.checklistPayload)
 
   // V14.6E: approvals of other stages stay valid after a revision returns to the requesting stage.
   const effectiveApprovals = getEffectiveStageDecisions(normalizedApproval, report.status)
@@ -880,7 +883,7 @@ export function ReportDetailView({
                   )}
                   {isWaitingParts && (
                     <>
-                      <Button variant="outline"
+                      {stockRequired && <Button variant="outline"
                         type="button"
                         disabled={isExecutionPending}
                         onClick={() => handleExecuteAction("PICKUP_STOCK")}
@@ -888,10 +891,10 @@ export function ReportDetailView({
                       >
                         <CheckCircle2 className="size-3.5" />
                         <span>{stockPickedUp ? "Catat Ulang Pengambilan Stock" : "Catat Pengambilan Stock"}</span>
-                      </Button>
+                      </Button>}
                       <Button variant="default"
                         type="button"
-                        disabled={isExecutionPending}
+                        disabled={isExecutionPending || (stockRequired && !stockPickedUp)}
                         onClick={() => handleExecuteAction("START_WORK")}
                         className="inline-flex h-8 items-center gap-1.5 rounded-lg bg-brand px-3 text-xs font-bold text-ink shadow-2xs hover:bg-brand-hover disabled:opacity-50"
                       >
@@ -945,7 +948,7 @@ export function ReportDetailView({
             </h1>
 
             {/* Status Badge */}
-            <ChecklistStatusBadge status={report.status} />
+            <ChecklistStatusBadge status={report.status} payload={report.checklistPayload} />
             {report.workPermit && (
               <span className="inline-flex items-center gap-1 rounded-lg bg-emerald-50 px-2.5 py-1 text-xs font-bold text-emerald-800 border border-emerald-200">
                 <ShieldCheck className="size-3.5 text-emerald-600" />

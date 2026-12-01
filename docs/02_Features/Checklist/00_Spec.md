@@ -180,7 +180,7 @@ Saat ini terdapat 10 jenis form utama yang didigitalkan untuk Checklist & Perbai
   11. Electrical System (`Ch`)
   12. Functional Test (`Td`)
 - **Tindakan Lapangan**: Setiap item menampilkan badge cara tindakan (`In`, `W`, `Ch`, `A`, `Cl`, `L`, `Td`).
-- **Opsi Kondisi**: `BAIK` (OK) dan `RUSAK` (NOK). Item yang rusak wajib foto bukti, penanggung jawab, catatan, dan pilihan form tindak lanjut (`FRM_TS_065` / `FRM_TSM_014` / `REPAIR_TANPA_BIAYA`).
+- **Opsi Kondisi**: `BAIK` (OK) dan `RUSAK` (NOK). Item yang rusak wajib foto bukti, penanggung jawab, catatan, dan pilihan form tindak lanjut (`FRM_TS_065` / `REPAIR_TANPA_BIAYA`; checklist peralatan tidak memakai Form 014, lihat V14.6N).
 
 ### Form FRM_TS_029: Monthly Checklist Forklift (SAT/FRM/TS/029_Rev : 02_161020)
 
@@ -299,7 +299,7 @@ Saat ini terdapat 10 jenis form utama yang didigitalkan untuk Checklist & Perbai
 - **Tindakan Lapangan**: Menampilkan badge cara tindakan (`CH` = Check, `CL` = Clean, `INSP` = Inspeksi/Ukur, `DO IT` = Laksanakan, `MS` = Make Sure, `R` = Ready).
 - **Opsi Kondisi & Temuan Kerusakan**:
   - Tombol `Baik` (OK) dan `Rusak` (NOK).
-  - Khusus item yang Rusak: Wajib bukti foto kamera ber-watermark, penanggung jawab (BES/Eksternal), dan dropdown form tindak lanjut (`SAT/FRM/TSM/014`, `SAT/FRM/TS/065`, atau `Tanpa Biaya`).
+  - Khusus item yang Rusak: Wajib bukti foto kamera ber-watermark, penanggung jawab (BES/Eksternal), dan dropdown form tindak lanjut (`SAT/FRM/TS/065` atau `Tanpa Biaya`; Form 014 khusus checklist ruangan/bangunan, lihat V14.6N).
   - Khusus item 5.I & 5.J (_Volted battery 1 & 2_): Disediakan field input nilai voltase (Volt).
 - **Catatan & Approval**: Catatan umum pelaksanaan operasional hydrant dan tanda tangan digital pelaksana (Branch ES).
 

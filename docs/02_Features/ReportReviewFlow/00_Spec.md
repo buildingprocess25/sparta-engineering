@@ -378,6 +378,29 @@ penyebab tidak terlihat. Perubahan, tanpa mengubah aturan izin/status upload:
   detail laporan, API tindak lanjut, dan API PDF, karena cold start + pembuatan folder
   Drive dapat melewati batas waktu bawaan platform.
 
+## V14.6N — Kesesuaian Alur Pelaksanaan dengan Flowchart & Template 014/065
+
+Keputusan 2026-12-01, dicocokkan dengan flowchart SPARTA Engineering dan template
+`FRM_TSM_014.xls` (Estimasi Biaya Perbaikan **Sipil & ME**) serta `FRM_TS_065.xls`
+(Perbaikan / Penggantian Spare Part **Equipment**, kolom "Asal Part (Stock/PB)").
+
+1. **Jenis tindak lanjut per checklist (server-side).** Checklist ruangan/bangunan
+   (`FRM_TSM_002`, `FRM_TSM_003`, `FRM_TSM_005`, termasuk varian `_REPAIR`) hanya
+   menerima Form 014 atau Repair Tanpa Biaya; checklist peralatan hanya Form 065 atau
+   Repair Tanpa Biaya. Kombinasi lain ditolak `validateChecklistPayload`. Satu laporan
+   karena itu tidak pernah memuat 014 dan 065 sekaligus.
+2. **Form 065 jenis Perbaikan tanpa spare part.** Tidak ada pengadaan: setelah ACC
+   Requester status `WAITING_PARTS` ditampilkan **"Siap Dikerjakan"** dan BES langsung
+   Mulai Pekerjaan.
+3. **Part dari stok.** Bila Form 065 memuat part `asalPart = STOCK`, Mulai Pekerjaan
+   ditolak sampai tahap **Pengambilan Stock Barang** (`PICKUP_STOCK`) tercatat
+   (flowchart: Proses PB / Pengambilan Stock → Proses perbaikan unit).
+4. **Revisi Requester tanpa 014/065.** Requester hanya ada di cabang 014/065. Bila
+   pengajuan ulang atas revisi Requester tidak lagi memuat 014/065, laporan mengikuti
+   cabang barunya dari awal: `PENDING_COORD` → Manager → Selesai (tidak lagi ditolak).
+5. Bukti penyelesaian Form 014 tetap empat (foto pekerjaan, bon, bukti transfer
+   pengembalian, nilai aktual) sesuai flowchart, tanpa pengecualian.
+
 ## Roadmap
 
 | Tahap | Pekerjaan | Status |
@@ -397,6 +420,7 @@ penyebab tidak terlihat. Perubahan, tanpa mengubah aturan izin/status upload:
 | V14.6J | Kesesuaian template PLTS, ATS, Bangunan | DONE |
 | V14.6K | Notifikasi proses seragam untuk semua tindakan penting | DONE |
 | V14.6L | Palet warna: token brand/ink/stone, badge status tanpa warna peran, teks gelap di tombol oranye; dashboard Manager, 20 form, detail laporan memakai satu abu hangat (stone), satu merah, teks oranye `brand-strong` (lihat DESIGN.md) | DONE |
+| V14.6N | Alur pelaksanaan sesuai flowchart & template 014/065 (jenis tindak lanjut per checklist, 065 tanpa part, wajib ambil stok, revisi Requester tanpa 014/065 ke Coord) | DONE |
 | V14.6M | Keandalan upload foto: pesan error jelas, kompresi galeri, batas waktu 60 detik | DONE |
 
 ## Verifikasi V14.6A

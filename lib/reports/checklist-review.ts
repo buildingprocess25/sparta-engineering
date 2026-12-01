@@ -3,6 +3,7 @@ import {
   asPayloadRecord,
   getReportItems,
   hasCostEstimateFollowUp,
+  needsStockPickup,
   requiresRequesterReview,
   needsChecklistFollowUp,
   needsPbProcurement,
@@ -233,6 +234,10 @@ export async function executeReportSparePartWork(
         }
         expectedStatus = "WAITING_PJU"
       } else if (report.status === "WAITING_PARTS") {
+        // V14.6N (flowchart 065): parts from stock are picked up before the repair starts.
+        if (needsStockPickup(report.checklistPayload) && !hasExecutionAction(report.executionHistory, "PICKUP_STOCK")) {
+          return { error: "Catat Pengambilan Stock Barang terlebih dahulu sebelum memulai perbaikan." }
+        }
         expectedStatus = "WAITING_PARTS"
       } else {
         return invalidStatus

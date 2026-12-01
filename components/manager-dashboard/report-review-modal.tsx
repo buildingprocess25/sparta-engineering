@@ -231,7 +231,7 @@ function ReportReviewSession({
                 <span className="text-xs text-stone-300">
                   {report.area.name} ({report.area.type})
                 </span>
-                <ChecklistStatusBadge status={report.status} />
+                <ChecklistStatusBadge status={report.status} payload={report.checklistPayload} />
               </div>
 
               <DialogTitle className="mt-2 text-base sm:text-lg font-bold text-white leading-tight">

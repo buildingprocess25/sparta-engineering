@@ -181,6 +181,24 @@ export function needsPbProcurement(payload: unknown): boolean {
   })
 }
 
+function form065Parts(payload: unknown): Part[] {
+  return getReportItems(payload).flatMap((item) => {
+    if (item.repairForm !== FORM_065) return []
+    const f065 = (item.followUp065 ?? item.followUpData) as Details065 | undefined
+    return f065?.jenis === "PENGGANTIAN_SPARE_PART" && Array.isArray(f065.parts) ? f065.parts : []
+  })
+}
+
+/** V14.6N: Form 065 lists spare parts taken from warehouse stock; "Pengambilan Stock" precedes the work. */
+export function needsStockPickup(payload: unknown): boolean {
+  return form065Parts(payload).some((part) => part.asalPart === "STOCK")
+}
+
+/** V14.6N: Form 065 repair without any spare part: nothing to procure, the BES can start right away. */
+export function isForm065WithoutParts(payload: unknown): boolean {
+  return hasForm065FollowUp(payload) && !hasCostEstimateFollowUp(payload) && form065Parts(payload).length === 0
+}
+
 /**
  * Store Form 014/065 details on the server-side checklist items. Checklist answers (condition,
  * photos, notes) always come from the stored payload; only follow-up details are taken from input.

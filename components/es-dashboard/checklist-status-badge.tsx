@@ -3,7 +3,7 @@ import {
   type SpartaStatusTone,
 } from "@/components/shared/sparta-status-badge"
 
-import { CHECKLIST_STATUS_LABELS } from "@/lib/reports/checklist-status-labels"
+import { getChecklistStatusLabel } from "@/lib/reports/checklist-status-labels"
 
 const statusTones: Record<string, SpartaStatusTone> = {
   DRAFT: "neutral",
@@ -22,16 +22,13 @@ const statusTones: Record<string, SpartaStatusTone> = {
 
 export function ChecklistStatusBadge({
   status,
+  payload,
 }: {
   status: string
+  /** V14.6N: optional report payload so WAITING_PARTS without spare parts reads "Siap Dikerjakan". */
+  payload?: unknown
 }) {
-  const label = status === "OVERDUE"
-    ? "Terlewat"
-    : Object.prototype.hasOwnProperty.call(
-        CHECKLIST_STATUS_LABELS, status
-      )
-      ? CHECKLIST_STATUS_LABELS[status]
-      : status
+  const label = status === "OVERDUE" ? "Terlewat" : getChecklistStatusLabel(status, payload)
 
   const tone = Object.prototype.hasOwnProperty.call(
     statusTones, status

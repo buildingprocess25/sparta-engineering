@@ -82,11 +82,11 @@ function submissionEnv(reviewStage: string | null, approvalHistory: unknown[]) {
   return { report, revisions, submit }
 }
 
-test("Requester revision without Form 014/065 is blocked and the report is left unchanged", async () => {
+test("V14.6N Requester revision without Form 014/065 restarts its new branch at Coord (flowchart)", async () => {
   const env = submissionEnv("PENDING_REQUESTER", [{ role: "REQUESTER", stage: "PENDING_REQUESTER", decision: "reject_revision" }])
-  assert.deepEqual(await env.submit(), { error: REVISION_ROUTE_ERRORS.REQUESTER_NOT_REQUIRED })
-  assert.equal(env.report.status, "NEEDS_REVISION")
-  assert.equal(env.revisions[0].resubmittedAt, null)
+  assert.deepEqual(await env.submit(), { pendingFollowUp: false })
+  assert.equal(env.report.status, "PENDING_COORD")
+  assert.notEqual(env.revisions[0].resubmittedAt, null)
 })
 
 test("invalid history blocks resubmission; valid Manager revision keeps the original permit", async () => {

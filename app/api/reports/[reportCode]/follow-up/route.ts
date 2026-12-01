@@ -51,7 +51,7 @@ export async function POST(
     if (result === "INVALID") {
       return NextResponse.json({ message: "Periksa kembali jenis tindak lanjut, jumlah, dan harga yang diisi." }, { status: 400 })
     }
-    if (result === "INVALID_REVISION_HISTORY" || result === "REQUESTER_NOT_REQUIRED") {
+    if (result === "INVALID_REVISION_HISTORY") {
       return NextResponse.json({ message: REVISION_ROUTE_ERRORS[result] }, { status: 409 })
     }
 
