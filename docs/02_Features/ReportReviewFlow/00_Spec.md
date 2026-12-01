@@ -357,6 +357,27 @@ Notifikasi proses baru dibuat setelah validasi di perangkat lolos (tidak
 tertinggal bila validasi gagal). Modal review Manager menutup notifikasi proses
 dan memakai pesan hasil miliknya sendiri. Tidak ada perubahan server atau data.
 
+## V14.6M — Keandalan Upload Foto
+
+Temuan 2026-12-01 (UAT Vercel): form hanya menampilkan "Upload foto gagal." sehingga
+penyebab tidak terlihat. Perubahan, tanpa mengubah aturan izin/status upload:
+
+- Pesan error server (`app/api/photos/upload/handler.ts`) berbahasa Indonesia dan
+  menyebut tindakan: sesi berakhir, format (HEIC → pakai Ambil foto), ukuran > 4 MB,
+  laporan sudah terkirim, periode/form tidak sesuai. Masalah penyimpanan dibedakan:
+  variabel `GOOGLE_*` kosong di server, akses Drive kedaluwarsa/ditolak
+  (`invalid_grant`), folder tidak dapat diakses, atau gangguan umum. Rahasia tidak
+  pernah dikirim ke klien.
+- Semua form membaca respons upload lewat `readPhotoUploadResponse` (termasuk
+  respons non-JSON seperti HTTP 413/504 dari platform) dan notifikasi menampilkan
+  alasan sebenarnya.
+- Foto dari Galeri (bukti penyelesaian) dikecilkan di perangkat ke sisi terpanjang
+  1600 px JPEG sebelum dikirim (`lib/photos/compress-image.ts`); foto yang tidak dapat
+  dibaca browser dikirim apa adanya agar server memberi pesan format.
+- `maxDuration = 60` pada route upload foto, halaman form checklist (kirim + PDF),
+  detail laporan, API tindak lanjut, dan API PDF, karena cold start + pembuatan folder
+  Drive dapat melewati batas waktu bawaan platform.
+
 ## Roadmap
 
 | Tahap | Pekerjaan | Status |
@@ -376,6 +397,7 @@ dan memakai pesan hasil miliknya sendiri. Tidak ada perubahan server atau data.
 | V14.6J | Kesesuaian template PLTS, ATS, Bangunan | DONE |
 | V14.6K | Notifikasi proses seragam untuk semua tindakan penting | DONE |
 | V14.6L | Palet warna: token brand/ink/stone, badge status tanpa warna peran, teks gelap di tombol oranye; dashboard Manager, 20 form, detail laporan memakai satu abu hangat (stone), satu merah, teks oranye `brand-strong` (lihat DESIGN.md) | DONE |
+| V14.6M | Keandalan upload foto: pesan error jelas, kompresi galeri, batas waktu 60 detik | DONE |
 
 ## Verifikasi V14.6A
 

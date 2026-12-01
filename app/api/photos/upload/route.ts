@@ -8,6 +8,9 @@ import { uploadPhotoToDriveCdn } from "@/lib/storage/drive-photo-service"
 
 import { createPhotoUploadPostHandler } from "./handler"
 
+// V14.6M: Google Drive uploads and PDF generation can exceed the platform default on a cold start.
+export const maxDuration = 60
+
 export const POST = createPhotoUploadPostHandler({
   async hasActiveWorkPermit(authorId) {
     const [{ getWorkPermitUser }, { getActiveWorkPermit }] = await Promise.all([

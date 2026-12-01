@@ -44,6 +44,7 @@ import { validateChecklistPayload } from "@/lib/checklists/payload"
 import { buildChecklistPhotoWatermarkLines } from "@/lib/checklists/photo-watermark"
 import { cn } from "@/lib/utils"
 import { CHECKLIST_SUBMIT_MESSAGES, startActionToast } from "@/lib/ui/action-toast"
+import { readPhotoUploadResponse } from "@/lib/photos/photo-upload-client"
 
 export type ChecklistItemConfig = {
   id: string
@@ -291,11 +292,7 @@ export function SharedChecklistForm({
         method: "POST",
         body: formData,
       })
-      const payload = await response.json()
-
-      if (!response.ok || "error" in payload) {
-        throw new Error("error" in payload ? payload.error : "Upload gagal.")
-      }
+      const payload = await readPhotoUploadResponse(response)
 
       setItems(curr => {
         const list = [...curr[itemId]]
@@ -305,7 +302,7 @@ export function SharedChecklistForm({
       setUploadNotice({ tone: "success", message: "Upload foto tersimpan." })
     } catch (error) {
       updateItem(itemId, index, { uploading: false })
-      setUploadNotice({ tone: "error", message: "Upload foto gagal." })
+      setUploadNotice({ tone: "error", message: error instanceof Error ? error.message : "Upload foto gagal." })
       setErrors([error instanceof Error ? error.message : "Upload foto gagal."])
     }
   }

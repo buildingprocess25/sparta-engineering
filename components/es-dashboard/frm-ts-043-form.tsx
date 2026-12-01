@@ -54,6 +54,7 @@ import { cn } from "@/lib/utils"
 import { Label } from "@/components/ui/label"
 import { Textarea } from "@/components/ui/textarea"
 import { CHECKLIST_SUBMIT_MESSAGES, startActionToast } from "@/lib/ui/action-toast"
+import { readPhotoUploadResponse } from "@/lib/photos/photo-upload-client"
 
 export type FrmTs043FormProps = {
   reportCode: string
@@ -263,11 +264,7 @@ export function FrmTs043Form({
         method: "POST",
         body: formData,
       })
-      const payload = await response.json()
-
-      if (!response.ok || "error" in payload) {
-        throw new Error("error" in payload ? payload.error : "Upload foto gagal.")
-      }
+      const payload = await readPhotoUploadResponse(response)
 
       setItemsState((prev) => ({
         ...prev,

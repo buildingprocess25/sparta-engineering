@@ -49,6 +49,7 @@ import { cn } from "@/lib/utils"
 import { Label } from "@/components/ui/label"
 import { Textarea } from "@/components/ui/textarea"
 import { CHECKLIST_SUBMIT_MESSAGES, startActionToast } from "@/lib/ui/action-toast"
+import { readPhotoUploadResponse } from "@/lib/photos/photo-upload-client"
 
 export type FrmTs063FormProps = {
   reportCode: string
@@ -250,15 +251,7 @@ export function FrmTs063Form({
         method: "POST",
         body: formData,
       })
-      const payload = await response.json()
-
-      if (
-            !response.ok ||
-            typeof payload?.fileId !== "string" ||
-            typeof payload?.url !== "string"
-          ) {
-            throw new Error(payload?.error || "Gagal mengunggah foto")
-      }
+      const payload = await readPhotoUploadResponse(response)
 
       setItems((prev) => {
         const current = prev[itemId] || {

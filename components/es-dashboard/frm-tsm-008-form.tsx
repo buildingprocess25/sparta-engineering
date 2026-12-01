@@ -51,6 +51,7 @@ import { buildChecklistPhotoWatermarkLines } from "@/lib/checklists/photo-waterm
 import { cn } from "@/lib/utils"
 import { Label } from "@/components/ui/label"
 import { CHECKLIST_SUBMIT_MESSAGES, startActionToast } from "@/lib/ui/action-toast"
+import { readPhotoUploadResponse } from "@/lib/photos/photo-upload-client"
 
 export type FrmTsm008FormProps = {
   reportCode: string
@@ -248,13 +249,7 @@ export function FrmTsm008Form({
         method: "POST",
         body: formData,
       })
-      const payload = await response.json()
-
-      if (!response.ok || "error" in payload) {
-        throw new Error(
-          "error" in payload ? payload.error : "Gagal mengunggah foto."
-        )
-      }
+      const payload = await readPhotoUploadResponse(response)
 
       setItems((prev) => ({
         ...prev,

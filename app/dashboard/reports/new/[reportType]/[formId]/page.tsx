@@ -37,6 +37,8 @@ import { getWorkPermitUser } from "@/lib/work-permits/current-user"
 import { buttonVariants } from "@/components/ui/button"
 
 export const dynamic = "force-dynamic"
+// V14.6M: Google Drive uploads and PDF generation can exceed the platform default on a cold start.
+export const maxDuration = 60
 
 type DynamicFormPageProps = {
   params: Promise<{

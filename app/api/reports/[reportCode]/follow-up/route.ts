@@ -6,6 +6,9 @@ import { getWorkPermitUser } from "@/lib/work-permits/current-user"
 import { REVISION_ROUTE_ERRORS, saveChecklistFollowUp } from "@/lib/reports/checklist-submission"
 import { generateAndUploadReportPdf } from "@/lib/reports/drive-pdf-service"
 
+// V14.6M: Google Drive uploads and PDF generation can exceed the platform default on a cold start.
+export const maxDuration = 60
+
 export async function POST(
   req: NextRequest,
   { params }: { params: Promise<{ reportCode: string }> }

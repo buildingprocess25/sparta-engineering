@@ -31,6 +31,7 @@ import {
   type EvidencePhoto,
 } from "@/lib/reports/completion-evidence"
 import { startActionToast } from "@/lib/ui/action-toast"
+import { compressImageForUpload } from "@/lib/photos/compress-image"
 
 export type CompletionEvidencePanelProps = {
   reportId: string
@@ -82,7 +83,8 @@ function EvidencePhotoGroup({
     setUploadError(null)
     try {
       const formData = new FormData()
-      formData.append("file", file)
+      // V14.6M: gallery photos are shrunk on the phone before upload (camera shots are already small).
+      formData.append("file", await compressImageForUpload(file))
       formData.append(
         "context",
         JSON.stringify({

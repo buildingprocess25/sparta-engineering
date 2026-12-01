@@ -92,6 +92,21 @@ export type PhotoUploadHandlerDeps = {
   randomId?(): string
 }
 
+/** V14.6M: tell the user (and the UAT admin) which storage problem it is, without leaking secrets. */
+function storageErrorMessage(error: unknown) {
+  const message = error instanceof Error ? error.message : ""
+  if (/env variable is not set/i.test(message)) {
+    return "Google Drive belum dikonfigurasi di server (variabel GOOGLE_* kosong). Hubungi admin."
+  }
+  if (/invalid_grant|invalid_client|unauthorized_client/i.test(message)) {
+    return "Akses Google Drive server kedaluwarsa atau ditolak. Admin perlu menghubungkan ulang Google Drive."
+  }
+  if (/insufficient|forbidden|not found|notFound|403|404/i.test(message)) {
+    return "Folder Google Drive tidak dapat diakses oleh akun server. Hubungi admin."
+  }
+  return "Layanan penyimpanan foto bermasalah. Coba lagi; bila berulang, hubungi admin."
+}
+
 function jsonError(message: string, status: number) {
   return NextResponse.json({ error: message }, { status })
 }
@@ -163,10 +178,10 @@ export function createPhotoUploadPostHandler(deps: PhotoUploadHandlerDeps) {
   return async function post(request: Request) {
     const session = await deps.getSession()
     if (!session) {
-      return jsonError("Unauthorized", 401)
+      return jsonError("Sesi login berakhir. Masuk ulang lalu ambil foto lagi.", 401)
     }
     if (session.role !== "ES") {
-      return jsonError("Forbidden", 403)
+      return jsonError("Hanya akun BES yang dapat mengunggah foto checklist.", 403)
     }
 
     let formData: FormData
@@ -179,34 +194,34 @@ export function createPhotoUploadPostHandler(deps: PhotoUploadHandlerDeps) {
     const context = parseUploadContext(formData.get("context"))
 
     if (!(file instanceof File) || !context) {
-      return jsonError("Invalid upload payload", 400)
+      return jsonError("Data foto tidak lengkap. Muat ulang halaman lalu ambil foto lagi.", 400)
     }
     if (file.size === 0) {
       return jsonError("Foto kosong. Pilih foto lain.", 400)
     }
     if (!ALLOWED_MIME_TYPES.has(file.type)) {
-      return jsonError("Unsupported file type", 400)
+      return jsonError("Format foto tidak didukung. Gunakan JPG, PNG, atau WEBP (foto HEIC iPhone: pakai tombol Ambil foto).", 400)
     }
     if (file.size > MAX_FILE_SIZE) {
-      return jsonError("File size exceeds 4 MB", 400)
+      return jsonError("Ukuran foto lebih dari 4 MB. Gunakan tombol Ambil foto atau pilih foto yang lebih kecil.", 400)
     }
 
     const report = await deps.loadReport(context.reportCode)
     if (!report) {
-      return jsonError("Report not found", 404)
+      return jsonError("Laporan tidak ditemukan. Muat ulang halaman form.", 404)
     }
     if (report.authorId !== session.userId) {
-      return jsonError("Forbidden", 403)
+      return jsonError("Laporan ini milik BES lain, foto tidak dapat ditambahkan.", 403)
     }
     if (context.kind === "COMPLETION_EVIDENCE") {
       if (report.status !== "IN_PROGRESS") {
-        return jsonError("Report is not editable", 422)
+        return jsonError("Laporan sudah dikirim atau tidak sedang direvisi, foto tidak dapat ditambahkan.", 422)
       }
       if (!(await deps.hasActiveWorkPermit?.(session.userId))) {
         return jsonError("Izin Kerja K3 bulan ini harus disetujui Manager.", 403)
       }
       if (!report.periodKey) {
-        return jsonError("Report period is not set", 422)
+        return jsonError("Periode laporan belum terisi. Buka ulang tugas dari To-Do.", 422)
       }
 
       try {
@@ -239,7 +254,7 @@ export function createPhotoUploadPostHandler(deps: PhotoUploadHandlerDeps) {
 
         if (!uploaded.success) {
           console.error("[photo-upload] Drive rejected upload:", uploaded.error)
-          return jsonError("Penyimpanan foto gagal. Periksa akses dan koneksi Google Drive.", 502)
+          return jsonError(storageErrorMessage(new Error(String(uploaded.error))), 502)
         }
 
         const reportVersion = await deps.recordUploadedPhoto?.(
@@ -255,12 +270,12 @@ export function createPhotoUploadPostHandler(deps: PhotoUploadHandlerDeps) {
         })
       } catch (error) {
         console.error("[photo-upload] Storage error:", error instanceof Error ? error.message : "Unknown error")
-        return jsonError("Layanan penyimpanan foto bermasalah. Periksa konfigurasi Google Drive.", 500)
+        return jsonError(storageErrorMessage(error), 500)
       }
     }
 
     if (report.status !== "DRAFT" && report.status !== "NEEDS_REVISION") {
-      return jsonError("Report is not editable", 422)
+      return jsonError("Laporan sudah dikirim atau tidak sedang direvisi, foto tidak dapat ditambahkan.", 422)
     }
     if (
       report.status === "NEEDS_REVISION" &&
@@ -270,15 +285,15 @@ export function createPhotoUploadPostHandler(deps: PhotoUploadHandlerDeps) {
       return jsonError("Izin Kerja K3 bulan ini harus disetujui Manager.", 403)
     }
     if (report.formCode && report.formCode !== context.formCode) {
-      return jsonError("Report form mismatch", 422)
+      return jsonError("Form tidak sesuai dengan laporan. Buka ulang tugas dari To-Do.", 422)
     }
     if (!report.periodKey) {
-      return jsonError("Report period is not set", 422)
+      return jsonError("Periode laporan belum terisi. Buka ulang tugas dari To-Do.", 422)
     }
 
     const item = getChecklistItem(context.formCode, context.itemId)
     if (!item) {
-      return jsonError("Checklist item not found", 404)
+      return jsonError("Item checklist tidak dikenali. Muat ulang halaman form.", 404)
     }
 
     try {
@@ -303,7 +318,7 @@ export function createPhotoUploadPostHandler(deps: PhotoUploadHandlerDeps) {
 
       if (!uploaded.success) {
         console.error("[photo-upload] Drive rejected upload:", uploaded.error)
-        return jsonError("Penyimpanan foto gagal. Periksa akses dan koneksi Google Drive.", 502)
+        return jsonError(storageErrorMessage(new Error(String(uploaded.error))), 502)
       }
 
       const reportVersion = await deps.recordUploadedPhoto?.(
@@ -319,7 +334,7 @@ export function createPhotoUploadPostHandler(deps: PhotoUploadHandlerDeps) {
       })
     } catch (error) {
       console.error("[photo-upload] Storage error:", error instanceof Error ? error.message : "Unknown error")
-      return jsonError("Layanan penyimpanan foto bermasalah. Periksa konfigurasi Google Drive.", 500)
+      return jsonError(storageErrorMessage(error), 500)
     }
   }
 }

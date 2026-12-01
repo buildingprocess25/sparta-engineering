@@ -46,6 +46,7 @@ import { cn } from "@/lib/utils"
 import { Label } from "@/components/ui/label"
 import { Textarea } from "@/components/ui/textarea"
 import { CHECKLIST_SUBMIT_MESSAGES, startActionToast } from "@/lib/ui/action-toast"
+import { readPhotoUploadResponse } from "@/lib/photos/photo-upload-client"
 
 export type FrmTs062FormProps = {
   reportCode: string
@@ -238,11 +239,7 @@ export function FrmTs062Form({
         method: "POST",
         body: formData,
       })
-      const payload = await response.json()
-
-      if (!response.ok || "error" in payload) {
-        throw new Error("error" in payload ? payload.error : "Upload foto gagal.")
-      }
+      const payload = await readPhotoUploadResponse(response)
 
       setItems((prev) => ({
         ...prev,
@@ -255,7 +252,7 @@ export function FrmTs062Form({
       setUploadNotice({ tone: "success", message: "Upload foto berhasil tersimpan." })
     } catch (err) {
       updateItem(itemId, { uploading: false })
-      setUploadNotice({ tone: "error", message: "Upload foto gagal." })
+      setUploadNotice({ tone: "error", message: err instanceof Error ? err.message : "Upload foto gagal." })
       setErrors([err instanceof Error ? err.message : "Upload foto gagal."])
     }
   }

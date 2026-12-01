@@ -10,6 +10,9 @@ import { describeRevisionChanges, getChecklistRevisionUrl } from "@/lib/reports/
 import { getActiveWorkPermit } from "@/lib/work-permits/active-permit"
 import { findRevisionWorkLog, revisionEditNeedsActivePermit } from "@/lib/reports/revision-permit"
 
+// V14.6M: Google Drive uploads and PDF generation can exceed the platform default on a cold start.
+export const maxDuration = 60
+
 export default async function ReportDetailPage({
   params,
 }: {

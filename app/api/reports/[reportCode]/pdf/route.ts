@@ -6,6 +6,9 @@ import { getWorkPermitUser } from "@/lib/work-permits/current-user"
 import { canUserAccessReport } from "@/lib/reports/report-access"
 import { buildReportPdfData } from "@/lib/reports/report-pdf-mapper"
 
+// V14.6M: Google Drive uploads and PDF generation can exceed the platform default on a cold start.
+export const maxDuration = 60
+
 export async function GET(
   _request: NextRequest,
   { params }: { params: Promise<{ reportCode: string }> }
