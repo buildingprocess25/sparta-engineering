@@ -47,7 +47,7 @@ The ES opening flow is:
 
 The project name is SPARTA.
 
-The durable visual direction is luxury, elegant, and glassmorphism. The confirmed palette is black, silver, orange, and white, with black and silver as dominant primary colors and orange as the action/accent color.
+The durable visual direction (decided 2026-12-01) is flat and operational, following the sibling app SPARTA Maintenance: no glassmorphism, Geist typeface, few bordered containers. The confirmed palette stays SPARTA's own: white working surfaces, ink black, warm stone neutrals, and orange as the action/current-step color. See DESIGN.md.
 
 ## Evidence on Hand
 
@@ -66,4 +66,4 @@ The durable visual direction is luxury, elegant, and glassmorphism. The confirme
 
 ## Accessibility & Inclusion
 
-Mobile touch targets must be large enough for field use. Text contrast must remain readable on dark glass surfaces.
+Mobile touch targets must be large enough for field use (44px). Text contrast meets WCAG AA on white working surfaces in bright field light.

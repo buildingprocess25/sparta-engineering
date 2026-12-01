@@ -29,17 +29,21 @@ import {
   normalizeExecutionHistory,
 } from "./report-display"
 import { buildReportPdfData } from "./report-pdf-mapper"
+import { getWorkPermitCalendarPeriod } from "@/lib/work-permits/calendar"
 
 const periodKey = "2026-11"
 const baseDate = new Date("2026-11-18T03:00:00.000Z")
+
+// Execution needs a permit for the current calendar month, so the permit follows today's date.
+const permitPeriod = getWorkPermitCalendarPeriod()
 
 function makeActivePermitList(authorNik: string) {
   return [
     {
       id: `permit-${authorNik}`,
       status: "APPROVED",
-      safetyPayload: { targetPeriod: periodKey },
-      workDate: baseDate,
+      safetyPayload: { targetPeriod: permitPeriod },
+      workDate: new Date(`${permitPeriod}-01T00:00:00.000Z`),
       managerNik: "M001",
       managerSignedAt: baseDate,
       approvalHistory: [

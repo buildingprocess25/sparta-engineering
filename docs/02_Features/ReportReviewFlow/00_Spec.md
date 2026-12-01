@@ -401,6 +401,45 @@ Keputusan 2026-12-01, dicocokkan dengan flowchart SPARTA Engineering dan templat
 5. Bukti penyelesaian Form 014 tetap empat (foto pekerjaan, bon, bukti transfer
    pengembalian, nilai aktual) sesuai flowchart, tanpa pengecualian.
 
+## V14.6G.4 — Laporan Pengganti setelah Tolak Permanen
+
+Masalah: laporan rutin yang ditolak permanen tetap menandai tugas PIC selesai,
+memegang `taskId`, dan tidak dapat dikerjakan ulang. KPI menghitung tugas itu
+selesai padahal pemeriksaannya ditolak.
+
+Keputusan (disetujui 2026-12-01):
+
+1. **Tolak Permanen membuka kembali tugas PIC.** Bila laporan yang ditolak terhubung
+   ke tugas (`taskId`), dalam transaksi yang sama tugas kembali `PENDING`
+   (`completedAt = null`; tampil "Terlambat" bila lewat batas). Laporan tetap
+   `REJECTED` sebagai arsip dan tidak dapat diedit.
+2. **Laporan pengganti.** BES PIC membuka tugas yang sama dari Checklist Rutin. Server
+   membuat draft baru dengan nomor baru, `replacesReportId` = laporan yang ditolak,
+   periode (`period`, `periodKey`) dan objek tugas asli, walaupun periodenya sudah
+   lewat. Dalam transaksi yang sama `taskId` dipindahkan dari laporan yang ditolak
+   ke laporan pengganti. Pengiriman tetap wajib izin kerja aktif bulan berjalan dan
+   mengikuti alur review biasa.
+3. **Tugas yang dibuka kembali tetap terlihat.** Daftar tugas BES memuat tugas
+   periode lampau yang masih `PENDING` dan laporannya `REJECTED` atau laporan
+   pengganti yang belum dikirim, sampai pengganti dikirim.
+4. **KPI satu kali.** KPI preventif berbasis tugas: satu tugas = satu hitungan;
+   `completedAt` dari pengiriman laporan pengganti (terlambat bila lewat batas).
+   Laporan `REJECTED` tidak menandai tugas selesai.
+5. **Laporan non-tugas** (Perbaikan/Temuan, General Checklist) yang ditolak tidak
+   membuka tugas apa pun. Laporan `REJECTED` tidak lagi menempati slot
+   ruangan + form + periode, sehingga BES dapat membuat laporan baru.
+6. General Checklist tetap ada (di luar penugasan PIC, tidak dihitung KPI, tidak
+   menjadi laporan pengganti).
+7. Tampilan: detail laporan menampilkan "Pengganti untuk {kode}" atau
+   "Diganti oleh {kode}". Konsekuensi Tolak Permanen menyebut bahwa tugas PIC dibuka
+   kembali.
+
+Data (migration `20261202000100_report_replacement`, additive):
+- `ChecklistReport.replacesReportId String? @unique` (relasi ke laporan yang diganti).
+- Unique `[areaId, roomId, period, periodKey, formCode]` diganti index biasa.
+  Pencegah duplikat laporan rutin: `taskId` unique (satu laporan aktif per tugas)
+  dan pencarian slot di reservasi draft (mengabaikan `REJECTED`).
+
 ## Roadmap
 
 | Tahap | Pekerjaan | Status |
@@ -414,7 +453,7 @@ Keputusan 2026-12-01, dicocokkan dengan flowchart SPARTA Engineering dan templat
 | V14.6G.1 | Pertahankan alur 014/065 existing | DONE (tanpa perubahan) |
 | V14.6G.2 | Revisi langsung Form 014/065 | DONE |
 | V14.6G.3 | Revisi MED/003: Minta Revisi nomor sama, approval ulang dari Manager, satu izin per periode (lihat WorkPermit spec) | DONE (migration menunggu persetujuan) |
-| V14.6G.4 | Laporan pengganti setelah Tolak Permanen (analisis migration) | TODO |
+| V14.6G.4 | Laporan pengganti setelah Tolak Permanen: tugas PIC dibuka kembali, `replacesReportId`, KPI satu kali | DONE (migration menunggu persetujuan) |
 | V14.6H | Sinkronisasi status, filter, antrean, notifikasi, KPI, PDF | DONE |
 | V14.6I | End-to-end seluruh role | TODO |
 | V14.6J | Kesesuaian template PLTS, ATS, Bangunan | DONE |

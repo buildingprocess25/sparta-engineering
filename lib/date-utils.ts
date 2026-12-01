@@ -1,26 +1,26 @@
+import { wibCalendar } from "./wib-time"
+
+/** V14.6O: periods follow the WIB calendar, not the server clock (UTC on Vercel/Docker). */
 export function getCurrentPeriodKey(
   period: "WEEKLY" | "MONTHLY" | "QUARTERLY" | "SEMESTER",
   date: Date = new Date(),
 ): string {
-  const year = date.getFullYear()
+  const { year, month, day } = wibCalendar(date)
 
   if (period === "MONTHLY") {
-    const month = String(date.getMonth() + 1).padStart(2, "0")
-    return `${year}-${month}`
+    return `${year}-${String(month).padStart(2, "0")}`
   }
 
   if (period === "QUARTERLY") {
-    const quarter = Math.floor(date.getMonth() / 3) + 1
-    return `${year}-Q${quarter}`
+    return `${year}-Q${Math.floor((month - 1) / 3) + 1}`
   }
 
   if (period === "SEMESTER") {
-    const semester = date.getMonth() < 6 ? 1 : 2
-    return `${year}-S${semester}`
+    return `${year}-S${month <= 6 ? 1 : 2}`
   }
 
   // WEEKLY (ISO 8601 week number)
-  const d = new Date(Date.UTC(date.getFullYear(), date.getMonth(), date.getDate()))
+  const d = new Date(Date.UTC(year, month - 1, day))
   const dayNum = d.getUTCDay() || 7
   d.setUTCDate(d.getUTCDate() + 4 - dayNum)
   const yearStart = new Date(Date.UTC(d.getUTCFullYear(), 0, 1))

@@ -11,6 +11,12 @@ import {
 } from "@/lib/reports/checklist-review"
 import { generateAndUploadReportPdf } from "@/lib/reports/drive-pdf-service"
 import { REVIEW_DECISION_COPY } from "@/lib/reports/review-decision-copy"
+import { getDashboardReportScope } from "@/lib/manager-dashboard"
+import {
+  getReviewerReportExportRows,
+  parseReviewerReportQuery,
+  REVIEWER_REPORT_EXPORT_LIMIT,
+} from "@/lib/reports/reviewer-report-list"
 
 export async function reviewReportDecision(
   reportId: string,
@@ -140,5 +146,21 @@ export async function executeReportSparePartAction(
     }
   } catch {
     return { error: "Gagal memproses aksi pelaksanaan pekerjaan." }
+  }
+}
+
+/** U2: export every report matching the reviewer's current filters (not only the visible page). */
+export async function exportReviewerReportsAction(params: Record<string, string | undefined>) {
+  const session = await getSession()
+  if (typeof session?.userId !== "string" || !session.userId || session.role === "ES") {
+    return { ok: false as const, error: "Sesi tidak valid. Silakan login kembali." }
+  }
+  try {
+    const scope = await getDashboardReportScope(session.userId)
+    const rows = await getReviewerReportExportRows(getPrisma(), scope, parseReviewerReportQuery(params))
+    return { ok: true as const, rows, limited: rows.length >= REVIEWER_REPORT_EXPORT_LIMIT }
+  } catch (error) {
+    console.error("Reviewer report export failed", error)
+    return { ok: false as const, error: "Data ekspor gagal diambil. Coba lagi." }
   }
 }

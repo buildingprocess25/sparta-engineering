@@ -268,7 +268,7 @@ export async function getRealAdminReports(reportScope: Prisma.ChecklistReportWhe
       area: true,
       room: true,
       equipment: true,
-      items: true,
+      _count: { select: { items: true } },
       task: { select: { assignment: { select: { room: true } } } },
     },
   })
@@ -300,7 +300,7 @@ export async function getRealAdminReports(reportScope: Prisma.ChecklistReportWhe
       checklistPayload: r.checklistPayload,
       approvalHistory: r.approvalHistory,
       drivePhotoFileIds: r.drivePhotoFileIds,
-      itemsCount: itemsList.length > 0 ? itemsList.length : r.items.length,
+      itemsCount: itemsList.length > 0 ? itemsList.length : r._count.items,
       defectCount,
     } as RealReportItem
   })

@@ -148,7 +148,7 @@ export function CameraCaptureButton({
         variant="outline"
         disabled={disabled || uploading}
         onClick={openCamera}
-        className="h-12 w-full border-dashed border-[#cfcfcf] bg-white text-[#111111] hover:bg-[#f6f6f4]"
+        className="h-12 w-full border-dashed border-border bg-white text-foreground hover:bg-muted"
       >
         {uploading ? (
           <Loader2 className="animate-spin" data-icon="inline-start" />
@@ -185,12 +185,12 @@ export function CameraCaptureButton({
           </div>
 
           {error ? (
-            <div className="absolute inset-x-4 top-24 rounded-xl bg-white p-4 text-sm leading-5 text-[#111111] shadow-xl">
+            <div className="absolute inset-x-4 top-24 rounded-xl bg-white p-4 text-sm leading-5 text-foreground shadow-xl">
               {error}
               <Button
                 type="button"
                 onClick={openCamera}
-                className="mt-3 h-10 w-full bg-[#111111] text-white hover:bg-[#242424]"
+                className="mt-3 h-10 w-full bg-ink text-white hover:bg-ink"
               >
                 <RotateCcw data-icon="inline-start" />
                 Coba lagi
@@ -203,7 +203,7 @@ export function CameraCaptureButton({
               type="button"
               disabled={!stream || isStarting}
               onClick={capture}
-              className="grid size-20 place-items-center rounded-full border-4 border-white bg-white/20 outline-none backdrop-blur transition-transform active:scale-95 disabled:opacity-50 focus-visible:ring-4 focus-visible:ring-[#ff8a2a]/60"
+              className="grid size-20 place-items-center rounded-full border-4 border-white bg-white/20 outline-none backdrop-blur transition-transform active:scale-95 disabled:opacity-50 focus-visible:ring-4 focus-visible:ring-brand/60"
               aria-label="Ambil foto"
             >
               <span className="block size-14 rounded-full bg-white" />

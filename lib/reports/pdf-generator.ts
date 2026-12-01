@@ -11,6 +11,7 @@ export type PdfReportPhoto = {
   imageBytes?: Buffer | Uint8Array | null
 }
 
+import { wibCalendar } from "@/lib/wib-time"
 import { getChecklistConditionDisplay } from "@/lib/checklists/condition-display"
 import { extractReportNotesSummary } from "./report-notes"
 import {
@@ -431,10 +432,13 @@ export async function generateReportPdfBuffer(data: PdfReportData): Promise<Buff
   const col2X = marginX + contentWidth * 0.52
 
   const dCreated = new Date(data.createdAt)
+  // V14.6O: printed dates follow WIB, not the server clock.
+  const createdWib = wibCalendar(dCreated)
   const formattedDate = dCreated.toLocaleDateString("id-ID", {
     day: "2-digit",
     month: "long",
     year: "numeric",
+    timeZone: "Asia/Jakarta",
   })
 
   // Left metadata
@@ -517,9 +521,9 @@ export async function generateReportPdfBuffer(data: PdfReportData): Promise<Buff
 
   // Right metadata: Tanggal Submit with bold month name
   page.drawText("Tanggal Submit", { x: col2X, y: currentY - 38, size: 7.5, font: fontBold, color: rgb(0.2, 0.25, 0.3) })
-  const submitDayStr = `: ${String(dCreated.getDate()).padStart(2, "0")} `
-  const submitMonthName = INDO_MONTHS[dCreated.getMonth()] || ""
-  const submitYearStr = ` ${dCreated.getFullYear()}`
+  const submitDayStr = `: ${String(createdWib.day).padStart(2, "0")} `
+  const submitMonthName = INDO_MONTHS[createdWib.month - 1] || ""
+  const submitYearStr = ` ${createdWib.year}`
 
   let sX = col2X + 65
   page.drawText(submitDayStr, { x: sX, y: currentY - 38, size: 7.5, font: fontRegular, color: rgb(0.1, 0.12, 0.15) })
@@ -1065,14 +1069,14 @@ export async function generateReportPdfBuffer(data: PdfReportData): Promise<Buff
   })
   sigDateX += fontRegular.widthOfTextAtSize("Tanggal pelaksanaan : ", 7)
 
-  const sigDayStr = `${String(dCreated.getDate()).padStart(2, "0")} `
+  const sigDayStr = `${String(createdWib.day).padStart(2, "0")} `
   page.drawText(sigDayStr, { x: sigDateX, y: currentY - 8, size: 7, font: fontRegular, color: rgb(0.2, 0.25, 0.3) })
   sigDateX += fontRegular.widthOfTextAtSize(sigDayStr, 7)
 
   page.drawText(submitMonthName, { x: sigDateX, y: currentY - 8, size: 7, font: fontBold, color: rgb(0.08, 0.1, 0.15) })
   sigDateX += fontBold.widthOfTextAtSize(submitMonthName, 7)
 
-  page.drawText(` ${dCreated.getFullYear()}`, { x: sigDateX, y: currentY - 8, size: 7, font: fontRegular, color: rgb(0.2, 0.25, 0.3) })
+  page.drawText(` ${createdWib.year}`, { x: sigDateX, y: currentY - 8, size: 7, font: fontRegular, color: rgb(0.2, 0.25, 0.3) })
 
   currentY -= 14
 

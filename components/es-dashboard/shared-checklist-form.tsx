@@ -171,7 +171,7 @@ export function SharedChecklistForm({
   if (!config) {
     return (
       <div className="flex flex-col items-center justify-center py-10">
-        <p className="text-[#57534e]">Form config tidak ditemukan.</p>
+        <p className="text-muted-foreground">Form config tidak ditemukan.</p>
       </div>
     )
   }
@@ -388,11 +388,11 @@ export function SharedChecklistForm({
         <div
           className={cn(
             "fixed left-1/2 top-[max(1rem,env(safe-area-inset-top))] z-40 flex w-[min(24rem,calc(100vw-2rem))] -translate-x-1/2 items-center gap-2 rounded-2xl border bg-white px-4 py-3 text-sm font-semibold shadow-[0_12px_30px_rgba(17,17,17,0.16)]",
-            uploadNotice.tone === "loading" && "border-[#dedede] text-[#111111]",
+            uploadNotice.tone === "loading" && "border-border text-foreground",
             uploadNotice.tone === "success" &&
-              "border-[#c9ead2] bg-[#f0fbf3] text-[#1f6b35]",
+              "border-emerald-200 bg-emerald-50 text-emerald-800",
             uploadNotice.tone === "error" &&
-              "border-[#ffc9a3] bg-[#fff4ec] text-[#8a3d00]"
+              "border-brand/40 bg-brand-soft text-accent-foreground"
           )}
           role="status"
           aria-live="polite"
@@ -408,43 +408,43 @@ export function SharedChecklistForm({
         </div>
       ) : null}
 
-      <section className="rounded-2xl border border-[#e6e2de] bg-white p-4 shadow-[0_6px_18px_rgba(17,17,17,0.06)]">
+      <section className="rounded-2xl border border-border bg-white p-4 shadow-[0_6px_18px_rgba(17,17,17,0.06)]">
         <div className="flex items-center justify-between gap-4">
           <div className="flex min-w-0 items-center gap-3">
-            <span className="grid size-12 shrink-0 place-items-center rounded-2xl bg-[#fff0e3] text-[#c75f00]">
+            <span className="grid size-12 shrink-0 place-items-center rounded-2xl bg-brand-soft text-brand-strong">
               <ClipboardCheck aria-hidden="true" />
             </span>
             <div className="min-w-0">
-              <h2 className="truncate text-lg font-semibold text-[#111111]">
+              <h2 className="truncate text-lg font-semibold text-foreground">
                 Checklist Item
               </h2>
-              <p className="mt-0.5 text-sm text-[#57534e]">
+              <p className="mt-0.5 text-sm text-muted-foreground">
                 {roomName ? `${areaName} - ${roomName}` : areaName} Monthly - {evaluatedCount} dari {totalCount} item
                 dievaluasi
               </p>
             </div>
           </div>
-          <div className="grid size-16 shrink-0 place-items-center rounded-full bg-[#f5f5f3] text-sm font-bold text-[#111111]">
+          <div className="grid size-16 shrink-0 place-items-center rounded-full bg-muted text-sm font-bold text-foreground">
             {progressPercentage}%
           </div>
         </div>
-        <div className="mt-4 h-1.5 overflow-hidden rounded-full bg-[#efefed]">
+        <div className="mt-4 h-1.5 overflow-hidden rounded-full bg-muted">
           <div
-            className="h-full rounded-full bg-[#ff8a2a] transition-all"
+            className="h-full rounded-full bg-brand transition-all"
             style={{ width: `${progressPercentage}%` }}
           />
         </div>
       </section>
 
-      <section className="flex items-start gap-3 rounded-2xl border border-[#e6e2de] bg-white p-4 shadow-[0_6px_18px_rgba(17,17,17,0.05)]">
-        <span className="grid size-9 shrink-0 place-items-center rounded-full bg-[#fff0e3] text-[#c75f00]">
+      <section className="flex items-start gap-3 rounded-2xl border border-border bg-white p-4 shadow-[0_6px_18px_rgba(17,17,17,0.05)]">
+        <span className="grid size-9 shrink-0 place-items-center rounded-full bg-brand-soft text-brand-strong">
           <Info aria-hidden="true" />
         </span>
         <div>
-          <h3 className="font-semibold text-[#111111]">
+          <h3 className="font-semibold text-foreground">
             {config.allowPartial ? "Mode Temuan / Perbaikan" : "Mode Checklist Wajib"}
           </h3>
-          <p className="mt-1 text-sm leading-5 text-[#57534e]">
+          <p className="mt-1 text-sm leading-5 text-muted-foreground">
             {config.allowPartial
               ? "Pilih minimal 1 item yang rusak. Kondisi rusak wajib menyertakan foto bukti."
               : "Pilih kondisi setiap item. Khusus item yang rusak wajib menyertakan foto sebagai bukti."}
@@ -453,7 +453,7 @@ export function SharedChecklistForm({
       </section>
 
       {errors.length > 0 ? (
-        <div className="rounded-xl border border-[#ffc9a3] bg-[#fff4ec] p-3 text-sm text-[#8a3d00]">
+        <div className="rounded-xl border border-brand/40 bg-brand-soft p-3 text-sm text-accent-foreground">
           {errors.map((error) => (
             <p key={error}>{error}</p>
           ))}
@@ -462,39 +462,39 @@ export function SharedChecklistForm({
 
       <div className="relative">
         <Search
-          className="pointer-events-none absolute left-4 top-1/2 -translate-y-1/2 text-[#78716c]"
+          className="pointer-events-none absolute left-4 top-1/2 -translate-y-1/2 text-muted-foreground"
           aria-hidden="true"
         />
         <Input
           value={searchQuery}
           onChange={(event) => setSearchQuery(event.target.value)}
           placeholder="Cari kategori atau item checklist"
-          className="h-14 rounded-2xl border-[#e3e3e3] bg-white pl-12 text-sm text-[#111111] shadow-[0_4px_14px_rgba(17,17,17,0.04)] placeholder:text-[#78716c]"
+          className="h-14 rounded-2xl border-border bg-white pl-12 text-sm text-foreground shadow-[0_4px_14px_rgba(17,17,17,0.04)] placeholder:text-muted-foreground"
         />
       </div>
 
-      <section className="overflow-hidden rounded-2xl border border-[#e6e2de] bg-white shadow-[0_6px_18px_rgba(17,17,17,0.05)]">
+      <section className="overflow-hidden rounded-2xl border border-border bg-white shadow-[0_6px_18px_rgba(17,17,17,0.05)]">
         <Button variant="ghost"
           type="button"
           onClick={() => setIsCategoryOpen((current) => !current)}
-          className="h-auto whitespace-normal flex w-full items-center justify-between gap-3 p-4 text-left outline-none transition-colors hover:bg-[#fbfbfa] focus-visible:ring-3 focus-visible:ring-[#ff8a2a]/35"
+          className="h-auto whitespace-normal flex w-full items-center justify-between gap-3 p-4 text-left outline-none transition-colors hover:bg-background focus-visible:ring-3 focus-visible:ring-brand/35"
         >
           <div className="flex min-w-0 items-center gap-3">
-            <span className="grid size-12 shrink-0 place-items-center rounded-2xl bg-[#fff0e3] text-sm font-bold text-[#c75f00]">
+            <span className="grid size-12 shrink-0 place-items-center rounded-2xl bg-brand-soft text-sm font-bold text-brand-strong">
               A
             </span>
             <div className="min-w-0">
-              <h3 className="font-semibold text-[#111111]">
+              <h3 className="font-semibold text-foreground">
                 {config.formName}
               </h3>
-              <p className="mt-0.5 text-sm text-[#57534e]">
+              <p className="mt-0.5 text-sm text-muted-foreground">
                 {evaluatedCount} dari {totalCount} item dievaluasi
               </p>
             </div>
           </div>
           <ChevronDown
             className={cn(
-              "shrink-0 text-[#78716c] transition-transform",
+              "shrink-0 text-muted-foreground transition-transform",
               isCategoryOpen && "rotate-180"
             )}
             aria-hidden="true"
@@ -502,7 +502,7 @@ export function SharedChecklistForm({
         </Button>
 
         {isCategoryOpen ? (
-          <div className="flex flex-col gap-3 border-t border-[#eeeeec] bg-[#fbfbfa] p-3">
+          <div className="flex flex-col gap-3 border-t border-border bg-background p-3">
             {visibleItems.length > 0 ? (
               visibleItems.map((item) => {
                 const list = items[item.id] || []
@@ -511,19 +511,19 @@ export function SharedChecklistForm({
                 return (
                   <article
                     key={item.id}
-                    className="rounded-2xl border border-[#e8e8e6] bg-white p-5 shadow-[0_4px_14px_rgba(17,17,17,0.04)]"
+                    className="rounded-2xl border border-border bg-white p-5 shadow-[0_4px_14px_rgba(17,17,17,0.04)]"
                   >
                     <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
                       <div className="flex items-center gap-3">
-                        <span className="grid size-10 shrink-0 place-items-center rounded-xl bg-[#f5f5f3] text-[#78716c]">
+                        <span className="grid size-10 shrink-0 place-items-center rounded-xl bg-muted text-muted-foreground">
                           <item.icon className="size-5" aria-hidden="true" />
                         </span>
                         <div className="min-w-0">
-                          <h4 className="text-base font-semibold text-[#111111]">
+                          <h4 className="text-base font-semibold text-foreground">
                             {item.label}
                           </h4>
                           {isOptionalItem(item.id) ? (
-                            <p className="mt-0.5 text-xs text-[#57534e]">
+                            <p className="mt-0.5 text-xs text-muted-foreground">
                               {config.optionalItemHint ?? "Opsional bulan ini"}
                             </p>
                           ) : null}
@@ -532,13 +532,13 @@ export function SharedChecklistForm({
                       <div className="flex items-center gap-6">
                         {/* TOTAL QTY STEPPER */}
                         <div className="flex flex-col items-center gap-1.5">
-                          <span className="text-[10px] font-bold text-[#78716c] tracking-wider uppercase">TOTAL QTY</span>
-                          <div className="flex items-center rounded-lg border border-[#e8e8e6] bg-[#fbfbfa]">
+                          <span className="text-[10px] font-bold text-muted-foreground tracking-wider uppercase">TOTAL QTY</span>
+                          <div className="flex items-center rounded-lg border border-border bg-background">
                             <Button variant="ghost" size="icon" aria-label="Kurangi jumlah equipment"
                               type="button"
                               onClick={() => updateItemQty(item.id, totalQty - 1)}
                               disabled={totalQty <= 1}
-                              className="grid size-8 place-items-center text-[#57534e] hover:bg-[#efefed] disabled:opacity-30 rounded-l-lg transition-colors"
+                              className="grid size-8 place-items-center text-muted-foreground hover:bg-muted disabled:opacity-30 rounded-l-lg transition-colors"
                             >
                               -
                             </Button>
@@ -546,7 +546,7 @@ export function SharedChecklistForm({
                             <Button variant="ghost" size="icon" aria-label="Tambah jumlah equipment"
                               type="button"
                               onClick={() => updateItemQty(item.id, totalQty + 1)}
-                              className="grid size-8 place-items-center text-[#57534e] hover:bg-[#efefed] rounded-r-lg transition-colors"
+                              className="grid size-8 place-items-center text-muted-foreground hover:bg-muted rounded-r-lg transition-colors"
                             >
                               +
                             </Button>
@@ -559,15 +559,15 @@ export function SharedChecklistForm({
                       {list.map((state, index) => {
                         const photoRequired = config.conditionRequiresPhoto(state.condition)
                         return (
-                          <div key={index} className={cn(index > 0 && "border-t border-dashed border-[#dedede] pt-6 relative")}>
+                          <div key={index} className={cn(index > 0 && "border-t border-dashed border-border pt-6 relative")}>
                             {totalQty > 1 ? (
-                              <p className="mb-3 text-sm font-bold text-[#78716c]">
+                              <p className="mb-3 text-sm font-bold text-muted-foreground">
                                 Unit #{index + 1}
                               </p>
                             ) : null}
                             <div className="grid grid-cols-2 gap-3">
                               <div>
-                                <p className="mb-2 text-[11px] font-bold text-[#78716c] tracking-wider">
+                                <p className="mb-2 text-[11px] font-bold text-muted-foreground tracking-wider">
                                   Nomor Unit
                                 </p>
                                 <Input aria-label="Identitas unit equipment"
@@ -575,12 +575,12 @@ export function SharedChecklistForm({
                                   value={state.unitNo || ""}
                                   onChange={(e) => updateItem(item.id, index, { unitNo: e.target.value })}
                                   placeholder={`Contoh: Unit ${index + 1}`}
-                                  className="w-full !h-11 h-11 rounded-xl border border-[#e8e8e6] bg-white px-3 text-[13px] text-[#111111] shadow-[0_2px_8px_rgba(17,17,17,0.02)] outline-none placeholder:text-[#78716c] focus:border-[#ff8a2a]/50 focus:ring-3 focus:ring-[#ff8a2a]/20 transition-all"
+                                  className="w-full !h-11 h-11 rounded-xl border border-border bg-white px-3 text-[13px] text-foreground shadow-[0_2px_8px_rgba(17,17,17,0.02)] outline-none placeholder:text-muted-foreground focus:border-brand/50 focus:ring-3 focus:ring-brand/20 transition-all"
                                 />
                               </div>
                                 <div>
                                   <div className="mb-2 flex items-center justify-between gap-2">
-                                    <p className="text-[11px] font-bold text-[#78716c] tracking-wider uppercase">
+                                    <p className="text-[11px] font-bold text-muted-foreground tracking-wider uppercase">
                                       KONDISI {isOptionalItem(item.id) ? null : <span className="text-red-500">*</span>}
                                     </p>
                                     {isOptionalItem(item.id) && state.condition ? (
@@ -589,7 +589,7 @@ export function SharedChecklistForm({
                                         size="sm"
                                         type="button"
                                         onClick={() => updateItem(item.id, index, { condition: undefined, photos: [], notes: "", handler: undefined, repairForm: undefined })}
-                                        className="h-auto p-0 text-[11px] text-[#57534e]"
+                                        className="h-auto p-0 text-[11px] text-muted-foreground"
                                       >
                                         Kosongkan
                                       </Button>
@@ -611,17 +611,17 @@ export function SharedChecklistForm({
                                       })
                                     }}
                                   >
-                                    <SelectTrigger className="w-full !h-11 h-11 rounded-xl border border-[#e8e8e6] bg-white px-3 text-[13px] text-[#111111] shadow-[0_2px_8px_rgba(17,17,17,0.02)] outline-none focus:border-[#ff8a2a]/50 focus:ring-3 focus:ring-[#ff8a2a]/20 focus-visible:border-[#ff8a2a]/50 focus-visible:ring-3 focus-visible:ring-[#ff8a2a]/20 focus-visible:ring-offset-0 transition-all">
-                                      <span className={cn("flex-1 text-left truncate", !state.condition && "text-[#78716c]")}>
+                                    <SelectTrigger className="w-full !h-11 h-11 rounded-xl border border-border bg-white px-3 text-[13px] text-foreground shadow-[0_2px_8px_rgba(17,17,17,0.02)] outline-none focus:border-brand/50 focus:ring-3 focus:ring-brand/20 focus-visible:border-brand/50 focus-visible:ring-3 focus-visible:ring-brand/20 focus-visible:ring-offset-0 transition-all">
+                                      <span className={cn("flex-1 text-left truncate", !state.condition && "text-muted-foreground")}>
                                         {state.condition ? config.conditionLabels[state.condition] || state.condition : "Pilih kondisi"}
                                       </span>
                                     </SelectTrigger>
-                                    <SelectContent alignItemWithTrigger={false} className="rounded-xl border-[#dedede] bg-white shadow-lg">
+                                    <SelectContent alignItemWithTrigger={false} className="rounded-xl border-border bg-white shadow-lg">
                                       {config.conditionOptions.map((condition) => (
                                         <SelectItem
                                           key={condition}
                                           value={condition}
-                                          className="text-[#111111] hover:bg-[#fff7ed] focus:bg-[#fff7ed] focus:text-[#c2410c] data-[state=checked]:bg-[#fff7ed] data-[state=checked]:text-[#c2410c] font-medium py-2.5 cursor-pointer"
+                                          className="text-foreground hover:bg-brand-soft focus:bg-brand-soft focus:text-brand-strong data-[state=checked]:bg-brand-soft data-[state=checked]:text-brand-strong font-medium py-2.5 cursor-pointer"
                                         >
                                           {config.conditionLabels[condition] ?? condition}
                                         </SelectItem>
@@ -632,16 +632,16 @@ export function SharedChecklistForm({
                               </div>
 
                               {["RUSAK", "REPAIR", "URGENT", "ADJUST_OR_ADD", "CLEAN"].includes(state.condition || "") ? (
-                                <div className="mt-5 border-t border-[#eeeeec] pt-4 flex flex-col gap-4">
+                                <div className="mt-5 border-t border-border pt-4 flex flex-col gap-4">
                                   <div>
-                                    <p className="mb-2 text-[11px] font-bold text-[#78716c] tracking-wider uppercase">
+                                    <p className="mb-2 text-[11px] font-bold text-muted-foreground tracking-wider uppercase">
                                       AKAN DIHANDLE <span className="text-red-500">*</span>
                                     </p>
                                     {["ADJUST_OR_ADD", "CLEAN", "REPAIR"].includes(state.condition || "") ? (
-                                      <div className="flex rounded-xl bg-[#f5f5f3] p-1">
+                                      <div className="flex rounded-xl bg-muted p-1">
                                         <Button variant="ghost"
                                           type="button"
-                                          className="flex-1 rounded-lg py-2.5 text-[13px] font-semibold transition-all bg-[#ff8a2a] text-[#111111] shadow cursor-default"
+                                          className="flex-1 rounded-lg py-2.5 text-[13px] font-semibold transition-all bg-brand text-foreground shadow cursor-default"
                                         >
                                           BES
                                         </Button>
@@ -672,8 +672,8 @@ export function SharedChecklistForm({
                               ) : null}
 
                               {photoRequired ? (
-                                <div className="mt-4 border-t border-[#eeeeec] pt-4">
-                                  <p className="mb-2 text-xs font-bold text-[#78716c]">
+                                <div className="mt-4 border-t border-border pt-4">
+                                  <p className="mb-2 text-xs font-bold text-muted-foreground">
                                     Foto bukti <span className="text-red-500">*</span>
                                   </p>
                                   
@@ -703,7 +703,7 @@ export function SharedChecklistForm({
                                                 url: photo.url,
                                               })
                                             }
-                                            className="group block h-auto w-full whitespace-normal overflow-hidden p-0 rounded-xl border border-[#e8e8e6] bg-[#111111] text-left shadow-[0_4px_14px_rgba(17,17,17,0.08)] outline-none focus-visible:ring-3 focus-visible:ring-[#ff8a2a]/40"
+                                            className="group block h-auto w-full whitespace-normal overflow-hidden p-0 rounded-xl border border-border bg-ink text-left shadow-[0_4px_14px_rgba(17,17,17,0.08)] outline-none focus-visible:ring-3 focus-visible:ring-brand/40"
                                           >
                                             <Image
                                               src={photo.url}
@@ -732,39 +732,39 @@ export function SharedChecklistForm({
                               ) : null}
 
                               {["RUSAK", "REPAIR", "URGENT", "ADJUST_OR_ADD", "CLEAN"].includes(state.condition || "") ? (
-                                <div className="mt-4 border-t border-[#eeeeec] pt-4">
-                                  <p className="mb-2 text-[11px] font-bold text-[#78716c] tracking-wider">
+                                <div className="mt-4 border-t border-border pt-4">
+                                  <p className="mb-2 text-[11px] font-bold text-muted-foreground tracking-wider">
                                     KETERANGAN <span className="text-red-500">*</span>
                                   </p>
                                   <Textarea aria-label="Keterangan temuan"
                                     value={state.notes}
                                     onChange={(e) => updateItem(item.id, index, { notes: e.target.value })}
                                     placeholder="Tambahkan keterangan..."
-                                    className="w-full min-h-[80px] rounded-xl border border-[#e8e8e6] bg-white p-3 text-[13px] text-[#111111] shadow-[0_2px_8px_rgba(17,17,17,0.02)] outline-none placeholder:text-[#78716c] focus-visible:border-[#ff8a2a]/50 focus-visible:ring-3 focus-visible:ring-[#ff8a2a]/20 resize-y"
+                                    className="w-full min-h-[80px] rounded-xl border border-border bg-white p-3 text-[13px] text-foreground shadow-[0_2px_8px_rgba(17,17,17,0.02)] outline-none placeholder:text-muted-foreground focus-visible:border-brand/50 focus-visible:ring-3 focus-visible:ring-brand/20 resize-y"
                                   />
                                   <div className="mt-3">
-                                    <p className="mb-2 text-[11px] font-bold text-[#78716c] tracking-wider">
+                                    <p className="mb-2 text-[11px] font-bold text-muted-foreground tracking-wider">
                                       FORM TINDAK LANJUT <span className="text-red-500">*</span>
                                     </p>
                                     <Select
                                       value={state.repairForm || ""}
                                       onValueChange={(val) => updateItem(item.id, index, { repairForm: val || undefined })}
                                     >
-                                      <SelectTrigger className="w-full !h-11 h-11 rounded-xl border border-[#e8e8e6] bg-white px-3 text-[13px] text-[#111111] shadow-[0_2px_8px_rgba(17,17,17,0.02)] outline-none focus:border-[#ff8a2a]/50 focus:ring-3 focus:ring-[#ff8a2a]/20 focus-visible:border-[#ff8a2a]/50 focus-visible:ring-3 focus-visible:ring-[#ff8a2a]/20 focus-visible:ring-offset-0 transition-all">
-                                        <span className={cn("flex-1 text-left truncate", !state.repairForm && "text-[#78716c]")}>
+                                      <SelectTrigger className="w-full !h-11 h-11 rounded-xl border border-border bg-white px-3 text-[13px] text-foreground shadow-[0_2px_8px_rgba(17,17,17,0.02)] outline-none focus:border-brand/50 focus:ring-3 focus:ring-brand/20 focus-visible:border-brand/50 focus-visible:ring-3 focus-visible:ring-brand/20 focus-visible:ring-offset-0 transition-all">
+                                        <span className={cn("flex-1 text-left truncate", !state.repairForm && "text-muted-foreground")}>
                                           {state.repairForm ? FOLLOW_UP_LABELS[state.repairForm] || state.repairForm : "Pilih form tindak lanjut"}
                                         </span>
                                       </SelectTrigger>
-                                      <SelectContent alignItemWithTrigger={false} className="rounded-xl border-[#dedede] bg-white shadow-lg">
+                                      <SelectContent alignItemWithTrigger={false} className="rounded-xl border-border bg-white shadow-lg">
                                         <SelectItem
                                           value="SAT/FRM/TSM/014_REV:000_060423"
-                                          className="text-[#111111] hover:bg-[#fff7ed] focus:bg-[#fff7ed] focus:text-[#c2410c] data-[state=checked]:bg-[#fff7ed] data-[state=checked]:text-[#c2410c] font-medium py-2.5 cursor-pointer"
+                                          className="text-foreground hover:bg-brand-soft focus:bg-brand-soft focus:text-brand-strong data-[state=checked]:bg-brand-soft data-[state=checked]:text-brand-strong font-medium py-2.5 cursor-pointer"
                                         >
                                           Form Estimasi Biaya Sipil & ME (014)
                                         </SelectItem>
                                         <SelectItem
                                           value="REPAIR_TANPA_BIAYA"
-                                          className="text-[#111111] hover:bg-[#fff7ed] focus:bg-[#fff7ed] focus:text-[#c2410c] data-[state=checked]:bg-[#fff7ed] data-[state=checked]:text-[#c2410c] font-medium py-2.5 cursor-pointer"
+                                          className="text-foreground hover:bg-brand-soft focus:bg-brand-soft focus:text-brand-strong data-[state=checked]:bg-brand-soft data-[state=checked]:text-brand-strong font-medium py-2.5 cursor-pointer"
                                         >
                                           Repair Tanpa Biaya
                                         </SelectItem>
@@ -781,7 +781,7 @@ export function SharedChecklistForm({
                 )
               })
             ) : (
-              <p className="rounded-2xl border border-dashed border-[#d8d8d8] bg-white p-4 text-sm text-[#57534e]">
+              <p className="rounded-2xl border border-dashed border-border bg-white p-4 text-sm text-muted-foreground">
                 Item checklist tidak ditemukan.
               </p>
             )}
@@ -789,12 +789,12 @@ export function SharedChecklistForm({
         ) : null}
       </section>
 
-      <div className="sticky bottom-0 -mx-5 mt-1 bg-[#f5f5f3]/95 px-5 pb-[max(0.75rem,env(safe-area-inset-bottom))] pt-3 backdrop-blur">
+      <div className="sticky bottom-0 -mx-5 mt-1 bg-muted/95 px-5 pb-[max(0.75rem,env(safe-area-inset-bottom))] pt-3 backdrop-blur">
         <Button
           type="button"
           disabled={!canSubmit}
           onClick={handleSubmit}
-          className="h-12 w-full bg-[#111111] text-white shadow-[0_8px_18px_rgba(17,17,17,0.18)] hover:bg-[#242424]"
+          className="h-12 w-full bg-ink text-white shadow-[0_8px_18px_rgba(17,17,17,0.18)] hover:bg-ink"
         >
           {isPending ? (
             <Loader2 data-icon="inline-start" />
@@ -804,7 +804,7 @@ export function SharedChecklistForm({
           Simpan Checklist
         </Button>
         {!canSubmit ? (
-          <p className="mt-2 text-center text-xs font-medium text-[#c2410c]">
+          <p className="mt-2 text-center text-xs font-medium text-brand-strong">
             {validationIssues[0] ||
               (isUploading
                 ? "Menunggu upload foto selesai..."

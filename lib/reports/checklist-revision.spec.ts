@@ -9,6 +9,7 @@ import { describeRevisionChanges, getChecklistRevisionUrl } from "./checklist-re
 import type { PrismaClient, ReportStatus } from "../../generated/prisma"
 import { executeReportSparePartWork, saveChecklistReview } from "./checklist-review"
 import { saveChecklistFollowUp, saveChecklistSubmission } from "./checklist-submission"
+import { getWorkPermitCalendarPeriod } from "@/lib/work-permits/calendar"
 
 const periodKey = "2026-11"
 const now = new Date("2026-11-16T08:00:00Z")
@@ -184,8 +185,8 @@ test("V14.6E revisions return to the requesting BEC, Manager and Requester stage
         {
           id: "permit-1",
           status: "APPROVED",
-          safetyPayload: { targetPeriod: periodKey },
-          workDate: now,
+          safetyPayload: { targetPeriod: getWorkPermitCalendarPeriod() },
+          workDate: new Date(`${getWorkPermitCalendarPeriod()}-01T00:00:00Z`),
           managerNik: "mgr-01",
           managerSignedAt: now,
           approvalHistory: [
@@ -281,7 +282,7 @@ test("V14.6E revisions return to the requesting BEC, Manager and Requester stage
   // BES execution: Start work (verified active permit) -> IN_PROGRESS
   const exec = (
     actorId: string,
-    action: "PROCESS_PB" | "START_WORK" | "FINISH_WORK",
+    action: "PROCESS_PB" | "PICKUP_STOCK" | "START_WORK" | "FINISH_WORK",
     version = report.updatedAt.toISOString(),
     completionEvidence?: unknown,
   ) =>
@@ -294,6 +295,9 @@ test("V14.6E revisions return to the requesting BEC, Manager and Requester stage
       completionEvidence,
     })
 
+  // V14.6N: stock parts must be picked up before work starts.
+  assert.match(String((await exec("ES-OWNER", "START_WORK")).error), /Pengambilan Stock/)
+  assert.equal((await exec("ES-OWNER", "PICKUP_STOCK")).nextStatus, "WAITING_PARTS")
   assert.equal((await exec("ES-OWNER", "START_WORK")).nextStatus, "IN_PROGRESS")
   assert.equal(report.status, "IN_PROGRESS")
 

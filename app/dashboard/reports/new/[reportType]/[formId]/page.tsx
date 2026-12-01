@@ -170,7 +170,7 @@ function unavailable(
       title={title}
       description={description}
     >
-      <div className="rounded-2xl border border-[#dedede] bg-white p-4 text-sm leading-6 text-[#57534e] shadow-sm">
+      <div className="rounded-2xl border border-border bg-white p-4 text-sm leading-6 text-muted-foreground shadow-sm">
         {existingReportCode ? (
           <div className="flex flex-wrap items-center gap-3">
             <Link

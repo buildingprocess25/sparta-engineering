@@ -122,8 +122,12 @@ model ChecklistReport {
   workPermitId      String?
   workPermit        WorkPermit?               @relation(fields: [workPermitId], references: [id])
   revisions         ChecklistReportRevision[]
+  // V14.6G.4: replacement report after a permanent rejection.
+  replacesReportId  String?                   @unique
+  replaces          ChecklistReport?          @relation("ReportReplacement", fields: [replacesReportId], references: [id])
+  replacedBy        ChecklistReport?          @relation("ReportReplacement")
 
-  @@unique([areaId, roomId, period, periodKey, formCode])
+  @@index([areaId, roomId, period, periodKey, formCode])
   @@index([authorId])
   @@index([areaId])
   @@index([roomId])

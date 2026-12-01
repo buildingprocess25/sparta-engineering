@@ -122,16 +122,16 @@ export function ReportAreaPicker({
   }
 
   return (
-    <div className="flex flex-col gap-5 rounded-2xl border border-[#dedede] bg-white p-4 shadow-sm">
+    <div className="flex flex-col gap-5 rounded-2xl border border-border bg-white p-4 shadow-sm">
       {/* Step 1: Pilih Area */}
       <section>
         <div className="flex items-start gap-3">
-          <span className="grid size-8 shrink-0 place-items-center rounded-full bg-[#111111] text-xs font-semibold text-white">
+          <span className="grid size-8 shrink-0 place-items-center rounded-full bg-ink text-xs font-semibold text-white">
             3
           </span>
           <div>
-            <h2 className="font-semibold text-[#111111]">Pilih Area</h2>
-            <p className="mt-1 text-sm leading-5 text-[#57534e]">
+            <h2 className="font-semibold text-foreground">Pilih Area</h2>
+            <p className="mt-1 text-sm leading-5 text-muted-foreground">
               Pilih area laporan untuk melanjutkan.
             </p>
           </div>
@@ -152,17 +152,17 @@ export function ReportAreaPicker({
                   className={["inline-block h-auto shrink gap-0 whitespace-normal rounded-none border-0 bg-transparent p-0 font-normal text-inherit shadow-none hover:bg-transparent hover:text-inherit", (cn(
                     "relative min-h-24 rounded-xl border p-3 text-left transition-colors overflow-hidden",
                     isSelected
-                      ? "border-[#ff8a2a] bg-[#fff0e3]"
-                      : "border-[#dedede] bg-[#fbfbfb] hover:border-stone-300",
+                      ? "border-brand bg-brand-soft"
+                      : "border-border bg-background hover:border-stone-300",
                   ))].filter(Boolean).join(" ")}
                 >
                   <div className="flex items-start justify-between">
-                    <Icon className="text-[#111111]" aria-hidden="true" />
+                    <Icon className="text-foreground" aria-hidden="true" />
                   </div>
-                  <span className="mt-3 block font-semibold text-[#111111]">
+                  <span className="mt-3 block font-semibold text-foreground">
                     {getAreaDisplayName(area)}
                   </span>
-                  <span className="mt-1 block text-xs text-[#57534e]">
+                  <span className="mt-1 block text-xs text-muted-foreground">
                     {area.rooms ? `${area.rooms.length} Ruangan` : area.type}
                   </span>
                 </Button>
@@ -170,8 +170,8 @@ export function ReportAreaPicker({
             })}
           </div>
         ) : (
-          <p className="mt-3 rounded-xl border border-[#dedede] bg-[#fbfbfb] p-3 text-sm leading-5 text-[#57534e]">
-            <span className="block font-semibold text-[#111111]">
+          <p className="mt-3 rounded-xl border border-border bg-background p-3 text-sm leading-5 text-muted-foreground">
+            <span className="block font-semibold text-foreground">
               {areaIssue?.title ?? "Data area belum tersedia"}
             </span>
             <span className="mt-1 block">
@@ -185,12 +185,12 @@ export function ReportAreaPicker({
       {selectedArea ? (
         <section>
           <div className="flex items-start gap-3">
-            <span className="grid size-8 shrink-0 place-items-center rounded-full bg-[#111111] text-xs font-semibold text-white">
+            <span className="grid size-8 shrink-0 place-items-center rounded-full bg-ink text-xs font-semibold text-white">
               4
             </span>
             <div>
-              <h2 className="font-semibold text-[#111111]">Periode Checklist</h2>
-              <p className="mt-1 text-sm leading-5 text-[#57534e]">
+              <h2 className="font-semibold text-foreground">Periode Checklist</h2>
+              <p className="mt-1 text-sm leading-5 text-muted-foreground">
                 Pilih periode yang tersedia di {getAreaDisplayName(selectedArea)}.
               </p>
             </div>
@@ -218,13 +218,13 @@ export function ReportAreaPicker({
       {selectedArea && period ? (
         <section>
           <div className="flex items-center gap-3">
-            <span className="grid size-8 shrink-0 place-items-center rounded-full bg-[#111111] text-xs font-semibold text-white">
+            <span className="grid size-8 shrink-0 place-items-center rounded-full bg-ink text-xs font-semibold text-white">
               5
             </span>
             <div className="flex flex-1 items-center justify-between">
               <div>
-                <h2 className="font-semibold text-[#111111]">Pilih Ruangan</h2>
-                <p className="mt-0.5 text-sm leading-5 text-[#57534e]">
+                <h2 className="font-semibold text-foreground">Pilih Ruangan</h2>
+                <p className="mt-0.5 text-sm leading-5 text-muted-foreground">
                   Pilih ruangan di {getAreaDisplayName(selectedArea)} ({rooms.length} ruangan tersedia).
                 </p>
               </div>
@@ -240,16 +240,16 @@ export function ReportAreaPicker({
               <ComboboxInput
                 aria-label="Cari ruangan"
                 placeholder="Cari ruangan…"
-                className="h-12 w-full rounded-xl border-[#dedede] bg-[#fbfbfb] text-[#111111]"
+                className="h-12 w-full rounded-xl border-border bg-background text-foreground"
               />
-              <ComboboxContent className="rounded-xl border-[#dedede] bg-white">
+              <ComboboxContent className="rounded-xl border-border bg-white">
                 <ComboboxEmpty>Ruangan tidak ditemukan.</ComboboxEmpty>
                 <ComboboxList className="max-h-[220px] overflow-y-auto">
                   {(room) => (
                     <ComboboxItem
                       key={room.id}
                       value={room}
-                      className="cursor-pointer rounded-lg text-[#111111] data-highlighted:bg-[#fff0e3] data-highlighted:text-[#a64f00]"
+                      className="cursor-pointer rounded-lg text-foreground data-highlighted:bg-brand-soft data-highlighted:text-brand-strong"
                     >
                       {room.name}
                     </ComboboxItem>
@@ -265,12 +265,12 @@ export function ReportAreaPicker({
       {selectedArea && selectedRoom && period ? (
         <section>
           <div className="flex items-start gap-3">
-            <span className="grid size-8 shrink-0 place-items-center rounded-full bg-[#111111] text-xs font-semibold text-white">
+            <span className="grid size-8 shrink-0 place-items-center rounded-full bg-ink text-xs font-semibold text-white">
               6
             </span>
             <div>
-              <h2 className="font-semibold text-[#111111]">Pilih Form Checklist</h2>
-              <p className="mt-1 text-sm leading-5 text-[#57534e]">
+              <h2 className="font-semibold text-foreground">Pilih Form Checklist</h2>
+              <p className="mt-1 text-sm leading-5 text-muted-foreground">
                 Form yang berlaku di {selectedRoom.name} untuk periode {periodLabels[period]}.
               </p>
             </div>
@@ -318,14 +318,14 @@ export function ReportAreaPicker({
               period,
             },
           }}
-          className="inline-flex h-12 items-center justify-center rounded-lg bg-[#111111] px-4 text-sm font-semibold text-white transition-colors hover:bg-[#242424]"
+          className="inline-flex h-12 items-center justify-center rounded-lg bg-ink px-4 text-sm font-semibold text-white transition-colors hover:bg-ink"
         >
           Lanjutkan
         </Link>
       ) : (
         <Button
           disabled
-          className="h-12 bg-[#d8d8d8] text-[#777777]"
+          className="h-12 bg-muted text-muted-foreground"
         >
           {!selectedArea
             ? "Pilih area laporan"

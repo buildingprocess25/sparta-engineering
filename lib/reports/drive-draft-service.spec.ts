@@ -52,6 +52,12 @@ class FakeRepository implements ChecklistDraftRepository {
     this.rebound.push(input)
     return true
   }
+
+  replaced: { rejectedId: string; input: CreateChecklistDraftInput }[] = []
+  async createReplacementDraft(rejected: ChecklistDraft, input: CreateChecklistDraftInput) {
+    this.replaced.push({ rejectedId: rejected.id, input })
+    return true
+  }
 }
 
 test("reuses a matching draft with saved answers", async () => {
@@ -153,4 +159,66 @@ test("non-task routine checklist ignores INCIDENTAL _REPAIR reports on the same 
   const result = await reserveChecklistDraft(repository, reservation)
   assert.deepEqual(result, { reportCode: "ENG-OFFICE-202609-002" })
   assert.equal(repository.created.length, 1)
+})
+
+test("V14.6G.4 opening the task of a permanently rejected report creates a replacement with the task's period", async () => {
+  const repository = new FakeRepository()
+  repository.candidates = [{ ...roomDraft, status: "REJECTED", taskId: "task-1", periodKey: "2026-08" }]
+  const input = { ...reservation, taskId: "task-1", periodKey: "2026-08" }
+  assert.deepEqual(await reserveChecklistDraft(repository, input), { reportCode: "ENG-OFFICE-202609-002" })
+  assert.equal(repository.replaced.length, 1)
+  assert.equal(repository.replaced[0].rejectedId, roomDraft.id)
+  assert.equal(repository.replaced[0].input.taskId, "task-1")
+  assert.equal(repository.replaced[0].input.periodKey, "2026-08")
+  assert.equal(repository.replaced[0].input.roomId, "room-1")
+  assert.deepEqual(repository.created, [])
+})
+
+test("V14.6G.4 a REJECTED report no longer occupies its room/form/period slot", async () => {
+  const repository = new FakeRepository()
+  repository.candidates = [{ ...roomDraft, status: "REJECTED" }]
+  assert.deepEqual(await reserveChecklistDraft(repository, reservation), { reportCode: "ENG-OFFICE-202609-002" })
+  assert.equal(repository.created.length, 1)
+  assert.equal(repository.created[0].roomId, "room-1")
+  assert.deepEqual(repository.replaced, [])
+})
+
+test("V14.6G.4 a submitted (not rejected) report still blocks a second report for the slot", async () => {
+  const repository = new FakeRepository()
+  repository.candidates = [{ ...roomDraft, status: "PENDING_COORD" }]
+  assert.deepEqual(await reserveChecklistDraft(repository, reservation), {
+    unavailable: "submitted", existingReportCode: roomDraft.reportCode,
+  })
+})
+
+const repairReservation = { ...reservation, formCode: "FRM_TSM_003_REPAIR" } as const
+const repairReport: ChecklistDraft = {
+  ...roomDraft, id: "repair-1", reportCode: "ENG-OFFICE-202609-001", formCode: "FRM_TSM_003_REPAIR", category: "INCIDENTAL",
+}
+
+test("V14.6O a submitted finding does not block a second finding in the same room and month", async () => {
+  const repository = new FakeRepository()
+  repository.candidates = [{ ...repairReport, status: "PENDING_COORD" }]
+  assert.deepEqual(await reserveChecklistDraft(repository, repairReservation), { reportCode: "ENG-OFFICE-202609-002" })
+  assert.equal(repository.created.length, 1)
+  assert.equal(repository.created[0].roomId, "room-1")
+})
+
+test("V14.6O another BES's finding draft does not block a new finding", async () => {
+  const repository = new FakeRepository()
+  repository.candidates = [{ ...repairReport, authorId: "ES999" }]
+  assert.deepEqual(await reserveChecklistDraft(repository, repairReservation), { reportCode: "ENG-OFFICE-202609-002" })
+  assert.equal(repository.created[0].roomId, "room-1")
+})
+
+test("V14.6O the BES's own unsent finding draft is resumed, and an unfinished Form 014/065 is finished first", async () => {
+  const repository = new FakeRepository()
+  repository.candidates = [repairReport]
+  assert.deepEqual(await reserveChecklistDraft(repository, repairReservation), { reportCode: repairReport.reportCode })
+  assert.deepEqual(repository.created, [])
+
+  repository.candidates = [{ ...repairReport, status: "PENDING_COORD", pendingFollowUp: true }]
+  assert.deepEqual(await reserveChecklistDraft(repository, repairReservation), {
+    unavailable: "follow-up", existingReportCode: repairReport.reportCode,
+  })
 })

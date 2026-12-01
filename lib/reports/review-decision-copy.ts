@@ -14,7 +14,7 @@ export const REVIEW_DECISION_COPY = {
   reject: {
     label: "Tolak Permanen",
     consequence:
-      "Laporan ditutup permanen: BES tidak dapat mengedit atau mengirim ulang laporan ini. Riwayat dan alasan tetap tersimpan. Gunakan Minta Revisi bila laporan masih dapat diperbaiki.",
+      "Laporan ditutup permanen: BES tidak dapat mengedit atau mengirim ulang laporan ini. Riwayat dan alasan tetap tersimpan. Bila laporan berasal dari tugas PIC, tugas itu dibuka kembali agar BES mengirim laporan pengganti. Gunakan Minta Revisi bila laporan masih dapat diperbaiki.",
     notesLabel: "Alasan penolakan permanen (wajib)",
     notesRequired: "Alasan penolakan permanen wajib diisi.",
     success: "Laporan ditolak permanen.",

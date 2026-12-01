@@ -1,6 +1,5 @@
 "use client"
 
-import { DashboardNotifications } from "@/components/dashboard-notifications"
 
 import * as React from "react"
 import { toast } from "sonner"
@@ -41,7 +40,6 @@ import {
   ExternalLink,
   Flame,
   HardHat,
-  PanelLeft,
   Search,
   ShieldAlert,
   ShieldCheck,
@@ -95,7 +93,6 @@ interface WorkPermitsViewProps {
   initialPermitCode?: string
   viewerRole?: string
   userEmail?: string
-  onToggleSidebar?: () => void
 }
 
 type QuickFilter = "ALL" | "PENDING" | "APPROVED" | "REJECTED"
@@ -120,7 +117,6 @@ export function WorkPermitsView({
   initialPermitCode,
   viewerRole = "MANAGER",
   userEmail = "manager@admin.com",
-  onToggleSidebar,
 }: WorkPermitsViewProps) {
   const router = useRouter()
   const [permits, setPermits] = React.useState<WorkPermitItem[]>(initialPermits)
@@ -169,15 +165,6 @@ export function WorkPermitsView({
       return true
     })
   }, [permits, filter, search])
-
-  const userInitials = React.useMemo(() => {
-    return viewerRole
-      .split(/[\s_-]+/)
-      .map((part) => part.at(0))
-      .join("")
-      .slice(0, 2)
-      .toUpperCase() || "MG"
-  }, [viewerRole])
 
   const handleExportXLSX = () => {
     const exportRows = filteredPermits.map((p) => ({
@@ -320,55 +307,12 @@ export function WorkPermitsView({
 
   return (
     <div className="space-y-5">
-      {/* Top Bar matching Laporan Maintenance */}
-      <div className="flex h-14 w-full items-center justify-between border-b border-stone-200 bg-white px-4 sm:px-6">
-        {/* Left: Sidebar toggle + Page Title */}
-        <div className="flex items-center gap-3">
-          {onToggleSidebar && (
-            <Button variant="ghost" size="icon"
-              type="button"
-              onClick={onToggleSidebar}
-              className="flex size-8 items-center justify-center rounded-lg text-stone-500 hover:bg-stone-100 transition-colors"
-              title="Toggle sidebar"
-            >
-              <PanelLeft className="size-4.5" />
-            </Button>
-          )}
-          <h1 className="text-base font-bold text-stone-900 tracking-tight">
-            Izin Kerja K3
-          </h1>
-        </div>
-
-        {/* Right: Ekspor XLSX + Bell + User Avatar */}
-        <div className="flex items-center gap-3">
-          <Button variant="default" size="sm"
-            type="button"
-            onClick={handleExportXLSX}
-            className="inline-flex items-center gap-1.5 rounded-lg bg-[#111111] hover:bg-[#292524] px-3.5 py-1.5 text-xs font-semibold text-white shadow-2xs transition-all active:scale-[0.98] border border-stone-800 cursor-pointer"
-          >
-            <Download className="size-3.5 text-brand-strong" />
-            <span>Ekspor XLSX</span>
-          </Button>
-
-          <DashboardNotifications />
-
-          {/* User Avatar circle */}
-          <div className="flex size-8 items-center justify-center rounded-full bg-stone-200 text-xs font-bold text-stone-700">
-            {userInitials}
-          </div>
-        </div>
-      </div>
-
-      <div className="px-4 sm:px-6 space-y-6">
+      <div className="space-y-6">
       {/* Header Bar */}
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-stone-200 pb-5">
         <div>
-          <div className="flex items-center gap-2 text-xs font-semibold text-stone-500 uppercase tracking-wider">
-            <span>Operasional</span>
-            <span>/</span>
-            <span className="text-brand-strong">Izin Kerja K3 (FRM_MED_003)</span>
-          </div>
-          <h1 className="mt-1 text-2xl font-black tracking-tight text-stone-900">
+          <p className="font-mono text-xs text-muted-foreground">SAT/FRM/MED/003</p>
+          <h1 className="mt-1 text-2xl font-semibold tracking-tight text-foreground">
             Persetujuan Izin Kerja K3
           </h1>
           <p className="mt-1 text-sm text-stone-600">
@@ -376,8 +320,12 @@ export function WorkPermitsView({
           </p>
         </div>
 
-        {/* Pending Badge Counter */}
+        {/* Pending Badge Counter + export (U2: export moved from the old top bar) */}
         <div className="flex items-center gap-3">
+          <Button variant="outline" size="sm" type="button" onClick={handleExportXLSX}>
+            <Download data-icon="inline-start" />
+            Ekspor XLSX
+          </Button>
           <div className="flex items-center gap-2 rounded-xl border border-amber-200 bg-amber-50 px-3.5 py-2">
             <Clock className="size-4 text-amber-600 animate-pulse" />
             <span className="text-xs font-bold text-amber-900">
@@ -394,7 +342,7 @@ export function WorkPermitsView({
           className={cn(
             "cursor-pointer rounded-xl border p-4 transition-all shadow-2xs",
             filter === "ALL"
-              ? "border-[#ff8a2a] bg-orange-50/50 ring-1 ring-[#ff8a2a]"
+              ? "border-brand bg-orange-50/50 ring-1 ring-brand"
               : "border-stone-200 bg-white hover:border-stone-300"
           )}
         >
@@ -451,7 +399,7 @@ export function WorkPermitsView({
             value={search}
             onChange={(e) => setSearch(e.target.value)}
             placeholder="Cari kode izin kerja, nama teknisi, NIK, atau pekerjaan..."
-            className="w-full rounded-xl border border-stone-200 bg-white pl-9 pr-8 py-2 text-xs text-stone-900 placeholder:text-stone-400 focus:border-[#ff8a2a] focus:outline-hidden focus:ring-1 focus:ring-[#ff8a2a]"
+            className="w-full rounded-xl border border-stone-200 bg-white pl-9 pr-8 py-2 text-xs text-stone-900 placeholder:text-stone-400 focus:border-brand focus:outline-hidden focus:ring-1 focus:ring-brand"
           />
           {search && (
             <Button variant="ghost" size="icon-xs" aria-label="Hapus pencarian" type="button"
@@ -478,7 +426,7 @@ export function WorkPermitsView({
               className={cn(
                 "rounded-lg px-3 py-1.5 text-xs font-semibold whitespace-nowrap transition-colors",
                 filter === item.key
-                  ? "bg-[#ff8a2a] text-stone-950 shadow-2xs font-bold"
+                  ? "bg-brand text-stone-950 shadow-2xs font-bold"
                   : "bg-white text-stone-600 border border-stone-200 hover:bg-stone-50"
               )}
             >
@@ -584,7 +532,7 @@ export function WorkPermitsView({
                           className={cn(
                             "inline-flex items-center gap-1 rounded-lg px-2.5 py-1 text-xs font-bold transition-colors",
                             p.status.startsWith("PENDING_")
-                              ? "bg-[#ff8a2a] text-stone-950 hover:bg-[#e0751d]"
+                              ? "bg-brand text-stone-950 hover:bg-brand-hover"
                               : "bg-stone-100 text-stone-700 hover:bg-stone-200"
                           )}
                         >
@@ -830,7 +778,7 @@ export function WorkPermitsView({
                   disabled={actionLoading}
                   onChange={(e) => setManagerNoteInput(e.target.value)}
                   placeholder="Contoh: Pastikan safety harness selalu terpasang pada scaffolding..."
-                  className="w-full rounded-xl border border-stone-200 p-3 text-xs text-stone-900 placeholder:text-stone-400 focus:border-[#ff8a2a] focus:outline-hidden focus:ring-1 focus:ring-[#ff8a2a]"
+                  className="w-full rounded-xl border border-stone-200 p-3 text-xs text-stone-900 placeholder:text-stone-400 focus:border-brand focus:outline-hidden focus:ring-1 focus:ring-brand"
                 />
               </div>
             </div>
@@ -872,7 +820,7 @@ export function WorkPermitsView({
                       type="button"
                       disabled={actionLoading}
                       onClick={() => requestDecision("approve")}
-                      className="inline-flex items-center gap-1.5 rounded-xl bg-[#ff8a2a] px-5 py-2.5 text-xs font-bold text-stone-950 shadow-xs hover:bg-[#e0751d] disabled:opacity-50"
+                      className="inline-flex items-center gap-1.5 rounded-xl bg-brand px-5 py-2.5 text-xs font-bold text-stone-950 shadow-xs hover:bg-brand-hover disabled:opacity-50"
                     >
                       <CheckCircle2 className="size-4" />
                       <span>Setujui & Sahkan Izin Kerja</span>
@@ -913,7 +861,7 @@ export function WorkPermitsView({
             variant={pendingDecision === "reject" ? "destructive" : "default"}
             onClick={confirmDecision}
             className={pendingDecision === "approve"
-              ? "bg-[#ff8a2a] text-stone-950 hover:bg-[#e0751d]"
+              ? "bg-brand text-stone-950 hover:bg-brand-hover"
               : undefined}
           >
             {pendingDecision === "reject" ? "Tolak Permanen" : pendingDecision === "revise" ? "Minta Revisi" : "Setujui"}

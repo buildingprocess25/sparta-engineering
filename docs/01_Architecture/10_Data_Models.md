@@ -104,7 +104,9 @@ Constraint: `@@unique([roomId, formCode, period])`. Tabel ini menggantikan `Area
 | createdAt | DateTime | Timestamp pembuatan laporan |
 | updatedAt | DateTime | Timestamp update terakhir |
 
-Constraint: `@@unique([areaId, roomId, period, periodKey, formCode])` untuk mencegah duplikasi laporan preventif per ruangan. Laporan insidental (`period = null`) tidak dibatasi.
+| replacesReportId | String? | V14.6G.4: unique, relasi ke laporan `REJECTED` yang diganti laporan ini (laporan pengganti setelah Tolak Permanen) |
+
+Index: `[areaId, roomId, period, periodKey, formCode]` (sejak V14.6G.4 bukan lagi unique, agar laporan `REJECTED` tidak menghalangi laporan pengganti atau temuan baru). Duplikasi laporan rutin dicegah oleh `taskId` unique dan pencarian slot saat reservasi draft.
 
 ### DashboardNoticeRead
 

@@ -46,7 +46,7 @@
      - Inactive state: Putih bersih `bg-white text-slate-700 border border-slate-200/90 hover:bg-slate-50`.
      - Pilihan filter: `Semua`, `Laporan aktif`, `Lewat SLA`, `Review Coord`, `Review Manager`, `Revisi`, `Selesai`, `Draft`. V14.6H: `Revisi` = `NEEDS_REVISION`; `Laporan aktif`/`Lewat SLA` mencakup `PENDING_REQUESTER`; kartu antrean review hanya memuat tahap milik role tanpa fallback (`docs/02_Features/ReportReviewFlow/00_Spec.md`).
    - Baris pencarian dan kontrol: Input pencarian dengan fokus border oranye SPARTA (`#ff8a2a`), serta tombol `Filter` (dengan ikon filter).
-   - Panel filter lipat (`Area`: `Semua Area`, `Area Office`, `Area Warehouse`; `Kategori`: `Semua Kategori`, `Preventif`, `Insidental`) di `components/manager-dashboard/admin-reports-table.tsx` menggunakan komponen bersama `SpartaFilterSelect` (`components/ui/sparta-filter-select.tsx`) berbasis shadcn `Select` dengan fokus aksen oranye SPARTA, menggantikan elemen `<select>` bawaan browser.
+   - Panel filter lipat (`Area`: `Semua Area`, `Area Office`, `Area Warehouse`; `Kategori`: `Semua Kategori`, `Preventif`, `Insidental`) di `components/reviewer/reviewer-reports-table.tsx` (sejak U2, filter tersimpan di URL dan dihitung di server) menggunakan komponen bersama `SpartaFilterSelect` (`components/ui/sparta-filter-select.tsx`) berbasis shadcn `Select` dengan fokus aksen oranye SPARTA, menggantikan elemen `<select>` bawaan browser.
    - Tabel Daftar Laporan Presisi:
      - `Laporan`: Nomor laporan berkarakter monospace tebal dengan hover aksen oranye SPARTA dan panah keluar (`↗`).
      - `Update`: Format tanggal dan jam Indonesia (e.g. `14 Okt 2026, 10.49`).
@@ -98,3 +98,32 @@
    - Bebas dari em dash. Gunakan tanda baca standar seperti titik dua, koma, atau titik.
    - Warna aksen oranye SPARTA (`#ff8a2a`) dengan teks hitam pekat `text-slate-950 font-bold`.
    - Tanpa efek dekoratif generik atau filler yang tidak relevan.
+
+## U2 — Kerangka Reviewer dan Paginasi Laporan (2026-12-01)
+
+Arah UI flat mengikuti SPARTA Maintenance (lihat DESIGN.md). Logika approval tidak berubah.
+
+Masalah:
+- Hanya Dashboard yang punya header dengan tombol menu HP. Laporan Maintenance, Izin Kerja K3,
+  dan detail laporan memasang sidebar tanpa pembuka di HP, sehingga reviewer di HP tidak dapat
+  berpindah halaman. Tiap halaman membuat header sendiri (judul, ekspor, lonceng, avatar).
+- Laporan Maintenance memuat seluruh laporan cabang sekaligus beserta isi checklist dan item,
+  lalu memfilter di browser. Dengan data produksi (125 BES) halaman makin lambat.
+
+Keputusan:
+1. **Satu kerangka reviewer** (`components/reviewer/reviewer-shell.tsx`) untuk Dashboard,
+   Laporan Maintenance, detail laporan, dan Izin Kerja K3: komponen shadcn **Sidebar** (Base UI)
+   berwarna ink, dapat diciutkan ke ikon di desktop dan menjadi laci (sheet) di HP; header lengket
+   berisi tombol sidebar, breadcrumb, aksi halaman, lonceng notifikasi, dan menu profil. Menu yang
+   tampil tetap mengikuti peran (Izin Kerja K3 hanya Manager).
+2. **Paginasi server** untuk Laporan Maintenance: 25 laporan per halaman, urut terbaru. Filter
+   cepat, area, kategori, dan pencarian disimpan di URL (`?filter=&area=&category=&q=&page=`)
+   dan dihitung di server di dalam cakupan cabang reviewer yang sama. "Lewat SLA" = status
+   menunggu review dan dibuat lebih dari 2 hari lalu. Tampil "Menampilkan a–b dari N" dengan
+   tombol Sebelumnya/Berikutnya.
+3. **Ekspor XLSX** mengambil seluruh hasil filter dari server (maksimal 5.000 baris), bukan hanya
+   halaman yang tampil.
+4. Daftar tidak lagi memuat relasi item checklist; jumlah item memakai hitungan.
+5. Kartu "Laporan Menunggu Review" di Dashboard hanya mengambil laporan yang sedang menunggu review.
+
+Di luar U2: isi Dashboard, tabel Izin Kerja (tanpa paginasi, jumlahnya kecil), dan isi detail laporan (U4).

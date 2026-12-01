@@ -113,7 +113,7 @@ export function ManagerKpiSummary({
           {/* Semua Laporan Button */}
           <Button variant="ghost"
             type="button"
-            className="inline-block h-auto shrink gap-0 whitespace-normal rounded-none border-0 bg-transparent p-0 font-normal text-inherit shadow-none hover:bg-transparent hover:text-inherit flex items-center gap-1.5 rounded-xl bg-[#ff8a2a] px-3.5 py-2 text-xs font-bold text-stone-950 shadow-xs hover:bg-[#e0751d] transition-colors"
+            className="inline-block h-auto shrink gap-0 whitespace-normal rounded-none border-0 bg-transparent p-0 font-normal text-inherit shadow-none hover:bg-transparent hover:text-inherit flex items-center gap-1.5 rounded-xl bg-brand px-3.5 py-2 text-xs font-bold text-stone-950 shadow-xs hover:bg-brand-hover transition-colors"
           >
             <FileText className="size-3.5" />
             <span>Semua Laporan</span>
@@ -173,10 +173,10 @@ export function ManagerKpiSummary({
               <div>
                 <p className="text-[11px] font-medium text-stone-400">Laporan Aktif</p>
                 <div className="flex items-center gap-1">
-                  <span className="text-sm font-bold text-[#0284c7]">
+                  <span className="text-sm font-bold text-brand-strong">
                     {overview.reportsSubMetrics.active.toLocaleString("id-ID")}
                   </span>
-                  <ArrowUpRight className="size-3 text-[#0284c7]" />
+                  <ArrowUpRight className="size-3 text-brand-strong" />
                 </div>
               </div>
 
@@ -252,10 +252,10 @@ export function ManagerKpiSummary({
               <div>
                 <p className="text-[11px] font-medium text-stone-400">Checklist Selesai</p>
                 <div className="flex items-center gap-1">
-                  <span className="text-sm font-bold text-[#0284c7]">
+                  <span className="text-sm font-bold text-brand-strong">
                     {overview.completionSubMetrics.checklistCompleted.toLocaleString("id-ID")}
                   </span>
-                  <ArrowUpRight className="size-3 text-[#0284c7]" />
+                  <ArrowUpRight className="size-3 text-brand-strong" />
                 </div>
               </div>
 
@@ -321,10 +321,10 @@ export function ManagerKpiSummary({
               <div>
                 <p className="text-[11px] font-medium text-stone-400">Tunggu Review Coord</p>
                 <div className="flex items-center gap-1">
-                  <span className="text-sm font-bold text-[#0284c7]">
+                  <span className="text-sm font-bold text-brand-strong">
                     {overview.approvalSubMetrics.pendingCoord.toLocaleString("id-ID")}
                   </span>
-                  <ArrowUpRight className="size-3 text-[#0284c7]" />
+                  <ArrowUpRight className="size-3 text-brand-strong" />
                 </div>
               </div>
 

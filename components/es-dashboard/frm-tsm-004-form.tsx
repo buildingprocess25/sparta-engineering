@@ -262,7 +262,7 @@ export function FrmTsm004Form({
           onChange={(e: React.ChangeEvent<HTMLTextAreaElement>) =>
             setKeterangan(e.target.value)
           }
-          className="field-sizing-fixed min-h-0 min-h-[100px] w-full rounded-md border border-stone-300 p-3 text-sm focus:border-[#ff8a2a] focus:ring-1 focus:ring-stone-500 focus:outline-none"
+          className="field-sizing-fixed min-h-0 min-h-[100px] w-full rounded-md border border-stone-300 p-3 text-sm focus:border-brand focus:ring-1 focus:ring-stone-500 focus:outline-none"
         />
         {/* <p className="mt-3 text-xs leading-relaxed text-stone-500">
           Catatan: Selisih hasil ukur tegangan antara LVMDP - MDP - SDP adalah
@@ -270,11 +270,11 @@ export function FrmTsm004Form({
         </p> */}
       </div>
 
-      <div className="sticky bottom-0 -mx-5 mt-1 bg-[#f5f5f3]/95 px-5 pt-3 pb-[max(0.75rem,env(safe-area-inset-bottom))] backdrop-blur">
+      <div className="sticky bottom-0 -mx-5 mt-1 bg-muted/95 px-5 pt-3 pb-[max(0.75rem,env(safe-area-inset-bottom))] backdrop-blur">
         <Button
           type="submit"
           disabled={isPending}
-          className="h-12 w-full bg-[#111111] text-white shadow-[0_8px_18px_rgba(17,17,17,0.18)] hover:bg-[#242424]"
+          className="h-12 w-full bg-ink text-white shadow-[0_8px_18px_rgba(17,17,17,0.18)] hover:bg-ink"
         >
           {isPending ? (
             <Loader2 className="mr-2 h-4 w-4 animate-spin" />

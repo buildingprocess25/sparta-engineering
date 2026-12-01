@@ -261,7 +261,7 @@ function ReportReviewSession({
             className={cn(
               "flex items-center gap-2 border-b-2 py-3 px-3.5 text-xs font-bold whitespace-nowrap transition-colors",
               activeTab === "checklist"
-                ? "border-[#ff8a2a] text-stone-900 bg-white"
+                ? "border-brand text-stone-900 bg-white"
                 : "border-transparent text-stone-500 hover:text-stone-800"
             )}
           >
@@ -275,7 +275,7 @@ function ReportReviewSession({
             className={cn(
               "flex items-center gap-2 border-b-2 py-3 px-3.5 text-xs font-bold whitespace-nowrap transition-colors",
               activeTab === "defect"
-                ? "border-[#ff8a2a] text-stone-900 bg-white"
+                ? "border-brand text-stone-900 bg-white"
                 : "border-transparent text-stone-500 hover:text-stone-800"
             )}
           >
@@ -289,7 +289,7 @@ function ReportReviewSession({
             className={cn(
               "flex items-center gap-2 border-b-2 py-3 px-3.5 text-xs font-bold whitespace-nowrap transition-colors",
               activeTab === "history"
-                ? "border-[#ff8a2a] text-stone-900 bg-white"
+                ? "border-brand text-stone-900 bg-white"
                 : "border-transparent text-stone-500 hover:text-stone-800"
             )}
           >
@@ -539,7 +539,7 @@ function ReportReviewSession({
                 type="button"
                 disabled={isSubmitting || decisionFinished}
                 onClick={() => { setFeedbackToast(null); setActiveDialog("APPROVE") }}
-                className="flex items-center gap-1.5 rounded-xl bg-[#ff8a2a] px-4 py-2 text-xs font-black text-stone-950 hover:bg-[#e0751d] transition-colors shadow-xs"
+                className="flex items-center gap-1.5 rounded-xl bg-brand px-4 py-2 text-xs font-black text-stone-950 hover:bg-brand-hover transition-colors shadow-xs"
               >
                 <CheckCircle2 className="size-4" />
                 <span>
@@ -585,7 +585,7 @@ function ReportReviewSession({
                       if (notesError) setNotesError(null)
                     }}
                     placeholder="Tambahkan catatan persetujuan jika diperlukan..."
-                    className="mt-1.5 w-full rounded-xl border border-stone-200 p-2.5 text-xs font-normal text-stone-900 focus:border-[#ff8a2a] focus:outline-none focus:ring-2 focus:ring-[#ff8a2a]/20"
+                    className="mt-1.5 w-full rounded-xl border border-stone-200 p-2.5 text-xs font-normal text-stone-900 focus:border-brand focus:outline-none focus:ring-2 focus:ring-brand/20"
                   />
                 </Label>
 
@@ -602,7 +602,7 @@ function ReportReviewSession({
                     type="button"
                     disabled={isSubmitting}
                     onClick={handleConfirmDecision}
-                    className="rounded-xl bg-[#ff8a2a] px-4 py-1.5 text-xs font-black text-stone-950 hover:bg-[#e0751d] disabled:opacity-50"
+                    className="rounded-xl bg-brand px-4 py-1.5 text-xs font-black text-stone-950 hover:bg-brand-hover disabled:opacity-50"
                   >
                     {isSubmitting ? "Memproses..." : "Ya, Setujui"}
                   </Button>

@@ -1,6 +1,6 @@
 import { redirect } from "next/navigation"
 
-import { ManagerSidebar } from "@/components/manager-dashboard/manager-sidebar"
+import { ReviewerShell } from "@/components/reviewer/reviewer-shell"
 import { getManagerWorkPermits } from "@/lib/actions/work-permit"
 import { WorkPermitsView } from "@/components/manager-dashboard/work-permits-view"
 import { getWorkPermitUser } from "@/lib/work-permits/current-user"
@@ -25,19 +25,18 @@ export default async function WorkPermitsPage({ searchParams }: { searchParams: 
   const permits = await getManagerWorkPermits()
 
   return (
-    <div className="min-h-screen bg-[#fafaf9] text-stone-900 font-sans antialiased selection:bg-[#ff8a2a]/20 selection:text-stone-950">
-      <ManagerSidebar userEmail={user.email ?? undefined} userRole={user.role} />
-      <div className="flex min-h-screen flex-col lg:pl-60 transition-all duration-200">
-        <main className="flex-1 pb-10">
-          <WorkPermitsView
-            key={permitCode ?? "list"}
-            initialPermits={permits}
-            initialPermitCode={permitCode}
-            viewerRole={user.role}
-            userEmail={user.email ?? undefined}
-          />
-        </main>
-      </div>
-    </div>
+    <ReviewerShell
+      userEmail={user.email ?? undefined}
+      userRole={user.role}
+      breadcrumbs={[{ label: "Izin Kerja K3" }]}
+    >
+      <WorkPermitsView
+        key={permitCode ?? "list"}
+        initialPermits={permits}
+        initialPermitCode={permitCode}
+        viewerRole={user.role}
+        userEmail={user.email ?? undefined}
+      />
+    </ReviewerShell>
   )
 }

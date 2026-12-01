@@ -15,6 +15,64 @@
 - Backend approval, otorisasi detail/foto/PDF, schema dan validasi existing tidak berubah. Tidak ada data dummy pada UI produksi.
 - Verifikasi: unit test metrik, typecheck, docs guard, regression existing, UAT mobile/desktop dan isolasi akun. V14 belum dianggap lulus UAT hanya karena patch diterapkan.
 
+## U3 — Kerangka BES Adaptif dan Tampilan Flat (2026-12-01)
+
+Arah UI flat mengikuti SPARTA Maintenance (DESIGN.md). Alur bisnis, data, dan teks tidak berubah.
+
+Masalah: kerangka BES hanya dirancang untuk HP (kolom sempit di tengah, menu bawah di semua
+ukuran), header ikut tergulir, dan hampir setiap bagian dibungkus kartu berbingkai + bayangan
+(kesan "terlalu kotak").
+
+Adaptif — satu kerangka (`DashboardShell`, `DashboardHeader`, `BottomNavigation`) untuk semua
+halaman BES (Dashboard, Checklist Rutin, Laporan, Aktivitas, Preventif):
+
+| Ukuran | Navigasi | Lebar konten | Tata letak |
+|---|---|---|---|
+| HP (< 768px) | Menu bawah tetap (4 item, ≥ 56px) | penuh, gutter 16px | satu kolom |
+| Tablet (768–1023px) | Menu bawah tetap | maks 768px, gutter 24px | satu kolom; pilihan aktivitas 3 kolom |
+| Desktop (≥ 1024px) | Rail kiri 240px (logo, 4 menu, profil/keluar); menu bawah disembunyikan | maks 1120px, gutter 32px | Dashboard dua kolom: kerja utama (revisi, izin kerja, aktivitas, tugas) + kolom ringkasan 320px |
+
+- Header halaman lengket (judul, lonceng, profil), latar terang dengan garis bawah.
+- Menu aktif: latar `brand-soft`, teks `brand-strong` (bukan blok hitam).
+
+Flat (One-Box Rule):
+- `Card` dasar: sudut `rounded-lg`, garis 1px `border-border`, tanpa bayangan.
+- Sapaan tanpa kotak; Pilihan Aktivitas, To Do List PIC, dan Ringkasan menjadi bagian berjudul
+  tanpa kartu pembungkus. Tugas prioritas dan daftar revisi berupa baris dengan garis pemisah.
+- Kotak hanya untuk objek yang ditindaklanjuti: kartu Izin Kerja dan tombol pilihan aktivitas.
+- Menu bawah tanpa bayangan; touch target ≥ 44px.
+
+Di luar U3: detail laporan (U4), isi form checklist (U5), halaman alur laporan baru.
+
+## V14.6O — Periode WIB dan Tugas Tercatat Lengkap (audit prioritas tinggi)
+
+Masalah (audit 2026-12-01):
+1. Izin kerja memakai WIB, tetapi periode tugas, `periodKey` laporan non-tugas, dan batas
+   waktu tugas memakai jam server (UTC di Vercel/Docker). Tanggal 1 pukul 00.00–07.00 WIB
+   tugas masih dihitung bulan lalu; batas "23:59" jatuh pukul 06:59 WIB keesokan hari.
+2. Tugas hanya dibentuk saat BES membuka dashboard, dan mingguan hanya minggu aktif.
+   Minggu/bulan yang terlewat tanpa kunjungan tidak pernah tercatat sehingga KPI tidak
+   menghitungnya sebagai Terlewat.
+3. Dashboard menjalankan satu query per penugasan setiap kunjungan.
+
+Keputusan:
+- Semua kalender server memakai **WIB (Asia/Jakarta)**: `getCurrentPeriodKey`, pembentukan
+  tugas, tanggal target (akhir hari WIB 23:59:59), dan tanggal pada PDF laporan.
+- Pembentukan tugas (`lib/tasks/task-schedule.ts`, fungsi murni + satu `createMany`
+  `skipDuplicates`) untuk setiap penugasan aktif membentuk:
+  - **Mingguan**: Weekly 1–4 bulan berjalan sampai minggu aktif (minggu yang sudah lewat
+    ikut dibentuk) dan Weekly 1–4 bulan sebelumnya.
+  - **Bulanan**: bulan berjalan dan bulan sebelumnya.
+  - **Kuartal/Semester**: periode berjalan dan periode sebelumnya.
+  - Tugas yang batas waktunya sebelum penugasan dibuat (`PicAssignment.createdAt`) tidak
+    dibentuk, sehingga PIC baru tidak langsung tercatat Terlewat.
+- Tugas yang sudah ada tidak diubah. Minggu yang belum dimulai belum dibentuk.
+- Tugas terlewat bulan berjalan tetap dapat dikerjakan (tercatat selesai terlambat);
+  bulan sebelumnya tampil di Preventif/Checklist Rutin per bulan (hanya lihat).
+- Ini menggantikan aturan V14 "tidak membangkitkan mingguan yang belum terbentuk" untuk
+  periode berjalan dan sebelumnya. Periode lebih lama tidak dibangkitkan ulang
+  (pembentukan terjadwal/cron dicatat untuk tahap produksi).
+
 ## V14.1 — Light workspace dan Dashboard operasional
 
 - Halaman ES Dashboard, Laporan, Aktivitas, dan Preventif memakai token light workspace yang terisolasi: kartu putih, teks gelap, aksen oranye, warna status semantik. Tema root, halaman reviewer, serta flow bisnis tidak diubah.

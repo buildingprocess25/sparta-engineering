@@ -4,7 +4,7 @@ import { getPrisma } from "@/lib/prisma"
 import { getSession } from "@/lib/session"
 import { ReportDetailView } from "@/components/reports/report-detail-view"
 import { EsFormDetailView } from "@/components/es-dashboard/es-form-detail-view"
-import { ManagerSidebar } from "@/components/manager-dashboard/manager-sidebar"
+import { ReviewerShell } from "@/components/reviewer/reviewer-shell"
 import { asPayloadRecord, hasChecklistFollowUpForms, hasCostEstimateFollowUp, needsChecklistFollowUp } from "@/lib/reports/checklist-follow-up"
 import { describeRevisionChanges, getChecklistRevisionUrl } from "@/lib/reports/checklist-revision-history"
 import { getActiveWorkPermit } from "@/lib/work-permits/active-permit"
@@ -37,6 +37,8 @@ export default async function ReportDetailPage({
       workPermit: { select: { id: true, permitCode: true, status: true } },
       task: { select: { assignment: { select: { userNik: true, room: true } } } },
       revisions: { orderBy: [{ requestedAt: { sort: "desc", nulls: "last" } }, { id: "desc" }] },
+      replaces: { select: { reportCode: true } },
+      replacedBy: { select: { reportCode: true } },
     },
   })
 
@@ -120,18 +122,16 @@ export default async function ReportDetailPage({
   }
 
   return (
-    <div className="min-h-screen bg-[#fafaf9] text-stone-900 font-sans antialiased selection:bg-[#ff8a2a]/20 selection:text-black">
-      <ManagerSidebar userEmail={userEmail} userRole={userRole} />
-
-      <div className="flex min-h-screen flex-col lg:pl-60 transition-all duration-200">
-        <main className="flex-1 pb-10">
-          <ReportDetailView
-            report={serializedReport}
-            userRole={userRole}
-            currentUser={currentUserData}
-          />
-        </main>
-      </div>
-    </div>
+    <ReviewerShell
+      userEmail={userEmail}
+      userRole={userRole}
+      breadcrumbs={[{ label: "Laporan Maintenance", href: "/dashboard/reports" }, { label: reportCode }]}
+    >
+      <ReportDetailView
+        report={serializedReport}
+        userRole={userRole}
+        currentUser={currentUserData}
+      />
+    </ReviewerShell>
   )
 }

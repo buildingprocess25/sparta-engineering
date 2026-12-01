@@ -19,23 +19,24 @@ export function DashboardHeader({
   workPermitSnapshotAt,
 }: DashboardHeaderProps) {
   return (
-    <header className="flex items-center justify-between gap-4">
-      <div>
-        <p className="text-xs font-semibold tracking-wider text-[#747474] uppercase">
+    // U3: sticky page header; negative margins let the border span the shell gutter at every breakpoint.
+    <header className="sticky top-0 z-20 -mx-4 flex items-center justify-between gap-4 border-b border-border bg-background/95 px-4 py-3 backdrop-blur sm:-mx-6 sm:px-6 lg:-mx-8 lg:px-8">
+      <div className="min-w-0">
+        <p className="text-xs font-medium tracking-wide text-muted-foreground uppercase">
           {subtitle}
         </p>
         <div className="flex items-center gap-2">
-          <h1 className="text-2xl font-bold tracking-tight text-[#111111]">
+          <h1 className="truncate text-xl font-semibold tracking-tight text-foreground sm:text-2xl">
             {title}
           </h1>
           {countBadge !== undefined && (
-            <span className="rounded-md bg-stone-200/80 px-1.5 py-0.5 text-xs font-semibold text-stone-700">
+            <span className="rounded-md bg-muted px-1.5 py-0.5 text-xs font-semibold text-muted-foreground tabular-nums">
               {countBadge}
             </span>
           )}
         </div>
       </div>
-      <div className="flex items-center gap-2">
+      <div className="flex shrink-0 items-center gap-2">
         <DashboardNotifications workPermitSnapshotAt={workPermitSnapshotAt} />
         <ProfileMenu initials={getInitials(role)} email={email} />
       </div>

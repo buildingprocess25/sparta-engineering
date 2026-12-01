@@ -1,16 +1,7 @@
 import { FileText, TimerReset } from "lucide-react"
 
-import { SectionHeading } from "@/components/es-dashboard/section-heading"
 import type { EsDashboardStat } from "@/lib/es-dashboard-types"
 import { cn } from "@/lib/utils"
-import {
-  Card,
-  CardHeader,
-  CardTitle,
-  CardAction,
-  CardContent,
-  CardDescription,
-} from "@/components/ui/card"
 
 type StatsGridProps = {
   stats: EsDashboardStat[]
@@ -21,52 +12,33 @@ const statIcons = {
   orange: TimerReset,
 }
 
+/** U3: flat summary — divided rows instead of one card per number. */
 export function StatsGrid({ stats }: StatsGridProps) {
   return (
-    <section className="mt-8">
-      <SectionHeading kicker="Stats Laporan" title="Ringkasan" />
-      <div className="mt-3 grid grid-cols-1 gap-3 min-[420px]:grid-cols-2">
-        {stats.map((item) => (
-          <StatCard key={item.title} {...item} />
-        ))}
-      </div>
+    <section aria-labelledby="stats-heading" className="flex flex-col gap-3">
+      <h2 id="stats-heading" className="text-lg font-semibold tracking-tight">Ringkasan Laporan</h2>
+      <dl className="flex flex-col divide-y divide-border border-y border-border">
+        {stats.map(({ title, value, description, tone }) => {
+          const Icon = statIcons[tone]
+          return (
+            <div key={title} className="flex items-start gap-3 py-3">
+              <span
+                className={cn(
+                  "grid size-9 shrink-0 place-items-center rounded-lg",
+                  tone === "orange" ? "bg-brand-soft text-brand-strong" : "bg-muted text-muted-foreground",
+                )}
+              >
+                <Icon aria-hidden="true" className="size-4" />
+              </span>
+              <div className="min-w-0 flex-1">
+                <dt className="text-sm font-medium">{title}</dt>
+                <dd className="text-xs leading-relaxed text-muted-foreground">{description}</dd>
+              </div>
+              <dd className="text-2xl font-semibold tracking-tight tabular-nums">{value}</dd>
+            </div>
+          )
+        })}
+      </dl>
     </section>
-  )
-}
-
-function StatCard({ value, title, description, tone }: EsDashboardStat) {
-  const Icon = statIcons[tone]
-
-  return (
-    <Card className="min-w-0 gap-3">
-      <CardHeader className="items-center">
-        <CardTitle className="text-sm font-medium">
-          {title}
-        </CardTitle>
-
-        <CardAction>
-          <div
-            className={cn(
-              "flex size-9 items-center justify-center rounded-lg",
-              tone === "orange"
-                ? "bg-accent text-accent-foreground"
-                : "bg-muted text-muted-foreground",
-            )}
-          >
-            <Icon className="size-4" aria-hidden="true" />
-          </div>
-        </CardAction>
-      </CardHeader>
-
-      <CardContent className="space-y-1">
-        <p className="break-words text-3xl font-semibold tracking-tight tabular-nums sm:text-4xl">
-          {value}
-        </p>
-
-        <CardDescription className="text-xs leading-relaxed">
-          {description}
-        </CardDescription>
-      </CardContent>
-    </Card>
   )
 }

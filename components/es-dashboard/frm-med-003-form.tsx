@@ -444,8 +444,8 @@ export function FrmMed003Form({
 
   // Standard input class with subtle light grey border
   const inputClass = isReadOnly
-    ? "h-10 w-full rounded-xl border border-[#e7e5e4] bg-[#fafaf9] px-3 text-sm text-[#292524] cursor-not-allowed select-none font-medium"
-    : "h-10 w-full rounded-xl border border-[#e7e5e4] bg-white px-3 text-sm text-[#111111] placeholder:text-[#a8a29e] focus:border-[#ff8a2a] focus:ring-2 focus:ring-[#ff8a2a]/20 outline-none transition-all"
+    ? "h-10 w-full rounded-xl border border-border bg-background px-3 text-sm text-foreground cursor-not-allowed select-none font-medium"
+    : "h-10 w-full rounded-xl border border-border bg-white px-3 text-sm text-foreground placeholder:text-muted-foreground focus:border-brand focus:ring-2 focus:ring-brand/20 outline-none transition-all"
 
   return (
     <form onSubmit={handleSubmit} className="flex flex-col gap-6">
@@ -564,12 +564,12 @@ export function FrmMed003Form({
       )}
 
       {/* Bagian 1: Informasi Pokok Pekerjaan */}
-      <section className="rounded-2xl border border-[#dedede] bg-white p-4 shadow-xs">
-        <div className="flex items-center gap-2 border-b border-[#f0f0f0] pb-3">
-          <span className="grid size-6 place-items-center rounded-full bg-[#111111] text-xs font-bold text-white">
+      <section className="rounded-2xl border border-border bg-white p-4 shadow-xs">
+        <div className="flex items-center gap-2 border-b border-border pb-3">
+          <span className="grid size-6 place-items-center rounded-full bg-ink text-xs font-bold text-white">
             1
           </span>
-          <h2 className="font-semibold text-[#111111]">Informasi Pokok Pekerjaan</h2>
+          <h2 className="font-semibold text-foreground">Informasi Pokok Pekerjaan</h2>
         </div>
 
         {/* Periode Masa Berlaku Izin Kerja (Full-Width Highlight Banner) */}
@@ -651,7 +651,7 @@ export function FrmMed003Form({
 
         <div className="mt-4 grid grid-cols-1 gap-4 sm:grid-cols-2">
           <div>
-            <Label className="inline-block leading-normal gap-0 select-text mb-1.5 block text-xs font-semibold text-[#57534e]">
+            <Label className="inline-block leading-normal gap-0 select-text mb-1.5 block text-xs font-semibold text-muted-foreground">
               Kegiatan / Pekerjaan <span className="text-red-500">*</span>
             </Label>
             <Input
@@ -660,12 +660,12 @@ export function FrmMed003Form({
               disabled={isReadOnly}
               value={kegiatan}
               placeholder="Contoh: Checklist & Pemeliharaan Panel Listrik"
-              className={cn(inputClass, "bg-[#fafaf9] text-[#57534e] cursor-not-allowed select-none")}
+              className={cn(inputClass, "bg-background text-muted-foreground cursor-not-allowed select-none")}
             />
           </div>
 
           <div>
-            <Label className="inline-block leading-normal gap-0 select-text mb-1.5 block text-xs font-semibold text-[#57534e]">
+            <Label className="inline-block leading-normal gap-0 select-text mb-1.5 block text-xs font-semibold text-muted-foreground">
               PIC / Pengawas SAT <span className="text-red-500">*</span>
             </Label>
             <Input
@@ -674,12 +674,12 @@ export function FrmMed003Form({
               disabled={isReadOnly}
               value={picSat}
               placeholder="Nama PIC SAT"
-              className={cn(inputClass, "bg-[#fafaf9] text-[#57534e] cursor-not-allowed select-none")}
+              className={cn(inputClass, "bg-background text-muted-foreground cursor-not-allowed select-none")}
             />
           </div>
 
           <div>
-            <Label className="inline-block leading-normal gap-0 select-text mb-1.5 block text-xs font-semibold text-[#57534e]">
+            <Label className="inline-block leading-normal gap-0 select-text mb-1.5 block text-xs font-semibold text-muted-foreground">
               Lokasi Pekerjaan <span className="text-red-500">*</span>
             </Label>
             <Input
@@ -694,7 +694,7 @@ export function FrmMed003Form({
           </div>
 
           <div>
-            <Label className="inline-block leading-normal gap-0 select-text mb-1.5 block text-xs font-semibold text-[#57534e]">
+            <Label className="inline-block leading-normal gap-0 select-text mb-1.5 block text-xs font-semibold text-muted-foreground">
               Internal / Rekanan / Kontraktor <span className="text-red-500">*</span>
             </Label>
             <Select
@@ -704,10 +704,10 @@ export function FrmMed003Form({
             >
               <SelectTrigger
                 className={cn(
-                  "w-full !h-10 h-10 rounded-xl border border-[#e7e5e4] px-3 text-sm focus:border-[#ff8a2a] focus:ring-2 focus:ring-[#ff8a2a]/20 outline-none transition-all font-medium",
+                  "w-full !h-10 h-10 rounded-xl border border-border px-3 text-sm focus:border-brand focus:ring-2 focus:ring-brand/20 outline-none transition-all font-medium",
                   isReadOnly
-                    ? "bg-[#fafaf9] text-[#292524] cursor-not-allowed select-none"
-                    : "bg-white text-[#111111] cursor-pointer"
+                    ? "bg-background text-foreground cursor-not-allowed select-none"
+                    : "bg-white text-foreground cursor-pointer"
                 )}
               >
                 <span className="flex-1 text-left font-medium">
@@ -716,17 +716,17 @@ export function FrmMed003Form({
               </SelectTrigger>
               <SelectContent
                 alignItemWithTrigger={false}
-                className="rounded-xl border border-[#e7e5e4] bg-white p-1 shadow-lg"
+                className="rounded-xl border border-border bg-white p-1 shadow-lg"
               >
                 <SelectItem
                   value="Internal"
-                  className="rounded-lg text-sm font-medium text-[#111111] hover:bg-[#fff7ed] focus:bg-[#fff7ed] focus:text-[#c2410c] data-[state=checked]:bg-[#fff7ed] data-[state=checked]:text-[#c2410c] py-2 px-3 cursor-pointer"
+                  className="rounded-lg text-sm font-medium text-foreground hover:bg-brand-soft focus:bg-brand-soft focus:text-brand-strong data-[state=checked]:bg-brand-soft data-[state=checked]:text-brand-strong py-2 px-3 cursor-pointer"
                 >
                   Internal
                 </SelectItem>
                 <SelectItem
                   value="Eksternal"
-                  className="rounded-lg text-sm font-medium text-[#111111] hover:bg-[#fff7ed] focus:bg-[#fff7ed] focus:text-[#c2410c] data-[state=checked]:bg-[#fff7ed] data-[state=checked]:text-[#c2410c] py-2 px-3 cursor-pointer"
+                  className="rounded-lg text-sm font-medium text-foreground hover:bg-brand-soft focus:bg-brand-soft focus:text-brand-strong data-[state=checked]:bg-brand-soft data-[state=checked]:text-brand-strong py-2 px-3 cursor-pointer"
                 >
                   Eksternal
                 </SelectItem>
@@ -818,12 +818,12 @@ export function FrmMed003Form({
       </section>
 
       {/* Bagian 2: Pekerja & Persyaratan Administrasi */}
-      <section className="rounded-2xl border border-[#dedede] bg-white p-4 shadow-xs">
-        <div className="flex items-center gap-2 border-b border-[#f0f0f0] pb-3">
-          <span className="grid size-6 place-items-center rounded-full bg-[#111111] text-xs font-bold text-white">
+      <section className="rounded-2xl border border-border bg-white p-4 shadow-xs">
+        <div className="flex items-center gap-2 border-b border-border pb-3">
+          <span className="grid size-6 place-items-center rounded-full bg-ink text-xs font-bold text-white">
             2
           </span>
-          <h2 className="font-semibold text-[#111111]">
+          <h2 className="font-semibold text-foreground">
             Informasi Pekerja & Persyaratan Administrasi
           </h2>
         </div>
@@ -831,14 +831,14 @@ export function FrmMed003Form({
         {/* Daftar Pekerja */}
         <div className="mt-4">
           <div className="flex items-center justify-between mb-2">
-            <Label className="inline-block leading-normal gap-0 select-text text-xs font-semibold text-[#57534e]">
+            <Label className="inline-block leading-normal gap-0 select-text text-xs font-semibold text-muted-foreground">
               Nama Pekerja Pelaksana (Maks. 5 orang)
             </Label>
             {!isReadOnly && workers.length < 5 && (
               <Button variant="ghost"
                 type="button"
                 onClick={addWorker}
-                className="inline-block h-auto shrink gap-0 whitespace-normal rounded-none border-0 bg-transparent p-0 font-normal text-inherit shadow-none hover:bg-transparent hover:text-inherit h-7 px-2.5 rounded-lg border border-[#e7e5e4] bg-white text-xs font-semibold text-[#111111] hover:bg-[#fafaf9] hover:border-[#d6d3d1] flex items-center gap-1 transition-colors shadow-xs"
+                className="inline-block h-auto shrink gap-0 whitespace-normal rounded-none border-0 bg-transparent p-0 font-normal text-inherit shadow-none hover:bg-transparent hover:text-inherit h-7 px-2.5 rounded-lg border border-border bg-white text-xs font-semibold text-foreground hover:bg-background hover:border-input flex items-center gap-1 transition-colors shadow-xs"
               >
                 <Plus className="size-3 text-brand-strong" /> Tambah Pekerja
               </Button>
@@ -848,7 +848,7 @@ export function FrmMed003Form({
           <div className="space-y-2.5">
             {workers.map((worker, idx) => (
               <div key={idx} className="flex items-center gap-2">
-                <span className="w-5 text-center text-xs font-semibold text-[#a8a29e]">
+                <span className="w-5 text-center text-xs font-semibold text-muted-foreground">
                   {idx + 1}.
                 </span>
                 <Input
@@ -876,8 +876,8 @@ export function FrmMed003Form({
         </div>
 
         {/* Persyaratan Administrasi */}
-        <div className="mt-5 border-t border-[#f0f0f0] pt-4">
-          <Label className="inline-block leading-normal gap-0 select-text mb-2 block text-xs font-semibold text-[#57534e]">
+        <div className="mt-5 border-t border-border pt-4">
+          <Label className="inline-block leading-normal gap-0 select-text mb-2 block text-xs font-semibold text-muted-foreground">
             Persyaratan Kompetensi & Administrasi:
           </Label>
           <div className="grid grid-cols-1 gap-2.5 sm:grid-cols-2">
@@ -896,8 +896,8 @@ export function FrmMed003Form({
                   "flex items-center gap-2.5 rounded-xl border p-2.5 text-xs font-medium transition-colors",
                   isReadOnly ? "cursor-not-allowed opacity-90" : "cursor-pointer",
                   adminReqs[item.id]
-                    ? "border-[#ff8a2a] bg-[#fff5ec] text-[#111111]"
-                    : "border-[#e7e5e4] bg-white text-[#78716c] hover:bg-[#fafaf9]"
+                    ? "border-brand bg-brand-soft text-foreground"
+                    : "border-border bg-white text-muted-foreground hover:bg-background"
                 )].filter(Boolean).join(" ")}
               >
                 <input
@@ -905,7 +905,7 @@ export function FrmMed003Form({
                   disabled={isReadOnly}
                   checked={Boolean(adminReqs[item.id])}
                   onChange={() => toggleAdminReq(item.id)}
-                  className="size-4 rounded accent-[#ff8a2a] disabled:cursor-not-allowed"
+                  className="size-4 rounded accent-brand disabled:cursor-not-allowed"
                 />
                 <span>{item.label}</span>
               </Label>
@@ -913,13 +913,13 @@ export function FrmMed003Form({
           </div>
 
           <div className="mt-3 flex items-center gap-2">
-            <Label className="inline-block leading-normal gap-0 select-text flex items-center gap-2 text-xs font-medium text-[#57534e] shrink-0">
+            <Label className="inline-block leading-normal gap-0 select-text flex items-center gap-2 text-xs font-medium text-muted-foreground shrink-0">
               <input
                 type="checkbox"
                 disabled={isReadOnly}
                 checked={Boolean(adminReqs.lainnya)}
                 onChange={() => toggleAdminReq("lainnya")}
-                className="size-4 rounded accent-[#ff8a2a] disabled:cursor-not-allowed"
+                className="size-4 rounded accent-brand disabled:cursor-not-allowed"
               />
               <span>Lainnya:</span>
             </Label>
@@ -930,8 +930,8 @@ export function FrmMed003Form({
               onChange={(e) => setAdminLainnyaText(e.target.value)}
               placeholder="Sebutkan persyaratan administrasi lainnya"
               className={cn(
-                "h-9 w-full rounded-xl border border-[#e7e5e4] bg-white px-3 text-xs text-[#111111] placeholder:text-[#a8a29e] focus:border-[#ff8a2a] outline-none disabled:bg-[#f5f5f4] disabled:text-[#a8a29e]",
-                isReadOnly && "cursor-not-allowed select-none bg-[#fafaf9] text-[#292524]"
+                "h-9 w-full rounded-xl border border-border bg-white px-3 text-xs text-foreground placeholder:text-muted-foreground focus:border-brand outline-none disabled:bg-muted disabled:text-muted-foreground",
+                isReadOnly && "cursor-not-allowed select-none bg-background text-foreground"
               )}
             />
           </div>
@@ -939,17 +939,17 @@ export function FrmMed003Form({
       </section>
 
       {/* Bagian 3: Jenis Pekerjaan Berisiko & APD/APK Khusus */}
-      <section className="rounded-2xl border border-[#dedede] bg-white p-4 shadow-xs">
-        <div className="flex items-center gap-2 border-b border-[#f0f0f0] pb-3">
-          <span className="grid size-6 place-items-center rounded-full bg-[#111111] text-xs font-bold text-white">
+      <section className="rounded-2xl border border-border bg-white p-4 shadow-xs">
+        <div className="flex items-center gap-2 border-b border-border pb-3">
+          <span className="grid size-6 place-items-center rounded-full bg-ink text-xs font-bold text-white">
             3
           </span>
-          <h2 className="font-semibold text-[#111111]">
+          <h2 className="font-semibold text-foreground">
             Jenis Pekerjaan Berisiko (Hot Work, Ketinggian, Listrik, dsb)
           </h2>
         </div>
 
-        <p className="mt-2 text-xs text-[#78716c]">
+        <p className="mt-2 text-xs text-muted-foreground">
           {isReadOnly
             ? "Status kategori pekerjaan khusus dan APD/APK yang diverifikasi:"
             : "Aktifkan kategori pekerjaan di bawah ini jika terdapat pekerjaan khusus, dan centang APD/APK yang diwajibkan:"}
@@ -957,11 +957,11 @@ export function FrmMed003Form({
 
         <div className="mt-4 space-y-3.5">
           {/* 1. Hot Work */}
-          <div className="rounded-xl border border-[#e7e5e4] bg-white p-3.5">
+          <div className="rounded-xl border border-border bg-white p-3.5">
             <div className="flex items-center justify-between">
               <div className="flex items-center gap-2">
                 <Flame className="size-4 text-brand-strong" />
-                <span className="text-sm font-semibold text-[#111111]">
+                <span className="text-sm font-semibold text-foreground">
                   Hot Work (Kerja Api)
                 </span>
               </div>
@@ -973,8 +973,8 @@ export function FrmMed003Form({
                   "h-7 px-3 rounded-lg text-xs font-semibold transition-colors shadow-xs",
                   isReadOnly && "cursor-not-allowed opacity-90",
                   hotWorkActive
-                    ? "bg-[#ff8a2a] text-[#111111] hover:bg-[#e0751d]"
-                    : "border border-[#e7e5e4] bg-white text-[#57534e] hover:bg-[#fafaf9] hover:text-[#111111]"
+                    ? "bg-brand text-foreground hover:bg-brand-hover"
+                    : "border border-border bg-white text-muted-foreground hover:bg-background hover:text-foreground"
                 )].filter(Boolean).join(" ")}
               >
                 {hotWorkActive ? "Aktif" : "Tidak Ada"}
@@ -982,8 +982,8 @@ export function FrmMed003Form({
             </div>
 
             {hotWorkActive && (
-              <div className="mt-3 border-t border-[#f0f0f0] pt-3">
-                <span className="mb-2 block text-xs font-semibold text-[#57534e]">
+              <div className="mt-3 border-t border-border pt-3">
+                <span className="mb-2 block text-xs font-semibold text-muted-foreground">
                   APD / Peralatan yang Digunakan:
                 </span>
                 <div className="grid grid-cols-2 gap-2 sm:grid-cols-3">
@@ -1001,7 +1001,7 @@ export function FrmMed003Form({
                     <Label
                       key={it}
                       className={["inline-block leading-normal gap-0 select-text", cn(
-                        "flex items-center gap-2 text-xs text-[#44403c]",
+                        "flex items-center gap-2 text-xs text-secondary-foreground",
                         isReadOnly ? "cursor-not-allowed" : "cursor-pointer"
                       )].filter(Boolean).join(" ")}
                     >
@@ -1016,7 +1016,7 @@ export function FrmMed003Form({
                             [it]: e.target.checked,
                           })
                         }
-                        className="size-3.5 rounded accent-[#ff8a2a] disabled:cursor-not-allowed"
+                        className="size-3.5 rounded accent-brand disabled:cursor-not-allowed"
                       />
                       <span>{it}</span>
                     </Label>
@@ -1035,11 +1035,11 @@ export function FrmMed003Form({
           </div>
 
           {/* 2. Work Height & Excavation */}
-          <div className="rounded-xl border border-[#e7e5e4] bg-white p-3.5">
+          <div className="rounded-xl border border-border bg-white p-3.5">
             <div className="flex items-center justify-between">
               <div className="flex items-center gap-2">
                 <HardHat className="size-4 text-brand-strong" />
-                <span className="text-sm font-semibold text-[#111111]">
+                <span className="text-sm font-semibold text-foreground">
                   Work Height & Excavation (Kerja Ketinggian & Galian)
                 </span>
               </div>
@@ -1051,8 +1051,8 @@ export function FrmMed003Form({
                   "h-7 px-3 rounded-lg text-xs font-semibold transition-colors shadow-xs",
                   isReadOnly && "cursor-not-allowed opacity-90",
                   heightActive
-                    ? "bg-[#ff8a2a] text-[#111111] hover:bg-[#e0751d]"
-                    : "border border-[#e7e5e4] bg-white text-[#57534e] hover:bg-[#fafaf9] hover:text-[#111111]"
+                    ? "bg-brand text-foreground hover:bg-brand-hover"
+                    : "border border-border bg-white text-muted-foreground hover:bg-background hover:text-foreground"
                 )].filter(Boolean).join(" ")}
               >
                 {heightActive ? "Aktif" : "Tidak Ada"}
@@ -1060,8 +1060,8 @@ export function FrmMed003Form({
             </div>
 
             {heightActive && (
-              <div className="mt-3 border-t border-[#f0f0f0] pt-3">
-                <span className="mb-2 block text-xs font-semibold text-[#57534e]">
+              <div className="mt-3 border-t border-border pt-3">
+                <span className="mb-2 block text-xs font-semibold text-muted-foreground">
                   APD / Peralatan yang Digunakan:
                 </span>
                 <div className="grid grid-cols-2 gap-2 sm:grid-cols-3">
@@ -1079,7 +1079,7 @@ export function FrmMed003Form({
                     <Label
                       key={it}
                       className={["inline-block leading-normal gap-0 select-text", cn(
-                        "flex items-center gap-2 text-xs text-[#44403c]",
+                        "flex items-center gap-2 text-xs text-secondary-foreground",
                         isReadOnly ? "cursor-not-allowed" : "cursor-pointer"
                       )].filter(Boolean).join(" ")}
                     >
@@ -1094,7 +1094,7 @@ export function FrmMed003Form({
                             [it]: e.target.checked,
                           })
                         }
-                        className="size-3.5 rounded accent-[#ff8a2a] disabled:cursor-not-allowed"
+                        className="size-3.5 rounded accent-brand disabled:cursor-not-allowed"
                       />
                       <span>{it}</span>
                     </Label>
@@ -1113,11 +1113,11 @@ export function FrmMed003Form({
           </div>
 
           {/* 3. Confined Space */}
-          <div className="rounded-xl border border-[#e7e5e4] bg-white p-3.5">
+          <div className="rounded-xl border border-border bg-white p-3.5">
             <div className="flex items-center justify-between">
               <div className="flex items-center gap-2">
                 <AlertTriangle className="size-4 text-brand-strong" />
-                <span className="text-sm font-semibold text-[#111111]">
+                <span className="text-sm font-semibold text-foreground">
                   Confine Space Area (Area Terbatas)
                 </span>
               </div>
@@ -1129,8 +1129,8 @@ export function FrmMed003Form({
                   "h-7 px-3 rounded-lg text-xs font-semibold transition-colors shadow-xs",
                   isReadOnly && "cursor-not-allowed opacity-90",
                   confineActive
-                    ? "bg-[#ff8a2a] text-[#111111] hover:bg-[#e0751d]"
-                    : "border border-[#e7e5e4] bg-white text-[#57534e] hover:bg-[#fafaf9] hover:text-[#111111]"
+                    ? "bg-brand text-foreground hover:bg-brand-hover"
+                    : "border border-border bg-white text-muted-foreground hover:bg-background hover:text-foreground"
                 )].filter(Boolean).join(" ")}
               >
                 {confineActive ? "Aktif" : "Tidak Ada"}
@@ -1138,8 +1138,8 @@ export function FrmMed003Form({
             </div>
 
             {confineActive && (
-              <div className="mt-3 border-t border-[#f0f0f0] pt-3">
-                <span className="mb-2 block text-xs font-semibold text-[#57534e]">
+              <div className="mt-3 border-t border-border pt-3">
+                <span className="mb-2 block text-xs font-semibold text-muted-foreground">
                   APK yang Digunakan:
                 </span>
                 <div className="grid grid-cols-2 gap-2 sm:grid-cols-3">
@@ -1153,7 +1153,7 @@ export function FrmMed003Form({
                     <Label
                       key={it}
                       className={["inline-block leading-normal gap-0 select-text", cn(
-                        "flex items-center gap-2 text-xs text-[#44403c]",
+                        "flex items-center gap-2 text-xs text-secondary-foreground",
                         isReadOnly ? "cursor-not-allowed" : "cursor-pointer"
                       )].filter(Boolean).join(" ")}
                     >
@@ -1168,7 +1168,7 @@ export function FrmMed003Form({
                             [it]: e.target.checked,
                           })
                         }
-                        className="size-3.5 rounded accent-[#ff8a2a] disabled:cursor-not-allowed"
+                        className="size-3.5 rounded accent-brand disabled:cursor-not-allowed"
                       />
                       <span>{it}</span>
                     </Label>
@@ -1187,11 +1187,11 @@ export function FrmMed003Form({
           </div>
 
           {/* 4. High Voltage Electrical */}
-          <div className="rounded-xl border border-[#e7e5e4] bg-white p-3.5">
+          <div className="rounded-xl border border-border bg-white p-3.5">
             <div className="flex items-center justify-between">
               <div className="flex items-center gap-2">
                 <Zap className="size-4 text-brand-strong" />
-                <span className="text-sm font-semibold text-[#111111]">
+                <span className="text-sm font-semibold text-foreground">
                   High Voltage Electrical (Listrik Tegangan Tinggi)
                 </span>
               </div>
@@ -1203,8 +1203,8 @@ export function FrmMed003Form({
                   "h-7 px-3 rounded-lg text-xs font-semibold transition-colors shadow-xs",
                   isReadOnly && "cursor-not-allowed opacity-90",
                   electricalActive
-                    ? "bg-[#ff8a2a] text-[#111111] hover:bg-[#e0751d]"
-                    : "border border-[#e7e5e4] bg-white text-[#57534e] hover:bg-[#fafaf9] hover:text-[#111111]"
+                    ? "bg-brand text-foreground hover:bg-brand-hover"
+                    : "border border-border bg-white text-muted-foreground hover:bg-background hover:text-foreground"
                 )].filter(Boolean).join(" ")}
               >
                 {electricalActive ? "Aktif" : "Tidak Ada"}
@@ -1212,8 +1212,8 @@ export function FrmMed003Form({
             </div>
 
             {electricalActive && (
-              <div className="mt-3 border-t border-[#f0f0f0] pt-3">
-                <span className="mb-2 block text-xs font-semibold text-[#57534e]">
+              <div className="mt-3 border-t border-border pt-3">
+                <span className="mb-2 block text-xs font-semibold text-muted-foreground">
                   APK yang Digunakan:
                 </span>
                 <div className="grid grid-cols-2 gap-2 sm:grid-cols-3">
@@ -1231,7 +1231,7 @@ export function FrmMed003Form({
                     <Label
                       key={it}
                       className={["inline-block leading-normal gap-0 select-text", cn(
-                        "flex items-center gap-2 text-xs text-[#44403c]",
+                        "flex items-center gap-2 text-xs text-secondary-foreground",
                         isReadOnly ? "cursor-not-allowed" : "cursor-pointer"
                       )].filter(Boolean).join(" ")}
                     >
@@ -1246,7 +1246,7 @@ export function FrmMed003Form({
                             [it]: e.target.checked,
                           })
                         }
-                        className="size-3.5 rounded accent-[#ff8a2a] disabled:cursor-not-allowed"
+                        className="size-3.5 rounded accent-brand disabled:cursor-not-allowed"
                       />
                       <span>{it}</span>
                     </Label>
@@ -1267,19 +1267,19 @@ export function FrmMed003Form({
       </section>
 
       {/* Bagian 4: Standar APD & Fire Protection */}
-      <section className="rounded-2xl border border-[#dedede] bg-white p-4 shadow-xs">
-        <div className="flex items-center gap-2 border-b border-[#f0f0f0] pb-3">
-          <span className="grid size-6 place-items-center rounded-full bg-[#111111] text-xs font-bold text-white">
+      <section className="rounded-2xl border border-border bg-white p-4 shadow-xs">
+        <div className="flex items-center gap-2 border-b border-border pb-3">
+          <span className="grid size-6 place-items-center rounded-full bg-ink text-xs font-bold text-white">
             4
           </span>
-          <h2 className="font-semibold text-[#111111]">
+          <h2 className="font-semibold text-foreground">
             Standar APD & Proteksi Kebakaran (Fire Protection)
           </h2>
         </div>
 
         {/* APD Grid */}
         <div className="mt-4">
-          <Label className="inline-block leading-normal gap-0 select-text mb-2 block text-xs font-semibold text-[#57534e]">
+          <Label className="inline-block leading-normal gap-0 select-text mb-2 block text-xs font-semibold text-muted-foreground">
             Alat Pelindung Diri (APD) Wajib:
           </Label>
           <div className="grid grid-cols-2 gap-2 sm:grid-cols-4">
@@ -1306,8 +1306,8 @@ export function FrmMed003Form({
                   "flex items-center gap-2 rounded-xl border p-2 text-xs font-medium transition-colors",
                   isReadOnly ? "cursor-not-allowed opacity-90" : "cursor-pointer",
                   apdItems[apd.id]
-                    ? "border-[#ff8a2a] bg-[#fff5ec] text-[#111111]"
-                    : "border-[#e7e5e4] bg-white text-[#78716c] hover:bg-[#fafaf9]"
+                    ? "border-brand bg-brand-soft text-foreground"
+                    : "border-border bg-white text-muted-foreground hover:bg-background"
                 )].filter(Boolean).join(" ")}
               >
                 <input
@@ -1318,7 +1318,7 @@ export function FrmMed003Form({
                     !isReadOnly &&
                     setApdItems({ ...apdItems, [apd.id]: e.target.checked })
                   }
-                  className="size-3.5 rounded accent-[#ff8a2a] disabled:cursor-not-allowed"
+                  className="size-3.5 rounded accent-brand disabled:cursor-not-allowed"
                 />
                 <span className="truncate">{apd.label}</span>
               </Label>
@@ -1335,8 +1335,8 @@ export function FrmMed003Form({
         </div>
 
         {/* Fire Protection Grid */}
-        <div className="mt-5 border-t border-[#f0f0f0] pt-4">
-          <Label className="inline-block leading-normal gap-0 select-text mb-2 block text-xs font-semibold text-[#57534e]">
+        <div className="mt-5 border-t border-border pt-4">
+          <Label className="inline-block leading-normal gap-0 select-text mb-2 block text-xs font-semibold text-muted-foreground">
             Peralatan Fire Protection yang Standby:
           </Label>
           <div className="grid grid-cols-2 gap-2 sm:grid-cols-3">
@@ -1353,8 +1353,8 @@ export function FrmMed003Form({
                   "flex items-center gap-2 rounded-xl border p-2 text-xs font-medium transition-colors",
                   isReadOnly ? "cursor-not-allowed opacity-90" : "cursor-pointer",
                   fireProtectionItems[fp.id]
-                    ? "border-[#ff8a2a] bg-[#fff5ec] text-[#111111]"
-                    : "border-[#e7e5e4] bg-white text-[#78716c] hover:bg-[#fafaf9]"
+                    ? "border-brand bg-brand-soft text-foreground"
+                    : "border-border bg-white text-muted-foreground hover:bg-background"
                 )].filter(Boolean).join(" ")}
               >
                 <input
@@ -1368,7 +1368,7 @@ export function FrmMed003Form({
                       [fp.id]: e.target.checked,
                     })
                   }
-                  className="size-3.5 rounded accent-[#ff8a2a] disabled:cursor-not-allowed"
+                  className="size-3.5 rounded accent-brand disabled:cursor-not-allowed"
                 />
                 <span>{fp.label}</span>
               </Label>
@@ -1386,12 +1386,12 @@ export function FrmMed003Form({
       </section>
 
       {/* Bagian 5: Pengesahan & Catatan Pasca Pekerjaan */}
-      <section className="rounded-2xl border border-[#dedede] bg-white p-4 shadow-xs">
-        <div className="flex items-center gap-2 border-b border-[#f0f0f0] pb-3">
-          <span className="grid size-6 place-items-center rounded-full bg-[#111111] text-xs font-bold text-white">
+      <section className="rounded-2xl border border-border bg-white p-4 shadow-xs">
+        <div className="flex items-center gap-2 border-b border-border pb-3">
+          <span className="grid size-6 place-items-center rounded-full bg-ink text-xs font-bold text-white">
             5
           </span>
-          <h2 className="font-semibold text-[#111111]">
+          <h2 className="font-semibold text-foreground">
             Catatan Pemeriksaan Pasca Pekerjaan & Pengesahan
           </h2>
         </div>
@@ -1404,7 +1404,7 @@ export function FrmMed003Form({
         )}
 
         <div className="mt-4">
-          <Label className="inline-block leading-normal gap-0 select-text mb-1.5 block text-xs font-semibold text-[#57534e]">
+          <Label className="inline-block leading-normal gap-0 select-text mb-1.5 block text-xs font-semibold text-muted-foreground">
             Catatan Hasil Pemeriksaan Pasca Pekerjaan:
           </Label>
           <Textarea
@@ -1415,23 +1415,23 @@ export function FrmMed003Form({
             onChange={(e) => setCatatanPasca(e.target.value)}
             placeholder="Catatan kondisi area setelah pekerjaan selesai, kebersihan, isolasi, dan keselamatan..."
             className={["field-sizing-fixed min-h-0", cn(
-              "w-full rounded-xl border border-[#e7e5e4] p-3 text-sm resize-y outline-none transition-all",
+              "w-full rounded-xl border border-border p-3 text-sm resize-y outline-none transition-all",
               isReadOnly
-                ? "bg-[#fafaf9] text-[#292524] cursor-not-allowed select-none font-medium"
-                : "bg-white text-[#111111] placeholder:text-[#a8a29e] focus:border-[#ff8a2a] focus:ring-2 focus:ring-[#ff8a2a]/20"
+                ? "bg-background text-foreground cursor-not-allowed select-none font-medium"
+                : "bg-white text-foreground placeholder:text-muted-foreground focus:border-brand focus:ring-2 focus:ring-brand/20"
             )].filter(Boolean).join(" ")}
           />
         </div>
 
-        <div className="mt-4 rounded-xl bg-[#fafaf9] border border-[#e7e5e4] p-3 text-xs text-[#78716c]">
-          <p className="font-semibold text-[#292524]">Alur Persetujuan (Approval):</p>
+        <div className="mt-4 rounded-xl bg-background border border-border p-3 text-xs text-muted-foreground">
+          <p className="font-semibold text-foreground">Alur Persetujuan (Approval):</p>
           <ul className="mt-1 list-disc pl-4 space-y-0.5">
             <li>Pemohon: Branch Engineering Support ({picSat || "ES"})</li>
             <li>Penyetujui 1: Branch Building & Maintenance Manager</li>
             <li>Penyetujui 2: P2K3 / Delegate*</li>
             <li>Penyetujui 3: Sekretaris P2K3</li>
           </ul>
-          <p className="mt-2 text-[11px] italic text-[#a8a29e]">
+          <p className="mt-2 text-[11px] italic text-muted-foreground">
             * Diisi / disetujui apabila pekerjaan dilakukan di Branch (Office, Warehouse, Depo, Bulky).
           </p>
         </div>
@@ -1459,7 +1459,7 @@ export function FrmMed003Form({
           <Button
             type="submit"
             disabled={isSubmitting}
-            className="h-12 md:h-14 w-full bg-[#ff8a2a] hover:bg-[#e0751d] text-[#111111] font-semibold rounded-xl gap-2 shadow-sm text-sm md:text-base cursor-pointer"
+            className="h-12 md:h-14 w-full bg-brand hover:bg-brand-hover text-foreground font-semibold rounded-xl gap-2 shadow-sm text-sm md:text-base cursor-pointer"
           >
             {isSubmitting ? (
               "Menyimpan Izin Kerja..."

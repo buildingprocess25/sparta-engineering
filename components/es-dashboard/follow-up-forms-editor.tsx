@@ -553,70 +553,70 @@ export function FollowUpFormsEditor({
   return (
     <div className="flex flex-col gap-5 pb-32">
       {/* Context Bar */}
-      <div className="rounded-xl border border-[#dedede] bg-white p-3.5 shadow-xs">
+      <div className="rounded-xl border border-border bg-white p-3.5 shadow-xs">
         <div className="grid grid-cols-2 gap-x-4 gap-y-3.5 text-xs">
           <div className="flex items-center gap-2">
-            <Building2 className="size-4 shrink-0 text-[#78716c]" />
+            <Building2 className="size-4 shrink-0 text-muted-foreground" />
             <div className="min-w-0">
-              <p className="text-[10px] text-[#78716c] font-medium">Branch / Depo</p>
-              <p className="font-semibold text-[#111111] truncate">{context.branchName}</p>
+              <p className="text-[10px] text-muted-foreground font-medium">Branch / Depo</p>
+              <p className="font-semibold text-foreground truncate">{context.branchName}</p>
             </div>
           </div>
           <div className="flex items-center gap-2">
-            <FileText className="size-4 shrink-0 text-[#78716c]" />
+            <FileText className="size-4 shrink-0 text-muted-foreground" />
             <div className="min-w-0">
-              <p className="text-[10px] text-[#78716c] font-medium">Lokasi Pekerjaan</p>
-              <p className="font-semibold text-[#111111] truncate">{context.areaName}</p>
+              <p className="text-[10px] text-muted-foreground font-medium">Lokasi Pekerjaan</p>
+              <p className="font-semibold text-foreground truncate">{context.areaName}</p>
             </div>
           </div>
           <div className="flex items-center gap-2">
-            <Calendar className="size-4 shrink-0 text-[#78716c]" />
+            <Calendar className="size-4 shrink-0 text-muted-foreground" />
             <div className="min-w-0">
-              <p className="text-[10px] text-[#78716c] font-medium">Tanggal</p>
-              <p className="font-semibold text-[#111111] truncate">{formattedDate}</p>
+              <p className="text-[10px] text-muted-foreground font-medium">Tanggal</p>
+              <p className="font-semibold text-foreground truncate">{formattedDate}</p>
             </div>
           </div>
           <div className="flex items-center gap-2">
-            <User className="size-4 shrink-0 text-[#78716c]" />
+            <User className="size-4 shrink-0 text-muted-foreground" />
             <div className="min-w-0">
-              <p className="text-[10px] text-[#78716c] font-medium">Pelapor</p>
-              <p className="font-semibold text-[#111111] truncate">{context.authorName}</p>
+              <p className="text-[10px] text-muted-foreground font-medium">Pelapor</p>
+              <p className="font-semibold text-foreground truncate">{context.authorName}</p>
             </div>
           </div>
         </div>
       </div>
 
       {/* Wizard Progress Card */}
-      <div className="rounded-2xl border border-[#dedede] bg-white p-4 shadow-xs">
+      <div className="rounded-2xl border border-border bg-white p-4 shadow-xs">
         <div className="flex items-center justify-between gap-2 mb-2.5">
           <div className="flex items-center gap-2">
-            <span className="grid size-6 place-items-center rounded-full bg-[#111111] text-xs font-bold text-white">
+            <span className="grid size-6 place-items-center rounded-full bg-ink text-xs font-bold text-white">
               {currentStep + 1}
             </span>
-            <span className="text-xs font-bold text-[#111111]">
+            <span className="text-xs font-bold text-foreground">
               Langkah {currentStep + 1} dari {totalSteps}
             </span>
           </div>
-          <span className="text-[11px] font-semibold text-[#78716c]">
+          <span className="text-[11px] font-semibold text-muted-foreground">
             {Math.round(((currentStep + 1) / totalSteps) * 100)}% Selesai
           </span>
         </div>
 
         {/* Progress Bar */}
-        <div className="h-1.5 w-full rounded-full bg-[#f0f0ee] overflow-hidden">
+        <div className="h-1.5 w-full rounded-full bg-muted overflow-hidden">
           <div 
-            className="h-full bg-[#ff8a2a] transition-all duration-300 ease-out rounded-full"
+            className="h-full bg-brand transition-all duration-300 ease-out rounded-full"
             style={{ width: `${((currentStep + 1) / totalSteps) * 100}%` }}
           />
         </div>
 
         {/* Current Unit Badge Header */}
-        <div className="mt-3.5 flex flex-wrap items-center justify-between gap-2 border-t border-[#f0f0ee] pt-3">
+        <div className="mt-3.5 flex flex-wrap items-center justify-between gap-2 border-t border-border pt-3">
           <div>
-            <p className="text-[11px] font-semibold text-[#78716c] uppercase tracking-wider">
+            <p className="text-[11px] font-semibold text-muted-foreground uppercase tracking-wider">
               Item Sedang Diisi:
             </p>
-            <h2 className="text-base font-bold text-[#111111] flex items-center gap-2 mt-0.5">
+            <h2 className="text-base font-bold text-foreground flex items-center gap-2 mt-0.5">
               <span>{activeUnit.label}</span>
               {activeUnit.totalUnitsOfThisItem > 1 && (
                 <span className="rounded-md bg-stone-100 px-2 py-0.5 text-xs font-semibold text-stone-600">
@@ -628,12 +628,12 @@ export function FollowUpFormsEditor({
 
           <div>
             {activeUnit.formType === "014" ? (
-              <span className="inline-flex items-center gap-1.5 rounded-lg border border-[#ffc9a3] bg-[#fff5ed] px-2.5 py-1 text-xs font-bold text-[#c75f00]">
+              <span className="inline-flex items-center gap-1.5 rounded-lg border border-brand/40 bg-brand-soft px-2.5 py-1 text-xs font-bold text-brand-strong">
                 <Calculator className="size-3.5" />
                 Form 014 (Estimasi Biaya)
               </span>
             ) : (
-              <span className="inline-flex items-center gap-1.5 rounded-lg border border-[#ffd7bc] bg-[#fff5ed] px-2.5 py-1 text-xs font-bold text-[#c75f00]">
+              <span className="inline-flex items-center gap-1.5 rounded-lg border border-brand/40 bg-brand-soft px-2.5 py-1 text-xs font-bold text-brand-strong">
                 <Wrench className="size-3.5" />
                 Form 065 (Perbaikan / Spare Part)
               </span>
@@ -648,16 +648,16 @@ export function FollowUpFormsEditor({
 
         return (
           <div className="flex flex-col gap-4">
-            <div className="rounded-xl border border-[#ffc9a3] bg-[#fff8f3] p-4 text-xs">
+            <div className="rounded-xl border border-brand/40 bg-brand-soft p-4 text-xs">
               <div className="flex items-center justify-between gap-2">
-                <span className="font-bold text-[#943d00]">Form Estimasi Biaya Sipil & ME (014)</span>
+                <span className="font-bold text-brand-strong">Form Estimasi Biaya Sipil & ME (014)</span>
                 {activeUnit.notes && (
-                  <span className="text-[11px] text-[#b85a0c] italic truncate max-w-[200px]">
+                  <span className="text-[11px] text-brand-strong italic truncate max-w-[200px]">
                     Catatan: {activeUnit.notes}
                   </span>
                 )}
               </div>
-              <p className="mt-1 text-[#a64f00] leading-relaxed">
+              <p className="mt-1 text-brand-strong leading-relaxed">
                 Tambahkan rincian material, jasa, atau bahan yang diperlukan untuk memperbaiki {activeUnit.label}.
               </p>
             </div>
@@ -667,14 +667,14 @@ export function FollowUpFormsEditor({
               {itemData.materials.map((m, mIdx) => (
                 <div
                   key={m.id}
-                  className="rounded-2xl border border-[#e8e8e6] bg-white p-4 shadow-xs flex flex-col gap-3.5"
+                  className="rounded-2xl border border-border bg-white p-4 shadow-xs flex flex-col gap-3.5"
                 >
-                  <div className="flex items-center justify-between border-b border-[#f4f4f2] pb-2.5">
+                  <div className="flex items-center justify-between border-b border-border pb-2.5">
                     <div className="flex items-center gap-2">
-                      <span className="grid size-6 place-items-center rounded-full bg-[#ff8a2a]/15 text-xs font-bold text-brand-strong">
+                      <span className="grid size-6 place-items-center rounded-full bg-brand/15 text-xs font-bold text-brand-strong">
                         {mIdx + 1}
                       </span>
-                      <span className="text-xs font-bold text-[#111111]">
+                      <span className="text-xs font-bold text-foreground">
                         Rincian Material #{mIdx + 1}
                       </span>
                     </div>
@@ -703,7 +703,7 @@ export function FollowUpFormsEditor({
                         onChange={(e) =>
                           updateMaterialField(activeUnit.key, m.id, "namaBarang", e.target.value)
                         }
-                        className="h-11 w-full rounded-xl border border-[#dedede] bg-stone-50/50 px-3 text-sm focus:border-[#ff8a2a] focus:bg-white focus:ring-2 focus:ring-[#ff8a2a]/20 outline-none transition-all"
+                        className="h-11 w-full rounded-xl border border-border bg-stone-50/50 px-3 text-sm focus:border-brand focus:bg-white focus:ring-2 focus:ring-brand/20 outline-none transition-all"
                       />
                     </div>
                     <div>
@@ -717,7 +717,7 @@ export function FollowUpFormsEditor({
                         onChange={(e) =>
                           updateMaterialField(activeUnit.key, m.id, "satuan", e.target.value)
                         }
-                        className="h-11 w-full rounded-xl border border-[#dedede] bg-stone-50/50 px-3 text-sm focus:border-[#ff8a2a] focus:bg-white focus:ring-2 focus:ring-[#ff8a2a]/20 outline-none transition-all"
+                        className="h-11 w-full rounded-xl border border-border bg-stone-50/50 px-3 text-sm focus:border-brand focus:bg-white focus:ring-2 focus:ring-brand/20 outline-none transition-all"
                       />
                     </div>
                   </div>
@@ -735,7 +735,7 @@ export function FollowUpFormsEditor({
                         onChange={(e) =>
                           updateMaterialField(activeUnit.key, m.id, "jumlah", e.target.value)
                         }
-                        className="h-11 w-full rounded-xl border border-[#dedede] bg-stone-50/50 px-3 text-sm focus:border-[#ff8a2a] focus:bg-white focus:ring-2 focus:ring-[#ff8a2a]/20 outline-none transition-all"
+                        className="h-11 w-full rounded-xl border border-border bg-stone-50/50 px-3 text-sm focus:border-brand focus:bg-white focus:ring-2 focus:ring-brand/20 outline-none transition-all"
                       />
                     </div>
                     <div>
@@ -754,15 +754,15 @@ export function FollowUpFormsEditor({
                           onChange={(e) =>
                             updateMaterialField(activeUnit.key, m.id, "hargaUnit", e.target.value)
                           }
-                          className="h-11 w-full rounded-xl border border-[#dedede] bg-stone-50/50 pl-10 pr-3 text-sm font-semibold focus:border-[#ff8a2a] focus:bg-white focus:ring-2 focus:ring-[#ff8a2a]/20 outline-none transition-all"
+                          className="h-11 w-full rounded-xl border border-border bg-stone-50/50 pl-10 pr-3 text-sm font-semibold focus:border-brand focus:bg-white focus:ring-2 focus:ring-brand/20 outline-none transition-all"
                         />
                       </div>
                     </div>
                   </div>
 
-                  <div className="flex items-center justify-between border-t border-dashed border-[#e8e8e6] pt-2.5">
+                  <div className="flex items-center justify-between border-t border-dashed border-border pt-2.5">
                     <span className="text-xs text-stone-500 font-medium">Subtotal Barang Ini:</span>
-                    <span className="text-sm font-bold text-[#111111]">
+                    <span className="text-sm font-bold text-foreground">
                       Rp {(m.total || 0).toLocaleString("id-ID")}
                     </span>
                   </div>
@@ -774,15 +774,15 @@ export function FollowUpFormsEditor({
             <Button variant="outline"
               type="button"
               onClick={() => addMaterialRow(activeUnit.key)}
-              className="inline-flex h-11 w-full items-center justify-center gap-2 rounded-xl border border-dashed border-[#ff8a2a] bg-[#fff8f3] text-xs font-bold text-brand-strong transition-colors hover:bg-[#fff0e3]"
+              className="inline-flex h-11 w-full items-center justify-center gap-2 rounded-xl border border-dashed border-brand bg-brand-soft text-xs font-bold text-brand-strong transition-colors hover:bg-brand-soft"
             >
               <Plus className="size-4" />
               Tambah Rincian Material Lainnya
             </Button>
 
             {/* Subtotal Card for this unit */}
-            <div className="rounded-xl border border-[#ffd7bc] bg-[#fffaf5] p-3.5 flex items-center justify-between">
-              <span className="text-xs font-bold text-[#8a3d00]">
+            <div className="rounded-xl border border-brand/40 bg-brand-soft p-3.5 flex items-center justify-between">
+              <span className="text-xs font-bold text-accent-foreground">
                 Subtotal Estimasi Unit Ini:
               </span>
               <span className="text-base font-bold text-brand-strong">
@@ -808,24 +808,24 @@ export function FollowUpFormsEditor({
 
         return (
           <div className="flex flex-col gap-4">
-            <div className="rounded-xl border border-[#ffd7bc] bg-[#fff8f3] p-4 text-xs">
+            <div className="rounded-xl border border-brand/40 bg-brand-soft p-4 text-xs">
               <div className="flex items-center justify-between gap-2">
-                <span className="font-bold text-[#c75f00]">
+                <span className="font-bold text-brand-strong">
                   Form Perbaikan / Penggantian Spare Part Equipment (065)
                 </span>
                 {activeUnit.notes && (
-                  <span className="text-[11px] text-[#a64f00] italic truncate max-w-[200px]">
+                  <span className="text-[11px] text-brand-strong italic truncate max-w-[200px]">
                     Catatan: {activeUnit.notes}
                   </span>
                 )}
               </div>
-              <p className="mt-1 text-[#8a3d00] leading-relaxed">
+              <p className="mt-1 text-accent-foreground leading-relaxed">
                 Lengkapi identitas unit equipment, analisa kerusakan, tindakan, dan ketersediaan spare part.
               </p>
             </div>
 
             {/* Segmented Control for Jenis Pekerjaan */}
-            <div className="rounded-2xl border border-[#dedede] bg-white p-4 shadow-xs">
+            <div className="rounded-2xl border border-border bg-white p-4 shadow-xs">
               <Label className="text-xs font-bold text-stone-700 mb-2 block">
                 Jenis Pekerjaan
               </Label>
@@ -835,7 +835,7 @@ export function FollowUpFormsEditor({
                   onClick={() => updateField065(activeUnit.key, "jenis", "PERBAIKAN")}
                   className={`h-10 rounded-lg text-xs font-bold transition-all ${
                     itemData.jenis === "PERBAIKAN"
-                      ? "bg-[#ff8a2a] text-[#111111] shadow-sm"
+                      ? "bg-brand text-foreground shadow-sm"
                       : "text-stone-600 hover:text-stone-900"
                   }`}
                 >
@@ -846,7 +846,7 @@ export function FollowUpFormsEditor({
                   onClick={() => updateField065(activeUnit.key, "jenis", "PENGGANTIAN_SPARE_PART")}
                   className={`h-10 rounded-lg text-xs font-bold transition-all ${
                     itemData.jenis === "PENGGANTIAN_SPARE_PART"
-                      ? "bg-[#ff8a2a] text-[#111111] shadow-sm"
+                      ? "bg-brand text-foreground shadow-sm"
                       : "text-stone-600 hover:text-stone-900"
                   }`}
                 >
@@ -856,8 +856,8 @@ export function FollowUpFormsEditor({
             </div>
 
             {/* Unit Identity Card */}
-            <div className="rounded-2xl border border-[#dedede] bg-white p-4 shadow-xs flex flex-col gap-3.5">
-              <h3 className="text-xs font-bold text-[#111111] uppercase tracking-wider">
+            <div className="rounded-2xl border border-border bg-white p-4 shadow-xs flex flex-col gap-3.5">
+              <h3 className="text-xs font-bold text-foreground uppercase tracking-wider">
                 Identitas Unit Equipment
               </h3>
 
@@ -871,7 +871,7 @@ export function FollowUpFormsEditor({
                     type="text"
                     value={itemData.namaUnit}
                     onChange={(e) => updateField065(activeUnit.key, "namaUnit", e.target.value)}
-                    className="h-11 w-full rounded-xl border border-[#dedede] bg-stone-50/50 px-3 text-sm focus:border-[#ff8a2a] focus:bg-white focus:ring-2 focus:ring-[#ff8a2a]/20 outline-none transition-all"
+                    className="h-11 w-full rounded-xl border border-border bg-stone-50/50 px-3 text-sm focus:border-brand focus:bg-white focus:ring-2 focus:ring-brand/20 outline-none transition-all"
                   />
                 </div>
                 <div>
@@ -883,7 +883,7 @@ export function FollowUpFormsEditor({
                     placeholder="mis. Daikin, Mitsubishi"
                     value={itemData.merk}
                     onChange={(e) => updateField065(activeUnit.key, "merk", e.target.value)}
-                    className="h-11 w-full rounded-xl border border-[#dedede] bg-stone-50/50 px-3 text-sm focus:border-[#ff8a2a] focus:bg-white focus:ring-2 focus:ring-[#ff8a2a]/20 outline-none transition-all"
+                    className="h-11 w-full rounded-xl border border-border bg-stone-50/50 px-3 text-sm focus:border-brand focus:bg-white focus:ring-2 focus:ring-brand/20 outline-none transition-all"
                   />
                 </div>
               </div>
@@ -899,7 +899,7 @@ export function FollowUpFormsEditor({
                     placeholder="mis. AC-01, P-02"
                     value={itemData.nomorUnit}
                     onChange={(e) => updateField065(activeUnit.key, "nomorUnit", e.target.value)}
-                    className="h-11 w-full rounded-xl border border-[#dedede] bg-stone-50/50 px-3 text-sm focus:border-[#ff8a2a] focus:bg-white focus:ring-2 focus:ring-[#ff8a2a]/20 outline-none transition-all"
+                    className="h-11 w-full rounded-xl border border-border bg-stone-50/50 px-3 text-sm focus:border-brand focus:bg-white focus:ring-2 focus:ring-brand/20 outline-none transition-all"
                   />
                 </div>
                 <div>
@@ -911,15 +911,15 @@ export function FollowUpFormsEditor({
                     placeholder="mis. TKT-2026-0901"
                     value={itemData.nomorTiketProblem}
                     onChange={(e) => updateField065(activeUnit.key, "nomorTiketProblem", e.target.value)}
-                    className="h-11 w-full rounded-xl border border-[#dedede] bg-stone-50/50 px-3 text-sm focus:border-[#ff8a2a] focus:bg-white focus:ring-2 focus:ring-[#ff8a2a]/20 outline-none transition-all"
+                    className="h-11 w-full rounded-xl border border-border bg-stone-50/50 px-3 text-sm focus:border-brand focus:bg-white focus:ring-2 focus:ring-brand/20 outline-none transition-all"
                   />
                 </div>
               </div>
             </div>
 
             {/* Analisa & Tindakan Card */}
-            <div className="rounded-2xl border border-[#dedede] bg-white p-4 shadow-xs flex flex-col gap-3.5">
-              <h3 className="text-xs font-bold text-[#111111] uppercase tracking-wider">
+            <div className="rounded-2xl border border-border bg-white p-4 shadow-xs flex flex-col gap-3.5">
+              <h3 className="text-xs font-bold text-foreground uppercase tracking-wider">
                 Analisa & Tindakan
               </h3>
 
@@ -932,7 +932,7 @@ export function FollowUpFormsEditor({
                   value={itemData.analisa}
                   onChange={(e) => updateField065(activeUnit.key, "analisa", e.target.value)}
                   placeholder="Uraikan analisa penyebab kerusakan..."
-                  className="w-full rounded-xl border border-[#dedede] bg-stone-50/50 p-3 text-sm focus:border-[#ff8a2a] focus:bg-white focus:ring-2 focus:ring-[#ff8a2a]/20 outline-none transition-all resize-y"
+                  className="w-full rounded-xl border border-border bg-stone-50/50 p-3 text-sm focus:border-brand focus:bg-white focus:ring-2 focus:ring-brand/20 outline-none transition-all resize-y"
                 />
               </div>
 
@@ -945,7 +945,7 @@ export function FollowUpFormsEditor({
                   value={itemData.tindakan}
                   onChange={(e) => updateField065(activeUnit.key, "tindakan", e.target.value)}
                   placeholder="Langkah atau tindakan perbaikan yang diambil..."
-                  className="w-full rounded-xl border border-[#dedede] bg-stone-50/50 p-3 text-sm focus:border-[#ff8a2a] focus:bg-white focus:ring-2 focus:ring-[#ff8a2a]/20 outline-none transition-all resize-y"
+                  className="w-full rounded-xl border border-border bg-stone-50/50 p-3 text-sm focus:border-brand focus:bg-white focus:ring-2 focus:ring-brand/20 outline-none transition-all resize-y"
                 />
               </div>
             </div>
@@ -954,7 +954,7 @@ export function FollowUpFormsEditor({
             {itemData.jenis === "PENGGANTIAN_SPARE_PART" ? (
               <div className="flex flex-col gap-3">
               <div className="flex items-center justify-between">
-                <h3 className="text-xs font-bold text-[#111111] uppercase tracking-wider">
+                <h3 className="text-xs font-bold text-foreground uppercase tracking-wider">
                   Daftar Spare Part yang Dibutuhkan
                 </h3>
               </div>
@@ -962,14 +962,14 @@ export function FollowUpFormsEditor({
               {itemData.parts.map((p, pIdx) => (
                 <div
                   key={p.id}
-                  className="rounded-2xl border border-[#ffd7bc] bg-white p-4 shadow-xs flex flex-col gap-3.5"
+                  className="rounded-2xl border border-brand/40 bg-white p-4 shadow-xs flex flex-col gap-3.5"
                 >
-                  <div className="flex items-center justify-between border-b border-[#fff5ed] pb-2.5">
+                  <div className="flex items-center justify-between border-b border-brand/40 pb-2.5">
                     <div className="flex items-center gap-2">
-                      <span className="grid size-6 place-items-center rounded-full bg-[#ff8a2a]/15 text-xs font-bold text-brand-strong">
+                      <span className="grid size-6 place-items-center rounded-full bg-brand/15 text-xs font-bold text-brand-strong">
                         {pIdx + 1}
                       </span>
-                      <span className="text-xs font-bold text-[#111111]">
+                      <span className="text-xs font-bold text-foreground">
                         Spare Part #{pIdx + 1}
                       </span>
                     </div>
@@ -998,7 +998,7 @@ export function FollowUpFormsEditor({
                         onChange={(e) =>
                           updateSparePartField(activeUnit.key, p.id, "namaPart", e.target.value)
                         }
-                        className="h-11 w-full rounded-xl border border-[#dedede] bg-stone-50/50 px-3 text-sm focus:border-[#ff8a2a] focus:bg-white focus:ring-2 focus:ring-[#ff8a2a]/20 outline-none transition-all"
+                        className="h-11 w-full rounded-xl border border-border bg-stone-50/50 px-3 text-sm focus:border-brand focus:bg-white focus:ring-2 focus:ring-brand/20 outline-none transition-all"
                       />
                     </div>
                     <div>
@@ -1012,7 +1012,7 @@ export function FollowUpFormsEditor({
                         onChange={(e) =>
                           updateSparePartField(activeUnit.key, p.id, "nomorPart", e.target.value)
                         }
-                        className="h-11 w-full rounded-xl border border-[#dedede] bg-stone-50/50 px-3 text-sm focus:border-[#ff8a2a] focus:bg-white focus:ring-2 focus:ring-[#ff8a2a]/20 outline-none transition-all"
+                        className="h-11 w-full rounded-xl border border-border bg-stone-50/50 px-3 text-sm focus:border-brand focus:bg-white focus:ring-2 focus:ring-brand/20 outline-none transition-all"
                       />
                     </div>
                   </div>
@@ -1029,21 +1029,21 @@ export function FollowUpFormsEditor({
                           updateSparePartField(activeUnit.key, p.id, "asalPart", val as "STOCK" | "PB")
                         }
                       >
-                        <SelectTrigger className="w-full !h-11 h-11 rounded-xl border border-[#dedede] bg-stone-50/50 px-3 text-sm font-medium text-[#111111] shadow-[0_2px_8px_rgba(17,17,17,0.02)] outline-none focus:border-[#ff8a2a]/50 focus:ring-3 focus:ring-[#ff8a2a]/20 focus-visible:border-[#ff8a2a]/50 focus-visible:ring-3 focus-visible:ring-[#ff8a2a]/20 focus-visible:ring-offset-0 transition-all">
+                        <SelectTrigger className="w-full !h-11 h-11 rounded-xl border border-border bg-stone-50/50 px-3 text-sm font-medium text-foreground shadow-[0_2px_8px_rgba(17,17,17,0.02)] outline-none focus:border-brand/50 focus:ring-3 focus:ring-brand/20 focus-visible:border-brand/50 focus-visible:ring-3 focus-visible:ring-brand/20 focus-visible:ring-offset-0 transition-all">
                           <span className="flex-1 text-left truncate">
                             {p.asalPart === "STOCK" ? "Stock Gudang" : "PB (Pengadaan Baru)"}
                           </span>
                         </SelectTrigger>
-                        <SelectContent alignItemWithTrigger={false} className="rounded-xl border-[#dedede] bg-white shadow-lg">
+                        <SelectContent alignItemWithTrigger={false} className="rounded-xl border-border bg-white shadow-lg">
                           <SelectItem
                             value="STOCK"
-                            className="text-[#111111] hover:bg-[#fff7ed] focus:bg-[#fff7ed] focus:text-[#c2410c] data-[state=checked]:bg-[#fff7ed] data-[state=checked]:text-[#c2410c] font-medium py-2.5 cursor-pointer"
+                            className="text-foreground hover:bg-brand-soft focus:bg-brand-soft focus:text-brand-strong data-[state=checked]:bg-brand-soft data-[state=checked]:text-brand-strong font-medium py-2.5 cursor-pointer"
                           >
                             Stock Gudang
                           </SelectItem>
                           <SelectItem
                             value="PB"
-                            className="text-[#111111] hover:bg-[#fff7ed] focus:bg-[#fff7ed] focus:text-[#c2410c] data-[state=checked]:bg-[#fff7ed] data-[state=checked]:text-[#c2410c] font-medium py-2.5 cursor-pointer"
+                            className="text-foreground hover:bg-brand-soft focus:bg-brand-soft focus:text-brand-strong data-[state=checked]:bg-brand-soft data-[state=checked]:text-brand-strong font-medium py-2.5 cursor-pointer"
                           >
                             PB (Pengadaan Baru)
                           </SelectItem>
@@ -1066,7 +1066,7 @@ export function FollowUpFormsEditor({
                             Number(e.target.value) || 1
                           )
                         }
-                        className="h-11 w-full rounded-xl border border-[#dedede] bg-stone-50/50 px-3 text-sm font-semibold focus:border-[#ff8a2a] focus:bg-white focus:ring-2 focus:ring-[#ff8a2a]/20 outline-none transition-all"
+                        className="h-11 w-full rounded-xl border border-border bg-stone-50/50 px-3 text-sm font-semibold focus:border-brand focus:bg-white focus:ring-2 focus:ring-brand/20 outline-none transition-all"
                       />
                     </div>
                   </div>
@@ -1076,14 +1076,14 @@ export function FollowUpFormsEditor({
               <Button variant="outline"
                 type="button"
                 onClick={() => addSparePartRow(activeUnit.key)}
-                className="inline-flex h-11 w-full items-center justify-center gap-2 rounded-xl border border-dashed border-[#ff8a2a] bg-[#fff8f3] text-xs font-bold text-brand-strong transition-colors hover:bg-[#fff0e3]"
+                className="inline-flex h-11 w-full items-center justify-center gap-2 rounded-xl border border-dashed border-brand bg-brand-soft text-xs font-bold text-brand-strong transition-colors hover:bg-brand-soft"
               >
                 <Plus className="size-4" />
                 Tambah Baris Spare Part
               </Button>
               </div>
             ) : (
-              <div className="rounded-xl border border-[#e8e8e6] bg-[#fafaf9] p-4 text-xs text-[#555555]">
+              <div className="rounded-xl border border-border bg-background p-4 text-xs text-muted-foreground">
                 Jenis pekerjaan <strong>Perbaikan</strong> dipilih. Tidak memerlukan daftar rincian spare part baru; laporan tetap melalui persetujuan BEC, Manager, dan Requester.
               </div>
             )}
@@ -1099,14 +1099,14 @@ export function FollowUpFormsEditor({
       )}
 
       {/* Inline Navigation Controls directly below content */}
-      <div className="rounded-2xl border border-[#dedede] bg-white p-4 shadow-xs mt-2">
+      <div className="rounded-2xl border border-border bg-white p-4 shadow-xs mt-2">
         <div className="flex items-center justify-between gap-3">
           {/* Left Navigation Control */}
           {currentStep > 0 ? (
             <Button variant="outline"
               type="button"
               onClick={handlePrev}
-              className="inline-flex h-11 items-center justify-center gap-1.5 rounded-xl border border-[#dedede] bg-white px-4 text-xs font-bold text-stone-700 hover:bg-stone-50 transition-colors"
+              className="inline-flex h-11 items-center justify-center gap-1.5 rounded-xl border border-border bg-white px-4 text-xs font-bold text-stone-700 hover:bg-stone-50 transition-colors"
             >
               <ChevronLeft className="size-4" />
               Sebelumnya
@@ -1115,7 +1115,7 @@ export function FollowUpFormsEditor({
             <Button variant="outline"
               type="button"
               onClick={() => router.push("/dashboard")}
-              className="inline-flex h-11 items-center justify-center rounded-xl border border-[#dedede] bg-white px-3.5 text-xs font-bold text-stone-500 hover:bg-stone-50 transition-colors"
+              className="inline-flex h-11 items-center justify-center rounded-xl border border-border bg-white px-3.5 text-xs font-bold text-stone-500 hover:bg-stone-50 transition-colors"
             >
               Nanti Saja
             </Button>
@@ -1136,7 +1136,7 @@ export function FollowUpFormsEditor({
             <Button variant="default"
               type="button"
               onClick={handleNext}
-              className="inline-flex h-11 items-center justify-center gap-1.5 rounded-xl bg-[#ff8a2a] px-5 text-xs font-bold text-[#111111] shadow-sm hover:bg-[#f07b1a] transition-all active:scale-95"
+              className="inline-flex h-11 items-center justify-center gap-1.5 rounded-xl bg-brand px-5 text-xs font-bold text-foreground shadow-sm hover:bg-brand-hover transition-all active:scale-95"
             >
               Selanjutnya
               <ChevronRight className="size-4" />
@@ -1146,7 +1146,7 @@ export function FollowUpFormsEditor({
               type="button"
               onClick={handleSubmit}
               disabled={isSubmitting}
-              className="inline-flex h-11 items-center justify-center gap-2 rounded-xl bg-[#ff8a2a] px-5 text-xs font-bold text-[#111111] shadow-[0_4px_14px_rgba(255,138,42,0.35)] hover:bg-[#f07b1a] transition-all disabled:opacity-50 active:scale-95"
+              className="inline-flex h-11 items-center justify-center gap-2 rounded-xl bg-brand px-5 text-xs font-bold text-foreground shadow-[0_4px_14px_rgba(255,138,42,0.35)] hover:bg-brand-hover transition-all disabled:opacity-50 active:scale-95"
             >
               {isSubmitting ? (
                 <>

@@ -20,18 +20,18 @@ export default async function LoginPage({
   const portalUrl = process.env.SPARTA_LOGIN_URL
 
   return (
-    <div className="min-h-screen bg-[radial-gradient(circle_at_top,var(--muted),var(--background)_42rem)] font-sans text-white">
+    <div className="min-h-screen bg-background text-foreground">
       <header className="mx-auto flex h-16 w-full max-w-5xl items-center justify-between px-4 sm:px-6">
         <Link
           href="/"
-          className="inline-flex items-center gap-2 rounded-lg border border-white/10 bg-white/5 px-3 py-2 text-sm font-medium text-stone-100 transition hover:bg-white/10"
+          className="inline-flex min-h-11 items-center gap-2 rounded-lg px-3 text-sm font-medium text-foreground transition-colors hover:bg-muted"
         >
           <ArrowLeft className="size-4" />
           Kembali
         </Link>
 
         <div className="flex items-center gap-2">
-          <div className="rounded-lg border border-white/10 bg-white p-1.5 shadow-lg shadow-black/20">
+          <div className="rounded-md border border-border bg-card p-1.5">
             <Image
               src="/assets/logoalfamart.png"
               alt="Alfamart"
@@ -41,7 +41,7 @@ export default async function LoginPage({
               className="h-7 w-auto object-contain"
             />
           </div>
-          <div className="h-8 w-px bg-white/15" />
+          <div className="h-8 w-px bg-border" />
           <div className="flex items-center gap-2.5">
             <Image
               src="/assets/sparta-engineering-logo.png"
@@ -51,8 +51,8 @@ export default async function LoginPage({
               className="h-10 w-auto object-contain"
             />
             <div className="flex flex-col leading-tight">
-              <span className="text-sm font-bold tracking-wide text-white">SPARTA</span>
-              <span className="text-[10px] font-medium text-stone-400">Engineering</span>
+              <span className="text-sm font-semibold tracking-wide text-foreground">SPARTA</span>
+              <span className="text-xs font-medium text-muted-foreground">Engineering</span>
             </div>
           </div>
         </div>
@@ -60,34 +60,34 @@ export default async function LoginPage({
 
       <main className="mx-auto grid min-h-[calc(100vh-8rem)] w-full max-w-5xl items-center gap-10 px-4 py-8 sm:px-6 lg:grid-cols-[1fr_25rem]">
         <section className="max-w-2xl">
-          <h1 className="max-w-xl text-4xl font-semibold text-balance text-white sm:text-5xl">
+          <h1 className="max-w-xl text-3xl font-semibold tracking-tight text-balance text-foreground sm:text-4xl">
             Masuk ke SPARTA Engineering
           </h1>
-          <p className="mt-4 max-w-xl text-base leading-7 text-stone-300">
+          <p className="mt-4 max-w-xl text-base leading-7 text-muted-foreground">
             Akses checklist, laporan temuan, dan proses approval dari satu
             dashboard kerja Engineering.
           </p>
-          <div className="mt-8 grid gap-3 text-sm text-stone-300 sm:grid-cols-2">
+          <div className="mt-8 grid gap-3 text-sm text-foreground sm:grid-cols-2">
             <div className="flex items-center gap-2">
-              <BadgeCheck className="size-4 text-orange-400" />
+              <BadgeCheck className="size-4 text-brand-strong" />
               Akses sesuai peran
             </div>
             <div className="flex items-center gap-2">
-              <BadgeCheck className="size-4 text-orange-400" />
+              <BadgeCheck className="size-4 text-brand-strong" />
               Status pekerjaan terlacak
             </div>
           </div>
         </section>
 
-        <section className={`sparta-light-panel rounded-xl border border-white/15 bg-white p-5 text-stone-950 shadow-2xl shadow-black/30 ${mode === "demo" ? "border-t-4 border-t-[#ff7826]" : ""}`}>
+        <section className="rounded-lg border border-border bg-card p-5 text-card-foreground sm:p-6">
           <div className="mb-6">
-            <p className="text-sm font-semibold text-brand-strong">
-              AKSES MODUL
+            <p className="text-xs font-medium tracking-wide text-brand-strong uppercase">
+              Akses modul
             </p>
-            <h2 className="mt-2 text-2xl font-black text-black">
+            <h2 className="mt-2 text-xl font-semibold tracking-tight text-foreground">
               {mode === "demo" ? "Pilih akun demo" : "Login SPARTA Engineering"}
             </h2>
-            <p className="mt-2 text-sm leading-6 text-stone-600">
+            <p className="mt-2 text-sm leading-6 text-muted-foreground">
               {mode === "demo" && "Pilih peran untuk melanjutkan simulasi WH Parung."}
               {mode === "production" && "Masuk dengan akun SPARTA Anda."}
               {mode === "local" && "Gunakan email dan password akun Engineering Anda."}
@@ -97,7 +97,7 @@ export default async function LoginPage({
           {mode === "demo" && (
             <div className="grid gap-3">
               {error === "demo-account" && (
-                <p role="alert" className="text-sm text-red-700">
+                <p role="alert" className="text-sm text-destructive">
                   Akun demo belum bisa digunakan. Pastikan data demo WH Parung
                   sudah disiapkan.
                 </p>
@@ -111,10 +111,10 @@ export default async function LoginPage({
                     value={key}
                     variant="outline"
                     size="lg"
-                    className="min-h-11 justify-between border-stone-300 bg-white text-stone-950 hover:bg-orange-50 hover:text-stone-950"
+                    className="min-h-11 justify-between border-border bg-card text-foreground hover:bg-brand-soft hover:text-foreground"
                   >
                     {label}
-                    <ArrowRight aria-hidden="true" data-icon="inline-end" className="text-orange-700" />
+                    <ArrowRight aria-hidden="true" data-icon="inline-end" className="text-brand-strong" />
                   </Button>
                 ))}
               </form>
@@ -123,7 +123,7 @@ export default async function LoginPage({
                 className={buttonVariants({
                   variant: "outline",
                   size: "lg",
-                  className: "min-h-11 justify-start border-stone-200 bg-stone-100 text-black hover:bg-stone-200 hover:text-black",
+                  className: "min-h-11 justify-start border-border bg-muted text-foreground hover:bg-secondary hover:text-foreground",
                 })}
               >
                 <Mail aria-hidden="true" data-icon="inline-start" />
@@ -135,7 +135,7 @@ export default async function LoginPage({
             (portalUrl ? (
               <div className="grid gap-3">
                 {error && (
-                  <p role="alert" className="text-sm text-red-700">
+                  <p role="alert" className="text-sm text-destructive">
                     Sesi masuk belum bisa dibuat. Buka kembali Engineering dari portal SPARTA.
                   </p>
                 )}
@@ -144,7 +144,7 @@ export default async function LoginPage({
                 </a>
               </div>
             ) : (
-              <p role="alert" className="text-sm text-stone-700">
+              <p role="alert" className="text-sm text-muted-foreground">
                 Portal SPARTA belum dikonfigurasi. Hubungi administrator.
               </p>
             ))}
@@ -152,7 +152,7 @@ export default async function LoginPage({
         </section>
       </main>
 
-      <footer className="px-4 pb-6 text-center text-xs text-stone-500">
+      <footer className="px-4 pb-6 text-center text-xs text-muted-foreground">
         © 2026 SPARTA Engineering. Operational access only.
       </footer>
     </div>

@@ -144,6 +144,29 @@ export function createPrismaChecklistDraftRepository(): ChecklistDraftRepository
       }
     },
 
+    async createReplacementDraft(rejected, input) {
+      // V14.6G.4: move the PIC task from the rejected report to a new draft that replaces it.
+      try {
+        return await getPrisma().$transaction(async (tx) => {
+          const released = await tx.checklistReport.updateMany({
+            where: { id: rejected.id, status: "REJECTED", taskId: input.taskId ?? undefined },
+            data: { taskId: null },
+          })
+          if (released.count !== 1) return false
+          await tx.checklistReport.create({
+            data: {
+              ...draftContext(input), authorId: input.authorId, category: "PREVENTIVE", status: "DRAFT",
+              replacesReportId: rejected.id,
+            },
+          })
+          return true
+        })
+      } catch (error) {
+        if (isUniqueConflict(error)) return false
+        throw error
+      }
+    },
+
     async rebindDraft(draft, input) {
       try {
         const { count } = await getPrisma().checklistReport.updateMany({

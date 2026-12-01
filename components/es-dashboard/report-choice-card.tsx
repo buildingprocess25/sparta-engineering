@@ -24,28 +24,28 @@ export function ReportChoiceCard({
   const content = (
     <>
       {/* Mobile-only icon */}
-      <span className="grid size-10 shrink-0 place-items-center rounded-xl bg-white border border-[#eaeaea] shadow-xs text-[#111111] md:hidden">
+      <span className="grid size-10 shrink-0 place-items-center rounded-lg bg-muted text-foreground md:hidden">
         <Icon className="size-5" aria-hidden="true" />
       </span>
 
       {/* Tablet-only top row: Icon + Arrow */}
       <div className="hidden md:flex w-full items-center justify-between">
-        <span className="grid size-11 shrink-0 place-items-center rounded-xl bg-white border border-[#eaeaea] shadow-xs text-[#111111]">
+        <span className="grid size-10 shrink-0 place-items-center rounded-lg bg-muted text-foreground">
           <Icon className="size-5" aria-hidden="true" />
         </span>
         {active ? (
-          <Check className="size-5 shrink-0 text-[#a64f00]" aria-hidden="true" />
+          <Check className="size-5 shrink-0 text-brand-strong" aria-hidden="true" />
         ) : (
-          <ArrowRight className="size-5 shrink-0 text-[#b2b2b2] transition-transform group-hover:translate-x-1 group-hover:text-brand-strong" aria-hidden="true" />
+          <ArrowRight className="size-5 shrink-0 text-muted-foreground transition-transform group-hover:translate-x-0.5 group-hover:text-brand-strong motion-reduce:transition-none" aria-hidden="true" />
         )}
       </div>
 
       {/* Title & Description */}
-      <div className="min-w-0 flex-1 md:mt-4 md:w-full">
-        <span className="block font-semibold text-[#111111] text-sm md:text-base transition-colors group-hover:text-brand-strong">
+      <div className="min-w-0 flex-1 md:mt-3 md:w-full">
+        <span className="block font-semibold text-foreground text-sm md:text-base transition-colors group-hover:text-brand-strong">
           {title}
         </span>
-        <span className="mt-1 block text-xs md:text-sm leading-5 text-[#57534e]">
+        <span className="mt-1 block text-xs md:text-sm leading-5 text-muted-foreground">
           {description}
         </span>
       </div>
@@ -53,19 +53,19 @@ export function ReportChoiceCard({
       {/* Mobile-only arrow */}
       <span className="shrink-0 self-center md:hidden">
         {active ? (
-          <Check className="size-4.5 text-[#a64f00]" aria-hidden="true" />
+          <Check className="size-4.5 text-brand-strong" aria-hidden="true" />
         ) : (
-          <ArrowRight className="size-4.5 text-[#b2b2b2]" aria-hidden="true" />
+          <ArrowRight className="size-4.5 text-muted-foreground" aria-hidden="true" />
         )}
       </span>
     </>
   )
 
   const className = cn(
-    "group flex min-h-20 md:min-h-[175px] items-center md:items-start md:flex-col md:justify-between gap-3 md:gap-0 rounded-xl md:rounded-2xl border p-3.5 md:p-5 text-left transition-all",
+    "group flex min-h-16 items-center gap-3 rounded-lg border p-3 text-left transition-colors md:min-h-40 md:flex-col md:items-start md:justify-between md:gap-0 md:p-4",
     active
-      ? "border-[#ff8a2a] bg-[#fff0e3] shadow-xs"
-      : "border-[#dedede] bg-[#fbfbfb] hover:border-[#ff8a2a]/60 hover:bg-[#fffaf5] hover:shadow-xs",
+      ? "border-brand bg-brand-soft"
+      : "border-border bg-card hover:border-brand/40 hover:bg-brand-soft",
     disabled && "pointer-events-none opacity-45",
   )
 

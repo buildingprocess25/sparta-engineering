@@ -390,7 +390,7 @@ export function CompletionEvidencePanel({
               <p className="text-sm font-medium">Kelengkapan penyelesaian</p>
               <span className="text-xs tabular-nums text-muted-foreground">{completed} dari {total} persyaratan</span>
             </div>
-            <Progress aria-label="Kelengkapan penyelesaian" value={progress} className="[&_[data-slot=progress-indicator]]:bg-[#ff8a2a]" />
+            <Progress aria-label="Kelengkapan penyelesaian" value={progress} className="[&_[data-slot=progress-indicator]]:bg-brand" />
             <p className="text-xs text-muted-foreground">{ready ? "Seluruh persyaratan lengkap." : `Belum lengkap: ${requirements.filter((requirement) => !requirement.complete).map((requirement) => requirement.label).join(", ") || "periksa kembali bukti"}.`}</p>
           </div>
           <Separator />
@@ -462,7 +462,7 @@ export function CompletionEvidencePanel({
             {uploadInProgress ? <Loader2 className="size-4 shrink-0 animate-spin" /> : ready ? <CheckCircle2 className="size-4 shrink-0 text-emerald-600" /> : <ClipboardCheck className="size-4 shrink-0" />}
             <span>{uploadInProgress ? "Tunggu hingga unggahan selesai." : ready ? "Bukti lengkap, siap diselesaikan." : "Lengkapi seluruh persyaratan wajib."}</span>
           </div>
-          <Button type="button" size="lg" disabled={busy || !ready} onClick={() => { setErrors([]); setConfirmOpen(true) }} className="h-11 grow bg-[#ff8a2a] text-[#111111] hover:bg-[#f07b1a]">
+          <Button type="button" size="lg" disabled={busy || !ready} onClick={() => { setErrors([]); setConfirmOpen(true) }} className="h-11 grow bg-brand text-foreground hover:bg-brand-hover">
             {isPending ? <Loader2 className="animate-spin" data-icon="inline-start" /> : <CheckCircle2 data-icon="inline-start" />}
             {isPending ? "Menyelesaikan..." : "Selesaikan Pekerjaan"}
           </Button>
@@ -476,7 +476,7 @@ export function CompletionEvidencePanel({
           </AlertDialogHeader>
           <AlertDialogFooter>
             <AlertDialogCancel type="button">Periksa kembali</AlertDialogCancel>
-            <AlertDialogAction type="button" disabled={busy || !ready} onClick={handleSubmit} className="bg-[#ff8a2a] text-[#111111] hover:bg-[#f07b1a]">Ya, selesaikan</AlertDialogAction>
+            <AlertDialogAction type="button" disabled={busy || !ready} onClick={handleSubmit} className="bg-brand text-foreground hover:bg-brand-hover">Ya, selesaikan</AlertDialogAction>
           </AlertDialogFooter>
         </AlertDialogContent>
       </AlertDialog>

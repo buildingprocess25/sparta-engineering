@@ -70,6 +70,7 @@ import { ReportNotesPanel } from "@/components/reports/report-notes-panel"
 import { extractReportNotesSummary } from "@/lib/reports/report-notes"
 import { executeReportSparePartAction } from "@/app/dashboard/reports/actions"
 import { startActionToast } from "@/lib/ui/action-toast"
+import { ReportReplacementNote } from "@/components/reports/report-replacement-note"
 
 function formatIndoWib(dateInput?: string | null): string {
   if (!dateInput) return "-"
@@ -134,6 +135,9 @@ export interface EsFormDetailViewProps {
       permitCode: string
       status: WorkPermitStatus
     } | null
+    taskId?: string | null
+    replaces?: { reportCode: string | null } | null
+    replacedBy?: { reportCode: string | null } | null
   }
   userRole?: string
   revisionUrl?: string | null
@@ -432,22 +436,22 @@ export function EsFormDetailView({
     : "-"
 
   return (
-    <div className="es-report-surface min-h-screen bg-[#fafaf9] text-[#111111] antialiased">
+    <div className="es-report-surface min-h-screen bg-background text-foreground antialiased">
       {/* 1. Mobile-friendly Top Navigation Header */}
-      <header className="sticky top-0 z-30 flex h-14 items-center justify-between border-b border-[#e8e8e6] bg-white/95 px-4 backdrop-blur-md">
+      <header className="sticky top-0 z-30 flex h-14 items-center justify-between border-b border-border bg-white/95 px-4 backdrop-blur-md">
         <Link
           href={isRevision ? "/dashboard/activity?tab=revision" : "/dashboard"}
-          className="inline-flex size-9 items-center justify-center rounded-xl bg-[#f5f5f3] text-[#111111] transition-transform active:scale-95"
+          className="inline-flex size-9 items-center justify-center rounded-xl bg-muted text-foreground transition-transform active:scale-95"
           aria-label={isRevision ? "Kembali ke Perlu Revisi" : "Kembali ke Dashboard"}
         >
           <ArrowLeft className="size-4" />
         </Link>
 
         <div className="flex flex-col items-center text-center">
-          <span className="text-[10px] font-bold uppercase tracking-wider text-[#78716c]">
+          <span className="text-[10px] font-bold uppercase tracking-wider text-muted-foreground">
             Detail Laporan
           </span>
-          <span className="font-mono text-xs font-bold text-[#111111]">
+          <span className="font-mono text-xs font-bold text-foreground">
             {report.reportCode}
           </span>
         </div>
@@ -482,8 +486,14 @@ export function EsFormDetailView({
             </p>
             <p className="text-xs text-stone-700">
               Laporan ini ditutup dan tidak dapat diedit atau dikirim ulang. Riwayat tetap tersimpan.
+              {(report.taskId || report.replacedBy) && " Tugas PIC-nya dibuka kembali di Checklist Rutin untuk dikerjakan dengan laporan pengganti."}
             </p>
           </section>
+        )}
+        {(report.replaces || report.replacedBy) && (
+          <div className="flex flex-wrap gap-2">
+            <ReportReplacementNote replaces={report.replaces} replacedBy={report.replacedBy} />
+          </div>
         )}
         {isRevision && (
           <section className="space-y-3 rounded-xl border border-orange-200 bg-orange-50 p-4">
@@ -675,21 +685,21 @@ export function EsFormDetailView({
           </Card>
         )}
         {/* Form Identity Card */}
-        <div className="overflow-hidden rounded-2xl border border-[#dedede] bg-white p-4 shadow-xs">
-          <div className="flex items-start justify-between gap-3 border-b border-[#f0f0f0] pb-3">
+        <div className="overflow-hidden rounded-2xl border border-border bg-white p-4 shadow-xs">
+          <div className="flex items-start justify-between gap-3 border-b border-border pb-3">
             <div>
-              <span className="inline-block rounded bg-[#fff0e3] px-2 py-0.5 text-[10px] font-bold uppercase text-brand-strong">
+              <span className="inline-block rounded bg-brand-soft px-2 py-0.5 text-[10px] font-bold uppercase text-brand-strong">
                 {formCode}
               </span>
-              <h1 className="mt-1 text-base font-extrabold text-[#111111] leading-snug">
+              <h1 className="mt-1 text-base font-extrabold text-foreground leading-snug">
                 {formTitle}
               </h1>
-              <p className="mt-0.5 text-xs text-[#78716c]">
-                Target: <span className="font-semibold text-[#111111]">{targetName}</span>
+              <p className="mt-0.5 text-xs text-muted-foreground">
+                Target: <span className="font-semibold text-foreground">{targetName}</span>
               </p>
             </div>
             <div className="flex flex-col items-end shrink-0">
-              <span className="inline-flex items-center gap-1 rounded-md bg-[#f5f5f3] border border-[#e8e8e6] px-2 py-1 text-[11px] font-bold text-[#111111]">
+              <span className="inline-flex items-center gap-1 rounded-md bg-muted border border-border px-2 py-1 text-[11px] font-bold text-foreground">
                 <Calendar className="size-3 text-brand-strong" />
                 {periodLabel}
               </span>
@@ -698,35 +708,35 @@ export function EsFormDetailView({
 
           {/* Metadata Grid (Read-Only) */}
           <div className="mt-3 grid grid-cols-2 gap-2 text-xs">
-            <div className="rounded-xl bg-[#faf9f8] border border-[#eae8e4] p-2.5">
-              <span className="text-[10px] font-medium text-[#78716c]">Waktu Submit</span>
-              <p className="mt-0.5 font-semibold text-[#111111]">{formattedDate} WIB</p>
+            <div className="rounded-xl bg-background border border-border p-2.5">
+              <span className="text-[10px] font-medium text-muted-foreground">Waktu Submit</span>
+              <p className="mt-0.5 font-semibold text-foreground">{formattedDate} WIB</p>
             </div>
-            <div className="rounded-xl bg-[#faf9f8] border border-[#eae8e4] p-2.5">
-              <span className="text-[10px] font-medium text-[#78716c]">Teknisi / PIC</span>
-              <p className="mt-0.5 font-semibold text-[#111111] truncate">{report.author.name}</p>
+            <div className="rounded-xl bg-background border border-border p-2.5">
+              <span className="text-[10px] font-medium text-muted-foreground">Teknisi / PIC</span>
+              <p className="mt-0.5 font-semibold text-foreground truncate">{report.author.name}</p>
             </div>
             {payload.unitNo && (
-              <div className="rounded-xl bg-[#faf9f8] border border-[#eae8e4] p-2.5">
-                <span className="text-[10px] font-medium text-[#78716c]">Nomor Unit</span>
-                <p className="mt-0.5 font-semibold text-[#111111]">{payload.unitNo}</p>
+              <div className="rounded-xl bg-background border border-border p-2.5">
+                <span className="text-[10px] font-medium text-muted-foreground">Nomor Unit</span>
+                <p className="mt-0.5 font-semibold text-foreground">{payload.unitNo}</p>
               </div>
             )}
             {payload.unitBrand && (
-              <div className="rounded-xl bg-[#faf9f8] border border-[#eae8e4] p-2.5">
-                <span className="text-[10px] font-medium text-[#78716c]">Merk / Model</span>
-                <p className="mt-0.5 font-semibold text-[#111111]">{payload.unitBrand}</p>
+              <div className="rounded-xl bg-background border border-border p-2.5">
+                <span className="text-[10px] font-medium text-muted-foreground">Merk / Model</span>
+                <p className="mt-0.5 font-semibold text-foreground">{payload.unitBrand}</p>
               </div>
             )}
             {payload.hourMeter && (
-              <div className="rounded-xl bg-[#faf9f8] border border-[#eae8e4] p-2.5">
-                <span className="text-[10px] font-medium text-[#78716c]">Hour Meter</span>
-                <p className="mt-0.5 font-semibold text-[#111111]">{payload.hourMeter}</p>
+              <div className="rounded-xl bg-background border border-border p-2.5">
+                <span className="text-[10px] font-medium text-muted-foreground">Hour Meter</span>
+                <p className="mt-0.5 font-semibold text-foreground">{payload.hourMeter}</p>
               </div>
             )}
             {report.finalPdfDriveUrl && (
-              <div className="rounded-xl bg-[#faf9f8] border border-[#eae8e4] p-2.5">
-                <span className="text-[10px] font-medium text-[#78716c]">Dokumen PDF</span>
+              <div className="rounded-xl bg-background border border-border p-2.5">
+                <span className="text-[10px] font-medium text-muted-foreground">Dokumen PDF</span>
                 <a
                   href={report.finalPdfDriveUrl}
                   target="_blank"
@@ -774,11 +784,11 @@ export function EsFormDetailView({
         </div>
 
         {/* Summary Condition Counts & Completeness Bar */}
-        <div className="flex flex-col gap-2 rounded-xl border border-[#dedede] bg-white p-3 shadow-xs text-xs">
+        <div className="flex flex-col gap-2 rounded-xl border border-border bg-white p-3 shadow-xs text-xs">
           <div className="flex items-center justify-between">
             <div>
-              <span className="font-bold text-[#111111]">Total Titik Periksa</span>
-              <p className="text-[11px] text-[#78716c]">
+              <span className="font-bold text-foreground">Total Titik Periksa</span>
+              <p className="text-[11px] text-muted-foreground">
                 {completeness.filledItems}
                 {completeness.expectedItems ? ` / ${completeness.expectedItems}` : ""} item checklist
               </p>
@@ -794,7 +804,7 @@ export function EsFormDetailView({
               )}
             </div>
           </div>
-          <div className="flex flex-wrap items-center gap-1.5 border-t border-[#f0f0f0] pt-2">
+          <div className="flex flex-wrap items-center gap-1.5 border-t border-border pt-2">
             <Badge
               variant="outline"
               className={
@@ -820,13 +830,13 @@ export function EsFormDetailView({
 
         {/* Search Bar */}
         <div className="relative">
-          <Search className="absolute left-3 top-1/2 -translate-y-1/2 size-4 text-[#78716c]" />
+          <Search className="absolute left-3 top-1/2 -translate-y-1/2 size-4 text-muted-foreground" />
           <Input
             type="text"
             value={searchQuery}
             onChange={(e) => setSearchQuery(e.target.value)}
             placeholder="Cari item checklist..."
-            className="h-10 w-full rounded-xl border border-[#e8e8e6] bg-white pl-9 pr-3 text-xs text-[#111111] shadow-2xs outline-none placeholder:text-[#78716c] focus:border-[#ff8a2a]/50 focus:ring-2 focus:ring-[#ff8a2a]/20"
+            className="h-10 w-full rounded-xl border border-border bg-white pl-9 pr-3 text-xs text-foreground shadow-2xs outline-none placeholder:text-muted-foreground focus:border-brand/50 focus:ring-2 focus:ring-brand/20"
           />
         </div>
 
@@ -840,38 +850,38 @@ export function EsFormDetailView({
             return (
               <div
                 key={cat.id}
-                className="overflow-hidden rounded-2xl border border-[#dedede] bg-white shadow-xs"
+                className="overflow-hidden rounded-2xl border border-border bg-white shadow-xs"
               >
                 {/* Category Header */}
                 <Button variant="ghost"
                   type="button"
                   onClick={() => toggleCategory(cat.id)}
-                  className="inline-block h-auto shrink gap-0 whitespace-normal rounded-none border-0 bg-transparent p-0 font-normal text-inherit shadow-none hover:bg-transparent hover:text-inherit flex w-full items-center justify-between border-b border-[#f0f0f0] bg-white p-3.5 text-left transition-colors hover:bg-stone-50/80"
+                  className="inline-block h-auto shrink gap-0 whitespace-normal rounded-none border-0 bg-transparent p-0 font-normal text-inherit shadow-none hover:bg-transparent hover:text-inherit flex w-full items-center justify-between border-b border-border bg-white p-3.5 text-left transition-colors hover:bg-stone-50/80"
                 >
                   <div className="flex items-center gap-2.5">
-                    <div className="flex size-8 items-center justify-center rounded-lg bg-[#fff0e3] text-brand-strong">
+                    <div className="flex size-8 items-center justify-center rounded-lg bg-brand-soft text-brand-strong">
                       <Icon className="size-4" />
                     </div>
                     <div>
-                      <h2 className="text-xs font-bold text-[#111111]">{cat.title}</h2>
-                      <p className="text-[11px] text-[#78716c]">{catItems.length} item periksa</p>
+                      <h2 className="text-xs font-bold text-foreground">{cat.title}</h2>
+                      <p className="text-[11px] text-muted-foreground">{catItems.length} item periksa</p>
                     </div>
                   </div>
                   <div className="flex items-center gap-2">
-                    <span className="rounded-md border border-[#dedede] bg-[#fbfbfb] px-2 py-0.5 text-[10px] font-bold text-[#78716c]">
+                    <span className="rounded-md border border-border bg-background px-2 py-0.5 text-[10px] font-bold text-muted-foreground">
                       {cat.badge}
                     </span>
                     {isOpen ? (
-                      <ChevronUp className="size-4 text-[#78716c]" />
+                      <ChevronUp className="size-4 text-muted-foreground" />
                     ) : (
-                      <ChevronDown className="size-4 text-[#78716c]" />
+                      <ChevronDown className="size-4 text-muted-foreground" />
                     )}
                   </div>
                 </Button>
 
                 {/* Items List (Read-Only) */}
                 {isOpen && (
-                  <div className="divide-y divide-[#f0f0f0]">
+                  <div className="divide-y divide-border">
                     {catItems.map((item) => {
                       const display = getChecklistConditionDisplay(item.condition)
                       const isAction = display.isFinding
@@ -890,9 +900,9 @@ export function EsFormDetailView({
                           {/* Item Label & Read-Only Condition Pill */}
                           <div className="flex flex-col gap-2.5 sm:flex-row sm:items-center sm:justify-between">
                             <div>
-                              <p className="text-xs font-bold text-[#111111]">{item.label}</p>
+                              <p className="text-xs font-bold text-foreground">{item.label}</p>
                               {item.id && (
-                                <p className="text-[10px] text-[#78716c] font-mono">
+                                <p className="text-[10px] text-muted-foreground font-mono">
                                   ID: {item.id}
                                 </p>
                               )}
@@ -915,7 +925,7 @@ export function EsFormDetailView({
                             <div className="rounded-xl border border-red-100 bg-red-50/30 p-3 space-y-3">
                               {/* AKAN DIHANDLE */}
                               <div>
-                                <span className="text-[10px] font-bold uppercase tracking-wider text-[#78716c]">
+                                <span className="text-[10px] font-bold uppercase tracking-wider text-muted-foreground">
                                   Akan Dihandle
                                 </span>
                                 <div className="mt-1 flex gap-2">
@@ -924,13 +934,13 @@ export function EsFormDetailView({
                                       "inline-block rounded-lg px-3 py-1 text-xs font-bold",
                                       item.handler === "EKSTERNAL"
                                         ? "bg-stone-100 text-stone-400"
-                                        : "bg-[#ff8a2a] text-[#111111] shadow-xs"
+                                        : "bg-brand text-foreground shadow-xs"
                                     )}
                                   >
                                     BES
                                   </span>
                                   {item.handler === "EKSTERNAL" && (
-                                    <span className="inline-block rounded-lg bg-[#ff8a2a] px-3 py-1 text-xs font-bold text-[#111111] shadow-xs">
+                                    <span className="inline-block rounded-lg bg-brand px-3 py-1 text-xs font-bold text-foreground shadow-xs">
                                       Eksternal
                                     </span>
                                   )}
@@ -939,7 +949,7 @@ export function EsFormDetailView({
 
                               {/* FOTO BUKTI */}
                               <div>
-                                <span className="text-[10px] font-bold uppercase tracking-wider text-[#78716c]">
+                                <span className="text-[10px] font-bold uppercase tracking-wider text-muted-foreground">
                                   Foto Bukti Kerusakan ({photos.length})
                                 </span>
                                 {photos.length > 0 ? (
@@ -947,7 +957,7 @@ export function EsFormDetailView({
                                     {photos.map((photo) => (
                                       <div
                                         key={photo.fileId || photo.url}
-                                        className="relative group overflow-hidden rounded-xl border border-[#e8e8e6] bg-[#111111] shadow-xs"
+                                        className="relative group overflow-hidden rounded-xl border border-border bg-ink shadow-xs"
                                       >
                                         <Button variant="ghost"
                                           type="button"
@@ -984,10 +994,10 @@ export function EsFormDetailView({
                               {/* KETERANGAN */}
                               {item.notes && (
                                 <div>
-                                  <span className="text-[10px] font-bold uppercase tracking-wider text-[#78716c]">
+                                  <span className="text-[10px] font-bold uppercase tracking-wider text-muted-foreground">
                                     Keterangan
                                   </span>
-                                  <div className="mt-1 rounded-lg border border-[#e8e8e6] bg-white p-2.5 text-xs text-[#111111] leading-relaxed">
+                                  <div className="mt-1 rounded-lg border border-border bg-white p-2.5 text-xs text-foreground leading-relaxed">
                                     {item.notes}
                                   </div>
                                 </div>
@@ -1153,11 +1163,11 @@ export function EsFormDetailView({
         )}
 
         {/* Sticky Bottom Actions Bar */}
-        <div className="sticky bottom-0 -mx-3 -mb-4 bg-white/95 px-4 pb-[max(0.75rem,env(safe-area-inset-bottom))] pt-3 border-t border-[#e8e8e6] backdrop-blur-md">
+        <div className="sticky bottom-0 -mx-3 -mb-4 bg-white/95 px-4 pb-[max(0.75rem,env(safe-area-inset-bottom))] pt-3 border-t border-border backdrop-blur-md">
           <Button
             type="button"
             onClick={() => router.push("/dashboard")}
-            className="h-11 w-full bg-[#ff8a2a] text-[#111111] font-bold text-xs shadow-md hover:bg-[#f07b1a]"
+            className="h-11 w-full bg-brand text-foreground font-bold text-xs shadow-md hover:bg-brand-hover"
           >
             <Home className="mr-1.5 size-4" />
             Kembali ke To-Do List Dashboard

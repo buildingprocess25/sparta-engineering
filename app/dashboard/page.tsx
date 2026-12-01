@@ -38,7 +38,8 @@ export default async function DashboardPage(props: DashboardPageProps) {
     const reportScope = await getDashboardReportScope(session?.userId)
     const [realStats, realReports] = await Promise.all([
       getRealDashboardStats("ALL", reportScope),
-      getRealAdminReports(reportScope, {}),
+      // U2: the dashboard card only needs reports waiting for review.
+      getRealAdminReports(reportScope, { scope: "active" }),
     ])
 
     return (
@@ -68,14 +69,21 @@ export default async function DashboardPage(props: DashboardPageProps) {
 
     return (
       <>
-        <DashboardShell className="es-report-surface es-light-workspace" contentClassName="max-w-md sm:max-w-xl md:max-w-3xl lg:max-w-4xl sm:px-6 md:px-8">
+        <DashboardShell className="es-report-surface es-light-workspace">
           <DashboardHeader email={session?.email as string} role={role} workPermitSnapshotAt={workPermitSnapshotAt} />
-          <WelcomePanel user={userContext} />
-          <RevisionInboxPanel reports={revisionRows} />
-          <WorkPermitCard initialStatus={workPermitStatus} />
-          <ReportFlow hasActivePermit={workPermitStatus?.status === "APPROVED"} />
-          <TodoSummaryPanel todoData={todoData} hasActivePermit={workPermitStatus?.status === "APPROVED"} />
-          <StatsGrid stats={stats} />
+          {/* U3: one column on phone/tablet; desktop splits work (left) from summary (right). */}
+          <div className="mt-6 flex flex-col gap-8 lg:grid lg:grid-cols-[minmax(0,1fr)_20rem] lg:items-start lg:gap-10">
+            <div className="flex min-w-0 flex-col gap-8">
+              <WelcomePanel user={userContext} />
+              <RevisionInboxPanel reports={revisionRows} />
+              <WorkPermitCard initialStatus={workPermitStatus} />
+              <ReportFlow hasActivePermit={workPermitStatus?.status === "APPROVED"} />
+            </div>
+            <div className="flex min-w-0 flex-col gap-8">
+              <TodoSummaryPanel todoData={todoData} hasActivePermit={workPermitStatus?.status === "APPROVED"} />
+              <StatsGrid stats={stats} />
+            </div>
+          </div>
         </DashboardShell>
         <BottomNavigation />
       </>
@@ -84,13 +92,13 @@ export default async function DashboardPage(props: DashboardPageProps) {
 
   // Fallback for other roles (COORD, BM, HO, dll)
   return (
-    <div className="flex min-h-screen flex-col bg-[#f5f5f3] font-sans">
-      <header className="flex h-16 w-full items-center justify-between border-b border-[#dedede] bg-white px-4 shadow-sm">
+    <div className="flex min-h-screen flex-col bg-muted font-sans">
+      <header className="flex h-16 w-full items-center justify-between border-b border-border bg-white px-4 shadow-sm">
         <div className="flex items-center space-x-2">
-          <div className="flex size-9 items-center justify-center rounded-lg bg-[#ff8a2a] text-sm font-black text-black shadow-sm">
+          <div className="flex size-9 items-center justify-center rounded-lg bg-brand text-sm font-black text-black shadow-sm">
             S
           </div>
-          <span className="text-sm font-bold tracking-wide text-[#111111]">
+          <span className="text-sm font-bold tracking-wide text-foreground">
             SPARTA Engineering
           </span>
         </div>
@@ -106,7 +114,7 @@ export default async function DashboardPage(props: DashboardPageProps) {
         <p className="mb-8 max-w-md text-stone-500">
           Selamat datang, {session?.email as string}. Saat ini Anda login
           dengan role{" "}
-          <span className="font-bold text-[#111111]">{role}</span>. Halaman
+          <span className="font-bold text-foreground">{role}</span>. Halaman
           khusus untuk role Anda sedang dalam tahap pengembangan.
         </p>
         <div className="w-full max-w-sm rounded-xl border border-stone-200 bg-white p-6 shadow-sm">

@@ -38,12 +38,13 @@ export function RevisionInboxPanel({ reports, limit = 3 }: { reports: EsReportRo
       </CardHeader>
       <CardContent>
         <div className="flex flex-col gap-3">
-          <ul className="flex flex-col gap-3">
+          {/* U3: divided rows inside the one attention card (no box inside a box). */}
+          <ul className="flex flex-col divide-y divide-border">
             {shown.map((report) => (
-              <li key={report.code} className="flex flex-col gap-2 rounded-lg border p-3">
+              <li key={report.code} className="flex flex-col gap-2 py-3 first:pt-0 last:pb-0">
                 <div className="min-w-0">
                   <p className="break-words text-sm font-semibold">{report.target}</p>
-                  <p className="break-all text-xs text-muted-foreground">{report.code} · {report.period}</p>
+                  <p className="break-all font-mono text-xs text-muted-foreground">{report.code} · {report.period}</p>
                 </div>
                 {report.revision && <ReportDecisionReason kind="revision" info={report.revision} />}
                 <Button

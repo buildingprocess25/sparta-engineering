@@ -179,7 +179,7 @@ export function DashboardNotifications({ workPermitSnapshotAt }: { workPermitSna
         }
         render={
           <Button
-            className="notification-workspace relative rounded-xl bg-background text-foreground aria-expanded:border-primary aria-expanded:bg-[#fff1e7] aria-expanded:text-[#963a0d]"
+            className="notification-workspace relative rounded-xl bg-background text-foreground aria-expanded:border-primary aria-expanded:bg-brand-soft aria-expanded:text-accent-foreground"
             variant="outline"
             size="icon-lg"
           />
@@ -200,7 +200,7 @@ export function DashboardNotifications({ workPermitSnapshotAt }: { workPermitSna
         sideOffset={10}
         className="notification-workspace w-[min(27rem,calc(100vw_-_1.5rem))] gap-0 overflow-hidden rounded-2xl p-0 shadow-[0_16px_48px_-16px_#1d1c1a66] motion-reduce:animate-none"
       >
-        <PopoverHeader className="border-b-[3px] border-primary bg-[#1d1c1a] text-white">
+        <PopoverHeader className="border-b-[3px] border-primary bg-ink text-white">
           <div className="flex items-center gap-3.5 px-4 py-4 sm:px-5">
             <span className="grid size-10 shrink-0 place-items-center rounded-[10px] bg-primary text-primary-foreground">
               <Bell className="size-[18px]" aria-hidden />
@@ -239,7 +239,7 @@ export function DashboardNotifications({ workPermitSnapshotAt }: { workPermitSna
                 <TabsTrigger value="unread" ref={unreadTab}>
                   Belum dibaca
                   {data.unreadCount > 0 && (
-                    <Badge variant="secondary" className="bg-[#262321] text-white">
+                    <Badge variant="secondary" className="bg-ink text-white">
                       {data.unreadCount > 99 ? "99+" : data.unreadCount}
                     </Badge>
                   )}
@@ -366,17 +366,17 @@ function NotificationItem({
     <li
       className={cn(
         "grid grid-cols-[auto_minmax(0,1fr)_auto] items-start gap-x-3 gap-y-1.5 px-3 py-3.5 sm:px-4",
-        highlighted && "bg-[#fff1e7] shadow-[inset_3px_0_0_var(--primary)]",
+        highlighted && "bg-brand-soft shadow-[inset_3px_0_0_var(--primary)]",
       )}
     >
       <div className={cn(
         "grid size-9 place-items-center rounded-lg bg-muted text-muted-foreground",
-        highlighted && "bg-[#ffddc5] text-[#8a330b]",
+        highlighted && "bg-brand-soft text-accent-foreground",
       )}>
         <Icon className="size-4" aria-hidden />
       </div>
       <div className="flex min-w-0 flex-col gap-0.5">
-        <p className={cn("font-semibold leading-5", highlighted && "text-[#78310d]")}>
+        <p className={cn("font-semibold leading-5", highlighted && "text-accent-foreground")}>
           {notice.title}
         </p>
         <p className="break-words text-xs leading-5 text-muted-foreground">{notice.reference}</p>
@@ -391,7 +391,7 @@ function NotificationItem({
       </div>
       {onMarkRead && (
         <div className="flex items-center gap-1.5">
-          <span className="size-2 shrink-0 rounded-full bg-[#d45010]" aria-hidden />
+          <span className="size-2 shrink-0 rounded-full bg-brand-strong" aria-hidden />
           <Button
             variant="ghost"
             size="icon-lg"
@@ -412,7 +412,7 @@ function NotificationItem({
           className={buttonVariants({
             variant: highlighted ? "secondary" : "ghost",
             size: "sm",
-            className: highlighted ? "bg-[#ffddc5] text-[#78310d] hover:bg-[#ffd1ae]" : undefined,
+            className: highlighted ? "bg-brand-soft text-accent-foreground hover:bg-brand-soft" : undefined,
           })}
         >
           {notice.actionLabel} <ArrowUpRight data-icon="inline-end" aria-hidden />

@@ -2,6 +2,7 @@ import { ChecklistPeriod, TaskStatus } from "@/generated/prisma"
 import { getChecklistFormConfig } from "@/lib/checklist-config"
 import { getCurrentPeriodKey } from "@/lib/date-utils"
 import { getPrisma } from "@/lib/prisma"
+import { planChecklistTasks } from "./task-schedule"
 
 export type UserTodoTaskItem = {
   id: string
@@ -34,10 +35,7 @@ export async function getUserTodoTasks(
   referenceDate: Date = new Date(),
 ): Promise<UserTodoSummary> {
   const prisma = getPrisma()
-  const year = referenceDate.getFullYear()
-  const monthNum = referenceDate.getMonth() + 1
-  const monthStr = String(monthNum).padStart(2, "0")
-  const currentMonthKey = `${year}-${monthStr}`
+  const currentMonthKey = getCurrentPeriodKey("MONTHLY", referenceDate)
 
   // 1. Ambil seluruh penugasan PIC
   const assignments = await prisma.picAssignment.findMany({
@@ -45,108 +43,19 @@ export async function getUserTodoTasks(
       userNik,
       isActive: true,
     },
-    include: {
-      equipment: true,
-      room: true,
-    },
+    select: { id: true, period: true, createdAt: true },
   })
 
   if (assignments.length === 0) {
     return { total: 0, pending: 0, completed: 0, overdue: 0, tasks: [] }
   }
 
-  // 2. Siapkan jadwal target untuk bulan ini
-  // Sesuai Kalendar CEKLIST.xlsx:
-  // Weekly 1: 01-07, Weekly 2: 08-14, Weekly 3: 15-21, Weekly 4: 22-28, Monthly: akhir bulan
-  const weekDates: { weekKey: string; targetDate: Date }[] = [
-    { weekKey: `${currentMonthKey}-W1`, targetDate: new Date(year, monthNum - 1, 7, 23, 59, 59) },
-    { weekKey: `${currentMonthKey}-W2`, targetDate: new Date(year, monthNum - 1, 14, 23, 59, 59) },
-    { weekKey: `${currentMonthKey}-W3`, targetDate: new Date(year, monthNum - 1, 21, 23, 59, 59) },
-    { weekKey: `${currentMonthKey}-W4`, targetDate: new Date(year, monthNum - 1, 28, 23, 59, 59) },
-  ]
-  const monthlyTargetDate = new Date(year, monthNum, 0, 23, 59, 59) // hari terakhir bulan berjalan
-
-  // Tentukan minggu aktif saat ini (1..4)
-  const todayDay = referenceDate.getDate()
-  const currentWeekIndex = Math.min(Math.floor((todayDay - 1) / 7), 3)
-  const activeWeek = weekDates[currentWeekIndex]
-
-  // 3. Batch upsert tugas untuk bulan berjalan jika belum ada
-  for (const assign of assignments) {
-    if (assign.period === ChecklistPeriod.WEEKLY) {
-      // Buat tugas untuk minggu aktif
-      await prisma.checklistTask.upsert({
-        where: {
-          assignmentId_periodKey: {
-            assignmentId: assign.id,
-            periodKey: activeWeek.weekKey,
-          },
-        },
-        update: {},
-        create: {
-          assignmentId: assign.id,
-          periodKey: activeWeek.weekKey,
-          targetDate: activeWeek.targetDate,
-          status: TaskStatus.PENDING,
-        },
-      })
-    } else if (assign.period === ChecklistPeriod.QUARTERLY) {
-      const quarterKey = getCurrentPeriodKey("QUARTERLY", referenceDate)
-      const qMonth = Math.floor(referenceDate.getMonth() / 3) * 3 + 3
-      const qTargetDate = new Date(year, qMonth, 0, 23, 59, 59)
-      await prisma.checklistTask.upsert({
-        where: {
-          assignmentId_periodKey: {
-            assignmentId: assign.id,
-            periodKey: quarterKey,
-          },
-        },
-        update: {},
-        create: {
-          assignmentId: assign.id,
-          periodKey: quarterKey,
-          targetDate: qTargetDate,
-          status: TaskStatus.PENDING,
-        },
-      })
-    } else if (assign.period === ChecklistPeriod.SEMESTER) {
-      const semKey = getCurrentPeriodKey("SEMESTER", referenceDate)
-      const sMonth = referenceDate.getMonth() < 6 ? 6 : 12
-      const sTargetDate = new Date(year, sMonth, 0, 23, 59, 59)
-      await prisma.checklistTask.upsert({
-        where: {
-          assignmentId_periodKey: {
-            assignmentId: assign.id,
-            periodKey: semKey,
-          },
-        },
-        update: {},
-        create: {
-          assignmentId: assign.id,
-          periodKey: semKey,
-          targetDate: sTargetDate,
-          status: TaskStatus.PENDING,
-        },
-      })
-    } else {
-      // Monthly: buat tugas periode bulan berjalan
-      await prisma.checklistTask.upsert({
-        where: {
-          assignmentId_periodKey: {
-            assignmentId: assign.id,
-            periodKey: currentMonthKey,
-          },
-        },
-        update: {},
-        create: {
-          assignmentId: assign.id,
-          periodKey: currentMonthKey,
-          targetDate: monthlyTargetDate,
-          status: TaskStatus.PENDING,
-        },
-      })
-    }
-  }
+  // 2. V14.6O: record every task of the current and previous period (WIB) in one query, so missed
+  // weeks/months exist and count as Terlewat even without a dashboard visit in that period.
+  await prisma.checklistTask.createMany({
+    data: planChecklistTasks(assignments, referenceDate).map((task) => ({ ...task, status: TaskStatus.PENDING })),
+    skipDuplicates: true,
+  })
 
   const currentQuarterKey = getCurrentPeriodKey("QUARTERLY", referenceDate)
   const currentSemesterKey = getCurrentPeriodKey("SEMESTER", referenceDate)
@@ -161,6 +70,12 @@ export async function getUserTodoTasks(
         { periodKey: { startsWith: currentMonthKey } },
         { periodKey: currentQuarterKey },
         { periodKey: currentSemesterKey },
+        // V14.6G.4: a past task reopened by a permanent rejection stays visible until its
+        // replacement report is submitted.
+        {
+          status: TaskStatus.PENDING,
+          report: { is: { OR: [{ status: "REJECTED" }, { status: "DRAFT", replacesReportId: { not: null } }] } },
+        },
       ],
     },
     include: {

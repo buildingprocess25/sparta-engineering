@@ -30,7 +30,7 @@ export default async function ChecklistRoutinePage({ searchParams }: { searchPar
 
   return (
     <>
-      <DashboardShell contentClassName="max-w-md sm:max-w-xl md:max-w-3xl lg:max-w-4xl sm:px-6 md:px-8">
+      <DashboardShell>
         <DashboardHeader
           title="Checklist Rutin"
           subtitle="SPARTA Engineering"

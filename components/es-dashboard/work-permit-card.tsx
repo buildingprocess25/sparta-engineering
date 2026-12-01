@@ -128,14 +128,14 @@ export function WorkPermitCard({
   return (
     <section
       id="work-permit-section"
-      className="permit-workspace mt-6 scroll-mt-20"
+      className="permit-workspace scroll-mt-24"
       aria-labelledby="work-permit-heading"
     >
       <Card>
         <CardHeader>
           <div className="flex flex-wrap items-start justify-between gap-2">
             <div className="flex min-w-0 items-center gap-3">
-              <span className="grid size-11 shrink-0 place-items-center rounded-lg bg-[#fff0e3] text-[#9e4715]">
+              <span className="grid size-11 shrink-0 place-items-center rounded-lg bg-brand-soft text-brand-strong">
                 <Icon className="size-5" aria-hidden />
               </span>
               <div className="min-w-0">

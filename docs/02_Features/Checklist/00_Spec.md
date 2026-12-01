@@ -687,6 +687,12 @@ Terdapat 2 jalur utama pengisian laporan yang dibedakan secara logika meskipun s
    - Opsi `RUSAK` wajib disertai foto temuan.
    - Berbeda dengan Checklist rutin, form Repair **tidak wajib** diisi semua itemnya. ES cukup mengisi item yang memang ditemukan rusak saja. (Minimal 1 item diisi).
    - Form 004-repair berlaku persis seperti 004 (input daya).
+   - **V14.6O — temuan berulang:** satu ruangan dapat memiliki beberapa laporan Perbaikan/Temuan
+     dalam bulan yang sama. Membuka form temuan hanya melanjutkan **draft milik BES sendiri** yang
+     belum dikirim, atau mengarahkan ke Form 014/065 miliknya yang belum lengkap. Laporan temuan
+     yang sudah dikirim (oleh siapa pun) atau draft BES lain tidak menghalangi temuan baru, dan
+     ruangan tetap tercatat pada laporan baru. Checklist rutin dan General Checklist tetap satu
+     laporan per ruangan + form + periode. Bergantung pada index non-unique migration V14.6G.4.
 
 ## ES Checklist UX Refinement
 

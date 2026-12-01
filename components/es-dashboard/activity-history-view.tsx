@@ -121,7 +121,7 @@ export function ActivityHistoryView({
 
   return (
     <>
-      <DashboardShell className="es-report-surface" contentClassName="max-w-md sm:max-w-xl md:max-w-3xl lg:max-w-4xl sm:px-6 md:px-8">
+      <DashboardShell className="es-report-surface">
         <DashboardHeader
           email={userEmail}
           role={userRole}
@@ -197,7 +197,7 @@ export function ActivityHistoryView({
                       <Link
                         key={report.id}
                         href={`/dashboard/reports/${encodeURIComponent(report.reportCode)}`}
-                        className="group block rounded-xl focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring"
+                        className="group block rounded-lg focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring"
                       >
                         <Card size="sm" className="transition-shadow group-hover:ring-orange-300">
                           <CardHeader>
@@ -227,7 +227,7 @@ export function ActivityHistoryView({
                         </Card>
                       </Link>
                     )) : (
-                      <p className="rounded-xl border border-stone-200 bg-white p-4 text-sm text-stone-700">
+                      <p className="rounded-lg border border-stone-200 bg-white p-4 text-sm text-stone-700">
                         {query || (!isRevisionTab && objectFilter !== "ALL")
                           ? "Laporan tidak ditemukan."
                           : isRevisionTab ? "Tidak ada laporan perlu revisi." : "Belum ada laporan terkirim."}
@@ -239,10 +239,10 @@ export function ActivityHistoryView({
                 {/* Looping dari shape history (List of history cards matching mobile invoice reference) */}
                 <div hidden={isReportTab} className="space-y-3 pt-1">
                   {filteredTasks.length === 0 ? (
-                    <div className="flex flex-col items-center justify-center rounded-xl border border-dashed border-stone-200 bg-white p-7 text-center shadow-2xs">
+                    <div className="flex flex-col items-center justify-center rounded-lg border border-dashed border-stone-200 bg-white p-7 text-center">
                       {activeTab === "COMPLETED" ? (
                         <>
-                          <div className="flex size-11 items-center justify-center rounded-xl bg-stone-100 text-stone-400">
+                          <div className="flex size-11 items-center justify-center rounded-lg bg-stone-100 text-stone-400">
                             <FileText className="size-5" />
                           </div>
                           <h4 className="mt-2.5 text-sm font-bold text-stone-800">
@@ -256,7 +256,7 @@ export function ActivityHistoryView({
                         </>
                       ) : (
                         <>
-                          <div className="flex size-11 items-center justify-center rounded-xl bg-emerald-50 text-emerald-600">
+                          <div className="flex size-11 items-center justify-center rounded-lg bg-emerald-50 text-emerald-600">
                             <Sparkles className="size-5" />
                           </div>
                           <h4 className="mt-2.5 text-sm font-bold text-stone-800">
@@ -344,9 +344,9 @@ export function ActivityHistoryView({
                         )
 
                         const containerClass = cn(
-                          "group relative overflow-hidden rounded-xl border border-stone-200/80 bg-white shadow-2xs transition-all duration-200",
+                          "group relative overflow-hidden rounded-lg border border-stone-200/80 bg-white transition-all duration-200",
                           hasLink
-                            ? "hover:border-[#ff8a2a]/60 hover:shadow-xs cursor-pointer"
+                            ? "hover:border-brand/60 cursor-pointer"
                             : "hover:border-stone-300"
                         )
 

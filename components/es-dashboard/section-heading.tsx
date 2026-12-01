@@ -6,8 +6,8 @@ type SectionHeadingProps = {
 export function SectionHeading({ kicker, title }: SectionHeadingProps) {
   return (
     <div>
-      <p className="text-sm font-medium text-[#57534e]">{kicker}</p>
-      <h2 className="mt-1 text-2xl font-semibold text-[#111111] text-pretty">
+      <p className="text-sm font-medium text-muted-foreground">{kicker}</p>
+      <h2 className="mt-1 text-2xl font-semibold text-foreground text-pretty">
         {title}
       </h2>
     </div>

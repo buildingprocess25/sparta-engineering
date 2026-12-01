@@ -9,14 +9,13 @@ import {
 } from "./mock-data"
 import { ManagerKpiSummary } from "./manager-kpi-summary"
 import { ManagerPendingReviewCard } from "./manager-pending-review-card"
-import { ManagerSidebar } from "./manager-sidebar"
 import { ManagerSlaThresholdPanel } from "./manager-sla-threshold-panel"
-import { ManagerTopbar } from "./manager-topbar"
+import { ReviewerShell } from "@/components/reviewer/reviewer-shell"
+import { SpartaFilterSelect } from "@/components/ui/sparta-filter-select"
 import {
   type RealReportItem,
   mapRealStatsToDashboardData,
 } from "@/lib/manager-dashboard-types"
-import { cn } from "@/lib/utils"
 
 interface ManagerDashboardViewProps {
   userEmail?: string
@@ -33,8 +32,6 @@ export function ManagerDashboardView({
 }: ManagerDashboardViewProps) {
   const [selectedArea, setSelectedArea] = React.useState<AreaFilter>("ALL")
   const [selectedPeriod, setSelectedPeriod] = React.useState<PeriodFilter>("YTD")
-  const [isSidebarCollapsed, setIsSidebarCollapsed] = React.useState(false)
-  const [isMobileSidebarOpen, setIsMobileSidebarOpen] = React.useState(false)
 
   const activeData = React.useMemo(() => {
     if (initialRealStats) {
@@ -47,58 +44,42 @@ export function ManagerDashboardView({
   }, [initialRealStats, selectedArea])
 
   return (
-    <div className="min-h-screen bg-[#fafaf9] text-stone-900 font-sans antialiased selection:bg-[#ff8a2a]/20 selection:text-stone-950">
-      {/* Sidebar Navigation */}
-      <ManagerSidebar
-        userEmail={userEmail}
-        userRole={userRole}
-        isCollapsed={isSidebarCollapsed}
-        isOpenMobile={isMobileSidebarOpen}
-        onCloseMobile={() => setIsMobileSidebarOpen(false)}
+    <ReviewerShell
+      userEmail={userEmail}
+      userRole={userRole}
+      breadcrumbs={[{ label: "Dashboard" }]}
+      actions={
+        <SpartaFilterSelect
+          ariaLabel="Filter area dashboard"
+          className="hidden min-w-36 sm:inline-flex"
+          value={selectedArea}
+          onValueChange={(next) => {
+            if (next === "ALL" || next === "OFFICE" || next === "WAREHOUSE") setSelectedArea(next)
+          }}
+          options={[
+            { value: "ALL", label: "Semua Area" },
+            { value: "OFFICE", label: "Area Office" },
+            { value: "WAREHOUSE", label: "Area Warehouse" },
+          ]}
+        />
+      }
+    >
+      {/* Top Hero: Ringkasan Operasional & 3 KPI Cards (Real DB Data) */}
+      <ManagerKpiSummary
+        data={activeData}
+        selectedPeriod={selectedPeriod}
+        onPeriodChange={setSelectedPeriod}
       />
 
-      {/* Main Content Layout Wrapper */}
-      <div
-        className={cn(
-          "flex min-h-screen flex-col transition-all duration-200",
-          isSidebarCollapsed ? "lg:pl-18" : "lg:pl-60"
-        )}
-      >
-        {/* Topbar */}
-        <ManagerTopbar
-          selectedArea={selectedArea}
-          onAreaChange={setSelectedArea}
-          onToggleSidebar={() => setIsSidebarCollapsed((prev) => !prev)}
-          onOpenMobileSidebar={() => setIsMobileSidebarOpen(true)}
-          userEmail={userEmail}
-          userRole={userRole}
-        />
-
-        {/* Content Body */}
-        <main className="flex-1 p-4 sm:p-6 lg:p-7 space-y-6 max-w-[1400px] w-full mx-auto">
-          {/* Top Hero: Ringkasan Operasional & 3 KPI Cards (Real DB Data) */}
-          <ManagerKpiSummary
-            data={activeData}
-            selectedPeriod={selectedPeriod}
-            onPeriodChange={setSelectedPeriod}
-          />
-
-          {/* Middle Row: Laporan Menunggu Review (Left 2/3) + Batas SLA per status (Right 1/3) */}
-          <section className="grid grid-cols-1 gap-6 lg:grid-cols-12 items-stretch">
-            <div className="lg:col-span-8 h-full">
-              <ManagerPendingReviewCard
-                reports={initialReports}
-                viewerRole={userRole}
-              />
-            </div>
-
-            <div className="lg:col-span-4 h-full">
-              <ManagerSlaThresholdPanel data={activeData} />
-            </div>
-          </section>
-
-        </main>
-      </div>
-    </div>
+      {/* Laporan Menunggu Review (2/3) + Batas SLA per status (1/3) */}
+      <section className="grid grid-cols-1 items-stretch gap-6 lg:grid-cols-12">
+        <div className="h-full lg:col-span-8">
+          <ManagerPendingReviewCard reports={initialReports} viewerRole={userRole} />
+        </div>
+        <div className="h-full lg:col-span-4">
+          <ManagerSlaThresholdPanel data={activeData} />
+        </div>
+      </section>
+    </ReviewerShell>
   )
 }

@@ -4,7 +4,7 @@ import type { ReactNode } from "react"
 export function PermitPublicLayout({ children }: { children: ReactNode }) {
   return (
     <div data-sparta-workspace="light" className="permit-workspace min-h-svh bg-background text-foreground">
-      <header className="border-b border-stone-700 bg-[#0e1929] text-white">
+      <header className="border-b border-stone-700 bg-ink text-white">
         <div className="mx-auto flex min-h-16 max-w-7xl items-center gap-3 px-4 sm:px-6 lg:px-8">
           <Image
             src="/assets/logoalfamart.png"

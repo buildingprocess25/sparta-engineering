@@ -50,6 +50,8 @@ export interface ChecklistDraftRepository {
   }): Promise<string>
   createDraft(input: CreateChecklistDraftInput): Promise<boolean>
   rebindDraft(draft: ChecklistDraft, input: CreateChecklistDraftInput): Promise<boolean>
+  /** V14.6G.4: new draft for the task of a REJECTED report; moves `taskId` and sets `replacesReportId`. */
+  createReplacementDraft(rejected: ChecklistDraft, input: CreateChecklistDraftInput): Promise<boolean>
 }
 
 type ReservationResult =
@@ -73,17 +75,33 @@ export async function reserveChecklistDraft(
   const wantsRoutine = !input.formCode.toUpperCase().endsWith("_REPAIR")
 
   for (let attempt = 0; attempt < 5; attempt++) {
-    const candidates = await repository.findCandidates(input)
+    const allCandidates = await repository.findCandidates(input)
+    const taskReport = input.taskId ? allCandidates.find((report) => report.taskId === input.taskId) : undefined
+
+    // V14.6G.4: the task of a permanently rejected report reopens; opening it creates a replacement report.
+    if (taskReport?.status === "REJECTED") {
+      const reportCode = await repository.generateReportCode(input)
+      if (await repository.createReplacementDraft(taskReport, { ...input, reportCode })) return { reportCode }
+      continue
+    }
+
+    // A REJECTED report no longer occupies its room/form/period slot (V14.6G.4).
+    const candidates = allCandidates.filter((report) => report.status !== "REJECTED")
     const matchingKindCandidates = wantsRoutine
       ? candidates.filter(isRoutineDraft)
       : candidates.filter((report) => !isRoutineDraft(report))
 
-    const taskReport = input.taskId ? candidates.find((report) => report.taskId === input.taskId) : undefined
+    // V14.6O: a room can have several Perbaikan/Temuan reports in one month. Only the author's own
+    // unsent draft (resume it) or unfinished Form 014/065 (finish it first) is reused; submitted
+    // findings no longer block a new one.
+    const reusableFinding = (report: ChecklistDraft) =>
+      report.authorId === input.authorId && (report.status === "DRAFT" || report.pendingFollowUp)
     const roomReport = input.roomId
-      ? matchingKindCandidates.find((report) => matchesLocationAndPeriod(report, input))
+      ? matchingKindCandidates.find((report) =>
+          matchesLocationAndPeriod(report, input) && (wantsRoutine || reusableFinding(report)))
       : undefined
     const slotOccupied = Boolean(
-      input.roomId && candidates.some((report) => matchesLocationAndPeriod(report, input)),
+      wantsRoutine && input.roomId && candidates.some((report) => matchesLocationAndPeriod(report, input)),
     )
 
     if (input.taskId && !taskReport) {

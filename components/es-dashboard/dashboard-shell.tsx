@@ -1,4 +1,6 @@
 import type { ReactNode } from "react"
+
+import { BesSideNav } from "@/components/es-dashboard/bes-side-nav"
 import { cn } from "@/lib/utils"
 
 type DashboardShellProps = {
@@ -7,33 +9,30 @@ type DashboardShellProps = {
   contentClassName?: string
 }
 
-export function DashboardShell({
-  children,
-  className,
-  contentClassName,
-}: DashboardShellProps) {
+/**
+ * U3: adaptive BES frame. Phone: full width, bottom navigation. Tablet: centered 768px column,
+ * bottom navigation. Desktop (≥1024px): left navigation rail, content up to 1120px.
+ */
+export function DashboardShell({ children, className, contentClassName }: DashboardShellProps) {
   return (
-    <main
-      id="main-content"
-      className={cn(
-        "min-h-svh overflow-x-hidden bg-[#f5f5f3] pb-24 text-[#111111]",
-        className
-      )}
-    >
-      <div
-        className={cn(
-          "relative mx-auto flex min-h-svh w-full flex-col px-5 pb-8 pt-[max(1.25rem,env(safe-area-inset-top))]",
-          contentClassName || "max-w-md sm:max-w-lg"
-        )}
-      >
-        <a
-          href="#main-content"
-          className="sr-only focus:not-sr-only focus:mb-3 focus:rounded-md focus:bg-[#ff8a2a] focus:px-3 focus:py-2 focus:text-sm focus:font-medium focus:text-black"
+    <div className={cn("flex min-h-svh bg-background text-foreground", className)}>
+      <BesSideNav />
+      <main id="main-content" className="min-w-0 flex-1 overflow-x-hidden pb-28 lg:pb-12">
+        <div
+          className={cn(
+            "relative mx-auto flex w-full max-w-3xl flex-col px-4 sm:px-6 lg:max-w-[70rem] lg:px-8",
+            contentClassName,
+          )}
         >
-          Lewati ke konten
-        </a>
-        {children}
-      </div>
-    </main>
+          <a
+            href="#main-content"
+            className="sr-only focus:not-sr-only focus:mt-3 focus:rounded-md focus:bg-brand focus:px-3 focus:py-2 focus:text-sm focus:font-medium focus:text-ink"
+          >
+            Lewati ke konten
+          </a>
+          {children}
+        </div>
+      </main>
+    </div>
   )
 }

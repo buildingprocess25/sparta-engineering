@@ -19,18 +19,13 @@ export function PlaceholderScreen({
       <DashboardShell>
         <DashboardHeader email={email} role={role} />
 
-        <div className="flex flex-1 flex-col items-center justify-center p-6 text-center">
-          <div className="mb-6 flex size-20 items-center justify-center rounded-full border border-[#2d2c28] bg-[#1e1d1a] shadow-inner shadow-black/50">
-            <HardHat className="size-10 text-orange-500" />
-          </div>
-
-          <h2 className="mb-2 text-2xl font-bold tracking-tight text-white">
-            {title}
-          </h2>
-
-          <p className="max-w-xs text-sm text-stone-400">
-            Halaman ini sedang dalam tahap pengembangan (Under Construction).
-            Fitur akan segera tersedia.
+        <div className="flex flex-1 flex-col items-start gap-4 py-16">
+          <span className="grid size-11 place-items-center rounded-lg bg-brand-soft text-brand-strong">
+            <HardHat aria-hidden="true" className="size-5" />
+          </span>
+          <h2 className="text-2xl font-semibold tracking-tight">{title}</h2>
+          <p className="max-w-prose text-sm leading-6 text-muted-foreground">
+            Halaman ini belum tersedia untuk peran Anda. Gunakan menu navigasi untuk kembali ke Dashboard.
           </p>
         </div>
       </DashboardShell>

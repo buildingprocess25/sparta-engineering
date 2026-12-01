@@ -220,14 +220,14 @@ export function TokenApprovalInteractiveView(
                 <li
                   key={step.stage}
                   aria-current={current ? "step" : undefined}
-                  className="flex items-center gap-3 rounded-lg border border-border px-3 py-2.5 aria-current:border-[#eac4a3] aria-current:bg-[#fff3e9]"
+                  className="flex items-center gap-3 rounded-lg border border-border px-3 py-2.5 aria-current:border-brand/40 aria-current:bg-brand-soft"
                 >
                   <span
                     className={
                       done
                         ? "text-emerald-700"
                         : current
-                          ? "text-[#a44910]"
+                          ? "text-brand-strong"
                           : "text-muted-foreground"
                     }
                   >

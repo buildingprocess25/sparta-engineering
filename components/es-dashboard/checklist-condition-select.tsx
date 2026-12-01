@@ -44,7 +44,7 @@ function getTriggerStyle(value?: ChecklistCondition | "") {
     case "TIDAK_ADA":
       return "border-stone-300 bg-stone-100 text-stone-700"
     default:
-      return "border-[#e6e2de] bg-white text-[#111111]"
+      return "border-border bg-white text-foreground"
   }
 }
 
@@ -78,25 +78,25 @@ export function ChecklistConditionSelect({
         aria-label={ariaLabel}
         className={cn(
           "!h-10 h-10 w-full rounded-xl border px-3 text-xs font-semibold shadow-none transition-colors outline-none",
-          "focus:border-[#ff8a2a] focus:ring-2 focus:ring-[#ff8a2a]/20 focus-visible:border-[#ff8a2a] focus-visible:ring-2 focus-visible:ring-[#ff8a2a]/20",
+          "focus:border-brand focus:ring-2 focus:ring-brand/20 focus-visible:border-brand focus-visible:ring-2 focus-visible:ring-brand/20",
           getTriggerStyle(value),
           className,
         )}
       >
-        <span className={cn("flex-1 truncate text-left", !selected && "font-medium text-[#78716c]")}>
+        <span className={cn("flex-1 truncate text-left", !selected && "font-medium text-muted-foreground")}>
           {selected ? selected.label : placeholder}
         </span>
       </SelectTrigger>
       <SelectContent
         alignItemWithTrigger={false}
         sideOffset={4}
-        className="rounded-xl border border-[#dedede] bg-white p-1 shadow-xl ring-1 ring-black/5"
+        className="rounded-xl border border-border bg-white p-1 shadow-xl ring-1 ring-black/5"
       >
         <SelectGroup>
           {allowClear && value ? (
             <SelectItem
               value={CLEAR_VALUE}
-              className="cursor-pointer rounded-lg px-3 py-2 text-xs font-medium text-[#78716c] hover:bg-stone-100 focus:bg-stone-100"
+              className="cursor-pointer rounded-lg px-3 py-2 text-xs font-medium text-muted-foreground hover:bg-stone-100 focus:bg-stone-100"
             >
               {clearLabel}
             </SelectItem>
@@ -105,7 +105,7 @@ export function ChecklistConditionSelect({
             <SelectItem
               key={opt.value}
               value={opt.value}
-              className="cursor-pointer rounded-lg px-3 py-2 text-xs font-semibold text-[#111111] hover:bg-[#fff0e3] hover:text-[#c75f00] focus:bg-[#fff0e3] focus:text-[#c75f00] data-[state=checked]:bg-[#fff0e3] data-[state=checked]:text-[#c75f00]"
+              className="cursor-pointer rounded-lg px-3 py-2 text-xs font-semibold text-foreground hover:bg-brand-soft hover:text-brand-strong focus:bg-brand-soft focus:text-brand-strong data-[state=checked]:bg-brand-soft data-[state=checked]:text-brand-strong"
             >
               {opt.label}
             </SelectItem>

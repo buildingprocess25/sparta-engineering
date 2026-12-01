@@ -25,7 +25,7 @@ export function ReportFlowShell({
   return (
     <main
       id="main-content"
-      className="min-h-svh overflow-x-hidden bg-[#f5f5f3] pb-24 text-[#111111]"
+      className="min-h-svh overflow-x-hidden bg-muted pb-24 text-foreground"
     >
       <div
         className={cn(
@@ -35,10 +35,10 @@ export function ReportFlowShell({
       >
         <ReportBackButton href={backHref} label={backLabel} />
 
-        <header className="rounded-2xl md:rounded-3xl bg-[#111111] p-5 sm:p-6 md:p-8 text-white shadow-xl shadow-black/15">
-          <p className="text-xs md:text-sm font-semibold text-[#ffb46f]">{eyebrow}</p>
+        <header className="rounded-2xl md:rounded-3xl bg-ink p-5 sm:p-6 md:p-8 text-white shadow-xl shadow-black/15">
+          <p className="text-xs md:text-sm font-semibold text-brand-soft">{eyebrow}</p>
           <h1 className="mt-2 text-2xl sm:text-3xl md:text-4xl font-semibold leading-tight">{title}</h1>
-          <p className="mt-2 text-sm md:text-base leading-6 text-[#d9d9d9] max-w-2xl">{description}</p>
+          <p className="mt-2 text-sm md:text-base leading-6 text-border max-w-2xl">{description}</p>
         </header>
 
         <div className="mt-5 sm:mt-6">{children}</div>

@@ -1,13 +1,11 @@
 "use client"
 
-import { DashboardNotifications } from "@/components/dashboard-notifications"
 
 import * as React from "react"
 import Link from "next/link"
 import { useRouter } from "next/navigation"
 import {
   AlertTriangle,
-  ArrowLeft,
   Camera,
   CheckCircle2,
   ChevronDown,
@@ -94,6 +92,7 @@ import {
 import { Alert, AlertDescription } from "@/components/ui/alert"
 import { RevisionHistory } from "@/components/reports/checklist-revision-history"
 import { startActionToast } from "@/lib/ui/action-toast"
+import { ReportReplacementNote } from "@/components/reports/report-replacement-note"
 
 export interface ReportDetailViewProps {
   report: {
@@ -142,6 +141,9 @@ export interface ReportDetailViewProps {
       permitCode: string
       status: string
     } | null
+    taskId?: string | null
+    replaces?: { reportCode: string | null } | null
+    replacedBy?: { reportCode: string | null } | null
   }
   userRole?: string
   currentUser?: {
@@ -704,38 +706,9 @@ export function ReportDetailView({
   const has065 = hasForm065FollowUp(payload)
 
   return (
-    <div className="w-full bg-[#fafaf9] text-stone-800 antialiased">
-      {/* 1. Header Bar: Breadcrumb & User Shell */}
-      <div className="sticky top-0 z-30 flex h-14 items-center justify-between border-b border-stone-200/90 bg-white/95 px-4 backdrop-blur-md sm:px-6">
-        <div className="flex items-center gap-2 text-xs">
-          <Link
-            href={isReviewer ? "/dashboard/reports" : "/dashboard"}
-            className="flex items-center gap-1.5 font-semibold text-stone-600 hover:text-stone-900 transition-colors"
-          >
-            <ArrowLeft className="size-3.5 text-stone-400" />
-            <span>{isReviewer ? "Laporan Maintenance" : "Kembali ke Dashboard"}</span>
-          </Link>
-          <ChevronRight className="size-3 text-stone-400" />
-          <span className="font-mono font-bold text-stone-900">{report.reportCode}</span>
-        </div>
-
-        <div className="flex items-center gap-2 sm:gap-3">
-          {isReviewer && <DashboardNotifications />}
-          <div className="flex items-center gap-2">
-            <div className="grid size-8 place-items-center rounded-lg bg-orange-100 text-brand-strong font-bold text-xs border border-orange-200">
-              {(currentUser?.name || userRole || "US").slice(0, 2).toUpperCase()}
-            </div>
-            <div className="hidden sm:block text-left text-xs leading-tight">
-              <p className="font-bold text-stone-900">{currentUser?.name || userRole}</p>
-              <p className="text-[10px] text-stone-500 font-mono">
-                {currentUser?.NIK ? `${currentUser.NIK} • ${currentUser.role}` : currentUser?.email || userRole}
-              </p>
-            </div>
-          </div>
-        </div>
-      </div>
-
-      <div className="mx-auto max-w-7xl px-4 pt-6 sm:px-6">
+    <div className="w-full bg-background text-stone-800 antialiased">
+      {/* U2: page frame, breadcrumb and notifications come from ReviewerShell. */}
+      <div className="w-full">
         {report.revisions.length > 0 && activeTab !== "riwayat" && (
           <div className="mb-4">
             <Button variant="outline" type="button" onClick={() => setActiveTab("riwayat")} className="rounded-lg border border-orange-200 bg-orange-50 px-3 py-2 text-sm font-semibold text-orange-900">
@@ -955,6 +928,7 @@ export function ReportDetailView({
                 <span>Izin Kerja: {report.workPermit.permitCode}</span>
               </span>
             )}
+            <ReportReplacementNote replaces={report.replaces} replacedBy={report.replacedBy} />
 
             {/* Badge Item Diperbaiki / Bermasalah */}
             {itemsWithIssues.length > 0 ? (
@@ -977,7 +951,7 @@ export function ReportDetailView({
               href={userRole === "REQUESTER" && isCompleted ? `/api/reports/${report.reportCode}/pdf` : currentPdfUrl || `/api/reports/${report.reportCode}/pdf`}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex h-9 items-center gap-2 rounded-lg bg-[#111111] px-3.5 text-xs font-bold text-white shadow-2xs hover:bg-[#15253e] transition-colors"
+              className="inline-flex h-9 items-center gap-2 rounded-lg bg-ink px-3.5 text-xs font-bold text-white shadow-2xs hover:bg-ink transition-colors"
             >
               <FileText className="size-3.5 text-brand-strong" />
               <span>{isCompleted ? "Laporan Final PDF" : "Lihat Draft PDF"}</span>
@@ -1228,7 +1202,7 @@ export function ReportDetailView({
             className={cn(
               "h-auto flex items-center gap-2 border-b-2 px-4 py-3 text-xs font-bold transition-colors",
               activeTab === "checklist"
-                ? "border-[#ff8a2a] text-brand-strong"
+                ? "border-brand text-brand-strong"
                 : "border-transparent text-stone-500 hover:text-stone-900"
             )}
           >
@@ -1245,7 +1219,7 @@ export function ReportDetailView({
             className={cn(
               "h-auto flex items-center gap-2 border-b-2 px-4 py-3 text-xs font-bold transition-colors",
               activeTab === "pekerjaan"
-                ? "border-[#ff8a2a] text-brand-strong"
+                ? "border-brand text-brand-strong"
                 : "border-transparent text-stone-500 hover:text-stone-900"
             )}
           >
@@ -1262,7 +1236,7 @@ export function ReportDetailView({
             className={cn(
               "h-auto flex items-center gap-2 border-b-2 px-4 py-3 text-xs font-bold transition-colors",
               activeTab === "dokumentasi"
-                ? "border-[#ff8a2a] text-brand-strong"
+                ? "border-brand text-brand-strong"
                 : "border-transparent text-stone-500 hover:text-stone-900"
             )}
           >
@@ -1279,7 +1253,7 @@ export function ReportDetailView({
             className={cn(
               "h-auto flex items-center gap-2 border-b-2 px-4 py-3 text-xs font-bold transition-colors",
               activeTab === "riwayat"
-                ? "border-[#ff8a2a] text-brand-strong"
+                ? "border-brand text-brand-strong"
                 : "border-transparent text-stone-500 hover:text-stone-900"
             )}
           >
@@ -1294,7 +1268,7 @@ export function ReportDetailView({
               className={cn(
                 "h-auto flex items-center gap-2 border-b-2 px-4 py-3 text-xs font-bold transition-colors",
                 activeTab === "aksi"
-                  ? "border-[#ff8a2a] text-brand-strong"
+                  ? "border-brand text-brand-strong"
                   : "border-transparent text-stone-500 hover:text-stone-900"
               )}
             >
@@ -1317,7 +1291,7 @@ export function ReportDetailView({
                   className={cn(
                     "rounded-lg px-3 py-1.5 text-xs font-bold transition-colors",
                     checklistFilter === "semua"
-                      ? "bg-[#111111] text-white shadow-2xs"
+                      ? "bg-ink text-white shadow-2xs"
                       : "bg-white text-stone-700 border border-stone-200 hover:bg-stone-50"
                   )}
                 >
@@ -1329,7 +1303,7 @@ export function ReportDetailView({
                   className={cn(
                     "rounded-lg px-3 py-1.5 text-xs font-bold transition-colors",
                     checklistFilter === "bermasalah"
-                      ? "bg-[#ff8a2a] text-stone-950 shadow-2xs"
+                      ? "bg-brand text-stone-950 shadow-2xs"
                       : "bg-white text-stone-700 border border-stone-200 hover:bg-stone-50"
                   )}
                 >
@@ -1341,7 +1315,7 @@ export function ReportDetailView({
                   className={cn(
                     "rounded-lg px-3 py-1.5 text-xs font-bold transition-colors",
                     checklistFilter === "ada_foto"
-                      ? "bg-[#111111] text-white shadow-2xs"
+                      ? "bg-ink text-white shadow-2xs"
                       : "bg-white text-stone-700 border border-stone-200 hover:bg-stone-50"
                   )}
                 >
@@ -1356,7 +1330,7 @@ export function ReportDetailView({
                   placeholder="Cari item checklist..."
                   value={searchItem}
                   onChange={(e) => setSearchItem(e.target.value)}
-                  className="h-8.5 w-full rounded-lg border border-stone-200 bg-white pl-8 pr-3 text-xs placeholder:text-stone-400 focus:border-[#ff8a2a] focus:outline-none"
+                  className="h-8.5 w-full rounded-lg border border-stone-200 bg-white pl-8 pr-3 text-xs placeholder:text-stone-400 focus:border-brand focus:outline-none"
                 />
               </div>
             </div>
@@ -1440,7 +1414,7 @@ export function ReportDetailView({
                                           title: `${item.label} (Foto ${idx + 1})`,
                                         })
                                       }
-                                      className="group relative size-10 overflow-hidden p-0 rounded-md border border-stone-200 hover:border-[#ff8a2a]"
+                                      className="group relative size-10 overflow-hidden p-0 rounded-md border border-stone-200 hover:border-brand"
                                     >
                                       {/* eslint-disable-next-line @next/next/no-img-element */}
                                       <img
@@ -1754,7 +1728,7 @@ export function ReportDetailView({
                             title: `${it.label} (Foto ${pIdx + 1})`,
                           })
                         }
-                        className="group relative cursor-pointer overflow-hidden rounded-lg border border-stone-200 bg-stone-100 hover:border-[#ff8a2a] transition-all"
+                        className="group relative cursor-pointer overflow-hidden rounded-lg border border-stone-200 bg-stone-100 hover:border-brand transition-all"
                       >
                         {/* eslint-disable-next-line @next/next/no-img-element */}
                         <img
@@ -1806,7 +1780,7 @@ export function ReportDetailView({
                             title: `${group.label} (${pIdx + 1})`,
                           })
                         }
-                        className="group relative cursor-pointer overflow-hidden rounded-lg border border-stone-200 bg-stone-100 hover:border-[#ff8a2a] transition-all"
+                        className="group relative cursor-pointer overflow-hidden rounded-lg border border-stone-200 bg-stone-100 hover:border-brand transition-all"
                       >
                         {/* eslint-disable-next-line @next/next/no-img-element */}
                         <img
@@ -1849,7 +1823,7 @@ export function ReportDetailView({
 
                 {!isDraft && !report.revisions.length && (
                   <div className="relative pl-6">
-                    <div className="absolute -left-1.5 top-1 size-3 rounded-full border-2 border-white bg-[#ff8a2a]" />
+                    <div className="absolute -left-1.5 top-1 size-3 rounded-full border-2 border-white bg-brand" />
                     <p className="text-xs font-bold text-stone-900">
                       Disubmit ke Antrean Review Coordinator
                     </p>

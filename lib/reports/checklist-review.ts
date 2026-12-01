@@ -58,6 +58,7 @@ export async function saveChecklistReview(prisma: PrismaClient, input: {
         updatedAt: true,
         checklistPayload: true,
         approvalHistory: true,
+        taskId: true,
         author: { select: { branchName: true } },
       },
     })
@@ -145,6 +146,14 @@ export async function saveChecklistReview(prisma: PrismaClient, input: {
           requestedAt: now,
           previousPayload: report.checklistPayload as Prisma.InputJsonValue,
         },
+      })
+    }
+    // V14.6G.4: a permanently rejected routine report no longer counts as done; the PIC task reopens
+    // so the BES can submit a replacement report.
+    if (nextStatus === "REJECTED" && report.taskId) {
+      await tx.checklistTask.update({
+        where: { id: report.taskId },
+        data: { status: "PENDING", completedAt: null },
       })
     }
     return { nextStatus, reportCode: report.reportCode }
