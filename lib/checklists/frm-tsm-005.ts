@@ -16,6 +16,21 @@ import {
 import { conditionRequiresPhoto } from "@/lib/checklists/photo-state"
 import type { ChecklistConfig } from "@/components/es-dashboard/shared-checklist-form"
 
+/** V14.6J: the paper template checks these items once every 3 months ("3 bulan 1x"). */
+export const TSM_005_QUARTERLY_ITEM_IDS: readonly string[] = ["panel_listrik", "water_torn", "water_recycle"]
+export const TSM_005_QUARTER_MONTHS: readonly number[] = [3, 6, 9, 12]
+
+/**
+ * Quarterly items are optional outside March/June/September/December.
+ * An unreadable periodKey keeps every item required.
+ */
+export function isTsm005ItemOptional(itemId: string, periodKey?: string) {
+  if (!TSM_005_QUARTERLY_ITEM_IDS.includes(itemId)) return false
+  const match = /^\d{4}-(\d{2})(?:$|-)/.exec(periodKey ?? "")
+  if (!match) return false
+  return !TSM_005_QUARTER_MONTHS.includes(Number(match[1]))
+}
+
 export const FRM_TSM_005_CONFIG: ChecklistConfig = {
   formCode: "FRM_TSM_005",
   formName: "Form Checklist Fisik Bangunan Utama & Penunjang",
@@ -53,4 +68,6 @@ export const FRM_TSM_005_CONFIG: ChecklistConfig = {
     TIDAK_ADA: "Tidak Ada (T)",
   },
   conditionRequiresPhoto,
+  isItemOptional: isTsm005ItemOptional,
+  optionalItemHint: "Opsional bulan ini · wajib Maret, Juni, September, Desember",
 }

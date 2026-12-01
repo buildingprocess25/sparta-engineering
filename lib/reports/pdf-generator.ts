@@ -998,13 +998,13 @@ export async function generateReportPdfBuffer(data: PdfReportData): Promise<Buff
     checklistPayload: data.checklistPayload,
     approvalHistory: data.approvalHistory,
   })
-  const noteEntries: Array<{ heading: string; body: string }> = []
+  const noteEntries: Array<{ heading: string; body: string; warning?: boolean }> = []
   const legacyGeneralNotes = typeof data.generalNotes === "string" ? data.generalNotes.trim() : ""
   if (legacyGeneralNotes && !notesSummary.reportNotes.some((note) => note.key === "generalNotes")) {
     noteEntries.push({ heading: "Catatan umum", body: legacyGeneralNotes })
   }
   for (const note of notesSummary.reportNotes) {
-    noteEntries.push({ heading: note.section === "ITEM" ? `Catatan item - ${note.label}` : note.label, body: note.text })
+    noteEntries.push({ heading: note.section === "ITEM" ? `Catatan item - ${note.label}` : note.label, body: note.text, warning: note.tone === "warning" })
   }
   for (const note of notesSummary.reviewerNotes) {
     const decidedAt = note.decidedAt ? ` - ${formatWib(note.decidedAt)}` : ""
@@ -1023,9 +1023,10 @@ export async function generateReportPdfBuffer(data: PdfReportData): Promise<Buff
         page.drawText(line, { x: marginX + 4, y: currentY, size: noteSize, font: fontBold, color: rgb(0.1, 0.14, 0.2) })
         currentY -= noteLineHeight
       }
-      for (const line of wrapPdfText(entry.body, fontRegular, noteSize, noteWidth - 6)) {
+      const bodyFont = entry.warning ? fontBold : fontRegular
+      for (const line of wrapPdfText(entry.body, bodyFont, noteSize, noteWidth - 6)) {
         ensureSectionSpace(noteLineHeight + 2)
-        page.drawText(line, { x: marginX + 10, y: currentY, size: noteSize, font: fontRegular, color: rgb(0.15, 0.2, 0.28) })
+        page.drawText(line, { x: marginX + 10, y: currentY, size: noteSize, font: bodyFont, color: entry.warning ? rgb(0.72, 0.11, 0.09) : rgb(0.15, 0.2, 0.28) })
         currentY -= noteLineHeight
       }
       currentY -= 3

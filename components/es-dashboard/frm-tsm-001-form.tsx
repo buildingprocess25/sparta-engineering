@@ -28,10 +28,13 @@ import {
   SelectTrigger,
   SelectValue,
 } from "@/components/ui/select"
-import type {
-  FrmTsm001Payload,
-  FrmTsm001RunningLog,
-  FrmTsm001AtsTest,
+import {
+  ATS_TRANSFER_MAX_MINUTES,
+  atsTransferExceedsSop,
+  normalizeAtsTransferInput,
+  type FrmTsm001Payload,
+  type FrmTsm001RunningLog,
+  type FrmTsm001AtsTest,
 } from "@/lib/checklists/payload-001"
 import { buildChecklistPhotoWatermarkLines } from "@/lib/checklists/photo-watermark"
 import { cn } from "@/lib/utils"
@@ -101,7 +104,11 @@ export function FrmTsm001Form({
   }))
 
   // ATS Test state
-  const [atsTest, setAtsTest] = React.useState<FrmTsm001AtsTest>(() => initialPayload?.atsTest ?? ({
+  const [atsTest, setAtsTest] = React.useState<FrmTsm001AtsTest>(() => initialPayload?.atsTest ? {
+    ...initialPayload.atsTest,
+    // V14.6J: legacy text ("15 Detik") is converted to numeric minutes for resubmission.
+    transferDurationMinutes: normalizeAtsTransferInput(initialPayload.atsTest.transferDurationMinutes),
+  } : ({
     testDate: new Date().toISOString().split("T")[0],
     systemAtsStatus: "OK",
     voltageBatteryCharge: "",
@@ -177,6 +184,8 @@ export function FrmTsm001Form({
       photos: (prev.photos || []).filter((p) => p.fileId !== fileId),
     }))
   }
+
+  const transferExceedsSop = atsTransferExceedsSop(atsTest.transferDurationMinutes)
 
   function handleSubmit() {
     setErrors([])
@@ -914,19 +923,41 @@ export function FrmTsm001Form({
               <Label className="inline-block leading-normal gap-0 select-text mb-1 block text-xs font-semibold text-[#111111]">
                 Durasi Waktu Perpindahan Beban
               </Label>
-              <Input
-                placeholder="Contoh: 15 Detik / 1 Menit"
-                value={atsTest.transferDurationMinutes}
-                onChange={(e) =>
-                  setAtsTest((prev) => ({
-                    ...prev,
-                    transferDurationMinutes: e.target.value,
-                  }))
-                }
-                className="h-10 border-[#e6e2de] bg-[#fbfbfa] text-xs font-medium"
-              />
+              <div className="relative">
+                <Input
+                  id="ats-transfer-minutes"
+                  inputMode="decimal"
+                  placeholder="Contoh: 0,5"
+                  aria-describedby="ats-transfer-hint"
+                  aria-invalid={transferExceedsSop || undefined}
+                  value={atsTest.transferDurationMinutes}
+                  onChange={(e) =>
+                    setAtsTest((prev) => ({
+                      ...prev,
+                      // Numbers only, one decimal separator (comma or dot).
+                      transferDurationMinutes: e.target.value.replace(/[^\d.,]/g, "").replace(/([.,].*)[.,]/g, "$1"),
+                    }))
+                  }
+                  className={cn(
+                    "h-10 border-[#e6e2de] bg-[#fbfbfa] pr-14 text-xs font-medium tabular-nums",
+                    transferExceedsSop && "border-red-400 focus-visible:ring-red-300",
+                  )}
+                />
+                <span className="pointer-events-none absolute right-3 top-1/2 -translate-y-1/2 text-xs text-[#686868]">menit</span>
+              </div>
+              <p id="ats-transfer-hint" className="mt-1 text-[11px] text-[#686868]">30 detik = 0,5 menit</p>
             </div>
           </div>
+
+          {transferExceedsSop ? (
+            <div role="alert" className="rounded-xl border border-red-200 bg-red-50 p-3 text-xs text-red-800 flex items-start gap-2">
+              <Info className="size-4 shrink-0 text-red-600 mt-0.5" />
+              <span>
+                <strong>Melebihi batas SOP {ATS_TRANSFER_MAX_MINUTES} menit.</strong> Tulis penyebab atau
+                tindak lanjut di catatan. Laporan tetap bisa dikirim dan tanda ini terlihat oleh reviewer.
+              </span>
+            </div>
+          ) : null}
 
           <div className="rounded-xl border border-amber-200 bg-amber-50/70 p-3 text-xs text-amber-900 flex items-start gap-2">
             <Info className="size-4 shrink-0 text-amber-600 mt-0.5" />

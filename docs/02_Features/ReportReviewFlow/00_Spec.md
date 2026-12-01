@@ -287,13 +287,51 @@ Manager mengetahui).
 | Form | Hasil |
 |---|---|
 | TS/016, 022, 028/068, 029, 043, 045, 062, 063, 064; TSM/002, 003, 006, 008, 013 | Item, urutan, dan kategori sama dengan template. |
-| TSM/001 | Log pemantauan + test ATS sesuai; batas SOP 5 menit tampil sebagai catatan (isian durasi teks bebas). |
+| TSM/001 | Log pemantauan + test ATS sesuai. Durasi transfer kini angka menit dengan tanda otomatis bila > 5 menit (V14.6J). |
 | TSM/004 | Template merotasi 2 pasang fasa per bulan; sistem mengukur keenam pasang setiap kali (lebih lengkap). Batas selisih +5%/−10% tampil sebagai catatan. |
-| TSM/007 PLTS | **Kurang 5 item**: "Cek dan pastikan semua system terintegrasi by system", "Cek system PLTS lewat aplikasi berfungsi normal" (bagian 5) dan seluruh bagian "Instalasi Grounding" (3 item). Menunggu persetujuan. |
-| TSM/005 | Template: Panel Listrik, Water Torn/Ground Tank, Water Recycle = 3 bulan sekali; sistem memeriksa semua item tiap bulan. |
-| TS/041 | Ekspor teks template tidak rapi; sub-item Driver card, Inverter, Motor chain transfer sedikit berbeda — perlu dicek dengan dokumen asli. |
-| TS/043, 045 | Template mingguan Minggu 1–5 dengan hour meter (H1) per minggu; sistem memakai Minggu 1–4. |
+| TSM/007 PLTS | 5 item yang kurang sudah ditambahkan (V14.6J). |
+| TSM/005 | Panel Listrik, Water Torn/Ground Tank, Water Recycle mengikuti template (3 bulan sekali) sejak V14.6J. |
+| TS/041 | Dicek langsung dari tabel .docx asli: semua bagian dan sub-item sama dengan sistem. |
+| TS/043, 045 | Kalendar CEKLIST: tanggal 1–28 = Weekly 1–4 + Monthly, tanggal 29–31 = Monthly saja. Bulanan dikerjakan sekalian dengan mingguan (form tetap terpisah); sistem sudah mendukung. |
 | Tanda tangan | Semua template: Dibuat BES → Diperiksa Coord → Disetujui/Diketahui B&M Manager = alur sistem. |
+
+## V14.6J — Kesesuaian Template (PLTS, ATS, Bangunan)
+
+Keputusan 2026-11-30: aplikasi mengikuti template form kertas dan flowchart.
+Tidak ada migration; laporan lama tetap terbaca.
+
+**PLTS (TSM/007)**
+
+- Bagian 5 ditambah `5.C` "Cek dan pastikan semua system terintegrasi by
+  system" dan `5.D` "Cek system PLTS lewat aplikasi berfungsi normal".
+- Bagian baru `8. INSTALASI GROUNDING` (bulanan): `8.A` terminal box
+  grounding, `8.B` grounding semua panel surya, `8.C` grounding semua panel PLTS.
+- Kategori aktif dipilih dari `frequencyBadge`, sama di client dan server.
+- Perbaikan bug: server kini menerima nilai jenis perawatan yang dikirim form
+  (`BULANAN` / `TIGA_BULANAN`) selain format lama (`1_BULANAN`, "1 (SATU)").
+- Revisi laporan lama: item baru muncul dengan nilai awal Baik.
+
+**Test ATS (TSM/001)**
+
+- `atsTest.transferDurationMinutes` tetap string, tetapi isian baru wajib angka
+  menit (desimal boleh, koma atau titik; contoh `0,5` = 30 detik). Kosong tetap
+  diperbolehkan seperti sebelumnya.
+- Batas SOP `ATS_TRANSFER_MAX_MINUTES = 5`. Durasi > 5 menit: peringatan merah
+  di form, laporan tetap bisa dikirim, alur Coord → Manager tidak berubah.
+- Catatan "Durasi Test ATS" (nada peringatan bila melebihi SOP) tampil di panel
+  catatan detail/review dan di PDF.
+- Nilai lama berbentuk teks ("15 Detik", "1 Menit") dibaca dan dikonversi ke
+  menit; saat revisi form mengisi ulang dengan angka hasil konversi.
+
+**Bangunan (TSM/005)**
+
+- `panel_listrik`, `water_torn`, `water_recycle` wajib hanya di bulan
+  Maret, Juni, September, Desember (`periodKey` `YYYY-MM`).
+- Bulan lain: item tampil dengan label "Opsional bulan ini", tanpa nilai awal,
+  tidak dihitung dalam progres wajib; BES tetap boleh mengisinya bila ada temuan.
+  Item opsional yang tidak diisi tidak masuk payload.
+- Server (`validateChecklistCompleteness`) memakai aturan yang sama.
+  `periodKey` yang tidak terbaca → semua item wajib (aman).
 
 ## Roadmap
 
@@ -311,6 +349,7 @@ Manager mengetahui).
 | V14.6G.4 | Laporan pengganti setelah Tolak Permanen (analisis migration) | TODO |
 | V14.6H | Sinkronisasi status, filter, antrean, notifikasi, KPI, PDF | DONE |
 | V14.6I | End-to-end seluruh role | TODO |
+| V14.6J | Kesesuaian template PLTS, ATS, Bangunan | DONE |
 
 ## Verifikasi V14.6A
 
@@ -366,3 +405,11 @@ Manager mengetahui).
 - [x] Data Form 014/065 bertahan saat checklist dikirim ulang (`edit-state.spec.ts`, `checklist-revision.spec.ts`).
 - [x] Repair Tanpa Biaya dihitung Perbaikan Selesai (`report-status-groups.spec.ts`).
 - [ ] Browser: buka revisi tiap form dan pastikan isian & foto tampil (V14.6I).
+
+## Verifikasi V14.6J
+
+- [x] PLTS bulanan mewajibkan 5 item baru; jenis perawatan dari form diterima server (`template-alignment.spec.ts`).
+- [x] Parser durasi ATS (angka, koma, teks lama detik/menit) dan batas 5 menit (`template-alignment.spec.ts`).
+- [x] Catatan durasi ATS bernada peringatan bila > 5 menit (`report-notes.spec.ts`).
+- [x] TSM/005: 3 item opsional di luar Mar/Jun/Sep/Des, wajib di bulan kuartal (`template-alignment.spec.ts`).
+- [ ] Browser: form PLTS, Genset, Bangunan (V14.6I).

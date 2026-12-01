@@ -88,6 +88,9 @@ export const PLTS_CATEGORIES: PLTSCategory[] = [
     items: [
       { id: "5.A", code: "5.A", label: "Cek semua wiring pada panel communication", action: "CH" },
       { id: "5.B", code: "5.B", label: "Cek dan pastikan modem Wifi berfungsi dengan benar", action: "CH" },
+      // V14.6J: two items from the paper template that were missing in the app.
+      { id: "5.C", code: "5.C", label: "Cek dan pastikan semua system terintegrasi by system", action: "CH" },
+      { id: "5.D", code: "5.D", label: "Cek system PLTS lewat aplikasi berfungsi normal", action: "CH" },
     ],
   },
   {
@@ -115,7 +118,32 @@ export const PLTS_CATEGORIES: PLTSCategory[] = [
       { id: "7.C", code: "7.C", label: "Pastikan tray kabel tidak ada yang terbuka dan aman", action: "CH" },
     ],
   },
+  {
+    // V14.6J: monthly grounding section from the paper template.
+    id: "cat-8",
+    title: "8. INSTALASI GROUNDING",
+    subtitle: "Pemeriksaan terminal box dan instalasi grounding PLTS",
+    frequencyBadge: "BULANAN",
+    frequencyTone: "amber",
+    items: [
+      { id: "8.A", code: "8.A", label: "Cek kondisi terminal box grounding", action: "CH" },
+      { id: "8.B", code: "8.B", label: "Cek instalasi grounding pada semua panel surya", action: "CH" },
+      { id: "8.C", code: "8.C", label: "Cek semua instalasi grounding pada semua panel PLTS", action: "CH" },
+    ],
+  },
 ]
+
+/** PLTS categories required for one maintenance type; accepts the form values and legacy labels. */
+export function getPltsCategoriesForType(jenisPerawatan: string | undefined): PLTSCategory[] {
+  const mode = (jenisPerawatan || "").toUpperCase()
+  if (mode === "BULANAN" || mode === "1_BULANAN" || mode.includes("1 (SATU)")) {
+    return PLTS_CATEGORIES.filter((c) => c.frequencyBadge === "BULANAN")
+  }
+  if (mode === "TIGA_BULANAN" || mode === "3_BULANAN" || mode.includes("3 (TIGA)")) {
+    return PLTS_CATEGORIES.filter((c) => c.frequencyBadge === "3 BULANAN")
+  }
+  return []
+}
 
 export const FRM_TSM_007_CONFIG: ChecklistConfig = {
   formCode: "FRM_TSM_007",

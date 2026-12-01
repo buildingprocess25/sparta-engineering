@@ -1,5 +1,6 @@
 import { HYDRANT_CATEGORIES } from "./frm-tsm-006"
-import { PLTS_CATEGORIES } from "./frm-tsm-007"
+import { isTsm005ItemOptional } from "./frm-tsm-005"
+import { getPltsCategoriesForType } from "./frm-tsm-007"
 import type { ChecklistPayload } from "./payload"
 import { getChecklistConfig } from "./registry"
 
@@ -48,13 +49,7 @@ function getExpectedItemIds(payload: ChecklistPayload): {
   }
 
   if (baseCode === "FRM_TSM_007") {
-    const mode = (payload.jenisPerawatan || "").toUpperCase()
-    const cats =
-      mode === "1_BULANAN" || mode.includes("1 (SATU)")
-        ? PLTS_CATEGORIES.filter((c) => c.frequencyBadge === "BULANAN")
-        : mode === "3_BULANAN" || mode.includes("3 (TIGA)")
-          ? PLTS_CATEGORIES.filter((c) => c.frequencyBadge === "3 BULANAN")
-          : []
+    const cats = getPltsCategoriesForType(payload.jenisPerawatan)
     if (cats.length === 0) {
       return {
         validIds,
@@ -65,6 +60,13 @@ function getExpectedItemIds(payload: ChecklistPayload): {
     return {
       validIds,
       requiredIds: cats.flatMap((c) => c.items.map((i) => i.id)),
+    }
+  }
+
+  if (baseCode === "FRM_TSM_005") {
+    return {
+      validIds,
+      requiredIds: config.items.map((item) => item.id).filter((id) => !isTsm005ItemOptional(id, payload.periodKey)),
     }
   }
 

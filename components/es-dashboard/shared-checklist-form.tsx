@@ -58,6 +58,9 @@ export type ChecklistConfig = {
   conditionLabels: Record<ChecklistCondition, string>
   conditionRequiresPhoto: (condition?: ChecklistCondition) => boolean
   allowPartial?: boolean
+  /** V14.6J: items the template does not schedule this period (filled only when there is a finding). */
+  isItemOptional?: (itemId: string, periodKey?: string) => boolean
+  optionalItemHint?: string
 }
 
 export type SharedChecklistFormProps = {
@@ -118,6 +121,7 @@ export function SharedChecklistForm({
 }: SharedChecklistFormProps) {
   const router = useRouter()
   const config = React.useMemo(() => getChecklistConfig(formCode), [formCode])
+  const isOptionalItem = (itemId: string) => Boolean(config?.isItemOptional?.(itemId, periodKey))
   
   const savedItems = new Map<string, ItemState[]>()
   for (const item of initialPayload?.items ?? []) {
@@ -142,7 +146,7 @@ export function SharedChecklistForm({
             notes: "",
             unitNo: "",
             uploading: false,
-            condition: config.allowPartial ? undefined : "BAIK",
+            condition: config.allowPartial || isOptionalItem(item.id) ? undefined : "BAIK",
           },
         ],
       ])
@@ -176,13 +180,15 @@ export function SharedChecklistForm({
         item.label.toLowerCase().includes(normalizedQuery)
       )
     : config.items
-  const evaluatedCount = config.items.filter((item) => {
+  // Optional (unscheduled) items never count toward the required progress.
+  const countedItems = config.allowPartial ? config.items : config.items.filter((item) => !isOptionalItem(item.id))
+  const evaluatedCount = countedItems.filter((item) => {
     const list = items[item.id] || []
     return config.allowPartial
       ? list.some((state) => Boolean(state.condition))
       : list.length > 0 && list.every((state) => Boolean(state.condition))
   }).length
-  const totalCount = config.items.length
+  const totalCount = countedItems.length
   const progressPercentage = Math.round((evaluatedCount / totalCount) * 100)
   
   const validationIssues = (() => {
@@ -245,7 +251,7 @@ export function SharedChecklistForm({
             notes: "",
             unitNo: "",
             uploading: false,
-            condition: config?.allowPartial ? undefined : "BAIK",
+            condition: config?.allowPartial || isOptionalItem(itemId) ? undefined : "BAIK",
           })
         )
         return { ...curr, [itemId]: [...list, ...added] }
@@ -320,7 +326,7 @@ export function SharedChecklistForm({
       periodKey,
       items: config!.items.flatMap((item) => {
         const list = items[item.id] || []
-        const evaluatedList = config!.allowPartial
+        const evaluatedList = config!.allowPartial || isOptionalItem(item.id)
           ? list.filter((state) => Boolean(state.condition))
           : list
 
@@ -510,9 +516,16 @@ export function SharedChecklistForm({
                         <span className="grid size-10 shrink-0 place-items-center rounded-xl bg-[#f5f5f3] text-[#707784]">
                           <item.icon className="size-5" aria-hidden="true" />
                         </span>
-                        <h4 className="text-base font-semibold text-[#111111]">
-                          {item.label}
-                        </h4>
+                        <div className="min-w-0">
+                          <h4 className="text-base font-semibold text-[#111111]">
+                            {item.label}
+                          </h4>
+                          {isOptionalItem(item.id) ? (
+                            <p className="mt-0.5 text-xs text-[#686868]">
+                              {config.optionalItemHint ?? "Opsional bulan ini"}
+                            </p>
+                          ) : null}
+                        </div>
                       </div>
                       <div className="flex items-center gap-6">
                         {/* TOTAL QTY STEPPER */}
@@ -564,9 +577,22 @@ export function SharedChecklistForm({
                                 />
                               </div>
                                 <div>
-                                  <p className="mb-2 text-[11px] font-bold text-[#707784] tracking-wider uppercase">
-                                    KONDISI <span className="text-red-500">*</span>
-                                  </p>
+                                  <div className="mb-2 flex items-center justify-between gap-2">
+                                    <p className="text-[11px] font-bold text-[#707784] tracking-wider uppercase">
+                                      KONDISI {isOptionalItem(item.id) ? null : <span className="text-red-500">*</span>}
+                                    </p>
+                                    {isOptionalItem(item.id) && state.condition ? (
+                                      <Button
+                                        variant="link"
+                                        size="sm"
+                                        type="button"
+                                        onClick={() => updateItem(item.id, index, { condition: undefined, photos: [], notes: "", handler: undefined, repairForm: undefined })}
+                                        className="h-auto p-0 text-[11px] text-[#686868]"
+                                      >
+                                        Kosongkan
+                                      </Button>
+                                    ) : null}
+                                  </div>
                                   <Select
                                     value={state.condition || ""}
                                     onValueChange={(val) => {

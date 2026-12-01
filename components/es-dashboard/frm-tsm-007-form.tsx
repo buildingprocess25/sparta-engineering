@@ -62,6 +62,7 @@ export type FrmTsm007FormProps = {
 import {
   type PLTSCategory,
   PLTS_CATEGORIES,
+  getPltsCategoriesForType,
 } from "@/lib/checklists/frm-tsm-007"
 import { Label } from "@/components/ui/label"
 import { Textarea } from "@/components/ui/textarea"
@@ -113,10 +114,7 @@ export function FrmTsm007Form({
   const [isPending, startTransition] = React.useTransition()
 
   const activeCategories = React.useMemo(() => {
-    if (!jenisPerawatan) return []
-    if (jenisPerawatan === "BULANAN") return PLTS_CATEGORIES.filter((c) => ["cat-1","cat-2","cat-3","cat-4","cat-5"].includes(c.id))
-    if (jenisPerawatan === "TIGA_BULANAN") return PLTS_CATEGORIES.filter((c) => ["cat-6","cat-7"].includes(c.id))
-    return []
+    return getPltsCategoriesForType(jenisPerawatan || undefined)
   }, [jenisPerawatan])
 
   const activeItems = React.useMemo(() => activeCategories.flatMap((c) => c.items), [activeCategories])
@@ -266,7 +264,7 @@ export function FrmTsm007Form({
         {jenisPerawatan === "BULANAN" && (
           <div className="mt-4 rounded-xl border border-orange-200/70 bg-orange-50/40 p-3.5">
             <div className="flex items-center gap-2 font-bold text-[#111111] text-xs"><Calendar className="size-4 text-[#ff8a2a]" /><span>Pemeriksaan 1 Bulanan</span></div>
-            <p className="mt-1 text-[11px] text-[#666]">Mencakup: Panel Surya Atap, Panel DC Protection, Panel Inverter, Panel Combiner, Panel Communication &amp; Modem Wi-Fi (Kategori 1–5).</p>
+            <p className="mt-1 text-[11px] text-[#666]">Mencakup: Panel Surya Atap, Panel DC Protection, Panel Inverter, Panel Combiner, Panel Communication &amp; Modem Wi-Fi, Instalasi Grounding (Kategori 1–5 dan 8).</p>
           </div>
         )}
         {jenisPerawatan === "TIGA_BULANAN" && (

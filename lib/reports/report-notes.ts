@@ -1,5 +1,10 @@
 import { asPayloadRecord, FORM_014, FORM_065, getReportItems } from "./checklist-follow-up"
-import { isFrmTsm001Payload } from "@/lib/checklists/payload-001"
+import {
+  ATS_TRANSFER_MAX_MINUTES,
+  formatAtsMinutes,
+  isFrmTsm001Payload,
+  parseAtsTransferMinutes,
+} from "@/lib/checklists/payload-001"
 import { normalizeApprovalHistory } from "./report-display"
 
 export type ReportNoteSection = "ADMIN" | "ITEM" | "FOLLOW_UP"
@@ -9,6 +14,8 @@ export type ReportNote = {
   section: ReportNoteSection
   label: string
   text: string
+  /** "warning" marks a value outside the SOP limit (e.g. ATS transfer > 5 minutes). */
+  tone?: "warning"
 }
 
 export type ReviewerNote = {
@@ -57,6 +64,17 @@ export function extractReportNotes(payload: unknown): ReportNote[] {
   add("generalNotes", "ADMIN", "Catatan umum", data.generalNotes)
   if (isFrmTsm001Payload(payload)) {
     add("catatanKeterangan", "ADMIN", "Catatan / keterangan genset", data.catatanKeterangan)
+    const minutes = parseAtsTransferMinutes(payload.atsTest.transferDurationMinutes)
+    if (minutes !== null) {
+      const exceeds = minutes > ATS_TRANSFER_MAX_MINUTES
+      notes.push({
+        key: "atsTransferDuration",
+        section: "ADMIN",
+        label: "Durasi Test ATS (PLN ke Genset)",
+        text: `${formatAtsMinutes(minutes)} menit — ${exceeds ? "MELEBIHI" : "sesuai"} batas SOP ${ATS_TRANSFER_MAX_MINUTES} menit`,
+        ...(exceeds ? { tone: "warning" as const } : {}),
+      })
+    }
   }
   if (typeof data.formCode === "string" && data.formCode.replace(/_REPAIR$/, "") === "FRM_TSM_004") {
     add("keterangan", "ADMIN", "Keterangan pengukuran panel", data.keterangan)

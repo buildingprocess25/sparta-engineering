@@ -60,9 +60,12 @@ export function ReportNotesPanel({
               <h4 className="text-xs font-semibold text-foreground">{SECTION_TITLES[section]}</h4>
               <ul className="flex flex-col gap-2">
                 {notes.map((note) => (
-                  <li key={note.key} className="rounded-lg border bg-muted/40 p-3">
+                  <li
+                    key={note.key}
+                    className={note.tone === "warning" ? "rounded-lg border border-destructive/40 bg-destructive/10 p-3" : "rounded-lg border bg-muted/40 p-3"}
+                  >
                     <p className="text-[11px] font-medium text-muted-foreground">{note.label}</p>
-                    <p className="mt-1 whitespace-pre-wrap break-words text-xs text-foreground">{note.text}</p>
+                    <p className={note.tone === "warning" ? "mt-1 whitespace-pre-wrap break-words text-xs font-semibold text-destructive" : "mt-1 whitespace-pre-wrap break-words text-xs text-foreground"}>{note.text}</p>
                   </li>
                 ))}
               </ul>

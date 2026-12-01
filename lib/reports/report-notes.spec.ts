@@ -29,6 +29,20 @@ test("extracts genset catatanKeterangan and ATS notes for FRM_TSM_001", () => {
   assert.deepEqual(notes.map((n) => n.text), ["Solar tersisa 40%", "ATS lambat 2 detik"])
 })
 
+test("V14.6J ATS transfer duration becomes a note, flagged when over the 5-minute SOP", () => {
+  const genset = (transferDurationMinutes: string) => ({
+    formCode: "FRM_TSM_001", formName: "Genset", areaCode: "WH", period: "MONTHLY", periodKey: "2026-11",
+    branch: "HO", merk: "X", kva: "100", bulan: "11", runningLog: {}, catatanKeterangan: "",
+    atsTest: { systemAtsStatus: "OK", voltageBatteryCharge: "", voltageBatteryLoadStart: "", transferDurationMinutes },
+  })
+  const slow = extractReportNotes(genset("7")).find((n) => n.key === "atsTransferDuration")
+  assert.equal(slow?.tone, "warning")
+  assert.match(slow?.text ?? "", /7 menit — MELEBIHI batas SOP 5 menit/)
+  const fast = extractReportNotes(genset("15 Detik")).find((n) => n.key === "atsTransferDuration")
+  assert.equal(fast?.tone, undefined)
+  assert.match(fast?.text ?? "", /0,25 menit — sesuai/)
+})
+
 test("extracts keterangan only for FRM_TSM_004", () => {
   assert.equal(extractReportNotes({ formCode: "FRM_TSM_004", panels: [], keterangan: "Panel 2 panas" })[0]?.text, "Panel 2 panas")
   assert.equal(extractReportNotes({ formCode: "FRM_TS_016", keterangan: "abaikan" }).length, 0)
