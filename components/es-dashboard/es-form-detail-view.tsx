@@ -68,6 +68,7 @@ import { RevisionHistory } from "@/components/reports/checklist-revision-history
 import { ReportNotesPanel } from "@/components/reports/report-notes-panel"
 import { extractReportNotesSummary } from "@/lib/reports/report-notes"
 import { executeReportSparePartAction } from "@/app/dashboard/reports/actions"
+import { startActionToast } from "@/lib/ui/action-toast"
 
 function formatIndoWib(dateInput?: string | null): string {
   if (!dateInput) return "-"
@@ -184,10 +185,20 @@ export function EsFormDetailView({
     [report.updatedAt],
   )
 
+  // V14.6K: progress notification text per execution step.
+  const EXECUTION_LOADING_MESSAGES = {
+    PROCESS_PJU: "Mencatat proses PJU Online…",
+    PROCESS_PB: "Mencatat proses PB…",
+    PICKUP_STOCK: "Mencatat pengambilan stock barang…",
+    START_WORK: "Memulai pekerjaan…",
+    FINISH_WORK: "Menyimpan penyelesaian pekerjaan…",
+  } as const
+
   function handleExecuteAction(
     action: "PROCESS_PJU" | "PROCESS_PB" | "PICKUP_STOCK" | "START_WORK" | "FINISH_WORK",
   ) {
     startExecution(async () => {
+      const notice = startActionToast(EXECUTION_LOADING_MESSAGES[action])
       try {
         const result = await executeReportSparePartAction(
           report.id,
@@ -197,14 +208,17 @@ export function EsFormDetailView({
           execReferenceNo.trim() ? { referenceNo: execReferenceNo.trim() } : undefined,
         )
         if (!result.success) {
+          notice.error(result.error || "Gagal memproses aksi pelaksanaan.")
           setExecutionFeedback({ message: result.error || "Gagal memproses aksi pelaksanaan.", isError: true })
           return
         }
+        notice.success(result.message || "Aksi berhasil diproses.")
         setExecReferenceNo("")
         setExecNotes("")
         setExecutionFeedback({ message: result.message || "Aksi berhasil diproses.", isError: false })
         router.refresh()
       } catch {
+        notice.error("Gagal memproses aksi pelaksanaan. Periksa koneksi lalu coba lagi.")
         setExecutionFeedback({ message: "Gagal memproses aksi pelaksanaan.", isError: true })
       }
     })

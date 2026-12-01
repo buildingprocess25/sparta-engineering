@@ -68,6 +68,7 @@ import { cn } from "@/lib/utils"
 import { Label } from "@/components/ui/label"
 import { Textarea } from "@/components/ui/textarea"
 import { Table, TableHeader, TableRow, TableHead, TableBody, TableCell } from "@/components/ui/table"
+import { CHECKLIST_SUBMIT_MESSAGES, startActionToast } from "@/lib/ui/action-toast"
 
 export type FrmTs028FormProps = {
   reportCode: string
@@ -448,9 +449,11 @@ export function FrmTs028Form({
       return
     }
 
+    const notice = startActionToast(CHECKLIST_SUBMIT_MESSAGES.loading)
     try {
       const res = await submitAction({ reportCode, payload })
       if (!res.ok) {
+        notice.errors(res.errors)
         setIsSubmitting(false)
         setSubmitError(
           Array.isArray(res.errors)
@@ -460,12 +463,14 @@ export function FrmTs028Form({
         return
       }
 
+      notice.success(CHECKLIST_SUBMIT_MESSAGES.success)
       if (onSuccess) {
         onSuccess({ isSafe: res.isSafe ?? true })
       } else {
         window.location.assign(`/dashboard/reports/${reportCode}/follow-up`)
       }
     } catch (err: unknown) {
+      notice.error(CHECKLIST_SUBMIT_MESSAGES.error)
       setIsSubmitting(false)
       setSubmitError(err instanceof Error && err.message ? err.message : "Terjadi kesalahan saat menyimpan checklist.")
     }

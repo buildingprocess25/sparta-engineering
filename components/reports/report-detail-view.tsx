@@ -92,6 +92,7 @@ import {
 } from "@/components/ui/alert-dialog"
 import { Alert, AlertDescription } from "@/components/ui/alert"
 import { RevisionHistory } from "@/components/reports/checklist-revision-history"
+import { startActionToast } from "@/lib/ui/action-toast"
 
 export interface ReportDetailViewProps {
   report: {
@@ -351,10 +352,20 @@ export function ReportDetailView({
     [report.updatedAt],
   )
 
+  // V14.6K: progress notification text per action.
+  const REVIEW_EXECUTION_MESSAGES = {
+    PROCESS_PJU: "Mencatat proses PJU Online…",
+    PROCESS_PB: "Mencatat proses PB…",
+    PICKUP_STOCK: "Mencatat pengambilan stock barang…",
+    START_WORK: "Memulai pekerjaan…",
+    FINISH_WORK: "Menyimpan penyelesaian pekerjaan…",
+  } as const
+
   function handleExecuteAction(
     action: "PROCESS_PJU" | "PROCESS_PB" | "PICKUP_STOCK" | "START_WORK" | "FINISH_WORK",
   ) {
     startExecution(async () => {
+      const notice = startActionToast(REVIEW_EXECUTION_MESSAGES[action])
       try {
         const result = await executeReportSparePartAction(
           report.id,
@@ -364,14 +375,17 @@ export function ReportDetailView({
           execReferenceNo.trim() ? { referenceNo: execReferenceNo.trim() } : undefined,
         )
         if (!result.success) {
+          notice.error(result.error || "Gagal memproses pelaksanaan pekerjaan.")
           setExecutionFeedback({ message: result.error || "Gagal memproses pelaksanaan pekerjaan.", isError: true })
           return
         }
+        notice.success(result.message || "Aksi berhasil diproses.")
         setExecReferenceNo("")
         setExecNotes("")
         setExecutionFeedback({ message: result.message || "Aksi berhasil diproses.", isError: false })
         router.refresh()
       } catch {
+        notice.error("Gagal memproses pelaksanaan pekerjaan. Periksa koneksi lalu coba lagi.")
         setExecutionFeedback({ message: "Gagal memproses pelaksanaan pekerjaan.", isError: true })
       }
     })
@@ -532,17 +546,21 @@ export function ReportDetailView({
     setIsGeneratingPdf(true)
     setPdfSuccessMessage(null)
     setPdfErrorMessage(null)
+    const notice = startActionToast("Membuat ulang PDF dan menyinkronkan ke Google Drive…")
     try {
       const res = await triggerReportPdfUploadAction(report.reportCode)
       if (res.ok) {
+        notice.success("PDF diperbarui dan tersinkron ke Google Drive.")
         setPdfSuccessMessage("Dokumen PDF berhasil diperbarui dan disinkronkan ke Google Drive!")
         if (res.pdfDriveUrl) {
           setCurrentPdfUrl(res.pdfDriveUrl)
         }
       } else {
+        notice.error(res.error || "Gagal memperbarui dokumen PDF.")
         setPdfErrorMessage(res.error || "Gagal memperbarui dokumen PDF.")
       }
     } catch {
+      notice.error("Terjadi kesalahan jaringan saat memperbarui PDF.")
       setPdfErrorMessage("Terjadi kesalahan jaringan saat memperbarui PDF.")
     } finally {
       setIsGeneratingPdf(false)
@@ -556,6 +574,12 @@ export function ReportDetailView({
     setReviewFeedback(null)
   }
 
+  const REVIEW_DECISION_LOADING: Record<string, string> = {
+    approve: "Memproses persetujuan laporan…",
+    reject_revision: "Mengirim permintaan revisi…",
+    reject: "Memproses penolakan permanen…",
+  }
+
   function confirmReviewDecision() {
     if (!reviewDecision || isReviewPending) return
     const decision = reviewDecision
@@ -567,11 +591,13 @@ export function ReportDetailView({
     }
 
     startReview(async () => {
+      const notice = startActionToast(REVIEW_DECISION_LOADING[decision] ?? "Memproses keputusan…")
       try {
         const result = await reviewReportDecision(report.id, decision, notes, report.updatedAt, {
           requiresFieldWork: decision === "reject_revision" && reviewRequiresFieldWork,
         })
         if (!result.success) {
+          notice.error(result.error || "Keputusan review gagal disimpan.")
           setReviewFeedback({
             message: result.error || "Keputusan review gagal disimpan.",
             isError: true,
@@ -579,10 +605,12 @@ export function ReportDetailView({
           return
         }
 
+        notice.success(result.message || "Keputusan tersimpan.")
         setReviewDecision(null)
         setReviewFeedback({ message: result.message, isError: false })
         router.refresh()
       } catch {
+        notice.error("Keputusan review belum bisa disimpan. Muat ulang laporan sebelum mencoba lagi.")
         setReviewFeedback({
           message: "Keputusan review belum bisa disimpan. Muat ulang laporan sebelum mencoba lagi.",
           isError: true,

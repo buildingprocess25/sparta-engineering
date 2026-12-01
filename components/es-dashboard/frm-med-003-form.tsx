@@ -23,9 +23,9 @@ import {
   SelectTrigger,
 } from "@/components/ui/select"
 import { cn } from "@/lib/utils"
-import { toast } from "sonner"
 import { resubmitWorkPermitAction, submitWorkPermitAction } from "@/lib/actions/work-permit"
 import { getWorkPermitPeriod } from "@/lib/work-permits/active-period"
+import { lastDayOfWorkPermitPeriod } from "@/lib/work-permits/date-range"
 import {
   getNextWorkPermitPeriod,
   getWorkPermitCalendarDate,
@@ -38,6 +38,7 @@ import { Input } from "@/components/ui/input"
 import { SpartaDatePicker } from "@/components/ui/sparta-date-picker"
 import { SpartaTimePicker } from "@/components/ui/sparta-time-picker"
 import { Textarea } from "@/components/ui/textarea"
+import { startActionToast } from "@/lib/ui/action-toast"
 
 export type WorkPermitFullData = {
   id: string
@@ -203,14 +204,17 @@ export function FrmMed003Form({
     return today
   })
 
-  // Tanggal selesai pekerjaan (izin lama tanpa tanggal selesai = satu hari)
+  // Tanggal selesai: tersimpan → dipakai; izin lama tanpa tanggal selesai = satu hari;
+  // pengajuan baru = hari terakhir bulan periode (izin berlaku satu bulan kalender).
   const [tanggalSelesai, setTanggalSelesai] = React.useState(() => {
-    if (initialData?.workEndDate) {
+    const showsSavedPermit = isReadOnly || Boolean(revision)
+    if (showsSavedPermit && initialData?.workEndDate) {
       try {
         return new Date(initialData.workEndDate).toISOString().split("T")[0]
       } catch {}
     }
-    return tanggal
+    if (showsSavedPermit && initialData?.workDate) return tanggal
+    return lastDayOfWorkPermitPeriod(targetPeriod) || tanggal
   })
   const changeTanggalMulai = (value: string) => {
     setTanggal(value)
@@ -378,15 +382,26 @@ export function FrmMed003Form({
       fireProtection: { items: fireProtectionItems, lainnya: fireLainnya },
       catatanPasca,
     }
-    const result = revision
-      ? await resubmitWorkPermitAction(revision.id, revision.version, input)
-      : await submitWorkPermitAction(input)
-    if (!result.ok) {
-      toast.error(result.error || "Izin kerja belum dapat disimpan.")
+    // V14.6K: one progress notification from "loading" to success/error.
+    const notice = startActionToast(revision ? "Mengirim ulang izin kerja…" : "Menyimpan izin kerja…")
+    let result: Awaited<ReturnType<typeof submitWorkPermitAction>>
+    try {
+      result = revision
+        ? await resubmitWorkPermitAction(revision.id, revision.version, input)
+        : await submitWorkPermitAction(input)
+    } catch {
+      notice.error("Izin kerja belum tersimpan. Periksa koneksi lalu coba lagi.")
       setIsSubmitting(false)
       return
     }
-    if (revision) toast.success("Revisi izin kerja dikirim. Persetujuan dimulai lagi dari Manager.")
+    if (!result.ok) {
+      notice.error(result.error || "Izin kerja belum dapat disimpan.")
+      setIsSubmitting(false)
+      return
+    }
+    notice.success(revision
+      ? "Revisi izin kerja dikirim. Persetujuan dimulai lagi dari Manager."
+      : "Izin kerja tersimpan dan menunggu persetujuan Manager.")
 
     // Also sync permit to sessionStorage for immediate client availability
     const permitData = {
@@ -589,7 +604,7 @@ export function FrmMed003Form({
                 onClick={() => {
                   setTargetPeriod(currentPeriod)
                   setTanggal(today)
-                  setTanggalSelesai(today)
+                  setTanggalSelesai(lastDayOfWorkPermitPeriod(currentPeriod))
                 }}
                 className={["inline-block h-auto shrink gap-0 whitespace-normal rounded-none border-0 bg-transparent p-0 font-normal text-inherit shadow-none hover:bg-transparent hover:text-inherit", cn(
                   "rounded-lg px-2.5 py-1 text-xs font-bold transition-all border cursor-pointer",
@@ -612,7 +627,7 @@ export function FrmMed003Form({
                 onClick={() => {
                   setTargetPeriod(nextPeriod)
                   setTanggal(`${nextPeriod}-01`)
-                  setTanggalSelesai(`${nextPeriod}-01`)
+                  setTanggalSelesai(lastDayOfWorkPermitPeriod(nextPeriod))
                 }}
                 className={["inline-block h-auto shrink gap-0 whitespace-normal rounded-none border-0 bg-transparent p-0 font-normal text-inherit shadow-none hover:bg-transparent hover:text-inherit", cn(
                   "rounded-lg px-2.5 py-1 text-xs font-bold transition-all border cursor-pointer",

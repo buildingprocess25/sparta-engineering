@@ -30,6 +30,7 @@ import {
   type CompletionEvidenceType,
   type EvidencePhoto,
 } from "@/lib/reports/completion-evidence"
+import { startActionToast } from "@/lib/ui/action-toast"
 
 export type CompletionEvidencePanelProps = {
   reportId: string
@@ -311,6 +312,7 @@ export function CompletionEvidencePanel({
     setErrors([])
     finishLock.current = true
     startTransition(async () => {
+      const notice = startActionToast("Menyimpan bukti penyelesaian pekerjaan…")
       try {
         const result = await executeReportSparePartAction(
           reportId,
@@ -320,11 +322,14 @@ export function CompletionEvidencePanel({
           { completionEvidence: check.normalized },
         )
         if (!result.success) {
+          notice.error(result.error || "Gagal menyelesaikan pekerjaan.")
           setErrors([result.error || "Gagal menyelesaikan pekerjaan."])
           return
         }
+        notice.success("Pekerjaan selesai. Bukti penyelesaian tersimpan.")
         onSuccess()
       } catch {
+        notice.error("Terjadi kesalahan saat menyimpan bukti penyelesaian pekerjaan.")
         setErrors(["Terjadi kesalahan saat menyimpan bukti penyelesaian pekerjaan."])
       } finally {
         finishLock.current = false

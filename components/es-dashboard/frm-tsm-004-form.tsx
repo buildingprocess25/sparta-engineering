@@ -20,6 +20,7 @@ import type {
 import { FRM_TSM_004_PANELS } from "@/lib/checklists/frm-tsm-004"
 import { Label } from "@/components/ui/label"
 import { Textarea } from "@/components/ui/textarea"
+import { CHECKLIST_SUBMIT_MESSAGES, startActionToast } from "@/lib/ui/action-toast"
 
 type FrmTsm004FormProps = {
   reportCode: string
@@ -94,14 +95,18 @@ export function FrmTsm004Form({
     }
 
     startTransition(async () => {
+      const notice = startActionToast(CHECKLIST_SUBMIT_MESSAGES.loading)
       try {
         const result = await submitAction({ reportCode, payload })
         if (!result.ok) {
+          notice.errors(result.errors)
           setErrorMsg(result.errors?.[0] ?? "Gagal menyimpan laporan.")
           return
         }
+        notice.success(CHECKLIST_SUBMIT_MESSAGES.success)
         router.push(`/dashboard/reports/${reportCode}/follow-up`)
       } catch {
+        notice.error(CHECKLIST_SUBMIT_MESSAGES.error)
         setErrorMsg("Terjadi kesalahan sistem saat menyimpan laporan.")
       }
     })

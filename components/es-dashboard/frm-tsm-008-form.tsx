@@ -50,6 +50,7 @@ import { validateChecklistPayload } from "@/lib/checklists/payload"
 import { buildChecklistPhotoWatermarkLines } from "@/lib/checklists/photo-watermark"
 import { cn } from "@/lib/utils"
 import { Label } from "@/components/ui/label"
+import { CHECKLIST_SUBMIT_MESSAGES, startActionToast } from "@/lib/ui/action-toast"
 
 export type FrmTsm008FormProps = {
   reportCode: string
@@ -411,9 +412,11 @@ export function FrmTsm008Form({
     }
 
     startTransition(async () => {
+      const notice = startActionToast(CHECKLIST_SUBMIT_MESSAGES.loading)
       try {
         const result = await submitAction({ reportCode, payload })
         if (!result.ok) {
+          notice.errors(result.errors)
           setErrors(result.errors)
           return
         }
@@ -424,8 +427,10 @@ export function FrmTsm008Form({
             item.repairForm === "SAT/FRM/TS/065_REV:00_161020"
         )
 
+        notice.success(CHECKLIST_SUBMIT_MESSAGES.success)
         window.location.assign(`/dashboard/reports/${reportCode}/follow-up`)
       } catch (err) {
+        notice.error(CHECKLIST_SUBMIT_MESSAGES.error)
         setErrors([
           err instanceof Error
             ? err.message

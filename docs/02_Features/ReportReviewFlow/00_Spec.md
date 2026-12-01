@@ -333,6 +333,30 @@ Tidak ada migration; laporan lama tetap terbaca.
 - Server (`validateChecklistCompleteness`) memakai aturan yang sama.
   `periodKey` yang tidak terbaca → semua item wajib (aman).
 
+## V14.6K — Notifikasi Proses Tindakan
+
+Keputusan 2026-12-01: semua tindakan penting memakai pola notifikasi yang sama
+dengan antrean izin kerja Manager (Sonner global di `app/layout.tsx`), melalui
+`startActionToast` (`lib/ui/action-toast.ts`). Satu notifikasi berpindah dari
+**proses** → **berhasil** atau **gagal**, sehingga hasil terlihat di posisi layar
+mana pun. Tombol tetap nonaktif dengan teks "Menyimpan…" (cegah kirim ganda);
+kotak error di form tetap ada.
+
+| Tindakan | Pesan proses |
+|---|---|
+| BES simpan / kirim ulang izin kerja | Menyimpan izin kerja… / Mengirim ulang izin kerja… |
+| BES kirim checklist (20 form) | Mengirim laporan checklist… Mohon tunggu, PDF sedang dibuat. |
+| BES simpan Form 014/065 | Menyimpan form tindak lanjut… |
+| BES PJU / PB / ambil stok / mulai / selesai | Mencatat proses PJU Online… dst. |
+| BES bukti penyelesaian | Menyimpan bukti penyelesaian pekerjaan… |
+| Reviewer approve / revisi / tolak laporan (detail & modal) | Memproses persetujuan… / Mengirim permintaan revisi… / Memproses penolakan permanen… |
+| P2K3/Sekretaris keputusan lewat tautan | sama seperti reviewer izin |
+| Sinkron ulang PDF | Membuat ulang PDF dan menyinkronkan ke Google Drive… |
+
+Notifikasi proses baru dibuat setelah validasi di perangkat lolos (tidak
+tertinggal bila validasi gagal). Modal review Manager menutup notifikasi proses
+dan memakai pesan hasil miliknya sendiri. Tidak ada perubahan server atau data.
+
 ## Roadmap
 
 | Tahap | Pekerjaan | Status |
@@ -350,6 +374,7 @@ Tidak ada migration; laporan lama tetap terbaca.
 | V14.6H | Sinkronisasi status, filter, antrean, notifikasi, KPI, PDF | DONE |
 | V14.6I | End-to-end seluruh role | TODO |
 | V14.6J | Kesesuaian template PLTS, ATS, Bangunan | DONE |
+| V14.6K | Notifikasi proses seragam untuk semua tindakan penting | DONE |
 
 ## Verifikasi V14.6A
 

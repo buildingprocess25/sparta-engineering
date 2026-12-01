@@ -66,6 +66,7 @@ import {
 } from "@/lib/checklists/frm-tsm-007"
 import { Label } from "@/components/ui/label"
 import { Textarea } from "@/components/ui/textarea"
+import { CHECKLIST_SUBMIT_MESSAGES, startActionToast } from "@/lib/ui/action-toast"
 
 export { type PLTSCategory, PLTS_CATEGORIES }
 
@@ -203,11 +204,16 @@ export function FrmTsm007Form({
     const validation = validateChecklistPayload(payload)
     if (!validation.valid) { setErrors(validation.errors); return }
     startTransition(async () => {
+      const notice = startActionToast(CHECKLIST_SUBMIT_MESSAGES.loading)
       try {
         const result = await submitAction({ reportCode, payload })
-        if (!result.ok) { setErrors(result.errors); return }
+        if (!result.ok) { notice.errors(result.errors); setErrors(result.errors); return }
+        notice.success(CHECKLIST_SUBMIT_MESSAGES.success)
         window.location.assign(`/dashboard/reports/${reportCode}/follow-up`)
-      } catch (err) { setErrors([err instanceof Error ? err.message : "Terjadi kesalahan saat submit."]) }
+      } catch (err) {
+        notice.error(CHECKLIST_SUBMIT_MESSAGES.error)
+        setErrors([err instanceof Error ? err.message : "Terjadi kesalahan saat submit."])
+      }
     })
   }
 

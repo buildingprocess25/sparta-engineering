@@ -49,6 +49,7 @@ import { extractReportNotesSummary } from "@/lib/reports/report-notes"
 import { ReportNotesPanel } from "@/components/reports/report-notes-panel"
 import { RevisionFieldWorkOption } from "@/components/reports/revision-field-work-option"
 import { REVIEW_DECISION_COPY } from "@/lib/reports/review-decision-copy"
+import { startActionToast } from "@/lib/ui/action-toast"
 
 interface ReportReviewModalProps {
   report: RealReportItem | null
@@ -137,17 +138,23 @@ function ReportReviewSession({
     if (activeDialog === "REVISION") decision = "reject_revision"
     if (activeDialog === "REJECT") decision = "reject"
 
+    // V14.6K: progress notification while the server records the decision; the modal shows the result.
+    const notice = startActionToast(
+      decision === "approve" ? "Memproses persetujuan laporan…" : decision === "reject_revision" ? "Mengirim permintaan revisi…" : "Memproses penolakan permanen…",
+    )
     let res
     try {
       res = await reviewReportDecision(report.id, decision, decisionNotes.trim(), new Date(report.updatedAt).toISOString(), {
         requiresFieldWork: decision === "reject_revision" && requiresFieldWork,
       })
     } catch {
+      notice.dismiss()
       decisionLock.current = false
       setIsSubmitting(false)
       setFeedbackToast({ text: "Keputusan belum dapat dikonfirmasi. Muat ulang laporan sebelum mencoba kembali.", error: true })
       return
     }
+    notice.dismiss()
     setIsSubmitting(false)
 
     if (res.error) {

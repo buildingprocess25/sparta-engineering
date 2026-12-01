@@ -48,6 +48,7 @@ import { getScheduledChecklistWeek } from "@/lib/date-utils"
 import { cn } from "@/lib/utils"
 import { Label } from "@/components/ui/label"
 import { Textarea } from "@/components/ui/textarea"
+import { CHECKLIST_SUBMIT_MESSAGES, startActionToast } from "@/lib/ui/action-toast"
 
 export type FrmTs045FormProps = {
   reportCode: string
@@ -281,6 +282,7 @@ export function FrmTs045Form({
     setIsSubmitting(true)
     setSubmitErrors([])
 
+    let notice: ReturnType<typeof startActionToast> | undefined
     try {
       const payloadItems = ALL_PALLET_MOVER_WEEKLY_ITEMS.filter((item) => {
         if (isRepairMode) return itemsState[item.id]?.condition === "RUSAK"
@@ -325,8 +327,11 @@ export function FrmTs045Form({
         return
       }
 
+      notice = startActionToast(CHECKLIST_SUBMIT_MESSAGES.loading)
+
       const res = await submitAction({ reportCode, payload })
       if (!res.ok) {
+        notice?.errors(res.errors)
         setSubmitErrors(res.errors)
         setIsSubmitting(false)
         return
@@ -338,8 +343,10 @@ export function FrmTs045Form({
           item.repairForm === "SAT/FRM/TS/065_REV:00_161020",
       )
 
+      notice?.success(CHECKLIST_SUBMIT_MESSAGES.success)
       router.push(`/dashboard/reports/${reportCode}/follow-up`)
     } catch (err) {
+      notice?.error(CHECKLIST_SUBMIT_MESSAGES.error)
       console.error(err)
       setSubmitErrors(["Terjadi kesalahan sistem saat menyimpan checklist."])
       setIsSubmitting(false)

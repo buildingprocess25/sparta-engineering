@@ -62,6 +62,7 @@ import { buildChecklistPhotoWatermarkLines } from "@/lib/checklists/photo-waterm
 import { cn } from "@/lib/utils"
 import { Label } from "@/components/ui/label"
 import { Textarea } from "@/components/ui/textarea"
+import { CHECKLIST_SUBMIT_MESSAGES, startActionToast } from "@/lib/ui/action-toast"
 
 export type FrmTsm013FormProps = {
   reportCode: string
@@ -327,6 +328,7 @@ export function FrmTsm013Form({
 
     setSubmitting(true)
 
+    let notice: ReturnType<typeof startActionToast> | undefined
     try {
       const payloadItems = WATER_RECYCLE_ALL_ITEMS.map((it) => {
         const state = items[it.id] || { photos: [], notes: "", uploading: false }
@@ -375,12 +377,15 @@ export function FrmTsm013Form({
         return
       }
 
+      notice = startActionToast(CHECKLIST_SUBMIT_MESSAGES.loading)
+
       const result = await submitAction({
         reportCode,
         payload,
       })
 
       if (!result.ok) {
+        notice?.errors(result.errors)
         setErrors(result.errors || ["Terjadi kesalahan saat menyimpan formulir."])
         setSubmitting(false)
         return
@@ -393,8 +398,10 @@ export function FrmTsm013Form({
           item.repairForm === "SAT/FRM/TS/065_REV:00_161020"
       )
 
+      notice?.success(CHECKLIST_SUBMIT_MESSAGES.success)
       window.location.assign(`/dashboard/reports/${reportCode}/follow-up`)
     } catch (err: unknown) {
+      notice?.error(CHECKLIST_SUBMIT_MESSAGES.error)
       const msg = err instanceof Error ? err.message : "Gagal mengirim laporan checklist."
       setErrors([msg])
       setSubmitting(false)

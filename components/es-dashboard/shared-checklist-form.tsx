@@ -43,6 +43,7 @@ import {
 import { validateChecklistPayload } from "@/lib/checklists/payload"
 import { buildChecklistPhotoWatermarkLines } from "@/lib/checklists/photo-watermark"
 import { cn } from "@/lib/utils"
+import { CHECKLIST_SUBMIT_MESSAGES, startActionToast } from "@/lib/ui/action-toast"
 
 export type ChecklistItemConfig = {
   id: string
@@ -367,14 +368,18 @@ export function SharedChecklistForm({
     }
 
     startTransition(async () => {
+      const notice = startActionToast(CHECKLIST_SUBMIT_MESSAGES.loading)
       try {
         const result = await submitAction({ reportCode, payload })
         if (!result.ok) {
+          notice.errors(result.errors)
           setErrors(result.errors)
           return
         }
+        notice.success(CHECKLIST_SUBMIT_MESSAGES.success)
         window.location.assign(`/dashboard/reports/${reportCode}/follow-up`)
       } catch (error) {
+        notice.error(CHECKLIST_SUBMIT_MESSAGES.error)
         setErrors([error instanceof Error ? error.message : "Terjadi kesalahan. Coba lagi."])
       }
     })

@@ -33,6 +33,7 @@ import {
 } from "@/components/ui/select"
 import { ReportCompletionSuccess } from "@/components/es-dashboard/report-completion-success"
 import { buildInitialForm065State, type Form065PrefillInput } from "@/lib/reports/follow-up-prefill"
+import { startActionToast } from "@/lib/ui/action-toast"
 
 interface MaterialItem {
   id: string
@@ -431,6 +432,8 @@ export function FollowUpFormsEditor({
   }
 
   const handleSubmit = async () => {
+    // V14.6K: progress notification for saving Form 014/065.
+    const notice = startActionToast("Menyimpan form tindak lanjut…")
     try {
       setIsSubmitting(true)
       setErrorMessage(null)
@@ -499,12 +502,15 @@ export function FollowUpFormsEditor({
         totalCost014: has014 ? grandTotal014 : undefined,
         itemsCount065: has065 ? followUpUnits.filter((u) => u.formType === "065").length : undefined,
       })
+      notice.success("Form tindak lanjut tersimpan.")
       setIsSubmittedSuccess(true)
       if (typeof window !== "undefined") {
         window.scrollTo({ top: 0, behavior: "smooth" })
       }
     } catch (err: unknown) {
-      setErrorMessage(err instanceof Error && err.message ? err.message : "Terjadi kesalahan saat menyimpan data.")
+      const message = err instanceof Error && err.message ? err.message : "Terjadi kesalahan saat menyimpan data."
+      notice.error(message)
+      setErrorMessage(message)
     } finally {
       setIsSubmitting(false)
     }

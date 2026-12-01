@@ -60,6 +60,7 @@ import { buildChecklistPhotoWatermarkLines } from "@/lib/checklists/photo-waterm
 import { cn } from "@/lib/utils"
 import { Label } from "@/components/ui/label"
 import { Textarea } from "@/components/ui/textarea"
+import { CHECKLIST_SUBMIT_MESSAGES, startActionToast } from "@/lib/ui/action-toast"
 
 export type FrmTs064FormProps = {
   reportCode: string
@@ -325,6 +326,7 @@ export function FrmTs064Form({
 
     setSubmitting(true)
 
+    let notice: ReturnType<typeof startActionToast> | undefined
     try {
       const payloadItems = ALL_TABLE_LIFTER_ITEMS.map((it) => {
         const state = items[it.id] || { photos: [], notes: "", uploading: false }
@@ -365,14 +367,18 @@ export function FrmTs064Form({
         return
       }
 
+      notice = startActionToast(CHECKLIST_SUBMIT_MESSAGES.loading)
+
       const res = await submitAction({ reportCode, payload })
       if (!res.ok) {
+        notice?.errors(res.errors)
         setErrors(res.errors)
         setSubmitting(false)
         return
       }
 
       setSuccess(true)
+      notice?.success(CHECKLIST_SUBMIT_MESSAGES.success)
       window.scrollTo({ top: 0, behavior: "smooth" })
 
       const needsFollowUp = payload.items.some(
@@ -385,6 +391,7 @@ export function FrmTs064Form({
         window.location.assign(`/dashboard/reports/${reportCode}/follow-up`)
       }, 1000)
     } catch (err: unknown) {
+      notice?.error(CHECKLIST_SUBMIT_MESSAGES.error)
       setSubmitting(false)
       const msg = err instanceof Error ? err.message : "Gagal menyimpan laporan checklist"
       setErrors([msg])

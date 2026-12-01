@@ -56,6 +56,7 @@ import { buildChecklistPhotoWatermarkLines } from "@/lib/checklists/photo-waterm
 import { cn } from "@/lib/utils"
 import { Label } from "@/components/ui/label"
 import { Textarea } from "@/components/ui/textarea"
+import { CHECKLIST_SUBMIT_MESSAGES, startActionToast } from "@/lib/ui/action-toast"
 
 export type FrmTs022FormProps = {
   reportCode: string
@@ -333,10 +334,12 @@ export function FrmTs022Form({
       return
     }
 
+    const notice = startActionToast(CHECKLIST_SUBMIT_MESSAGES.loading)
     try {
       setSubmitting(true)
       const res = await submitAction({ reportCode, payload })
       if (!res.ok) {
+        notice.errors(res.errors)
         setErrors(res.errors || ["Terjadi kesalahan saat menyimpan formulir."])
         window.scrollTo({ top: 0, behavior: "smooth" })
       } else {
@@ -347,9 +350,11 @@ export function FrmTs022Form({
             item.repairForm === "SAT/FRM/TS/065_REV:00_161020"
         )
 
+        notice.success(CHECKLIST_SUBMIT_MESSAGES.success)
         window.location.assign(`/dashboard/reports/${reportCode}/follow-up`)
       }
     } catch (err) {
+      notice.error(CHECKLIST_SUBMIT_MESSAGES.error)
       setErrors([
         err instanceof Error
           ? err.message

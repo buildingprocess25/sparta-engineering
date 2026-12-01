@@ -23,6 +23,7 @@ import {
 import { Separator } from "@/components/ui/separator"
 import { Textarea } from "@/components/ui/textarea"
 import { Label } from "@/components/ui/label"
+import { startActionToast } from "@/lib/ui/action-toast"
 
 type Decision = "APPROVED" | "NEEDS_REVISION" | "REJECTED"
 
@@ -127,6 +128,10 @@ export function TokenApprovalInteractiveView(
 
     setPendingDecision(decision)
     setErrorMessage("")
+    // V14.6K: same progress notification as the Manager queue.
+    const notice = startActionToast(
+      decision === "APPROVED" ? "Memproses persetujuan izin kerja…" : decision === "NEEDS_REVISION" ? "Mengirim permintaan revisi…" : "Memproses penolakan permanen…",
+    )
     try {
       const response = await submitTokenDecisionAction(
         token,
@@ -134,11 +139,14 @@ export function TokenApprovalInteractiveView(
         trimmedNotes
       )
       if (!response.ok) {
+        notice.error(response.error || "Keputusan belum bisa disimpan.")
         setErrorMessage(response.error || "Keputusan belum bisa disimpan.")
         return
       }
+      notice.success(decision === "APPROVED" ? "Persetujuan tersimpan." : decision === "NEEDS_REVISION" ? "Permintaan revisi tersimpan." : "Penolakan permanen tersimpan.")
       setResult({ decision, date: new Date(), notes: trimmedNotes })
     } catch {
+      notice.error("Keputusan belum bisa disimpan. Coba lagi.")
       setErrorMessage("Keputusan belum bisa disimpan. Coba lagi.")
     } finally {
       setPendingDecision(null)
