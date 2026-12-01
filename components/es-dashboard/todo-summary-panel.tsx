@@ -12,10 +12,9 @@ const periodLabels: Record<string, string> = { WEEKLY: "Mingguan", MONTHLY: "Bul
 /** U3: flat section — tonal count tiles and divided task rows, no card wrapper. */
 export function TodoSummaryPanel({ todoData, hasActivePermit }: { todoData: UserTodoSummary; hasActivePermit: boolean }) {
   const summary = getTodoPreview(todoData.tasks)
-  const percent = summary.total ? Math.round((summary.completed / summary.total) * 100) : null
   const counts = [
-    { label: "Total", count: summary.total, status: "ALL", tone: "bg-muted text-foreground" },
-    { label: "Belum Preventif", count: summary.pending, status: "PENDING", tone: "bg-brand-soft text-brand-strong" },
+    { label: "Total", count: summary.total, status: "ALL", tone: "bg-ink text-white" },
+    { label: "Belum Preventif", count: summary.pending, status: "PENDING", tone: "bg-brand text-ink" },
     { label: "Sudah Preventif", count: summary.completed, status: "COMPLETED", tone: "bg-emerald-50 text-emerald-800" },
     { label: "Terlewat", count: summary.overdue, status: "OVERDUE", tone: "bg-red-50 text-red-800" },
   ]
@@ -45,28 +44,10 @@ export function TodoSummaryPanel({ todoData, hasActivePermit }: { todoData: User
         ))}
       </div>
 
-      <div className="flex flex-col gap-2">
-        <div className="flex justify-between gap-2 text-xs">
-          <span className="text-muted-foreground">Progres tugas aktif</span>
-          <span className="font-semibold tabular-nums">
-            {percent === null ? "Belum ada target" : `${percent}% · ${summary.completed}/${summary.total}`}
-          </span>
-        </div>
-        <div
-          className="h-2 overflow-hidden rounded-full bg-muted"
-          role="progressbar"
-          aria-label="Progres tugas aktif"
-          aria-valuemin={0}
-          aria-valuemax={100}
-          aria-valuenow={percent ?? undefined}
-          aria-valuetext={percent === null ? "Belum ada target" : `${percent}%`}
-        >
-          <div className="h-full rounded-full bg-brand" style={{ width: `${percent ?? 0}%` }} />
-        </div>
-        <Link className="inline-flex min-h-11 w-fit items-center gap-1 text-xs font-medium text-brand-strong hover:underline" href="/dashboard/preventive">
-          Lihat analisis preventif <ChevronRight aria-hidden="true" className="size-4" />
-        </Link>
-      </div>
+      {/* Accent pass: the progress bar moved into the dashboard hero (WelcomePanel). */}
+      <Link className="-mt-2 inline-flex min-h-11 w-fit items-center gap-1 text-xs font-medium text-brand-strong hover:underline" href="/dashboard/preventive">
+        Lihat analisis preventif <ChevronRight aria-hidden="true" className="size-4" />
+      </Link>
 
       <div className="flex items-baseline justify-between gap-2 border-t border-border pt-4">
         <h3 className="text-sm font-semibold">Tugas prioritas</h3>
@@ -103,7 +84,7 @@ export function TodoSummaryPanel({ todoData, hasActivePermit }: { todoData: User
             return (
               <li key={task.id} className="flex flex-col gap-2 py-3 first:pt-0">
                 <div className="flex items-start gap-3">
-                  <span className="grid size-9 shrink-0 place-items-center rounded-lg bg-muted">
+                  <span className="grid size-9 shrink-0 place-items-center rounded-lg bg-brand-soft text-brand-strong">
                     <Icon aria-hidden="true" className="size-4" />
                   </span>
                   <div className="min-w-0 flex-1">

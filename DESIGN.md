@@ -2,11 +2,16 @@
 name: SPARTA Engineering
 description: Aplikasi operasional engineering — izin kerja K3, checklist rutin, temuan perbaikan, dan approval berjenjang.
 colors:
-  brand: "#ff8a2a"
-  brand-hover: "#e0751d"
+  brand: "#f2561d"
+  brand-hover: "#ff6b35"
   brand-strong: "#c2410c"
-  brand-soft: "#fff3e7"
+  brand-soft: "#fff1ea"
+  brand-tint: "#ffd6c2"
+  ember-deep: "#6b1503"
+  ember-mid: "#a82a06"
   ink: "#111111"
+  graphite: "#4d4d4d"
+  canvas: "#f5f4f2"
   background: "#ffffff"
   surface-muted: "#f5f5f4"
   border: "#e7e5e4"
@@ -57,6 +62,7 @@ rounded:
   md: "8px"
   lg: "10px"
   xl: "14px"
+  card: "16px"
   full: "9999px"
 spacing:
   xs: "4px"
@@ -97,11 +103,25 @@ components:
     typography: "{typography.label}"
   container-section:
     backgroundColor: "{colors.background}"
-    rounded: "{rounded.lg}"
+    rounded: "{rounded.card}"
     padding: "16px"
   nav-sidebar:
     backgroundColor: "{colors.sidebar}"
     textColor: "{colors.background}"
+  nav-sidebar-active:
+    backgroundColor: "{colors.brand}"
+    textColor: "{colors.ink}"
+    rounded: "{rounded.lg}"
+  button-secondary-ink:
+    backgroundColor: "{colors.ink}"
+    textColor: "{colors.background}"
+    rounded: "{rounded.lg}"
+    height: "36px"
+  surface-hero:
+    backgroundColor: "linear-gradient(120deg, {colors.ember-deep}, {colors.ember-mid} 45%, {colors.brand} 150%)"
+    textColor: "{colors.background}"
+    rounded: "{rounded.card}"
+    padding: "20px"
 ---
 
 # Design System: SPARTA Engineering
@@ -114,6 +134,8 @@ SPARTA Engineering is an operational tool, not a showcase. It replaces paper che
 
 The look follows the sibling app **SPARTA Maintenance** (same company, same field users): flat surfaces, one typeface, thin dividers instead of boxes, status always as color **and** label. SPARTA Engineering keeps its own identity colors: orange action, ink black, warm stone neutrals. It does not borrow Maintenance's corporate blue.
 
+**Accent pass (2026-12-01, after U4):** the product owner found the flat result too plain. The look keeps its flat structure but gains warmth: a deeper red-orange brand taken from the owner's reference palette, one ember-gradient hero per dashboard, an orange pill for the active navigation item, ink as the second action color, soft orange icon squares and chart tones, and 16px cards on a warm canvas. Still no shadows, no glass.
+
 This replaces the earlier "luxury / glassmorphism" direction (decided with the product owner 2026-12-01): field staff read screens in harsh light, and blur, glass and stacked shadows cost legibility without adding meaning.
 
 **Key Characteristics:**
@@ -125,16 +147,20 @@ This replaces the earlier "luxury / glassmorphism" direction (decided with the p
 
 ## 2. Colors
 
-Restrained strategy: warm neutrals carry the surface, orange appears only where the user acts or where the workflow currently is. Tokens live in `app/globals.css` (`:root` is the light theme; `.dark` exists but is not used by product pages).
+Committed-accent strategy: warm neutrals carry the surface; orange appears where the user acts, where the workflow currently is, and in one hero per dashboard; ink is the second action color so orange is never alone. Tokens live in `app/globals.css` (`:root` is the light theme; `.dark` exists but is not used by product pages).
 
 ### Primary
-- **Brand Orange** (`#ff8a2a`, `bg-brand` / `bg-primary`): fill of primary buttons, active tab marker, current step. Always with ink text (8:1). Never as text on white.
-- **Brand Hover** (`#e0751d`): hover fill of brand buttons.
-- **Brand Strong** (`#c2410c`, `text-brand-strong`): orange text and icons on light surfaces (5.2:1).
-- **Brand Soft** (`#fff3e7`, `bg-brand-soft`): tinted background for the active / in-progress state and the selected row.
+- **Brand Orange** (`#f2561d`, `bg-brand` / `bg-primary`): fill of primary buttons, the active navigation pill, current step, the "Belum Preventif" tile. Always with ink text (5.5:1). White text on it is only 3.4:1, so never white text on a brand fill. Never as text on white.
+- **Brand Hover** (`#ff6b35`): hover fill of brand buttons (lighter, keeps ink text above 6:1).
+- **Brand Strong** (`#c2410c`, `text-brand-strong`): orange text and icons on light surfaces (5.2:1 on white, 4.7:1 on brand soft).
+- **Brand Soft** (`#fff1ea`, `bg-brand-soft`): icon squares, "in progress" chips, the selected row, bottom-nav active item.
+- **Brand Tint** (`#ffd6c2`, `bg-brand-tint`): secondary chart tone ("menunggu") and the border of brand-soft chips. Never text.
+- **Ember gradient** (`bg-hero`: `#6b1503` 0%, `#a82a06` 45%, `#f2561d` at 150% so the visible end stays deep; 120deg): the single hero surface of a dashboard. All text full white (4.5:1 or better across the surface); no `text-white/75` dimming, and overlays inside it darken (`bg-ink/30`) rather than lighten.
 
 ### Neutral
-- **Ink** (`#111111`, `text-foreground`): all body text and headings; identity black for the reviewer sidebar.
+- **Ink** (`#111111`, `text-foreground`, `bg-ink`): all body text and headings; identity black for the reviewer sidebar; fill of secondary buttons, selected segments, active tabs and chart tooltips.
+- **Graphite** (`#4d4d4d`, `text-graphite`): secondary text on the canvas when stone muted is too light.
+- **Canvas** (`#f5f4f2`, `bg-canvas`): warm page ground of the dashboards, under white cards.
 - **Background** (`#ffffff`, `bg-background`): page and card surface.
 - **Muted Surface** (`#f5f5f4`, `bg-muted`): input wells, secondary panels, table header, hover rows.
 - **Border** (`#e7e5e4`, `border-border`): every divider and the rare container edge.
@@ -151,7 +177,9 @@ One neutral family (Tailwind `stone`). No `slate`, `zinc`, `gray` or `neutral` m
 - **Sedang dikerjakan** — brand soft (`bg-brand-soft text-brand-strong`).
 
 ### Named Rules
-**The Orange-Means-Act Rule.** If an orange element cannot be tapped and is not the current step, it should not be orange.
+**The Orange-Means-Act Rule.** If an orange element cannot be tapped and is not the current step (or the dashboard hero), it should not be orange. Orange never marks a problem: overdue, rejected and past-SLA are always red chips.
+
+**The One-Hero Rule.** A dashboard home (BES Beranda, reviewer Dashboard) gets exactly one `bg-hero` surface, holding its most important figure. Forms, report detail, lists and dialogs get none.
 
 **The Two-Signal Rule.** Status is always color plus a text label. Labels come from `lib/reports/checklist-status-labels.ts` and the badge tones from `components/shared/sparta-status-badge.tsx`.
 
@@ -193,39 +221,41 @@ Flat. Depth comes from tonal layering (`bg-muted` vs `bg-background`) and 1px bo
 ### Named Rules
 **The Flat-Mobile Rule.** No shadow on any BES list item, section or card. If something needs a shadow to read as separate, restructure it.
 
-**The No-Glass Rule.** No `backdrop-blur` on content surfaces, no translucent panels, no gradient backgrounds. The only blur allowed is on the fixed header and bottom navigation, where content scrolls underneath.
+**The No-Glass Rule.** No `backdrop-blur` on content surfaces and no translucent panels. The only gradient is the ember hero (One-Hero Rule). The only blur allowed is on the fixed header and bottom navigation, where content scrolls underneath; white-on-hero overlays (`bg-white/15` chips) are allowed inside the hero only.
 
 ## 6. Shapes
 
 Radius base 10px (`--radius: 0.625rem`).
 - `rounded-md` (8px): inputs, small buttons, thumbnails.
 - `rounded-lg` (10px): buttons, the rare container, photo tiles.
-- `rounded-xl` (14px): dialogs and sheets only.
+- `rounded-xl` (14px): dialogs, sheets, count tiles.
+- `rounded-card` (16px): dashboard cards and the hero (`Card` component default).
 - `rounded-full`: chips, avatars, step dots.
 
-**The Modest-Corner Rule.** Content containers never exceed `rounded-lg`. `rounded-2xl`/`rounded-3xl` are not used.
+**The Modest-Corner Rule.** Content containers never exceed `rounded-card` (16px). `rounded-2xl`/`rounded-3xl` are not used.
 
 ## 7. Components
 
 ### Buttons
 - **Primary:** brand fill, ink text, 36px high (44px on BES primary actions), `rounded-lg`. Hover `brand-hover`. Focus ring 3px brand at 50%.
+- **Secondary (ink):** `bg-ink text-white`, for the second action next to a primary, or the only action where orange would be too loud (an overdue task).
 - **Outline:** white, `border-border`, ink text; hover `bg-muted`.
 - **Ghost:** transparent; hover `bg-muted`. Navigation and secondary actions.
 - **Destructive:** red text on `bg-red-50`; solid red only inside a confirmation dialog.
 - Labels are verbs ("Kirim Checklist", "Setujui", "Minta Revisi").
 
 ### Chips
-Full pill, Label type, color + text per the Two-Signal Rule. Small variant (10px text) inside list rows.
+Full pill, Label type, color + text per the Two-Signal Rule. Same 12px label size inside list rows; nothing smaller.
 
 ### Cards / Containers
-**The One-Box Rule.** A screen section gets at most one bordered container, and only when it groups a single object the user acts on (the work-permit card, a review decision panel, a form step). Never a box inside a box. Lists, stats and history are flat rows. Container: `bg-background border border-border rounded-lg p-4`, no shadow.
+**The One-Box Rule.** A screen section gets at most one bordered container, and only when it groups a single object the user acts on (the work-permit card, a review decision panel, a form step). Never a box inside a box. Lists, stats and history are flat rows. Container: `bg-card border border-border rounded-card p-4`, no shadow. On dashboards, cards sit on `bg-canvas`. Icon squares in card headers and rows use `bg-brand-soft text-brand-strong`.
 
 ### Inputs / Fields
 `border-input`, white background, `rounded-md`, 36px (44px on BES forms). Focus: brand ring. Error: red border + message under the field. Search inputs carry a leading search icon.
 
 ### Navigation
-- **BES bottom nav:** fixed, white at 90% with blur, top border; four items with icon + uppercase 9px label; active item `bg-brand-soft text-brand-strong`.
-- **Reviewer sidebar:** ink background, white text, active item brand marker; collapsible; sheet on mobile.
+- **BES bottom nav:** fixed, white at 90% with blur, top border; four items with icon + 12px label; active item `bg-brand-soft text-brand-strong`.
+- **Reviewer sidebar:** ink background, white text, active item is a brand pill with ink text; collapsible; sheet on mobile.
 
 ### Activity Row (signature component)
 Flat row: 36px tonal icon square (`rounded-lg`), report number in Geist Mono, object and location, status chip, actor and relative time; `border-b border-border`, `hover:bg-muted/40`.
@@ -242,9 +272,10 @@ Flat row: 36px tonal icon square (`rounded-lg`), report number in Geist Mono, ob
 
 ### Don't:
 - **Don't** wrap every section in a bordered, shadowed card, and never nest cards.
-- **Don't** use glassmorphism, gradients, glow, or decorative blur.
-- **Don't** use `rounded-2xl` or larger on content containers.
-- **Don't** use orange for decoration, headings or inactive states.
+- **Don't** use glassmorphism, glow, decorative blur, or any gradient other than the one ember hero.
+- **Don't** use radius above `rounded-card` (16px) on content containers.
+- **Don't** use orange for decoration, headings, inactive states, or problem states (use red).
+- **Don't** put white text on a brand fill (3.4:1); use ink.
 - **Don't** use blue, purple or indigo for roles or info boxes.
 - **Don't** add a second typeface or a display size above 1.5rem.
 - **Don't** use a colored left border thicker than 1px as an accent.

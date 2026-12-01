@@ -127,3 +127,23 @@ Keputusan:
 5. Kartu "Laporan Menunggu Review" di Dashboard hanya mengambil laporan yang sedang menunggu review.
 
 Di luar U2: isi Dashboard, tabel Izin Kerja (tanpa paginasi, jumlahnya kecil), dan isi detail laporan (U4).
+
+## Aksen Warna — Dashboard Reviewer (2026-12-01)
+
+Product owner menilai hasil U1–U4 terlalu polos. Arah diperbarui di DESIGN.md (Accent pass): oranye
+lebih dalam `#f2561d` dengan teks ink, satu hero gradasi ember per dashboard, sudut kartu 16px.
+Data, query, dan alur approval tidak berubah.
+
+Keputusan:
+1. Menu aktif di sidebar reviewer berupa pill oranye dengan teks ink; area konten memakai latar
+   `canvas`, header tetap putih.
+2. Ringkasan dashboard: kartu **Laporan Selesai** menjadi hero (persentase selesai, progres,
+   checklist/perbaikan/menunggu kerja). **Antrean Approval** dan **Laporan & Checklist** menjadi
+   kartu putih dengan ikon oranye lembut dan bar komposisi (Coord/Manager/Requester; Equipment/Ruangan).
+3. Pemilih periode menjadi segmen (pilihan aktif ink). Catatan: angka ringkasan belum difilter per
+   periode; pemilih hanya mengganti status tampilan seperti sebelumnya.
+4. Tombol **Semua Laporan** sekarang tautan ke Laporan Maintenance. Tombol **Aktivitas** yang tidak
+   punya aksi dihapus.
+5. Titik warna tahap SLA memakai brand / brand-tint / ink, tanpa biru atau ungu.
+6. Kartu Menunggu Review dan Batas SLA mengikuti token (tanpa stone/orange literal, tanpa teks 11px).
+7. `manager-status-sla-distribution.tsx` dihapus karena tidak dipakai.

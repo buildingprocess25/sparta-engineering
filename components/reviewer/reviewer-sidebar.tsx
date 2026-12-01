@@ -58,7 +58,7 @@ export function ReviewerSidebar({ userEmail, userRole }: { userEmail?: string; u
         isActive={isActive(item.href)}
         tooltip={item.label}
         render={<Link href={item.href} onClick={close} />}
-        className="data-active:bg-sidebar-primary data-active:font-semibold data-active:text-sidebar-primary-foreground"
+        className="rounded-lg data-active:bg-sidebar-primary data-active:font-semibold data-active:text-sidebar-primary-foreground data-active:hover:bg-sidebar-primary data-active:hover:text-sidebar-primary-foreground"
       >
         <item.icon />
         <span>{item.label}</span>

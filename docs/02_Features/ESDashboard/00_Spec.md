@@ -15,6 +15,18 @@
 - Backend approval, otorisasi detail/foto/PDF, schema dan validasi existing tidak berubah. Tidak ada data dummy pada UI produksi.
 - Verifikasi: unit test metrik, typecheck, docs guard, regression existing, UAT mobile/desktop dan isolasi akun. V14 belum dianggap lulus UAT hanya karena patch diterapkan.
 
+## Aksen Warna — Beranda BES (2026-12-01)
+
+Mengikuti Accent pass di DESIGN.md. Data dan alur tidak berubah.
+
+1. Panel sambutan menjadi **hero** (gradasi ember, teks putih): nama dan area, status izin kerja
+   MED/003 (tautan ke kartu izin kerja), dan progres tugas aktif (selesai/total, persen).
+2. Bar progres dipindah dari panel To Do ke hero agar tidak tampil dua kali; tautan analisis
+   preventif tetap di panel To Do.
+3. Tile hitungan To Do: Total = ink, Belum Preventif = brand (teks ink), Sudah = hijau, Terlewat =
+   merah. Kotak ikon tugas memakai oranye lembut.
+4. Halaman form, detail, dan daftar tidak memakai hero (One-Hero Rule).
+
 ## U3 — Kerangka BES Adaptif dan Tampilan Flat (2026-12-01)
 
 Arah UI flat mengikuti SPARTA Maintenance (DESIGN.md). Alur bisnis, data, dan teks tidak berubah.

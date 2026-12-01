@@ -74,7 +74,7 @@ export default async function DashboardPage(props: DashboardPageProps) {
           {/* U3: one column on phone/tablet; desktop splits work (left) from summary (right). */}
           <div className="mt-6 flex flex-col gap-8 lg:grid lg:grid-cols-[minmax(0,1fr)_20rem] lg:items-start lg:gap-10">
             <div className="flex min-w-0 flex-col gap-8">
-              <WelcomePanel user={userContext} />
+              <WelcomePanel user={userContext} todoData={todoData} hasActivePermit={workPermitStatus?.status === "APPROVED"} />
               <RevisionInboxPanel reports={revisionRows} />
               <WorkPermitCard initialStatus={workPermitStatus} />
               <ReportFlow hasActivePermit={workPermitStatus?.status === "APPROVED"} />

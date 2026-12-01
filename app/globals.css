@@ -8,11 +8,19 @@
     /* SPARTA brand palette (V14.6L): orange action, warm neutral, ink black.
        brand = button/marker fill (pair with ink text, 8:1), brand-strong = orange TEXT on light (5.2:1),
        brand-soft = tinted surface for the active/attention state, ink = primary text and identity black. */
-    --color-brand: #ff8a2a;
-    --color-brand-hover: #e0751d;
+    /* Accent pass (2026-12-01): deeper red-orange from the owner's reference palette. Ink text on brand (5.5:1),
+       never white (3.4:1). ember-* only feed the single dashboard hero (bg-hero). */
+    --color-brand: #f2561d;
+    --color-brand-hover: #ff6b35;
     --color-brand-strong: #c2410c;
-    --color-brand-soft: #fff3e7;
+    --color-brand-soft: #fff1ea;
+    --color-brand-tint: #ffd6c2;
+    --color-ember-deep: #6b1503;
+    --color-ember-mid: #a82a06;
     --color-ink: #111111;
+    --color-graphite: #4d4d4d;
+    --color-canvas: #f5f4f2;
+    --radius-card: 1rem;
     --font-heading: var(--font-sans);
     --font-sans: var(--font-geist-sans), ui-sans-serif, system-ui, sans-serif;
     --color-sidebar-ring: var(--sidebar-ring);
@@ -89,20 +97,20 @@
     --card-foreground: #111111;
     --popover: #ffffff;
     --popover-foreground: #111111;
-    --primary: #ff8a2a;
+    --primary: #f2561d;
     --primary-foreground: #111111;
     --secondary: #f5f5f4;
     --secondary-foreground: #44403c;
     --muted: #f5f5f4;
     --muted-foreground: #57534e;
-    --accent: #fff3e7;
+    --accent: #fff1ea;
     --accent-foreground: #7c2d12;
     --destructive: #b91c1c;
     --destructive-foreground: #ffffff;
     --border: #e7e5e4;
     --input: #a8a29e;
     --ring: #c2410c;
-    --chart-1: #ff8a2a;
+    --chart-1: #f2561d;
     --chart-2: #c2410c;
     --chart-3: #57534e;
     --chart-4: #a8a29e;
@@ -110,12 +118,12 @@
     --radius: 0.625rem;
     --sidebar: #111111;
     --sidebar-foreground: #fafaf9;
-    --sidebar-primary: #ff8a2a;
+    --sidebar-primary: #f2561d;
     --sidebar-primary-foreground: #111111;
     --sidebar-accent: #292524;
     --sidebar-accent-foreground: #fafaf9;
     --sidebar-border: #292524;
-    --sidebar-ring: #ff8a2a;
+    --sidebar-ring: #f2561d;
     --shadow-color: oklch(0 0 0);
     --shadow-opacity: 0.1;
     --shadow-blur: 3px;
@@ -200,6 +208,14 @@
   html {
     @apply font-sans;
     }
+}
+
+/* One-Hero Rule (DESIGN.md): the only gradient surface, one per dashboard home. The brand stop sits at 150%
+   so the visible end stays deep enough for small white text (>= 4.5:1 everywhere). */
+@utility bg-hero {
+  background-color: var(--color-ember-mid);
+  background-image: linear-gradient(120deg, var(--color-ember-deep) 0%, var(--color-ember-mid) 45%, var(--color-brand) 150%);
+  color: #ffffff;
 }
 
 .scrollbar-thin::-webkit-scrollbar {

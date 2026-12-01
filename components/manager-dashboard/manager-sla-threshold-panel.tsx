@@ -16,25 +16,25 @@ export function ManagerSlaThresholdPanel({
   const { statusDistribution } = data
 
   return (
-    <div className="flex h-full flex-col justify-between rounded-2xl border border-stone-200/90 bg-white p-5 sm:p-6 shadow-2xs">
+    <div className="flex h-full flex-col justify-between rounded-card border border-border bg-card p-5 sm:p-6">
       <div>
         {/* Header */}
-        <div className="flex items-start justify-between gap-2 pb-4 border-b border-stone-100">
+        <div className="flex items-start justify-between gap-2 pb-4 border-b border-border">
           <div>
-            <h2 className="text-base sm:text-lg font-black tracking-tight text-stone-900">
+            <h2 className="text-base sm:text-lg font-semibold tracking-tight text-foreground">
               Batas SLA per status
             </h2>
-            <p className="mt-0.5 text-xs text-stone-500">
+            <p className="mt-0.5 text-xs text-muted-foreground">
               Patokan ini membantu user melihat siapa yang perlu follow up.
             </p>
           </div>
-          <div className="flex size-7 shrink-0 items-center justify-center rounded-lg bg-stone-100 text-stone-500">
+          <div className="flex size-8 shrink-0 items-center justify-center rounded-lg bg-brand-soft text-brand-strong">
             <Info className="size-4" />
           </div>
         </div>
 
         {/* SLA Threshold Items List */}
-        <div className="mt-4 divide-y divide-stone-100">
+        <div className="mt-4 divide-y divide-border">
           {statusDistribution.statuses.slice(0, 5).map((status) => (
             <div key={status.id} className="py-3 first:pt-0 last:pb-0">
               {/* Top row: Dot + Status Name + SLA Duration Badge */}
@@ -43,17 +43,17 @@ export function ManagerSlaThresholdPanel({
                   <span
                     className={cn("size-2 shrink-0 rounded-full", status.dotColor)}
                   />
-                  <span className="truncate text-xs font-bold text-stone-800">
+                  <span className="truncate text-xs font-bold text-foreground">
                     {status.name}
                   </span>
                 </div>
-                <span className="shrink-0 rounded-md bg-stone-100 px-2 py-0.5 text-[11px] font-semibold text-stone-700 border border-stone-200">
+                <span className="shrink-0 rounded-md bg-muted px-2 py-0.5 text-xs font-semibold text-muted-foreground border border-border">
                   {status.slaLimit}
                 </span>
               </div>
 
               {/* Subtext description */}
-              <p className="mt-1 pl-4 text-[11px] text-stone-500 leading-relaxed">
+              <p className="mt-1 pl-4 text-xs text-muted-foreground leading-relaxed">
                 {status.slaDescription}
               </p>
             </div>
@@ -62,7 +62,7 @@ export function ManagerSlaThresholdPanel({
       </div>
 
       {/* Footer Note */}
-      <div className="mt-4 pt-3 border-t border-stone-100 flex items-center justify-between text-[11px] text-stone-400">
+      <div className="mt-4 pt-3 border-t border-border flex items-center justify-between text-xs text-muted-foreground">
         <span>SLA dihitung sejak submit oleh teknisi</span>
       </div>
     </div>

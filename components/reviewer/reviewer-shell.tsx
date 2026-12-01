@@ -48,8 +48,8 @@ export function ReviewerShell({
     <TooltipProvider>
       <SidebarProvider>
         <ReviewerSidebar userEmail={userEmail} userRole={userRole} />
-        <SidebarInset className="min-w-0 bg-background">
-          <header className="sticky top-0 z-20 flex h-14 shrink-0 items-center gap-2 border-b border-border bg-background/95 px-3 backdrop-blur sm:px-4">
+        <SidebarInset className="min-w-0 bg-canvas">
+          <header className="sticky top-0 z-20 flex h-14 shrink-0 items-center gap-2 border-b border-border bg-card/95 px-3 backdrop-blur sm:px-4">
             <SidebarTrigger className="-ml-1 size-9" aria-label="Buka atau tutup navigasi" />
             <Separator orientation="vertical" className="mr-1 data-vertical:h-5" />
             <Breadcrumb className="min-w-0 flex-1">

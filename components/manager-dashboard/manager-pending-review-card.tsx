@@ -59,30 +59,30 @@ export function ManagerPendingReviewCard({
 
   return (
     <>
-      <div className="flex h-full flex-col justify-between rounded-2xl border border-stone-200/90 bg-white p-5 sm:p-6 shadow-2xs">
+      <div className="flex h-full flex-col justify-between rounded-card border border-border bg-card p-5 sm:p-6">
         <div>
           {/* Card Header matching BMC Dashboard screenshot */}
-          <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between pb-4 border-b border-stone-100">
+          <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between pb-4 border-b border-border">
             <div>
               <div className="flex items-center gap-2">
-                <h2 className="text-base sm:text-lg font-black tracking-tight text-stone-900">
+                <h2 className="text-base sm:text-lg font-semibold tracking-tight text-foreground">
                   Laporan Menunggu Review
                 </h2>
-                <span className="inline-flex items-center rounded-full bg-amber-50 px-2 py-0.5 text-[11px] font-bold text-amber-700 border border-amber-200/80">
+                <span className="inline-flex items-center rounded-full bg-brand-soft px-2 py-0.5 text-xs font-semibold text-brand-strong">
                   {queue.length} Antrean
                 </span>
               </div>
-              <p className="mt-0.5 text-xs text-stone-500">
+              <p className="mt-0.5 text-xs text-muted-foreground">
                 Estimasi dan penyelesaian pekerjaan yang perlu segera ditinjau.
               </p>
             </div>
 
             <Link
               href="/dashboard/reports"
-              className="inline-flex items-center gap-1.5 self-start sm:self-auto rounded-lg border border-stone-200/90 bg-white px-3 py-1.5 text-xs font-semibold text-stone-700 hover:bg-stone-50 hover:text-stone-900 transition-colors shadow-2xs"
+              className="inline-flex items-center gap-1.5 self-start sm:self-auto rounded-full border border-border bg-card px-3 py-1.5 text-xs font-semibold text-muted-foreground hover:bg-muted hover:text-foreground transition-colors"
             >
               Buka tabel
-              <ArrowUpRight className="size-3.5 text-stone-500" />
+              <ArrowUpRight className="size-3.5 text-muted-foreground" />
             </Link>
           </div>
 
@@ -90,27 +90,27 @@ export function ManagerPendingReviewCard({
           <div className="mt-4 overflow-x-auto">
             {pendingReports.length === 0 ? (
               <div className="py-12 text-center">
-                <div className="mx-auto flex size-10 items-center justify-center rounded-full bg-stone-100 text-stone-400">
+                <div className="mx-auto flex size-10 items-center justify-center rounded-full bg-muted text-muted-foreground">
                   <CheckCircle2 className="size-5 text-emerald-600" />
                 </div>
-                <p className="mt-2 text-xs font-bold text-stone-700">
+                <p className="mt-2 text-xs font-bold text-muted-foreground">
                   Semua Laporan Sudah Direview
                 </p>
-                <p className="text-[11px] text-stone-400">
+                <p className="text-xs text-muted-foreground">
                   Tidak ada antrean laporan pending untuk saat ini.
                 </p>
               </div>
             ) : (
               <Table className="w-full text-left border-collapse text-xs">
                 <TableHeader>
-                  <TableRow className="border-b border-stone-100 text-[11px] font-bold uppercase tracking-wider text-stone-400">
+                  <TableRow className="border-b border-border text-xs font-bold uppercase tracking-wider text-muted-foreground">
                     <TableHead className="h-auto whitespace-normal pb-3 pr-4 font-bold">Laporan</TableHead>
                     <TableHead className="h-auto whitespace-normal pb-3 px-4 font-bold">Lokasi & Target</TableHead>
                     <TableHead className="h-auto whitespace-normal pb-3 px-3 font-bold text-center">Status</TableHead>
                     <TableHead className="h-auto whitespace-normal pb-3 pl-3 font-bold text-right">Umur</TableHead>
                   </TableRow>
                 </TableHeader>
-                <TableBody className="divide-y divide-stone-100">
+                <TableBody className="divide-y divide-border">
                   {pendingReports.map((report) => {
                     const ageDays = calculateAgeInDays(report.createdAt, now)
 
@@ -118,25 +118,25 @@ export function ManagerPendingReviewCard({
                       <TableRow
                         key={report.id}
                         onClick={() => handleOpenReview(report)}
-                        className="group cursor-pointer transition-colors hover:bg-stone-50/80"
+                        className="group cursor-pointer transition-colors hover:bg-muted/80"
                       >
                         {/* Laporan Col */}
                         <TableCell className="whitespace-normal py-3.5 pr-4 align-top">
-                          <div className="flex items-center gap-1 font-bold text-brand-strong group-hover:text-orange-800">
+                          <div className="flex items-center gap-1 font-bold text-brand-strong group-hover:underline">
                             <span>{report.reportCode || `ENG-${report.id.slice(0, 8).toUpperCase()}`}</span>
                             <ArrowUpRight className="size-3 text-brand-strong transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
                           </div>
-                          <p className="text-[11px] text-stone-400 mt-0.5">
+                          <p className="text-xs text-muted-foreground mt-0.5">
                             {formatDateIndo(report.createdAt)}
                           </p>
                         </TableCell>
 
                         {/* Lokasi & Target Col */}
                         <TableCell className="whitespace-normal py-3.5 px-4 align-top">
-                          <p className="font-bold text-stone-800 line-clamp-1">
+                          <p className="font-bold text-foreground line-clamp-1">
                             {report.area.name} {report.room ? `: ${report.room.name}` : report.equipment ? `: ${report.equipment.name}` : ""}
                           </p>
-                          <p className="text-[11px] text-stone-500 mt-0.5">
+                          <p className="text-xs text-muted-foreground mt-0.5">
                             Teknisi: {report.author.name} ({report.author.role || "ES"})
                           </p>
                         </TableCell>
@@ -148,7 +148,7 @@ export function ManagerPendingReviewCard({
 
                         {/* Umur Col */}
                         <TableCell className="whitespace-normal py-3.5 pl-3 align-top text-right">
-                          <span className="inline-flex items-center rounded-full bg-stone-100 px-2.5 py-0.5 text-[11px] font-semibold text-stone-700 border border-stone-200">
+                          <span className="inline-flex items-center rounded-full bg-muted px-2.5 py-0.5 text-xs font-semibold text-muted-foreground border border-border">
                             {ageDays} hari
                           </span>
                         </TableCell>
@@ -162,7 +162,7 @@ export function ManagerPendingReviewCard({
         </div>
 
         {/* Footer Hint */}
-        <div className="mt-4 pt-3 border-t border-stone-100 flex items-center justify-between text-[11px] text-stone-400">
+        <div className="mt-4 pt-3 border-t border-border flex items-center justify-between text-xs text-muted-foreground">
           <span>Menampilkan 5 laporan teratas dari database riil</span>
           <Link
             href="/dashboard/reports"
