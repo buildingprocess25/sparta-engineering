@@ -95,8 +95,10 @@ export type PhotoUploadHandlerDeps = {
 /** V14.6M: tell the user (and the UAT admin) which storage problem it is, without leaking secrets. */
 function storageErrorMessage(error: unknown) {
   const message = error instanceof Error ? error.message : ""
-  if (/env variable is not set/i.test(message)) {
-    return "Google Drive belum dikonfigurasi di server (variabel GOOGLE_* kosong). Hubungi admin."
+  const missingEnv = message.match(/^([A-Z0-9_]+) env variable is not set/)
+  if (missingEnv) {
+    // Only the variable NAME is shown (never a value) so admins know exactly what to set on the server.
+    return `Google Drive belum dikonfigurasi di server (variabel ${missingEnv[1]} kosong). Hubungi admin.`
   }
   if (/invalid_grant|invalid_client|unauthorized_client/i.test(message)) {
     return "Akses Google Drive server kedaluwarsa atau ditolak. Admin perlu menghubungkan ulang Google Drive."

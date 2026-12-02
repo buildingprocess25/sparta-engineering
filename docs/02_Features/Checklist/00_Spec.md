@@ -35,6 +35,11 @@ Tahapan (tiap tahap lolos typecheck, lint, tes, build sebelum lanjut):
    aksesibel "Hapus foto". Komponen bidang foto penuh (thumbnail + kamera) menyusul setelah
    variasi tiap form ditinjau satu per satu.
 
+Catatan operasional (2026-12-02): upload foto memerlukan variabel server `DRIVE_CDN_CLIENT_ID`,
+`DRIVE_CDN_CLIENT_SECRET`, `DRIVE_CDN_REFRESH_TOKEN`, dan `GOOGLE_DRIVE_ROOT_FOLDER_ID` di environment
+Vercel yang dipakai (Production dan/atau Preview). Pesan galat kini menyebut **nama** variabel yang
+kosong (tanpa nilai) agar admin tahu persis yang harus diisi.
+
 
 ## User Story
 
