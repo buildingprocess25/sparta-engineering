@@ -8,7 +8,6 @@ import {
   Clock,
   Layers,
   Search,
-  Sparkles,
   ChevronRight,
   X,
   Building2,
@@ -17,7 +16,7 @@ import {
   ArrowUp,
 } from "lucide-react"
 
-import type { UserTodoSummary, UserTodoTaskItem } from "@/lib/tasks/todo-service"
+import type { UserTodoSummary } from "@/lib/tasks/todo-service"
 import { cn } from "@/lib/utils"
 import { Button } from "@/components/ui/button"
 import { Input } from "@/components/ui/input"

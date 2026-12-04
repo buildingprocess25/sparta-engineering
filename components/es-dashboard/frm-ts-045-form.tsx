@@ -2,8 +2,6 @@
 
 import { restoreChecklistItems, readWeeklyChecklistNotes } from "@/lib/checklists/edit-state"
 import * as React from "react"
-import Image from "next/image"
-import { ReportPhotoPreview } from "@/components/reports/report-photo-preview"
 import {
   AlertCircle,
   Calendar,
@@ -15,11 +13,10 @@ import {
   Package,
   Search,
   Send,
-  Trash2,
 } from "lucide-react"
 import { useRouter } from "next/navigation"
 
-import { CameraCaptureButton } from "@/components/es-dashboard/camera-capture-button"
+import { ChecklistPhotoField } from "@/components/es-dashboard/checklist-photo-field"
 import { Button } from "@/components/ui/button"
 import { SpartaChoiceGroup } from "@/components/shared/sparta-choice-group"
 import { Input } from "@/components/ui/input"
@@ -88,11 +85,6 @@ const FOLLOW_UP_OPTIONS = [
     badge: "Tanpa Biaya",
   },
 ]
-
-type PreviewPhoto = {
-  itemLabel: string
-  url: string
-}
 
 function getCurrentWeekId(): string {
   const day = new Date().getDate()
@@ -169,10 +161,6 @@ export function FrmTs045Form({
     })
     return init
   })
-
-  const [previewPhoto, setPreviewPhoto] = React.useState<PreviewPhoto | null>(
-    null,
-  )
   const [isSubmitting, setIsSubmitting] = React.useState(false)
   const [submitErrors, setSubmitErrors] = React.useState<string[]>([])
 
@@ -317,11 +305,6 @@ export function FrmTs045Form({
         return
       }
 
-      const needsFollowUp = payload.items.some(
-        (item) =>
-          item.repairForm === "SAT/FRM/TSM/014_REV:000_060423" ||
-          item.repairForm === "SAT/FRM/TS/065_REV:00_161020",
-      )
 
       notice?.success(CHECKLIST_SUBMIT_MESSAGES.success)
       router.push(`/dashboard/reports/${reportCode}/follow-up`)
@@ -571,7 +554,6 @@ export function FrmTs045Form({
                       repairForm: "SAT/FRM/TS/065_REV:00_161020",
                       uploading: false,
                     }
-                    const isBaik = state.condition === "BAIK"
                     const isRusak = state.condition === "RUSAK"
 
                     return (
@@ -659,55 +641,20 @@ export function FrmTs045Form({
                               <p className="mb-2 text-xs font-bold text-muted-foreground">
                                 Foto bukti <span className="text-red-500">*</span>
                               </p>
-                              {(!state.photos || state.photos.length === 0) && (
-                                <CameraCaptureButton
-                                  disabled={state.uploading}
-                                  uploading={state.uploading}
-                                  watermarkLines={buildChecklistPhotoWatermarkLines({
-                                    areaName: `${areaName} (Pallet Mover: ${unitNo || "-"})`,
-                                    userLabel: watermarkUserLabel,
-                                    userRole: watermarkUserRole,
-                                  })}
-                                  onCapture={(file) => void uploadPhoto(item.id, file)}
-                                />
-                              )}
-                              {state.photos && state.photos.length > 0 && (
-                                <div className="mt-3 flex flex-col gap-2">
-                                  {state.photos.map((photo) => (
-                                    <div key={photo.fileId} className="relative">
-                                      <Button variant="ghost"
-                                        type="button"
-                                        onClick={() =>
-                                          setPreviewPhoto({
-                                            itemLabel: item.label,
-                                            url: photo.url,
-                                          })
-                                        }
-                                        className="inline-block h-auto shrink gap-0 whitespace-normal rounded-none border-0 bg-transparent p-0 font-normal text-inherit shadow-none hover:bg-transparent hover:text-inherit group w-full overflow-hidden rounded-lg border border-border bg-ink text-left outline-none focus-visible:ring-3 focus-visible:ring-brand/40"
-                                      >
-                                        <Image
-                                          src={photo.url}
-                                          alt={`Foto bukti ${item.label}`}
-                                          width={640}
-                                          height={360}
-                                          className="aspect-video w-full object-cover transition-transform group-hover:scale-[1.01]"
-                                        />
-                                      </Button>
-                                      <Button variant="ghost"
-                                        type="button"
-                                        onClick={(e) => {
-                                          e.stopPropagation()
-                                          deletePhoto(item.id, photo.fileId)
-                                        }}
-                                        className="inline-block h-auto shrink gap-0 whitespace-normal rounded-none border-0 bg-transparent p-0 font-normal text-inherit shadow-none hover:bg-transparent hover:text-inherit absolute right-2 top-2 z-10 grid size-8 place-items-center rounded-full bg-red-500/90 text-white backdrop-blur-sm transition-transform hover:scale-110 active:scale-95"
-                                        aria-label="Hapus foto"
-                                      >
-                                        <Trash2 className="size-4" />
-                                      </Button>
-                                    </div>
-                                  ))}
-                                </div>
-                              )}
+                              <ChecklistPhotoField
+                                photos={state.photos}
+                                uploading={state.uploading}
+                                watermarkLines={buildChecklistPhotoWatermarkLines({
+                                  areaName: `${areaName} (Pallet Mover: ${unitNo || "-"})`,
+                                  userLabel: watermarkUserLabel,
+                                  userRole: watermarkUserRole,
+                                })}
+                                altText={`Foto bukti ${item.label}`}
+                                previewTitle={item.label}
+                                multiple={false}
+                                onCapture={(file) => void uploadPhoto(item.id, file)}
+                                onRemove={(photo) => deletePhoto(item.id, photo.fileId)}
+                              />
                             </div>
 
                             {/* KETERANGAN */}
@@ -845,15 +792,6 @@ export function FrmTs045Form({
       </div>
 
       {/* Fullscreen Photo Viewer */}
-      <ReportPhotoPreview
-        photo={previewPhoto
-          ? {
-              url: previewPhoto.url,
-              title: previewPhoto.itemLabel || "Preview foto",
-            }
-          : null}
-        onClose={() => setPreviewPhoto(null)}
-      />
     </div>
   )
 }

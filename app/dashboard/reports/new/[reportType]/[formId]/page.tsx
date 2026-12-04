@@ -1,23 +1,26 @@
 import Link from "next/link"
 import { notFound, redirect } from "next/navigation"
 
-import { SharedChecklistForm } from "@/components/es-dashboard/shared-checklist-form"
-import { FrmTsm004Form } from "@/components/es-dashboard/frm-tsm-004-form"
-import { FrmTs016Form } from "@/components/es-dashboard/frm-ts-016-form"
-import { FrmTsm001Form } from "@/components/es-dashboard/frm-tsm-001-form"
-import { FrmTsm006Form } from "@/components/es-dashboard/frm-tsm-006-form"
-import { FrmTsm007Form } from "@/components/es-dashboard/frm-tsm-007-form"
-import { FrmTs062Form } from "@/components/es-dashboard/frm-ts-062-form"
-import { FrmTs043Form } from "@/components/es-dashboard/frm-ts-043-form"
-import { FrmTs045Form } from "@/components/es-dashboard/frm-ts-045-form"
-import { FrmTs029Form } from "@/components/es-dashboard/frm-ts-029-form"
-import { FrmTs022Form } from "@/components/es-dashboard/frm-ts-022-form"
-import { FrmTsm013Form } from "@/components/es-dashboard/frm-tsm-013-form"
-import { FrmTs064Form } from "@/components/es-dashboard/frm-ts-064-form"
-import { FrmTsm008Form } from "@/components/es-dashboard/frm-tsm-008-form"
-import { FrmTs063Form } from "@/components/es-dashboard/frm-ts-063-form"
-import { FrmTs041Form } from "@/components/es-dashboard/frm-ts-041-form"
-import { FrmTs028Form } from "@/components/es-dashboard/frm-ts-028-form"
+// ADR-0001: forms load on demand through client-side next/dynamic wrappers.
+import {
+  SharedChecklistForm,
+  FrmTsm004Form,
+  FrmTs016Form,
+  FrmTsm001Form,
+  FrmTsm006Form,
+  FrmTsm007Form,
+  FrmTs062Form,
+  FrmTs043Form,
+  FrmTs045Form,
+  FrmTs029Form,
+  FrmTs022Form,
+  FrmTsm013Form,
+  FrmTs064Form,
+  FrmTsm008Form,
+  FrmTs063Form,
+  FrmTs041Form,
+  FrmTs028Form,
+} from "@/components/es-dashboard/checklist-form-loader"
 import { ReportFlowShell } from "@/components/es-dashboard/report-flow-shell"
 import { CHECKLIST_PERIODS, getChecklistFormConfig, getFormsForRoom } from "@/lib/checklist-config"
 import type { ChecklistPeriodType } from "@/lib/es-dashboard-types"

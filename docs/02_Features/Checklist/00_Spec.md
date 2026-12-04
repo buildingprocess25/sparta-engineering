@@ -34,6 +34,23 @@ Tahapan (tiap tahap lolos typecheck, lint, tes, build sebelum lanjut):
 3. Tombol hapus foto pada thumbnail form: area sentuh minimal 32px (ikon tetap kecil), label
    aksesibel "Hapus foto". Komponen bidang foto penuh (thumbnail + kamera) menyusul setelah
    variasi tiap form ditinjau satu per satu.
+4. `<ChecklistPhotoField />` di `components/es-dashboard/checklist-photo-field.tsx` (disetujui
+   2026-12-03) menggantikan salinan markup foto di 16 form yang memakai `uploadChecklistItemPhoto`.
+   - Props: `photos` (`{ fileId, url }[]`), `uploading`, `watermarkLines`, `altText`,
+     `previewTitle`, `onCapture(file)`, `onRemove(photo, index)`.
+   - Komponen hanya tampilan. State foto, upload, hapus, dan validasi wajib-foto tetap di tiap
+     form; payload dan API tidak berubah. Label bidang ("Foto bukti" dan sejenisnya) tetap di form.
+   - Tampilan seragam: thumbnail `size-20` (80px), tombol hapus 32px dengan `aria-label` "Hapus
+     foto", ketuk thumbnail untuk memperbesar lewat `ReportPhotoPreview` (kini juga di TSM/006 dan
+     TSM/007), lalu `CameraCaptureButton` di ujung daftar. Saat belum ada foto, hanya tombol kamera.
+   - Tidak ada batas jumlah foto per item (perilaku lama dipertahankan). Pengecualian lama juga
+     dipertahankan: TS/043, TS/045, dan form checklist bersama hanya menyimpan satu foto per item
+     (`multiple={false}`: tombol kamera hilang setelah ada foto). Ketiganya sebelumnya menampilkan
+     foto lebar 16:9; kini ikut thumbnail 80px seperti form lain.
+   - Thumbnail dibuka lewat tombol "Perbesar …"; pratinjau dialog per bidang menggantikan state
+     pratinjau milik tiap form.
+   - Migrasi bertahap: TSM/007, TS/028, TS/016 dulu, lalu 13 form lainnya. Tiap tahap lolos
+     typecheck, lint, dan tes.
 
 Catatan operasional (2026-12-02): upload foto memerlukan variabel server `DRIVE_CDN_CLIENT_ID`,
 `DRIVE_CDN_CLIENT_SECRET`, `DRIVE_CDN_REFRESH_TOKEN`, dan `GOOGLE_DRIVE_ROOT_FOLDER_ID` di environment
@@ -136,7 +153,7 @@ Master pilihan area aktif, ruangan aktif, dan ketersediaan form disimpan dalam N
 - Endpoint `POST /api/photos/upload` (`app/api/photos/upload/handler.ts`) memvalidasi payload `multipart/form-data` yang gagal diparsing (`400`), file kosong `0 byte` (`400`), tipe MIME gambar (`image/jpeg`, `image/jpg`, `image/png`, `image/webp`; selainnya `400`), serta batas ukuran maksimal `4 MB` (`400`).
 - Kegagalan unggah yang ditolak Google Drive (`!uploaded.success`) mengembalikan HTTP `502`, sedangkan exception layanan penyimpanan mengembalikan HTTP `500` dengan payload JSON `{ error }`.
 - Respons sukses memakai kontrak JSON `{ fileId, url, reportVersion? }` yang diparsing secara seragam oleh klien melalui helper `readPhotoUploadResponse` (`lib/photos/photo-upload-client.ts`), termasuk pada `FRM_TS_041`, `FRM_TSM_006`, dan `FRM_TSM_007`, serta tercakup unit test regresi pada `app/api/photos/upload/route.spec.ts` dan `lib/photos/photo-upload-client.spec.ts`. Saat unggah `COMPLETION_EVIDENCE` memperbarui `drivePhotoFileIds` di `ChecklistReport`, endpoint mengembalikan `reportVersion` (`updatedAt.toISOString()`) terbaru agar OCC pada form bukti penyelesaian tetap sinkron tanpa menghapus isian pengguna.
-- Tampilan foto terautentikasi `/api/photos/[fileId]` dimuat langsung oleh browser tanpa melewati Image Optimizer Next.js (`images: { unoptimized: true }` / `unoptimized`) sehingga cookie sesi tetap terkirim; header respons menyertakan `Vary: Cookie` dan `Cache-Control: private, max-age=3600`, serta resolver kepemilikan mendukung pencarian via `drivePhotoFileIds` dan fallback payload laporan.
+- Tampilan foto terautentikasi `/api/photos/[fileId]` dimuat langsung oleh browser tanpa melewati Image Optimizer Next.js (`images: { unoptimized: true }` / `unoptimized`) sehingga cookie sesi tetap terkirim; header respons menyertakan `Vary: Cookie` dan `Cache-Control: private, max-age=3600`, serta resolver kepemilikan mencari laporan pemilik **hanya** via `drivePhotoFileIds` (satu query `array_contains`). Fallback lama yang memindai 500 laporan terbaru beserta `checklistPayload` dihapus (2026-12-04) setelah cek read-only `docs/04_Ops/photo-proxy-check.sql` menunjukkan 0 foto payload yang tidak tercatat di UAT (7 laporan) dan production (4 laporan). Foto yang tidak tercatat di `drivePhotoFileIds` mendapat 404; jika muncul data lama seperti itu, backfill `drivePhotoFileIds` dulu, bukan menghidupkan lagi fallback.
 - Isolasi tugas **Checklist Rutin**: laporan non-rutin (`category: "INCIDENTAL"` atau `formCode` berakhiran `_REPAIR`) maupun laporan lama yang tidak terikat tugas (`taskId: null`) tidak boleh mengalihkan tugas preventif berstatus `PENDING` saat ES menekan **Kerjakan checklist**; sistem membuat draft baru yang terikat langsung ke `taskId` tersebut tanpa menghapus atau mengubah laporan historis.
 
 ## Aktivitas BES
@@ -163,24 +180,48 @@ Master pilihan area aktif, ruangan aktif, dan ketersediaan form disimpan dalam N
 
 ## Form Checklist Tersedia
 
-Saat ini terdapat 10 jenis form utama yang didigitalkan untuk Checklist & Perbaikan:
+Sumber utama: template form di Google Drive "Engineering/Form" dan daftar `docs/NRA CHECKLIST.xlsx`
+(keputusan 2026-12-04: isi form — item, urutan, kategori — mengikuti form kertas). Daftar ini sama
+dengan `lib/checklist-config.ts` (dicek ulang 2026-12-04).
 
-1. **FRM_TSM_001** (Checklist Test ATS & Pemantauan Genset - SAT/FRM/TSM/001_Rev_000_211022)
-2. **FRM_TSM_002** (Genset / Warehouse)
-3. **FRM_TSM_003** (Checklist Ruangan)
-4. **FRM_TSM_004** (Pemakaian Daya/KWH)
-5. **FRM_TSM_005** (Pompa Air)
-6. **FRM_TS_016** (Checklist Pallet Mover Monthly - SAT/FRM/TS/016_Rev: 02_161020)
-7. **FRM_TSM_006** (Checklist Hydrant - SAT/FRM/TSM/006_Rev_000_261022)
-8. **FRM_TS_062** (Checklist Hand Pallet Monthly - SAT/FRM/TS/062_Rev : 00_161020)
-9. **FRM_TSM_007** (Checklist Pemeliharaan PLTS - SAT/FRM/TSM/007_Rev_000_111122)
-10. **FRM_TS_043** (Checklist Forklift Weekly - SAT/FRM/TS/043_Rev : 01_161020)
-11. **FRM_TS_045** (Checklist Pallet Mover Weekly - SAT/FRM/TS/045_Rev : 01_161020)
-12. **FRM_TS_029** (Checklist Forklift Monthly - SAT/FRM/TS/029_Rev : 02_161020)
-13. **FRM_TS_041** (Checklist Conveyor - SAT/FRM/TS/041_Rev:01_161020)
-14. **FRM_TS_063** (Checklist Exhaust Fan - SAT/FRM/TS/063_Rev:00_161020)
-15. **FRM_TS_028** (Checklist Baterai Forklift & Pallet Mover - SAT/FRM/TS/028_Rev:002_161020)
-16. **FRM_MED_003** (Form Izin Kerja - SAT/FRM/MED/003_Rev:000_180225) - **Mandatory**
+**Periode checklist (keputusan 2026-12-04):** periode mengikuti sistem yang berjalan, yaitu 4 periode
+Mingguan, Bulanan, Triwulan, dan Semester, dengan periode per form/ruangan dari data master
+INVENTARISIR yang di-import. Template kertas TSM/002 (Warehouse) memiliki dua baris per bulan (I dan
+II), tetapi INVENTARISIR 2026 dari cabang hanya mencatat satu tanggal per bulan. Karena itu Warehouse
+tetap **Bulanan**, tanpa periode "2× sebulan" dan tanpa migration. Dibahas ulang hanya jika bisnis
+(Pak Iqbal/Coord) menetapkan Warehouse 2× sebulan.
+
+**Checklist peralatan**
+
+1. **FRM_TS_043** — Checklist Forklift Weekly (SAT/FRM/TS/043)
+2. **FRM_TS_029** — Checklist Forklift Monthly (SAT/FRM/TS/029_Rev : 02_161020)
+3. **FRM_TS_045** — Checklist Pallet Mover Weekly (SAT/FRM/TS/045)
+4. **FRM_TS_016** — Checklist Pallet Mover Monthly (SAT/FRM/TS/016_Rev: 02_161020)
+5. **FRM_TS_022** — Checklist Genset (SAT/FRM/TS/022_Rev : 01_161020)
+6. **FRM_TSM_001** — Checklist Test ATS (SAT/FRM/TSM/001)
+7. **FRM_TSM_006** — Checklist Hydrant (SAT/FRM/TSM/006)
+8. **FRM_TS_062** — Checklist Hand Pallet (SAT/FRM/TS/062)
+9. **FRM_TS_068** — Checklist Baterai Forklift (SAT/FRM/TS/068)
+10. **FRM_TS_028** — Checklist Baterai Pallet Mover (SAT/FRM/TS/028-REV.002 161020)
+11. **FRM_TS_063** — Checklist Exhaust Fan (SAT/FRM/TS/063_REV : 00_161020)
+12. **FRM_TSM_007** — Checklist PLTS (SAT/FRM/TSM/007)
+13. **FRM_TSM_013** — Checklist Water Recycle (SAT/FRM/TSM/013_REV 000_100123)
+14. **FRM_TS_041** — Checklist Conveyor (SAT/FRM/TS/041_REV: 01_161020)
+15. **FRM_TS_064** — Checklist Table Lifter (SAT/FRM/TS/064_REV: 00_161020)
+16. **FRM_TSM_008** — Checklist Perawatan Unit Sewa WH (SAT/FRM/TSM/008_Rev_000_111122)
+
+**Checklist ruangan / bangunan**
+
+17. **FRM_TSM_003** — Checklist Ruangan (SAT/FRM/TSM/003 REV 000 211022)
+18. **FRM_TSM_005** — Checklist Fisik Bangunan Utama & Penunjang (SAT/FRM/TSM/005 REV 211022)
+19. **FRM_TSM_002** — Checklist Warehouse (SAT/FRM/TSM/002_REV_000_211022)
+20. **FRM_TSM_004** — Checklist Main Cable (SAT/FRM/TSM/004_REV_000_211022)
+
+**Form tindak lanjut dan izin**
+
+21. **FRM_TSM_014** — Form Estimasi Biaya Sipil & ME (SAT/FRM/TSM/014_REV:000_060423)
+22. **FRM_TS_065** — Form Penggantian Spare Part (SAT/FRM/TS/065_REV:00_161020)
+23. **FRM_MED_003** — Form Izin Kerja (SAT/FRM/MED/003_REV:000_180225) — **Mandatory**
 
 ### Form FRM_TSM_001: Pemantauan Penggunaan Genset dan Test Fungsi ATS
 

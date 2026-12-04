@@ -4,7 +4,6 @@ import { uploadChecklistItemPhoto } from "@/lib/photos/photo-upload-client"
 
 import { lockedMaintenanceType, restoreChecklistItems } from "@/lib/checklists/edit-state"
 import * as React from "react"
-import Image from "next/image"
 import {
   AlertCircle,
   Calendar,
@@ -14,12 +13,11 @@ import {
   Loader2,
   Send,
   Sun,
-  Trash2,
   Wrench,
   Zap,
 } from "lucide-react"
 
-import { CameraCaptureButton } from "@/components/es-dashboard/camera-capture-button"
+import { ChecklistPhotoField } from "@/components/es-dashboard/checklist-photo-field"
 import { Button } from "@/components/ui/button"
 import { Input } from "@/components/ui/input"
 import {
@@ -370,20 +368,15 @@ export function FrmTsm007Form({
                               </div>
                               <div className="border-t border-border pt-4">
                                 <p className="mb-2 text-xs font-bold text-muted-foreground">Foto bukti <span className="text-red-500">*</span></p>
-                                {(!state?.photos || state.photos.length === 0) && <CameraCaptureButton disabled={state?.uploading} uploading={state?.uploading} watermarkLines={buildChecklistPhotoWatermarkLines({ areaName: `${areaName} (PLTS - ${item.code})`, userLabel: watermarkUserLabel, userRole: watermarkUserRole })} onCapture={(file) => void uploadPhoto(item.id, file)} />}
-                                {state?.photos && state.photos.length > 0 && (
-                                  <div className="flex flex-wrap gap-2">
-                                    {state.photos.map((photo, pIdx) => (
-                                      <div key={photo.fileId} className="relative">
-                                        <div className="block overflow-hidden rounded-lg border border-border bg-ink">
-                                          <Image src={photo.url} alt={`Foto ${item.label}`} width={80} height={80} className="size-20 object-cover" />
-                                        </div>
-                                        <Button variant="ghost" type="button" onClick={() => handleRemovePhoto(item.id, pIdx)} className="absolute -right-2 -top-2 grid size-8 place-items-center rounded-full border-2 border-card bg-red-700 p-0 text-white hover:bg-red-800 hover:text-white focus-visible:outline-2 focus-visible:outline-ring" title="Hapus foto"><Trash2 aria-hidden="true" className="size-4" /></Button>
-                                      </div>
-                                    ))}
-                                    <CameraCaptureButton disabled={state?.uploading} uploading={state?.uploading} watermarkLines={buildChecklistPhotoWatermarkLines({ areaName: `${areaName} (PLTS - ${item.code})`, userLabel: watermarkUserLabel, userRole: watermarkUserRole })} onCapture={(file) => void uploadPhoto(item.id, file)} />
-                                  </div>
-                                )}
+                                <ChecklistPhotoField
+                                  photos={state?.photos}
+                                  uploading={state?.uploading}
+                                  watermarkLines={buildChecklistPhotoWatermarkLines({ areaName: `${areaName} (PLTS - ${item.code})`, userLabel: watermarkUserLabel, userRole: watermarkUserRole })}
+                                  altText={`Foto ${item.label}`}
+                                  previewTitle={item.label}
+                                  onCapture={(file) => void uploadPhoto(item.id, file)}
+                                  onRemove={(_photo, index) => handleRemovePhoto(item.id, index)}
+                                />
                               </div>
                               <div className="border-t border-border pt-4">
                                 <p className="mb-2 text-xs font-bold text-muted-foreground tracking-wider uppercase">TINDAK LANJUT <span className="text-red-500">*</span></p>

@@ -4,7 +4,6 @@ import {
   Droplet,
   Layers,
   Paintbrush,
-  PlayCircle,
   Tag,
 } from "lucide-react"
 

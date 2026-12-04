@@ -2,8 +2,6 @@
 
 import { toEditableChecklistItem } from "@/lib/checklists/edit-state"
 import * as React from "react"
-import Image from "next/image"
-import { ReportPhotoPreview } from "@/components/reports/report-photo-preview"
 import {
   ChevronDown,
   ClipboardCheck,
@@ -11,11 +9,9 @@ import {
   Loader2,
   Search,
   Send,
-  Trash2,
 } from "lucide-react"
-import { useRouter } from "next/navigation"
 
-import { CameraCaptureButton } from "@/components/es-dashboard/camera-capture-button"
+import { ChecklistPhotoField } from "@/components/es-dashboard/checklist-photo-field"
 import { Button } from "@/components/ui/button"
 import { SpartaChoiceGroup } from "@/components/shared/sparta-choice-group"
 import { Input } from "@/components/ui/input"
@@ -25,13 +21,11 @@ import {
   SelectContent,
   SelectItem,
   SelectTrigger,
-  SelectValue,
 } from "@/components/ui/select"
 import { getChecklistConfig } from "@/lib/checklists/registry"
 import type {
   ChecklistCondition,
   ChecklistPayload,
-  ChecklistPayloadItem,
   ChecklistPhoto,
 } from "@/lib/checklists/payload"
 import {
@@ -103,11 +97,6 @@ const FOLLOW_UP_LABELS: Record<string, string> = {
   REPAIR_TANPA_BIAYA: "Repair Tanpa Biaya",
 }
 
-type PreviewPhoto = {
-  itemLabel: string
-  url: string
-}
-
 export function SharedChecklistForm({
   reportCode,
   areaCode,
@@ -120,7 +109,6 @@ export function SharedChecklistForm({
   initialPayload,
   submitAction,
 }: SharedChecklistFormProps) {
-  const router = useRouter()
   const config = React.useMemo(() => getChecklistConfig(formCode), [formCode])
   const isOptionalItem = (itemId: string) => Boolean(config?.isItemOptional?.(itemId, periodKey))
   
@@ -155,7 +143,6 @@ export function SharedChecklistForm({
   })
   const [errors, setErrors] = React.useState<string[]>([])
   const [uploadNotice, setUploadNotice] = React.useState<UploadNotice>()
-  const [previewPhoto, setPreviewPhoto] = React.useState<PreviewPhoto>()
   const [searchQuery, setSearchQuery] = React.useState("")
   const [isCategoryOpen, setIsCategoryOpen] = React.useState(true)
   const [isPending, startTransition] = React.useTransition()
@@ -637,58 +624,22 @@ export function SharedChecklistForm({
                                   <p className="mb-2 text-xs font-bold text-muted-foreground">
                                     Foto bukti <span className="text-red-500">*</span>
                                   </p>
-                                  
-                                  {state.photos.length === 0 ? (
-                                    <CameraCaptureButton
-                                      disabled={state.uploading}
-                                      uploading={state.uploading}
-                                      watermarkLines={buildChecklistPhotoWatermarkLines({
-                                        areaName,
-                                        roomName,
-                                        userLabel: watermarkUserLabel,
-                                        userRole: watermarkUserRole,
-                                      })}
-                                      onCapture={(file) => void uploadPhoto(item.id, index, file)}
-                                    />
-                                  ) : null}
 
-                                  {state.photos.length > 0 ? (
-                                    <div className="mt-3 flex flex-col gap-2">
-                                      {state.photos.map((photo) => (
-                                        <div key={photo.fileId} className="relative">
-                                          <Button variant="ghost"
-                                            type="button"
-                                            onClick={() =>
-                                              setPreviewPhoto({
-                                                itemLabel: item.label,
-                                                url: photo.url,
-                                              })
-                                            }
-                                            className="group block h-auto w-full whitespace-normal overflow-hidden p-0 rounded-lg border border-border bg-ink text-left outline-none focus-visible:ring-3 focus-visible:ring-brand/40"
-                                          >
-                                            <Image
-                                              src={photo.url}
-                                              alt={`Foto bukti ${item.label}`}
-                                              width={640}
-                                              height={360}
-                                              className="aspect-video w-full object-cover transition-transform group-hover:scale-[1.01]"
-                                            />
-                                          </Button>
-                                          <Button variant="destructive" size="icon"
-                                            type="button"
-                                            onClick={(e) => {
-                                              e.stopPropagation();
-                                              deletePhoto(item.id, index, photo.fileId);
-                                            }}
-                                            className="absolute right-2 top-2 z-10 grid size-8 place-items-center rounded-full bg-red-500/90 text-white backdrop-blur-sm transition-transform hover:scale-110 active:scale-95"
-                                            aria-label="Hapus foto"
-                                          >
-                                            <Trash2 className="size-4" />
-                                          </Button>
-                                        </div>
-                                      ))}
-                                    </div>
-                                  ) : null}
+                                  <ChecklistPhotoField
+                                    photos={state.photos}
+                                    uploading={state.uploading}
+                                    watermarkLines={buildChecklistPhotoWatermarkLines({
+                                      areaName,
+                                      roomName,
+                                      userLabel: watermarkUserLabel,
+                                      userRole: watermarkUserRole,
+                                    })}
+                                    altText={`Foto bukti ${item.label}`}
+                                    previewTitle={item.label}
+                                    multiple={false}
+                                    onCapture={(file) => void uploadPhoto(item.id, index, file)}
+                                    onRemove={(photo) => deletePhoto(item.id, index, photo.fileId)}
+                                  />
                                 </div>
                               ) : null}
 
@@ -774,15 +725,6 @@ export function SharedChecklistForm({
         ) : null}
       </div>
 
-      <ReportPhotoPreview
-        photo={previewPhoto
-          ? {
-              url: previewPhoto.url,
-              title: previewPhoto.itemLabel || "Preview foto",
-            }
-          : null}
-        onClose={() => setPreviewPhoto(undefined)}
-      />
     </div>
   )
 }

@@ -44,9 +44,12 @@ export interface RealReportItem {
 
 export function mapRealStatsToDashboardData(stats: {
   areaFilter: AreaFilter
-  equipmentTotal: number
-  roomTotal: number
+  period: PeriodFilter
+  /** e.g. "bulan ini (Desember 2026)" (ManagerDashboard spec, Filter Area & Periode). */
+  periodLabel: string
   technicianTotal: number
+  equipmentReportCount: number
+  roomReportCount: number
   totalReports: number
   activeReportsCount: number
   completedCount: number
@@ -71,13 +74,13 @@ export function mapRealStatsToDashboardData(stats: {
 
   return {
     areaFilter: stats.areaFilter,
-    period: "YTD",
+    period: stats.period,
     overview: {
       totalReports: stats.totalReports,
       totalReportsArrow: "↗",
-      equipmentReports: stats.equipmentTotal,
-      roomReports: stats.roomTotal,
-      reportSubDescription: "Data riil database: seluruh laporan checklist di sistem",
+      equipmentReports: stats.equipmentReportCount,
+      roomReports: stats.roomReportCount,
+      reportSubDescription: `Laporan dibuat ${stats.periodLabel}`,
       reportsSubMetrics: {
         completed: stats.completedCount,
         active: stats.activeReportsCount,
@@ -88,7 +91,7 @@ export function mapRealStatsToDashboardData(stats: {
       completionArrow: "↗",
       equipmentCompletion: stats.completionPercentage,
       roomCompletion: stats.completionPercentage,
-      completionSubDescription: "Selesai dibanding seluruh target checklist di database",
+      completionSubDescription: `Selesai dari laporan dibuat ${stats.periodLabel}`,
       // V14.6H: replaces duplicated/placeholder values with the real meaning of "Selesai".
       completionSubMetrics: {
         completed: stats.completedCount,

@@ -1,6 +1,5 @@
 import {
   Activity,
-  Battery,
   BatteryCharging,
   CircleDot,
   Compass,
@@ -8,7 +7,6 @@ import {
   Gauge,
   Layers,
   PlayCircle,
-  ShieldAlert,
   ShieldCheck,
   UserCheck,
   Wrench,

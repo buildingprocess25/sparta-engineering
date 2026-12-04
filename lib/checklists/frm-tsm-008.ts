@@ -1,5 +1,4 @@
 import {
-  Activity,
   Battery,
   BatteryCharging,
   CircleDot,
@@ -8,9 +7,7 @@ import {
   Gauge,
   Monitor,
   RotateCw,
-  Sliders,
   Wrench,
-  Zap,
 } from "lucide-react"
 
 import type { ChecklistConfig, ChecklistItemConfig } from "@/components/es-dashboard/shared-checklist-form"

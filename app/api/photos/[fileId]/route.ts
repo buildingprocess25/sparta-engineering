@@ -45,38 +45,16 @@ export const GET = createPhotoGetHandler({
     return getWorkPermitUser()
   },
   async findOwningReport(fileId) {
-    const prisma = getPrisma()
-    try {
-      const direct = await prisma.checklistReport.findFirst({
-        where: {
-          drivePhotoFileIds: {
-            array_contains: [fileId],
-          },
+    // Owner lookup uses drivePhotoFileIds only. The old 500-report payload scan was removed after
+    // docs/04_Ops/photo-proxy-check.sql found no unrecorded payload photos (Checklist spec).
+    return getPrisma().checklistReport.findFirst({
+      where: {
+        drivePhotoFileIds: {
+          array_contains: [fileId],
         },
-        select: {
-          authorId: true,
-          author: {
-            select: {
-              branchName: true,
-            },
-          },
-          equipment: {
-            select: {
-              branchName: true,
-            },
-          },
-        },
-      })
-      if (direct) return direct
-    } catch {
-      // fallback to scan below when JSON filter is not supported
-    }
-
-    const candidates = await prisma.checklistReport.findMany({
+      },
       select: {
         authorId: true,
-        drivePhotoFileIds: true,
-        checklistPayload: true,
         author: {
           select: {
             branchName: true,
@@ -88,27 +66,7 @@ export const GET = createPhotoGetHandler({
           },
         },
       },
-      orderBy: { updatedAt: "desc" },
-      take: 500,
     })
-
-    for (const candidate of candidates) {
-      const inDriveList =
-        Array.isArray(candidate.drivePhotoFileIds) &&
-        candidate.drivePhotoFileIds.includes(fileId)
-      const inPayload =
-        candidate.checklistPayload &&
-        JSON.stringify(candidate.checklistPayload).includes(fileId)
-      if (inDriveList || inPayload) {
-        return {
-          authorId: candidate.authorId,
-          author: candidate.author,
-          equipment: candidate.equipment,
-        }
-      }
-    }
-
-    return null
   },
   async fetchPhoto(fileId) {
     const { drive } = getDriveCdnClient()

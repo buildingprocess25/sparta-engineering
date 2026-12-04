@@ -3,8 +3,6 @@
 import { uploadChecklistItemPhoto } from "@/lib/photos/photo-upload-client"
 import { restoreChecklistItems } from "@/lib/checklists/edit-state"
 import * as React from "react"
-import Image from "next/image"
-import { ReportPhotoPreview } from "@/components/reports/report-photo-preview"
 import {
   AlertCircle,
   BatteryCharging,
@@ -12,12 +10,11 @@ import {
   Gauge,
   Loader2,
   Send,
-  Trash2,
   Wrench,
   Zap,
 } from "lucide-react"
 
-import { CameraCaptureButton } from "@/components/es-dashboard/camera-capture-button"
+import { ChecklistPhotoField } from "@/components/es-dashboard/checklist-photo-field"
 import { ChecklistConditionSelect } from "@/components/es-dashboard/checklist-condition-select"
 import { Button } from "@/components/ui/button"
 import { Input } from "@/components/ui/input"
@@ -34,12 +31,10 @@ import {
   FRM_TS_028_CONDITION_OPTIONS,
   FRM_TS_028_FORM_CODE,
   FRM_TS_028_NRA,
-  FRM_TS_028_REF_NRA,
   buildFrmTs028PayloadItems,
   createInitialBatteryItems,
   isFrmTs028FindingCondition,
   transitionFrmTs028ItemCondition,
-  type BatteryInspectionItem,
   type CellMeasurement,
   type FrmTs028ItemState,
 } from "@/lib/checklists/frm-ts-028"
@@ -47,7 +42,6 @@ import type {
   ChecklistCondition,
   ChecklistPayload,
   ChecklistPayloadItem,
-  ChecklistPhoto,
 } from "@/lib/checklists/payload"
 import { validateChecklistPayload } from "@/lib/checklists/payload"
 import { buildChecklistPhotoWatermarkLines } from "@/lib/checklists/photo-watermark"
@@ -228,13 +222,10 @@ export function FrmTs028Form({
     [isRepairMode]
   )
 
-  // Photo preview lightbox state
-  const [previewPhoto, setPreviewPhoto] = React.useState<{ itemLabel: string; url: string } | null>(null)
 
   // Submission state
   const [isSubmitting, setIsSubmitting] = React.useState(false)
   const [submitError, setSubmitError] = React.useState<string | null>(null)
-  const [searchFilter, setSearchFilter] = React.useState("")
 
   // Update item helper
   const updateItem = (itemId: string, partial: Partial<ItemState>) => {
@@ -784,63 +775,19 @@ export function FrmTs028Form({
                       <p className="mb-2 text-xs font-bold text-muted-foreground">
                         Foto bukti <span className="text-red-500">*</span>
                       </p>
-                      {(!items[item.id]?.photos || items[item.id]?.photos.length === 0) && (
-                        <CameraCaptureButton
-                          disabled={items[item.id]?.uploading}
-                          uploading={items[item.id]?.uploading}
-                          watermarkLines={buildChecklistPhotoWatermarkLines({
-                            areaName: `${areaName} (Baterai ${unitType} #${unitNo || "1"})`,
-                            userLabel: watermarkUserLabel,
-                            userRole: watermarkUserRole,
-                          })}
-                          onCapture={(file) => void uploadPhoto(item.id, file)}
-                        />
-                      )}
-                      {items[item.id]?.photos && items[item.id]?.photos.length > 0 && (
-                        <div className="flex flex-wrap gap-2">
-                          {items[item.id]?.photos.map((photo) => (
-                            <div key={photo.fileId} className="relative group">
-                              <Button variant="ghost"
-                                type="button"
-                                onClick={() =>
-                                  setPreviewPhoto({
-                                    itemLabel: item.label,
-                                    url: photo.url,
-                                  })
-                                }
-                                className="inline-block h-auto shrink gap-0 whitespace-normal rounded-none border-0 bg-transparent p-0 font-normal text-inherit shadow-none hover:bg-transparent hover:text-inherit block overflow-hidden rounded-lg border border-border bg-ink text-left"
-                              >
-                                <Image
-                                  src={photo.url}
-                                  alt={`Foto ${item.label}`}
-                                  width={80}
-                                  height={80}
-                                  className="size-20 object-cover cursor-pointer"
-                                />
-                              </Button>
-                              <Button variant="ghost"
-                                type="button"
-                                onClick={() => deletePhoto(item.id, photo.fileId)}
-                                className="absolute -right-2 -top-2 grid size-8 place-items-center rounded-full border-2 border-card bg-red-700 p-0 text-white hover:bg-red-800 hover:text-white focus-visible:outline-2 focus-visible:outline-ring"
-                                title="Hapus foto"
-                                        aria-label="Hapus foto"
-                              >
-                                <Trash2 aria-hidden="true" className="size-4" />
-                              </Button>
-                            </div>
-                          ))}
-                          <CameraCaptureButton
-                            disabled={items[item.id]?.uploading}
-                            uploading={items[item.id]?.uploading}
-                            watermarkLines={buildChecklistPhotoWatermarkLines({
-                              areaName: `${areaName} (Baterai ${unitType} #${unitNo || "1"})`,
-                              userLabel: watermarkUserLabel,
-                              userRole: watermarkUserRole,
-                            })}
-                            onCapture={(file) => void uploadPhoto(item.id, file)}
-                          />
-                        </div>
-                      )}
+                      <ChecklistPhotoField
+                        photos={items[item.id]?.photos}
+                        uploading={items[item.id]?.uploading}
+                        watermarkLines={buildChecklistPhotoWatermarkLines({
+                          areaName: `${areaName} (Baterai ${unitType} #${unitNo || "1"})`,
+                          userLabel: watermarkUserLabel,
+                          userRole: watermarkUserRole,
+                        })}
+                        altText={`Foto ${item.label}`}
+                        previewTitle={item.label}
+                        onCapture={(file) => void uploadPhoto(item.id, file)}
+                        onRemove={(photo) => deletePhoto(item.id, photo.fileId)}
+                      />
                     </div>
 
                     {/* 3. KETERANGAN */}
@@ -1176,16 +1123,6 @@ export function FrmTs028Form({
         </Button>
       </div>
 
-      {/* Lightbox Photo Preview */}
-      <ReportPhotoPreview
-        photo={previewPhoto
-          ? {
-              url: previewPhoto.url,
-              title: previewPhoto.itemLabel || "Preview foto",
-            }
-          : null}
-        onClose={() => setPreviewPhoto(null)}
-      />
     </div>
   )
 }

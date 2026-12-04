@@ -5,7 +5,6 @@ import Link from "next/link"
 import { useRouter } from "next/navigation"
 import { ChevronLeft, ChevronRight, Download, FileCheck2, Search, X } from "lucide-react"
 import { toast } from "sonner"
-import * as XLSX from "xlsx"
 
 import { exportReviewerReportsAction } from "@/app/dashboard/reports/actions"
 import { ChecklistStatusBadge } from "@/components/es-dashboard/checklist-status-badge"
@@ -43,6 +42,8 @@ export function ReviewerReportsExportButton({ query }: { query: ReviewerReportQu
         toast.error(result.error)
         return
       }
+      // ADR-0001: xlsx is loaded only when exporting.
+      const XLSX = await import("xlsx")
       const sheet = XLSX.utils.json_to_sheet(result.rows.map((row) => ({
         "No. Laporan": reportLabel(row),
         "Dibuat": formatDate(row.createdAt),

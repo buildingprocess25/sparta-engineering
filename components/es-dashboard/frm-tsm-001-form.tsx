@@ -1,8 +1,6 @@
 "use client"
 
 import * as React from "react"
-import Image from "next/image"
-import { ReportPhotoPreview } from "@/components/reports/report-photo-preview"
 import {
   AlertCircle,
   Clock,
@@ -10,11 +8,10 @@ import {
   Info,
   Loader2,
   Send,
-  Trash2,
   Zap,
 } from "lucide-react"
 
-import { CameraCaptureButton } from "@/components/es-dashboard/camera-capture-button"
+import { ChecklistPhotoField } from "@/components/es-dashboard/checklist-photo-field"
 import { Button } from "@/components/ui/button"
 import { Input } from "@/components/ui/input"
 import { SpartaTimePicker } from "@/components/ui/sparta-time-picker"
@@ -127,7 +124,6 @@ export function FrmTsm001Form({
     tone: "loading" | "success" | "error"
     message: string
   }>()
-  const [previewPhoto, setPreviewPhoto] = React.useState<{ url: string }>()
   const [isPending, startTransition] = React.useTransition()
 
   React.useEffect(() => {
@@ -763,59 +759,19 @@ export function FrmTsm001Form({
                 <p className="mb-2 text-xs font-bold text-muted-foreground">
                   Foto bukti temuan ATS <span className="text-red-500">*</span>
                 </p>
-                {(!atsTest.photos || atsTest.photos.length === 0) ? (
-                  <CameraCaptureButton
-                    disabled={uploading}
-                    uploading={uploading}
-                    watermarkLines={buildChecklistPhotoWatermarkLines({
-                      areaName: `${areaName} (Panel ATS)`,
-                      userLabel: watermarkUserLabel,
-                      userRole: watermarkUserRole,
-                    })}
-                    onCapture={(file) => void uploadPhoto(file)}
-                  />
-                ) : null}
-
-                {atsTest.photos && atsTest.photos.length > 0 ? (
-                  <div className="mt-2 flex flex-wrap gap-2">
-                    {atsTest.photos.map((photo) => (
-                      <div key={photo.fileId} className="relative group">
-                        <Button variant="ghost"
-                          type="button"
-                          onClick={() => setPreviewPhoto({ url: photo.url })}
-                          className="inline-block h-auto shrink gap-0 whitespace-normal rounded-none border-0 bg-transparent p-0 font-normal text-inherit shadow-none hover:bg-transparent hover:text-inherit group block overflow-hidden rounded-lg border border-border bg-ink"
-                        >
-                          <Image
-                            src={photo.url}
-                            alt="Foto bukti ATS"
-                            width={80}
-                            height={80}
-                            className="size-20 object-cover"
-                          />
-                        </Button>
-                        <Button variant="ghost"
-                          type="button"
-                          onClick={() => deletePhoto(photo.fileId)}
-                          className="absolute -right-2 -top-2 grid size-8 place-items-center rounded-full border-2 border-card bg-red-700 p-0 text-white hover:bg-red-800 hover:text-white focus-visible:outline-2 focus-visible:outline-ring"
-                          title="Hapus foto"
-                                        aria-label="Hapus foto"
-                        >
-                          <Trash2 aria-hidden="true" className="size-4" />
-                        </Button>
-                      </div>
-                    ))}
-                    <CameraCaptureButton
-                      disabled={uploading}
-                      uploading={uploading}
-                      watermarkLines={buildChecklistPhotoWatermarkLines({
-                        areaName: `${areaName} (Panel ATS)`,
-                        userLabel: watermarkUserLabel,
-                        userRole: watermarkUserRole,
-                      })}
-                      onCapture={(file) => void uploadPhoto(file)}
-                    />
-                  </div>
-                ) : null}
+                <ChecklistPhotoField
+                  photos={atsTest.photos}
+                  uploading={uploading}
+                  watermarkLines={buildChecklistPhotoWatermarkLines({
+                    areaName: `${areaName} (Panel ATS)`,
+                    userLabel: watermarkUserLabel,
+                    userRole: watermarkUserRole,
+                  })}
+                  altText="Foto bukti ATS"
+                  previewTitle="Foto Bukti Temuan ATS"
+                  onCapture={(file) => void uploadPhoto(file)}
+                  onRemove={(photo) => deletePhoto(photo.fileId)}
+                />
               </div>
 
               {/* Form Tindak Lanjut */}
@@ -1006,16 +962,6 @@ export function FrmTsm001Form({
         </Button>
       </div>
 
-      {/* Photo Preview Modal */}
-      <ReportPhotoPreview
-        photo={previewPhoto
-          ? {
-              url: previewPhoto.url,
-              title: "Foto Bukti Temuan ATS",
-            }
-          : null}
-        onClose={() => setPreviewPhoto(undefined)}
-      />
     </div>
   )
 }

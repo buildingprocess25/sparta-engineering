@@ -2,8 +2,6 @@
 
 import { restoreChecklistItems } from "@/lib/checklists/edit-state"
 import * as React from "react"
-import Image from "next/image"
-import { ReportPhotoPreview } from "@/components/reports/report-photo-preview"
 import {
   AlertCircle,
   Building2,
@@ -18,12 +16,11 @@ import {
   MapPin,
   Search,
   Send,
-  Trash2,
   Wrench,
   Zap,
 } from "lucide-react"
 
-import { CameraCaptureButton } from "@/components/es-dashboard/camera-capture-button"
+import { ChecklistPhotoField } from "@/components/es-dashboard/checklist-photo-field"
 import { Button } from "@/components/ui/button"
 import { SpartaChoiceGroup } from "@/components/shared/sparta-choice-group"
 import { Input } from "@/components/ui/input"
@@ -33,7 +30,6 @@ import {
   SelectContent,
   SelectItem,
   SelectTrigger,
-  SelectValue,
 } from "@/components/ui/select"
 import {
   GENSET_CATEGORIES,
@@ -41,8 +37,6 @@ import {
   GENSET_FOLLOW_UP_CODES,
   FRM_TS_022_FORM_CODE,
   FRM_TS_022_NRA,
-  FRM_TS_022_REF_NRA,
-  type GensetChecklistItem,
 } from "@/lib/checklists/frm-ts-022"
 import type {
   ChecklistCondition,
@@ -146,10 +140,6 @@ export function FrmTs022Form({
 
   const [submitting, setSubmitting] = React.useState(false)
   const [errors, setErrors] = React.useState<string[]>([])
-  const [submitSuccess, setSubmitSuccess] = React.useState(false)
-  const [previewPhoto, setPreviewPhoto] = React.useState<
-    { itemLabel: string; url: string } | undefined
-  >()
 
   // Toggle single category
   const toggleCategory = (categoryId: string) => {
@@ -321,12 +311,6 @@ export function FrmTs022Form({
         setErrors(res.errors || ["Terjadi kesalahan saat menyimpan formulir."])
         window.scrollTo({ top: 0, behavior: "smooth" })
       } else {
-        setSubmitSuccess(true)
-        const needsFollowUp = payload.items.some(
-          (item) =>
-            item.repairForm === "SAT/FRM/TSM/014_REV:000_060423" ||
-            item.repairForm === "SAT/FRM/TS/065_REV:00_161020"
-        )
 
         notice.success(CHECKLIST_SUBMIT_MESSAGES.success)
         window.location.assign(`/dashboard/reports/${reportCode}/follow-up`)
@@ -727,65 +711,19 @@ export function FrmTs022Form({
                               <p className="mb-2 text-xs font-bold text-muted-foreground">
                                 Foto bukti <span className="text-red-500">*</span>
                               </p>
-                              {itemState.photos.length === 0 ? (
-                                <CameraCaptureButton
-                                  disabled={itemState.uploading}
-                                  uploading={itemState.uploading}
-                                  watermarkLines={buildChecklistPhotoWatermarkLines({
-                                    areaName: `${areaName} (Genset)`,
-                                    userLabel: watermarkUserLabel,
-                                    userRole: watermarkUserRole,
-                                  })}
-                                  onCapture={(file) => void uploadPhoto(item.id, file)}
-                                />
-                              ) : null}
-
-                              {itemState.photos.length > 0 ? (
-                                <div className="mt-2 flex flex-wrap gap-2">
-                                  {itemState.photos.map((photo) => (
-                                    <div key={photo.fileId} className="relative group">
-                                      <Button variant="ghost"
-                                        type="button"
-                                        onClick={() =>
-                                          setPreviewPhoto({
-                                            itemLabel: item.label,
-                                            url: photo.url,
-                                          })
-                                        }
-                                        className="inline-block h-auto shrink gap-0 whitespace-normal rounded-none border-0 bg-transparent p-0 font-normal text-inherit shadow-none hover:bg-transparent hover:text-inherit group block overflow-hidden rounded-lg border border-border bg-ink text-left"
-                                      >
-                                        <Image
-                                          src={photo.url}
-                                          alt={`Foto bukti ${item.label}`}
-                                          width={80}
-                                          height={80}
-                                          className="size-20 object-cover"
-                                          unoptimized
-                                        />
-                                      </Button>
-                                      <Button variant="ghost"
-                                        type="button"
-                                        onClick={() => removePhoto(item.id, photo.fileId)}
-                                        className="absolute -right-2 -top-2 grid size-8 place-items-center rounded-full border-2 border-card bg-red-700 p-0 text-white hover:bg-red-800 hover:text-white focus-visible:outline-2 focus-visible:outline-ring"
-                                        title="Hapus foto"
-                                        aria-label="Hapus foto"
-                                      >
-                                        <Trash2 aria-hidden="true" className="size-4" />
-                                      </Button>
-                                    </div>
-                                  ))}
-                                  <CameraCaptureButton
-                                    disabled={itemState.uploading}
-                                    uploading={itemState.uploading}
-                                    watermarkLines={buildChecklistPhotoWatermarkLines({
-                                      areaName: `${areaName} (Genset)`,
-                                      userLabel: watermarkUserLabel,
-                                      userRole: watermarkUserRole,
-                                    })}
-                                    onCapture={(file) => void uploadPhoto(item.id, file)}
-                                  />
-                                </div>
-                              ) : null}
+                              <ChecklistPhotoField
+                                photos={itemState.photos}
+                                uploading={itemState.uploading}
+                                watermarkLines={buildChecklistPhotoWatermarkLines({
+                                  areaName: `${areaName} (Genset)`,
+                                  userLabel: watermarkUserLabel,
+                                  userRole: watermarkUserRole,
+                                })}
+                                altText={`Foto bukti ${item.label}`}
+                                previewTitle={item.label}
+                                onCapture={(file) => void uploadPhoto(item.id, file)}
+                                onRemove={(photo) => removePhoto(item.id, photo.fileId)}
+                              />
                             </div>
 
                             {/* 4. TINDAK LANJUT */}
@@ -887,16 +825,6 @@ export function FrmTs022Form({
         </Button>
       </div>
 
-      {/* Photo Preview Modal */}
-      <ReportPhotoPreview
-        photo={previewPhoto
-          ? {
-              url: previewPhoto.url,
-              title: previewPhoto.itemLabel || "Preview foto",
-            }
-          : null}
-        onClose={() => setPreviewPhoto(undefined)}
-      />
     </form>
   )
 }

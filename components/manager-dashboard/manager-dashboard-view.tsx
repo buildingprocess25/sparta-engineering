@@ -1,17 +1,15 @@
 "use client"
 
 import * as React from "react"
+import { useRouter } from "next/navigation"
 
-import {
-  type AreaFilter,
-  type PeriodFilter,
-  MANAGER_DASHBOARD_DATA,
-} from "./mock-data"
+import { MANAGER_DASHBOARD_DATA } from "./mock-data"
 import { ManagerKpiSummary } from "./manager-kpi-summary"
 import { ManagerPendingReviewCard } from "./manager-pending-review-card"
 import { ManagerSlaThresholdPanel } from "./manager-sla-threshold-panel"
 import { ReviewerShell } from "@/components/reviewer/reviewer-shell"
 import { SpartaFilterSelect } from "@/components/ui/sparta-filter-select"
+import { managerDashboardSearch, type ManagerDashboardQuery } from "@/lib/manager-dashboard-query"
 import {
   type RealReportItem,
   mapRealStatsToDashboardData,
@@ -20,8 +18,11 @@ import {
 interface ManagerDashboardViewProps {
   userEmail?: string
   userRole?: string
-  initialRealStats?: Omit<Parameters<typeof mapRealStatsToDashboardData>[0], "areaFilter">
+  initialRealStats?: Parameters<typeof mapRealStatsToDashboardData>[0]
   initialReports?: RealReportItem[]
+  /** Area and period from the URL; the server already applied them (ManagerDashboard spec). */
+  query: ManagerDashboardQuery
+  view?: string
 }
 
 export function ManagerDashboardView({
@@ -29,19 +30,20 @@ export function ManagerDashboardView({
   userRole = "ADMIN HO",
   initialRealStats,
   initialReports = [],
+  query,
+  view,
 }: ManagerDashboardViewProps) {
-  const [selectedArea, setSelectedArea] = React.useState<AreaFilter>("ALL")
-  const [selectedPeriod, setSelectedPeriod] = React.useState<PeriodFilter>("YTD")
+  const router = useRouter()
+  const [pending, startTransition] = React.useTransition()
+  const updateQuery = (next: Partial<ManagerDashboardQuery>) => {
+    const merged = { ...query, ...next }
+    startTransition(() => router.push(`/dashboard${managerDashboardSearch(merged, view)}`, { scroll: false }))
+  }
 
-  const activeData = React.useMemo(() => {
-    if (initialRealStats) {
-      return mapRealStatsToDashboardData({
-        ...initialRealStats,
-        areaFilter: selectedArea,
-      })
-    }
-    return MANAGER_DASHBOARD_DATA[selectedArea]
-  }, [initialRealStats, selectedArea])
+  const activeData = React.useMemo(
+    () => (initialRealStats ? mapRealStatsToDashboardData(initialRealStats) : MANAGER_DASHBOARD_DATA[query.area]),
+    [initialRealStats, query.area],
+  )
 
   return (
     <ReviewerShell
@@ -52,9 +54,9 @@ export function ManagerDashboardView({
         <SpartaFilterSelect
           ariaLabel="Filter area dashboard"
           className="hidden min-w-36 sm:inline-flex"
-          value={selectedArea}
+          value={query.area}
           onValueChange={(next) => {
-            if (next === "ALL" || next === "OFFICE" || next === "WAREHOUSE") setSelectedArea(next)
+            if (next === "ALL" || next === "OFFICE" || next === "WAREHOUSE") updateQuery({ area: next })
           }}
           options={[
             { value: "ALL", label: "Semua Area" },
@@ -67,8 +69,9 @@ export function ManagerDashboardView({
       {/* Top Hero: Ringkasan Operasional & 3 KPI Cards (Real DB Data) */}
       <ManagerKpiSummary
         data={activeData}
-        selectedPeriod={selectedPeriod}
-        onPeriodChange={setSelectedPeriod}
+        selectedPeriod={query.period}
+        onPeriodChange={(period) => updateQuery({ period })}
+        pending={pending}
       />
 
       {/* Laporan Menunggu Review (2/3) + Batas SLA per status (1/3) */}

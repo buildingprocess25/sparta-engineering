@@ -1,20 +1,9 @@
 import {
-  Activity,
   Beaker,
-  CheckCircle2,
-  Cpu,
-  Droplet,
-  Droplets,
   Filter,
   Gauge,
-  Layers,
-  Pipette,
   Power,
-  ShieldCheck,
-  Sparkles,
-  Waves,
   Wrench,
-  Zap,
 } from "lucide-react"
 
 import type { ChecklistConfig, ChecklistItemConfig } from "@/components/es-dashboard/shared-checklist-form"

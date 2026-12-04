@@ -4,7 +4,6 @@ import { uploadChecklistItemPhoto } from "@/lib/photos/photo-upload-client"
 
 import { lockedMaintenanceType, restoreChecklistItems } from "@/lib/checklists/edit-state"
 import * as React from "react"
-import Image from "next/image"
 import {
   Activity,
   AlertCircle,
@@ -18,11 +17,10 @@ import {
   Loader2,
   Lock,
   Send,
-  Trash2,
   Wrench,
 } from "lucide-react"
 
-import { CameraCaptureButton } from "@/components/es-dashboard/camera-capture-button"
+import { ChecklistPhotoField } from "@/components/es-dashboard/checklist-photo-field"
 import { Button } from "@/components/ui/button"
 import { Input } from "@/components/ui/input"
 import {
@@ -30,7 +28,6 @@ import {
   SelectContent,
   SelectItem,
   SelectTrigger,
-  SelectValue,
 } from "@/components/ui/select"
 import {
   getHydrantWeekRanges,
@@ -77,7 +74,6 @@ import { CHECKLIST_SUBMIT_MESSAGES, startActionToast } from "@/lib/ui/action-toa
 
 export { type HydrantCategory, HYDRANT_CATEGORIES }
 
-const ALL_ITEMS = HYDRANT_CATEGORIES.flatMap((c) => c.items)
 
 const FOLLOW_UP_OPTIONS = [
   {
@@ -192,9 +188,6 @@ export function FrmTsm006Form({
     })
   }
 
-  function setCondition(itemId: string, condition: ChecklistCondition) {
-    updateItem(itemId, { condition })
-  }
 
   async function uploadPhoto(itemId: string, file: File) {
     updateItem(itemId, { uploading: true })
@@ -360,11 +353,6 @@ export function FrmTsm006Form({
           return
         }
 
-        const needsFollowUp = payload.items.some(
-          (item) =>
-            item.repairForm === "SAT/FRM/TSM/014_REV:000_060423" ||
-            item.repairForm === "SAT/FRM/TS/065_REV:00_161020"
-        )
 
         notice.success(CHECKLIST_SUBMIT_MESSAGES.success)
         window.location.assign(`/dashboard/reports/${reportCode}/follow-up`)
@@ -820,55 +808,19 @@ export function FrmTsm006Form({
                             <p className="mb-2 text-xs font-bold text-muted-foreground">
                               Foto bukti <span className="text-red-500">*</span>
                             </p>
-                            {!state?.photos || state.photos.length === 0 ? (
-                              <CameraCaptureButton
-                                disabled={state?.uploading}
-                                uploading={state?.uploading}
-                                watermarkLines={buildChecklistPhotoWatermarkLines({
-                                  areaName: `${areaName} (Hydrant - ${item.code})`,
-                                  userLabel: watermarkUserLabel,
-                                  userRole: watermarkUserRole,
-                                })}
-                                onCapture={(file) => void uploadPhoto(item.id, file)}
-                              />
-                            ) : null}
-
-                            {state?.photos && state.photos.length > 0 ? (
-                              <div className="flex flex-wrap gap-2">
-                                {state.photos.map((photo, pIdx) => (
-                                  <div key={photo.fileId} className="relative group">
-                                    <div className="group block overflow-hidden rounded-lg border border-border bg-ink text-left">
-                                      <Image
-                                        src={photo.url}
-                                        alt={`Foto bukti ${item.label}`}
-                                        width={80}
-                                        height={80}
-                                        className="size-20 object-cover"
-                                      />
-                                    </div>
-                                    <Button variant="ghost"
-                                      type="button"
-                                      onClick={() => handleRemovePhoto(item.id, pIdx)}
-                                      className="absolute -right-2 -top-2 grid size-8 place-items-center rounded-full border-2 border-card bg-red-700 p-0 text-white hover:bg-red-800 hover:text-white focus-visible:outline-2 focus-visible:outline-ring"
-                                      title="Hapus foto"
-                                        aria-label="Hapus foto"
-                                    >
-                                      <Trash2 aria-hidden="true" className="size-4" />
-                                    </Button>
-                                  </div>
-                                ))}
-                                <CameraCaptureButton
-                                  disabled={state?.uploading}
-                                  uploading={state?.uploading}
-                                  watermarkLines={buildChecklistPhotoWatermarkLines({
-                                    areaName: `${areaName} (Hydrant - ${item.code})`,
-                                    userLabel: watermarkUserLabel,
-                                    userRole: watermarkUserRole,
-                                  })}
-                                  onCapture={(file) => void uploadPhoto(item.id, file)}
-                                />
-                              </div>
-                            ) : null}
+                            <ChecklistPhotoField
+                              photos={state?.photos}
+                              uploading={state?.uploading}
+                              watermarkLines={buildChecklistPhotoWatermarkLines({
+                                areaName: `${areaName} (Hydrant - ${item.code})`,
+                                userLabel: watermarkUserLabel,
+                                userRole: watermarkUserRole,
+                              })}
+                              altText={`Foto bukti ${item.label}`}
+                              previewTitle={item.label}
+                              onCapture={(file) => void uploadPhoto(item.id, file)}
+                              onRemove={(_photo, index) => handleRemovePhoto(item.id, index)}
+                            />
                           </div>
 
                           {/* 3. TINDAK LANJUT (Dropdown Form Tindak Lanjut) */}

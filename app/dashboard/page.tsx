@@ -19,10 +19,11 @@ import { getUserTodoTasks } from "@/lib/tasks/todo-service"
 import { getTodayWorkPermitStatus } from "@/lib/actions/work-permit"
 import { getSession } from "@/lib/session"
 import { getDashboardReportScope, getRealDashboardStats, getRealAdminReports } from "@/lib/manager-dashboard"
+import { parseManagerDashboardQuery } from "@/lib/manager-dashboard-query"
 import { ManagerDashboardView } from "@/components/manager-dashboard/manager-dashboard-view"
 
 interface DashboardPageProps {
-  searchParams?: Promise<{ view?: string }>
+  searchParams?: Promise<Record<string, string | string[] | undefined>>
 }
 
 export default async function DashboardPage(props: DashboardPageProps) {
@@ -32,14 +33,18 @@ export default async function DashboardPage(props: DashboardPageProps) {
   if (role === "REQUESTER") redirect("/dashboard/reports")
 
   const forceManagerView = searchParams?.view === "manager"
+  const dashboardQuery = parseManagerDashboardQuery(searchParams)
 
   // If user role is MANAGER, COORD, HO, ADMIN or explicit view=manager is requested
   if ((forceManagerView && role !== "ES") || ["MANAGER", "COORD", "ADMIN_HO", "SUPER_ADMIN", "HO", "ADMIN"].includes(role)) {
     const reportScope = await getDashboardReportScope(session?.userId)
     const [realStats, realReports] = await Promise.all([
-      getRealDashboardStats("ALL", reportScope),
-      // U2: the dashboard card only needs reports waiting for review.
-      getRealAdminReports(reportScope, { scope: "active" }),
+      getRealDashboardStats(reportScope, dashboardQuery),
+      // U2: the dashboard card only needs reports waiting for review (area filter applies, period does not).
+      getRealAdminReports(reportScope, {
+        scope: "active",
+        areaType: dashboardQuery.area === "ALL" ? undefined : dashboardQuery.area,
+      }),
     ])
 
     return (
@@ -48,6 +53,8 @@ export default async function DashboardPage(props: DashboardPageProps) {
         userRole={role || "ADMIN HO"}
         initialRealStats={realStats}
         initialReports={realReports}
+        query={dashboardQuery}
+        view={forceManagerView ? "manager" : undefined}
       />
     )
   }

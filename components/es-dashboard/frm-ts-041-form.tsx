@@ -4,8 +4,6 @@ import { uploadChecklistItemPhoto } from "@/lib/photos/photo-upload-client"
 
 import { restoreChecklistItems } from "@/lib/checklists/edit-state"
 import * as React from "react"
-import Image from "next/image"
-import { ReportPhotoPreview } from "@/components/reports/report-photo-preview"
 import {
   AlertCircle,
   ChevronDown,
@@ -15,10 +13,9 @@ import {
   Loader2,
   Search,
   Send,
-  Trash2,
 } from "lucide-react"
 
-import { CameraCaptureButton } from "@/components/es-dashboard/camera-capture-button"
+import { ChecklistPhotoField } from "@/components/es-dashboard/checklist-photo-field"
 import { ChecklistConditionSelect } from "@/components/es-dashboard/checklist-condition-select"
 import { Button } from "@/components/ui/button"
 import { Input } from "@/components/ui/input"
@@ -189,10 +186,6 @@ export function FrmTs041Form({
   const [uploadNotice, setUploadNotice] = React.useState<{
     tone: "loading" | "success" | "error"
     message: string
-  }>()
-  const [previewPhoto, setPreviewPhoto] = React.useState<{
-    itemLabel: string
-    url: string
   }>()
   const [isPending, startTransition] = React.useTransition()
 
@@ -417,15 +410,6 @@ export function FrmTs041Form({
       <ChecklistUploadNotice notice={uploadNotice} />
 
       {/* Lightbox Modal */}
-      <ReportPhotoPreview
-        photo={previewPhoto
-          ? {
-              url: previewPhoto.url,
-              title: previewPhoto.itemLabel || "Preview foto",
-            }
-          : null}
-        onClose={() => setPreviewPhoto(undefined)}
-      />
 
       {/* TOP CARD: Identitas Form Monthly Checklist Conveyor */}
       <section className="rounded-lg border border-border bg-white p-4 sm:p-5">
@@ -756,73 +740,19 @@ export function FrmTs041Form({
                               <p className="mb-2 text-xs font-bold text-muted-foreground">
                                 Foto bukti <span className="text-red-500">*</span>
                               </p>
-                              {state.photos.length === 0 ? (
-                                <CameraCaptureButton
-                                  disabled={state.uploading}
-                                  uploading={state.uploading}
-                                  watermarkLines={buildChecklistPhotoWatermarkLines({
-                                    areaName: `${warehouse || areaName} (Conveyor)`,
-                                    userLabel: watermarkUserLabel,
-                                    userRole: watermarkUserRole,
-                                  })}
-                                  onCapture={(file) =>
-                                    void uploadPhoto(item.id, file)
-                                  }
-                                />
-                              ) : null}
-
-                              {state.photos.length > 0 ? (
-                                <div className="mt-2 flex flex-wrap gap-2">
-                                  {state.photos.map((photo) => (
-                                    <div
-                                      key={photo.fileId}
-                                      className="relative group"
-                                    >
-                                      <Button variant="ghost"
-                                        type="button"
-                                        onClick={() =>
-                                          setPreviewPhoto({
-                                            itemLabel: item.label,
-                                            url: photo.url,
-                                          })
-                                        }
-                                        className="inline-block h-auto shrink gap-0 whitespace-normal rounded-none border-0 bg-transparent p-0 font-normal text-inherit shadow-none hover:bg-transparent hover:text-inherit group block overflow-hidden rounded-lg border border-border bg-ink text-left"
-                                      >
-                                        <Image
-                                          src={photo.url}
-                                          alt={`Foto bukti ${item.label}`}
-                                          width={80}
-                                          height={80}
-                                          className="size-20 object-cover"
-                                        />
-                                      </Button>
-                                      <Button variant="ghost"
-                                        type="button"
-                                        onClick={() =>
-                                          removePhoto(item.id, photo.fileId)
-                                        }
-                                        className="absolute -right-2 -top-2 grid size-8 place-items-center rounded-full border-2 border-card bg-red-700 p-0 text-white hover:bg-red-800 hover:text-white focus-visible:outline-2 focus-visible:outline-ring"
-                                        title="Hapus foto"
-                                        aria-label="Hapus foto"
-                                      >
-                                        <Trash2 aria-hidden="true" className="size-4" />
-                                      </Button>
-                                    </div>
-                                  ))}
-                                  <CameraCaptureButton
-                                    disabled={state.uploading}
-                                    uploading={state.uploading}
-                                    watermarkLines={buildChecklistPhotoWatermarkLines({
-                                      areaName: `${warehouse || areaName} (Conveyor)`,
-                                      userLabel: watermarkUserLabel,
-                                      userRole: watermarkUserRole,
-                                    })}
-                                    onCapture={(file) =>
-                                      void uploadPhoto(item.id, file)
-                                    }
-                                  />
-                                </div>
-                              ) : null}
+                              <ChecklistPhotoField
+                                photos={state.photos}
+                                uploading={state.uploading}
+                                watermarkLines={buildChecklistPhotoWatermarkLines({
+                                  areaName: `${warehouse || areaName} (Conveyor)`,
+                                  userLabel: watermarkUserLabel,
+                                  userRole: watermarkUserRole,
+                                })}
+                                altText={`Foto bukti ${item.label}`}
+                                previewTitle={item.label}
+                                onCapture={(file) => void uploadPhoto(item.id, file)}
+                                onRemove={(photo) => removePhoto(item.id, photo.fileId)}
+                              />
                             </div>
 
                             {/* 3. TINDAK LANJUT */}

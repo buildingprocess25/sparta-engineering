@@ -37,18 +37,15 @@ import {
   CheckCircle2,
   Clock,
   Download,
-  ExternalLink,
   Flame,
   HardHat,
   Search,
-  ShieldAlert,
   ShieldCheck,
   User,
   X,
   XCircle,
   Zap,
 } from "lucide-react"
-import * as XLSX from "xlsx"
 
 import { approveWorkPermitAction, rejectWorkPermitAction, requestWorkPermitRevisionAction } from "@/lib/actions/work-permit"
 import { cn } from "@/lib/utils"
@@ -105,7 +102,7 @@ function formatItemsList(items: unknown): string {
   }
   if (typeof items === "object") {
     const keys = Object.entries(items as Record<string, unknown>)
-      .filter(([_, val]) => Boolean(val))
+      .filter(([, val]) => Boolean(val))
       .map(([key]) => key.replace(/_/g, " "))
     return keys.length > 0 ? keys.join(", ") : "-"
   }
@@ -115,8 +112,6 @@ function formatItemsList(items: unknown): string {
 export function WorkPermitsView({
   initialPermits,
   initialPermitCode,
-  viewerRole = "MANAGER",
-  userEmail = "manager@admin.com",
 }: WorkPermitsViewProps) {
   const router = useRouter()
   const [permits, setPermits] = React.useState<WorkPermitItem[]>(initialPermits)
@@ -166,7 +161,7 @@ export function WorkPermitsView({
     })
   }, [permits, filter, search])
 
-  const handleExportXLSX = () => {
+  const handleExportXLSX = async () => {
     const exportRows = filteredPermits.map((p) => ({
       "No. Izin Kerja": p.permitCode,
       "Tanggal": formatWorkPermitDateRange(p.workDate, p.workEndDate),
@@ -178,6 +173,8 @@ export function WorkPermitsView({
       "Status": p.status,
       "Catatan Manager": p.managerNotes || "-",
     }))
+    // ADR-0001: xlsx is loaded only when exporting.
+    const XLSX = await import("xlsx")
     const worksheet = XLSX.utils.json_to_sheet(exportRows)
     const workbook = XLSX.utils.book_new()
     XLSX.utils.book_append_sheet(workbook, worksheet, "Izin Kerja K3")

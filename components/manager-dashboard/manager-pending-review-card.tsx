@@ -3,7 +3,7 @@
 import { isInReviewQueue } from "@/lib/reports/report-status-groups"
 import * as React from "react"
 import Link from "next/link"
-import { ArrowUpRight, CheckCircle2, FileText } from "lucide-react"
+import { ArrowUpRight, CheckCircle2 } from "lucide-react"
 
 import type { RealReportItem } from "@/lib/manager-dashboard-types"
 import { ReportReviewModal } from "./report-review-modal"

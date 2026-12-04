@@ -3,7 +3,6 @@ import {
   ArrowUpDown,
   Boxes,
   Cpu,
-  Gauge,
   GitMerge,
   LayoutGrid,
   Repeat,
@@ -12,7 +11,6 @@ import {
   TrendingDown,
   TrendingUp,
   Wind,
-  Zap,
 } from "lucide-react"
 
 import type { ChecklistConfig, ChecklistItemConfig } from "@/components/es-dashboard/shared-checklist-form"

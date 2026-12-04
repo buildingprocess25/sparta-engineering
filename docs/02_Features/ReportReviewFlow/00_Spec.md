@@ -540,3 +540,18 @@ Arah UI flat (DESIGN.md). Isi, tab, keputusan review, pelaksanaan, dan validasi 
 - [x] Catatan durasi ATS bernada peringatan bila > 5 menit (`report-notes.spec.ts`).
 - [x] TSM/005: 3 item opsional di luar Mar/Jun/Sep/Des, wajib di bulan kuartal (`template-alignment.spec.ts`).
 - [ ] Browser: form PLTS, Genset, Bangunan (V14.6I).
+
+## Audit Alur Review (2026-12-02)
+
+Temuan audit alur kirim → review BEC → BnM → (Requester) → selesai/revisi/tolak:
+
+- Modal review cepat di Dashboard hanya menampilkan jumlah foto per item, tanpa foto. Keputusan
+  ACC/Revisi bisa diambil tanpa melihat bukti. **Perbaikan:** modal menampilkan tautan
+  "Buka detail lengkap & foto" ke halaman detail laporan (foto, perbesaran, dan panel keputusan).
+- Foto ditampilkan lewat `/api/photos/[fileId]`, yang memakai kredensial `DRIVE_CDN_*` yang sama
+  dengan upload. Tanpa variabel itu, reviewer juga tidak dapat melihat foto.
+- Reviewer (BEC/BnM/Requester) hanya melihat dan memutuskan laporan bila `branchName` akunnya sama
+  dengan `branchName` BES pembuat (tanpa beda huruf besar/kecil dan spasi). Data cabang Coord di
+  produksi belum seragam (lihat LocationMaster L2).
+- Laporan dengan Form 014/065 belum lengkap tidak masuk antrean review sampai BES melengkapinya.
+

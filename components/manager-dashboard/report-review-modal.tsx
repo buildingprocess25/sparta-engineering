@@ -1,20 +1,13 @@
 "use client"
 
 import * as React from "react"
+import Link from "next/link"
 import {
-  AlertTriangle,
-  Building2,
-  Calendar,
-  Check,
   CheckCircle2,
   FileCheck2,
-  HardHat,
   History,
   Image as ImageIcon,
-  MapPin,
   RotateCcw,
-  Shield,
-  User,
   Wrench,
   X,
   XCircle,
@@ -239,6 +232,20 @@ function ReportReviewSession({
                   typeof payload.formName === "string" && payload.formName) ||
                   `Laporan Pemeliharaan Area ${report.area.name}`}
               </DialogTitle>
+              {/* Audit 2026-12-02: this quick view lists photo counts only; reviewers open the full detail
+                  to see the photos before deciding. */}
+              {report.reportCode && (
+                <div className="mt-3">
+                  <Button
+                    nativeButton={false}
+                    variant="outline"
+                    render={<Link href={`/dashboard/reports/${encodeURIComponent(report.reportCode)}`} />}
+                  >
+                    <ImageIcon aria-hidden="true" data-icon="inline-start" />
+                    Buka detail lengkap & foto
+                  </Button>
+                </div>
+              )}
             </div>
 
             <Button variant="ghost"

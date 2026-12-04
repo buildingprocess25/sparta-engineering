@@ -1,12 +1,8 @@
 import {
-  Activity,
   Fan,
-  Gauge,
-  Layers,
   Paintbrush,
   PlayCircle,
   Tag,
-  Zap,
 } from "lucide-react"
 
 import type { ChecklistConfig, ChecklistItemConfig } from "@/components/es-dashboard/shared-checklist-form"

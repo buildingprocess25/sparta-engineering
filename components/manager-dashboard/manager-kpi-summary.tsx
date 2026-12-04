@@ -11,6 +11,8 @@ interface ManagerKpiSummaryProps {
   data: ManagerDashboardData
   selectedPeriod: PeriodFilter
   onPeriodChange: (period: PeriodFilter) => void
+  /** True while the server recomputes the summary for a new area or period. */
+  pending?: boolean
 }
 
 const PERIODS: { value: PeriodFilter; label: string }[] = [
@@ -23,7 +25,7 @@ const formatNumber = (value: number) => value.toLocaleString("id-ID")
 const share = (part: number, total: number) => (total > 0 ? Math.round((part / total) * 100) : 0)
 
 /** Accent pass: one ember hero (completion) + two white cards; tokens only, no shadows (DESIGN.md One-Hero Rule). */
-export function ManagerKpiSummary({ data, selectedPeriod, onPeriodChange }: ManagerKpiSummaryProps) {
+export function ManagerKpiSummary({ data, selectedPeriod, onPeriodChange, pending = false }: ManagerKpiSummaryProps) {
   const { overview } = data
   const approval = overview.approvalSubMetrics
   const approvalTotal = approval.pendingCoord + approval.pendingManager + approval.pendingRequester
@@ -31,7 +33,7 @@ export function ManagerKpiSummary({ data, selectedPeriod, onPeriodChange }: Mana
   const percent = Math.min(100, Math.max(0, overview.completionPercentage))
 
   return (
-    <section aria-labelledby="manager-summary-heading" className="flex flex-col gap-4">
+    <section aria-labelledby="manager-summary-heading" aria-busy={pending} className="flex flex-col gap-4">
       <div className="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
         <div className="min-w-0">
           <h1 id="manager-summary-heading" className="text-2xl font-semibold tracking-tight text-balance text-foreground">
@@ -69,7 +71,7 @@ export function ManagerKpiSummary({ data, selectedPeriod, onPeriodChange }: Mana
         </div>
       </div>
 
-      <div className="grid grid-cols-1 gap-4 md:grid-cols-2 xl:grid-cols-[minmax(0,1.3fr)_minmax(0,1fr)_minmax(0,1fr)]">
+      <div className={cn("grid grid-cols-1 gap-4 transition-opacity md:grid-cols-2 xl:grid-cols-[minmax(0,1.3fr)_minmax(0,1fr)_minmax(0,1fr)]", pending && "opacity-60")}>
         {/* Hero: the one figure the Manager watches. */}
         <article className="bg-hero relative flex flex-col gap-4 overflow-hidden rounded-card p-5 md:col-span-2 xl:col-span-1">
           <div className="flex items-start justify-between gap-3">
@@ -123,7 +125,10 @@ export function ManagerKpiSummary({ data, selectedPeriod, onPeriodChange }: Mana
         </KpiCard>
 
         <KpiCard icon={FileText} title="Laporan & Checklist">
-          <p className="text-3xl font-semibold tracking-tight tabular-nums">{formatNumber(overview.totalReports)}</p>
+          <div>
+            <p className="text-3xl font-semibold tracking-tight tabular-nums">{formatNumber(overview.totalReports)}</p>
+            <p className="mt-1 text-xs text-muted-foreground">{overview.reportSubDescription}</p>
+          </div>
           <StackBar
             label="Laporan equipment dibanding ruangan"
             parts={[

@@ -1,10 +1,8 @@
 import {
-  Activity,
   Droplet,
   Layers,
   Paintbrush,
   PlayCircle,
-  Power,
   Tag,
   Wrench,
   Zap,

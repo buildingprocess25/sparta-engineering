@@ -140,8 +140,8 @@ Keputusan:
 2. Ringkasan dashboard: kartu **Laporan Selesai** menjadi hero (persentase selesai, progres,
    checklist/perbaikan/menunggu kerja). **Antrean Approval** dan **Laporan & Checklist** menjadi
    kartu putih dengan ikon oranye lembut dan bar komposisi (Coord/Manager/Requester; Equipment/Ruangan).
-3. Pemilih periode menjadi segmen (pilihan aktif ink). Catatan: angka ringkasan belum difilter per
-   periode; pemilih hanya mengganti status tampilan seperti sebelumnya.
+3. Pemilih periode menjadi segmen (pilihan aktif ink). Sejak 2026-12-04 pemilih ini benar-benar
+   memfilter angka; lihat "Filter Area & Periode Ringkasan".
 4. Tombol **Semua Laporan** sekarang tautan ke Laporan Maintenance. Tombol **Aktivitas** yang tidak
    punya aksi dihapus.
 5. Titik warna tahap SLA memakai brand / brand-tint / ink, tanpa biru atau ungu.
@@ -150,3 +150,32 @@ Keputusan:
 8. Tahap 2 (2026-12-01): brand `#ff7a2e`; hero Laporan Selesai berteks ink di atas gradasi oranye
    terang. Izin Kerja K3 dan modal review: warna literal orange/stone diganti token, teks 9–11px
    menjadi 12px (header gelap modal tetap, dibahas di U5).
+
+## Filter Area & Periode Ringkasan (2026-12-04)
+
+Sebelumnya pemilih periode (Bulan/Kuartal/Tahun) dan filter area (Semua/Office/Warehouse) di header
+dashboard hanya mengganti tampilan: server selalu menghitung semua area sepanjang waktu. Keputusan
+product owner: keduanya dibuat berfungsi.
+
+1. Pilihan disimpan di URL dan dihitung di server, seperti filter Laporan Maintenance (U2):
+   `/dashboard?area=OFFICE|WAREHOUSE&period=MONTHLY|QUARTERLY`. Default `area` = semua,
+   `period` = `YTD` (tidak ditulis di URL). Nilai tidak dikenal kembali ke default.
+   Parameter `view=manager` tetap dipertahankan. Parser dan rentang tanggal ada di
+   `lib/manager-dashboard-query.ts`.
+2. Rentang periode memakai kalender WIB (`lib/wib-time.ts`), dari 00:00 WIB hari pertama sampai
+   sekarang: **Bulan** = bulan berjalan, **Kuartal** = kuartal berjalan (Jan–Mar, Apr–Jun, Jul–Sep,
+   Okt–Des), **Tahun** = 1 Januari tahun berjalan. Laporan masuk periode berdasarkan `createdAt`.
+3. **Area** berlaku untuk semua angka laporan dan kartu Menunggu Review (`area.type` laporan).
+4. **Periode** hanya berlaku untuk angka hasil kerja: kartu hero **Laporan Selesai** (persentase,
+   checklist, perbaikan, menunggu kerja) dan kartu **Laporan & Checklist** (total, equipment/ruangan,
+   ditolak). Deskripsinya menyebut periode aktif, mis. "Laporan dibuat bulan ini (Desember 2026)".
+5. Antrean tidak ikut periode supaya tidak ada laporan tertunda yang tersembunyi: kartu **Antrean
+   Approval**, panel **Batas SLA**, dan kartu **Menunggu Review** selalu memuat semua laporan yang
+   sedang menunggu (sesuai area).
+6. Perbaikan data: bar **Equipment/Ruangan** di kartu Laporan & Checklist sebelumnya memakai jumlah
+   master equipment dan ruangan, bukan jumlah laporan. Sekarang dihitung dari laporan dalam periode:
+   Equipment = laporan dengan `equipmentId`, Ruangan = sisanya.
+7. Query `recentReports` (10 laporan beserta item) dihapus dari statistik dashboard karena tidak dipakai
+   tampilan mana pun.
+8. Saat filter berganti, halaman dimuat ulang lewat navigasi router (`useTransition`); angka lama tetap
+   tampil sampai data baru siap.

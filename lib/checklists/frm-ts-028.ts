@@ -1,11 +1,5 @@
 import {
   Battery,
-  BatteryCharging,
-  Gauge,
-  Layers,
-  ShieldCheck,
-  Wrench,
-  Zap,
 } from "lucide-react"
 
 import type { ChecklistConfig, ChecklistItemConfig } from "@/components/es-dashboard/shared-checklist-form"

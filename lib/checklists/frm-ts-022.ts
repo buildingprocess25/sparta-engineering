@@ -1,7 +1,6 @@
 import {
   Activity,
   Battery,
-  CircleDot,
   Cpu,
   Droplet,
   Fuel,

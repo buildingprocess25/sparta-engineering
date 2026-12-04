@@ -434,12 +434,6 @@ export async function generateReportPdfBuffer(data: PdfReportData): Promise<Buff
   const dCreated = new Date(data.createdAt)
   // V14.6O: printed dates follow WIB, not the server clock.
   const createdWib = wibCalendar(dCreated)
-  const formattedDate = dCreated.toLocaleDateString("id-ID", {
-    day: "2-digit",
-    month: "long",
-    year: "numeric",
-    timeZone: "Asia/Jakarta",
-  })
 
   // Left metadata
   page.drawText("Lokasi", { x: col1X, y: currentY - 14, size: 7.5, font: fontBold, color: rgb(0.2, 0.25, 0.3) })
